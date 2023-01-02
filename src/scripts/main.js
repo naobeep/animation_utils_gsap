@@ -5,25 +5,33 @@ gsap.registerPlugin(ScrollTrigger);
 
 const settings = await fetch('/settings.json').then(res => res.json());
 console.log(settings);
-const { transitionDelay, effectDuration } = settings;
+const { transitionDelay, effectDuration, convergenceDuration, textRootMargin } =
+  settings;
 
 new SplittingText('.text-animation');
 
 const bounces = document.querySelectorAll('.bounce');
 
-const addShuffle = ()=>{
-    if (el.classList.contains('shuffle')) {
-      console.log('shuffle');
-      shuffleOpt = { from: 'random' };
-    }
-}
-
-bounces.forEach((el, i) => {
-  let shuffleOpt;
+const addShuffle = el => {
   if (el.classList.contains('shuffle')) {
     console.log('shuffle');
-    shuffleOpt = { from: 'random' };
+    return { from: 'random' };
   }
+};
+
+const addConvergence = el => {
+  if (el.classList.contains('convergence')) {
+    console.log('convergence: ', convergenceDuration);
+    return { amount: convergenceDuration };
+  } else {
+    console.log('each:', transitionDelay);
+    return { each: transitionDelay };
+  }
+};
+
+bounces.forEach((el, i) => {
+  const shuffleOpt = addShuffle(el);
+  const eachOrAmount = addConvergence(el);
   const chars = el.querySelectorAll('.char');
   gsap.to(chars, {
     opacity: 1,
@@ -32,11 +40,11 @@ bounces.forEach((el, i) => {
     ease: Bounce.easeOut,
     stagger: {
       ...shuffleOpt,
-      each: transitionDelay,
+      ...eachOrAmount,
     },
     scrollTrigger: {
       trigger: el,
-      start: 'top 80%',
+      start: textRootMargin,
       markers: true,
     },
   });
