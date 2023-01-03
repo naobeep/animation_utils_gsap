@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const settings = await fetch('/settings.json').then(res => res.json());
 console.log(settings);
-const { transitionDelay, effectDuration, convergenceDuration, textRootMargin } =
+const { delayTime, effectDuration, convergenceDuration, rootMargin, markers } =
   settings;
 
 new SplittingText('.text-animation');
@@ -46,8 +46,8 @@ const addConvergence = el => {
     console.log('convergence: ', convergenceDuration);
     return { amount: convergenceDuration };
   } else {
-    console.log('each:', transitionDelay);
-    return { each: transitionDelay };
+    console.log('each:', delayTime);
+    return { each: delayTime };
   }
 };
 
@@ -68,8 +68,8 @@ selectors.forEach((act, i) => {
       },
       scrollTrigger: {
         trigger: el,
-        start: textRootMargin,
-        markers: true,
+        start: rootMargin,
+        markers: markers,
       },
     });
   });

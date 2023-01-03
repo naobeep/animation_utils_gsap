@@ -1,6 +1,7 @@
 {
-  "transitionDelay": 0.02,
+  "delayTime": 0.02,
   "convergenceDuration": 2,
   "effectDuration": 0.2,
-  "textRootMargin": "top 80%"
+  "rootMargin": "top 80%",
+  "markers": true
 }

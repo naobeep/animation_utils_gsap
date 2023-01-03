@@ -20,8 +20,7 @@ export class SplittingText {
         (_a = el.textContent) === null || _a === void 0
           ? void 0
           : _a.trim().split('');
-      const removedBlankArr = this._removeBlank(textArr);
-      el.innerHTML = removedBlankArr.reduce((acc, curr, i) => {
+      el.innerHTML = this._removeBlank(textArr).reduce((acc, curr) => {
         curr = curr === ' ' ? '&nbsp;' : curr;
         return `${acc}<span class="char">${curr}</span>`;
       }, '');
