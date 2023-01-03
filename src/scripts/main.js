@@ -10,12 +10,34 @@ const { transitionDelay, effectDuration, convergenceDuration, textRootMargin } =
 
 new SplittingText('.text-animation');
 
-const bounces = document.querySelectorAll('.bounce');
+const actions = ['.back', '.bounce', '.elastic'];
+const selectors = [];
+
+const easeSelector = {
+  back: {
+    ease: Back.easeOut,
+  },
+  bounce: {
+    ease: Bounce.easeOut,
+  },
+  elastic: {
+    ease: Elastic.easeOut,
+  },
+};
 
 const addShuffle = el => {
   if (el.classList.contains('shuffle')) {
     console.log('shuffle');
     return { from: 'random' };
+  }
+};
+
+const addDirection = el => {
+  if (el.classList.contains('horizontal')) {
+    console.log('horizontal');
+    return { x: 0 };
+  } else {
+    return { y: 100 };
   }
 };
 
@@ -29,23 +51,26 @@ const addConvergence = el => {
   }
 };
 
-bounces.forEach((el, i) => {
-  const shuffleOpt = addShuffle(el);
-  const eachOrAmount = addConvergence(el);
-  const chars = el.querySelectorAll('.char');
-  gsap.to(chars, {
-    opacity: 1,
-    y: 100,
-    color: 'red',
-    ease: Bounce.easeOut,
-    stagger: {
-      ...shuffleOpt,
-      ...eachOrAmount,
-    },
-    scrollTrigger: {
-      trigger: el,
-      start: textRootMargin,
-      markers: true,
-    },
+actions.forEach(act => {
+  selectors.push(document.querySelectorAll(act));
+});
+selectors.forEach((act, i) => {
+  act.forEach(el => {
+    const chars = el.querySelectorAll('.char');
+    gsap.to(chars, {
+      opacity: 1,
+      ...addDirection(el),
+      color: 'red',
+      ...easeSelector[actions[i].slice(1)],
+      stagger: {
+        ...addShuffle(el),
+        ...addConvergence(el),
+      },
+      scrollTrigger: {
+        trigger: el,
+        start: textRootMargin,
+        markers: true,
+      },
+    });
   });
 });

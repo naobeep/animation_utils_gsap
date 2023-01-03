@@ -7,7 +7,14 @@ h2 {
 }
 
 .char {
-  /* opacity: 0; */
-  /* translate: 0 -100px; */
+  opacity: 0;
   display: inline-block;
+}
+
+.vertical .char {
+  translate: 0 -100px;
+}
+
+.horizontal .char{
+  translate: 100px 0;
 }
