@@ -10,8 +10,8 @@ const { delayTime, effectDuration, convergenceDuration, rootMargin, markers } =
 
 new SplittingText('.text-animation');
 
-const actions = ['.back', '.bounce', '.elastic'];
-const selectors = [];
+const eases = ['.back', '.bounce', '.elastic'];
+const selectors = eases.map(ease => document.querySelectorAll(ease));
 
 const easeSelector = {
   back: {
@@ -23,21 +23,18 @@ const easeSelector = {
   elastic: {
     ease: Elastic.easeOut,
   },
+  shuffle: {
+    from: 'random',
+  },
+  convergence: {
+    amount: convergenceDuration,
+  },
 };
 
 const addShuffle = el => {
   if (el.classList.contains('shuffle')) {
     console.log('shuffle');
     return { from: 'random' };
-  }
-};
-
-const addDirection = el => {
-  if (el.classList.contains('horizontal')) {
-    console.log('horizontal');
-    return { x: 0 };
-  } else {
-    return { y: 100 };
   }
 };
 
@@ -51,17 +48,16 @@ const addConvergence = el => {
   }
 };
 
-actions.forEach(act => {
-  selectors.push(document.querySelectorAll(act));
-});
-selectors.forEach((act, i) => {
-  act.forEach(el => {
+selectors.forEach((ease, i) => {
+  ease.forEach(el => {
     const chars = el.querySelectorAll('.char');
     gsap.to(chars, {
       opacity: 1,
-      ...addDirection(el),
+      x: 0,
+      y: 0,
+      scale: 1,
       color: 'red',
-      ...easeSelector[actions[i].slice(1)],
+      ...easeSelector[eases[i].slice(1)],
       stagger: {
         ...addShuffle(el),
         ...addConvergence(el),
