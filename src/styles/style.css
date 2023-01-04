@@ -3,14 +3,7 @@
 }
 
 .char {
-  opacity: 0;
+  opacity: 0.5;
   display: inline-block;
-}
-
-.vertical .char {
   translate: 0 -100px;
-}
-
-.horizontal .char{
-  translate: 100vw 0;
 }

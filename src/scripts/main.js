@@ -3,70 +3,64 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import { SplittingText } from './modules/splittingText.module';
 gsap.registerPlugin(ScrollTrigger);
 
+new SplittingText('.text-animation');
 const settings = await fetch('/settings.json').then(res => res.json());
-console.log(settings);
 const { delayTime, effectDuration, convergenceDuration, rootMargin, markers } =
   settings;
 
-new SplittingText('.text-animation');
+const textAnimationItems = document.querySelectorAll('.text-animation');
 
-const eases = ['.back', '.bounce', '.elastic'];
-const selectors = eases.map(ease => document.querySelectorAll(ease));
+textAnimationItems.forEach(item => {
+  const chars = item.querySelectorAll('.char');
+  const easeProp = {};
+  const staggerProps = {
+    each: delayTime,
+  };
 
-const easeSelector = {
-  back: {
-    ease: Back.easeOut,
-  },
-  bounce: {
-    ease: Bounce.easeOut,
-  },
-  elastic: {
-    ease: Elastic.easeOut,
-  },
-  shuffle: {
-    from: 'random',
-  },
-  convergence: {
-    amount: convergenceDuration,
-  },
-};
+  const itemClassList = Array.from(item.classList).filter(
+    name => name !== 'text-animation'
+  );
+  itemClassList.forEach(name => {
+    switch (name) {
+      case 'back':
+        easeProp.ease = Back.easeOut;
+        break;
+      case 'bounce':
+        easeProp.ease = Bounce.easeOut;
+        break;
+      case 'elastic':
+        easeProp.ease = Elastic.easeOut;
+        break;
+      case 'shuffle':
+        staggerProps.from = 'random';
+        break;
+      case 'convergence':
+        delete staggerProps.each;
+        staggerProps.amount = convergenceDuration;
+        break;
 
-const addShuffle = el => {
-  if (el.classList.contains('shuffle')) {
-    console.log('shuffle');
-    return { from: 'random' };
-  }
-};
+      default:
+        break;
+    }
+  });
+  console.log(easeProp);
 
-const addConvergence = el => {
-  if (el.classList.contains('convergence')) {
-    console.log('convergence: ', convergenceDuration);
-    return { amount: convergenceDuration };
-  } else {
-    console.log('each:', delayTime);
-    return { each: delayTime };
-  }
-};
-
-selectors.forEach((ease, i) => {
-  ease.forEach(el => {
-    const chars = el.querySelectorAll('.char');
-    gsap.to(chars, {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      scale: 1,
-      color: 'red',
-      ...easeSelector[eases[i].slice(1)],
-      stagger: {
-        ...addShuffle(el),
-        ...addConvergence(el),
-      },
-      scrollTrigger: {
-        trigger: el,
-        start: rootMargin,
-        markers: markers,
-      },
-    });
+  gsap.to(chars, {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    color: 'red',
+    duration: effectDuration,
+    ...easeProp,
+    stagger: {
+      ...staggerProps,
+    },
+    scrollTrigger: {
+      trigger: item,
+      start: rootMargin,
+      markers: markers,
+    },
   });
 });
