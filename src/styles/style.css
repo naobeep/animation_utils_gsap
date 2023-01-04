@@ -3,7 +3,7 @@
 }
 
 .char {
-  opacity: 0.5;
+  opacity: 0.3;
   display: inline-block;
   translate: 0 -100px;
 }
