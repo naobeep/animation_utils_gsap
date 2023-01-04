@@ -34,6 +34,18 @@ textAnimationItems.forEach(item => {
       case 'shuffle':
         staggerProps.from = 'random';
         break;
+      case 'center':
+        staggerProps.from = 'center';
+        break;
+      case 'end':
+        staggerProps.from = 'end';
+        break;
+      case 'edges':
+        staggerProps.from = 'edges';
+        break;
+      case 'repeat':
+        staggerProps.repeat = -1;
+        break;
       case 'convergence':
         delete staggerProps.each;
         staggerProps.amount = convergenceDuration;
