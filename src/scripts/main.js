@@ -12,6 +12,7 @@ const textAnimationItems = document.querySelectorAll('.text-animation');
 
 textAnimationItems.forEach(item => {
   const chars = item.querySelectorAll('.char');
+  const fromProps = {};
   const easeProp = {};
   const staggerProps = {
     each: delayTime,
@@ -50,6 +51,19 @@ textAnimationItems.forEach(item => {
         delete staggerProps.each;
         staggerProps.amount = convergenceDuration;
         break;
+      case 'horizontal':
+        fromProps.y = 0;
+        fromProps.x = '100vh';
+        break;
+      case 'static':
+        fromProps.y = 0;
+        break;
+      case 'rise':
+        fromProps.y = 100;
+        break;
+      case 'scale-down':
+        fromProps.scale = 5;
+        break;
 
       default:
         break;
@@ -57,22 +71,28 @@ textAnimationItems.forEach(item => {
   });
   console.log(easeProp);
 
-  gsap.to(chars, {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    scale: 1,
-    rotate: 0,
-    color: 'red',
-    duration: effectDuration,
-    ...easeProp,
-    stagger: {
-      ...staggerProps,
+  gsap.fromTo(
+    chars,
+    {
+      ...fromProps,
     },
-    scrollTrigger: {
-      trigger: item,
-      start: rootMargin,
-      markers: markers,
-    },
-  });
+    {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      scale: 1,
+      rotate: 0,
+      color: 'red',
+      duration: effectDuration,
+      ...easeProp,
+      stagger: {
+        ...staggerProps,
+      },
+      scrollTrigger: {
+        trigger: item,
+        start: rootMargin,
+        markers: markers,
+      },
+    }
+  );
 });
