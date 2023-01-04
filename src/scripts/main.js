@@ -55,8 +55,9 @@ textAnimationItems.forEach(item => {
         fromProps.y = 0;
         fromProps.x = '100vh';
         break;
-      case 'static':
+      case 'moveless':
         fromProps.y = 0;
+        fromProps.x = 0;
         break;
       case 'rise':
         fromProps.y = 100;
@@ -69,7 +70,6 @@ textAnimationItems.forEach(item => {
         break;
     }
   });
-  console.log(easeProp);
 
   gsap.fromTo(
     chars,
