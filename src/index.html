@@ -5,35 +5,202 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>text animation utils</title>
-    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
   </head>
   <body>
-    <h1>text animation utils</h1>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation back">back Lorem ipsum dolor sit.</h2>
-    <p>基準点</p>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation bounce "> bounce Lorem, ipsum dolor.</h2>
-    <p>基準点</p>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation elastic">elastic Lorem, ipsum dolor.</h2>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation back shuffle">back shuffle Lorem ipsum dolor sit.</h2>
-    <p>基準点</p>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation bounce convergence"> bounce convergence Lorem, ipsum dolor.</h2>
-    <p>基準点</p>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation elastic horizontal">elastic horizontal Lorem, ipsum dolor.</h2>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation back scale-down">back scale-down Lorem ipsum dolor sit.</h2>
-    <p>基準点</p>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation bounce edges"> bounce edges Lorem, ipsum dolor.</h2>
-    <p>基準点</p>
-    <div class="dummy-box"></div>
-    <h2 class="text-animation elastic shuffle moveless">elastic shuffle moveless Lorem, ipsum dolor.</h2>
-    <div class="dummy-box"></div>
+    <div class="container">
+      <h1>text animation utils</h1>
+      <section id="introduction">
+        <h2>text-animation</h2>
+        <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
+        <dl>
+          <dt><a href="#start-point">start-point</a></dt>
+          <dd>開始点</dd>
+          <dt><a href="#delay-style">delay-style</a></dt>
+          <dd>発火間隔</dd>
+          <dt><a href="#direction">direction</a></dt>
+          <dd>動きの方向</dd>
+          <dt><a href="#easing">easing</a></dt>
+          <dd>動きのアクセント</dd>
+          <dt><a href="#scale">scale</a></dt>
+          <dd>文字サイズの変動</dd>
+        </dl>
+        <div class="dummy-box"></div>
+      </section>
+      <section id="start-point">
+        <h2>start-point</h2>
+        <p>発火開始点</p>
+        <div class="item">
+          <h3>default</h3>
+          <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
+          <ul>
+            <li>左端から順番に発火</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>shuffle</h3>
+          <p class="text-animation large-text shuffle">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ランダムな順番で発火</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>center</h3>
+          <p class="text-animation large-text center">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>中央から左右に向かって順次発火</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>end</h3>
+          <p class="text-animation large-text end">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>右端から順番に発火</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>edges</h3>
+          <p class="text-animation large-text edges">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <p>両端から中央に向かって順次発火</p>
+          <div class="dummy-box"></div>
+        </div>
+      </section>
+      <section id="delay-style">
+        <h2>delay-style</h2>
+        <p>発火間隔</p>
+        <div class="item">
+          <h3>default</h3>
+          <p class="text-animation large-text">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+            reiciendis possimus laborum odio, consequatur, necessitatibus
+            officiis et totam, odit mollitia id maxime consequuntur velit
+            nostrum magni obcaecati. Officiis, id reprehenderit.
+          </p>
+          <ul>
+            <li>一定間隔で発火</li>
+            <li>文字数が多くなるとUXを損なう懸念がある</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>convergence</h3>
+          <p class="text-animation large-text convergence">
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Incidunt
+            in mollitia maiores nihil nostrum neque fuga dolorem, sed explicabo
+            inventore obcaecati quis architecto. Illo at voluptas voluptatem
+            nemo amet expedita!
+          </p>
+          <ul>
+            <li>最初の発火から最後の発火までの時間を規定</li>
+            <li>設定した時間を文字数で割ったものが発火間隔となる</li>
+            <li>
+              文字数に対して設定時間が短すぎると1文字ずつに区切った意味が薄れる
+            </li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+      </section>
+      <section id="direction">
+        <h2>direction</h2>
+        <p>動く方向</p>
+        <div class="item">
+          <h3>default</h3>
+          <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
+          <ul>
+            <li>上から下に100px移動</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>horizontal</h3>
+          <p class="text-animation large-text horizontal">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの右端から左に向かって水平に移動</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>rise</h3>
+          <p class="text-animation large-text rise">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>下から上に100px移動</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>moveless</h3>
+          <p class="text-animation large-text moveless">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>初期位置から動きません</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+      </section>
+      <section id="easing">
+        <h2>easing</h2>
+        <p>動きのアクセント</p>
+        <div class="item">
+          <h3>default</h3>
+          <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
+          <ul>
+            <li>終点に向かって緩やかになる動き。通常のease-outと同じ</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>back</h3>
+          <p class="text-animation large-text back">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>一度終点を通り過ぎて戻ってくる動き</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>bounce</h3>
+          <p class="text-animation large-text bounce">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>終点を壁としてバウンドする動き</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>elastic</h3>
+          <p class="text-animation large-text elastic">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>終点で収束するバネのような動き</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+      </section>
+      <div class="dummy-box"></div>
+      <div class="dummy-box"></div>
+      <div class="dummy-box"></div>
+    </div>
     <script src="./scripts/main.js" type="module"></script>
   </body>
 </html>

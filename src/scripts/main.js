@@ -1,6 +1,7 @@
 import { gsap, Bounce, Back, Elastic } from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { SplittingText } from './modules/splittingText.module';
+import '/styles/text-animation.css'
 gsap.registerPlugin(ScrollTrigger);
 
 new SplittingText('.text-animation');
@@ -12,7 +13,10 @@ const textAnimationItems = document.querySelectorAll('.text-animation');
 
 textAnimationItems.forEach(item => {
   const chars = item.querySelectorAll('.char');
-  const fromProps = {};
+  const fromProps = {
+    opacity: 0.3,
+    y: -100,
+  };
   const easeProp = {};
   const staggerProps = {
     each: delayTime,
@@ -50,6 +54,24 @@ textAnimationItems.forEach(item => {
       case 'convergence':
         delete staggerProps.each;
         staggerProps.amount = convergenceDuration;
+        break;
+      case 'avalanche':
+        delete staggerProps.each;
+        // ここに014_animation_modulesと同じ処理を入れる
+
+        //   const subtractedTime = convergenceDuration - effectDuration;
+        //   let delayNums = textArray.map(() => {
+        //     const actualDuration =
+        //       Math.random() * Math.random() * convergenceDuration;
+        //     return actualDuration > subtractedTime
+        //       ? subtractedTime
+        //       : subtractedTime - actualDuration;
+        //   });
+
+        //   delayNums = delayNums.sort(() => Math.random() - 0.5);
+
+        //  charにanimation-delayをsetする
+
         break;
       case 'horizontal':
         fromProps.y = 0;

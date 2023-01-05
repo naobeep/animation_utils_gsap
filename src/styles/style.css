@@ -1,12 +1,30 @@
-h1 {
+body {
+  background-color: #ccc;
+}
+
+.container {
+  width: 900px;
+  margin: 0 auto;
+  background-color: #fff;
+  padding: 20px;
+}
+
+h1,h2 {
   text-transform: capitalize;
 }
 .dummy-box {
-  height: 500px;
+  height: 300px;
 }
 
-.char {
-  opacity: 0.3;
-  display: inline-block;
-  translate: 0 -100px;
+.large-text {
+  font-size: 2rem;
+}
+
+.item {
+  margin-top: 100px;
+  padding-left: 5rem;
+}
+
+.item ul {
+  padding-left: 2rem;
 }

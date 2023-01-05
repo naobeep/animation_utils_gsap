@@ -1,7 +1,7 @@
 {
-  "delayTime": 0.02,
-  "convergenceDuration": 2,
+  "amountTime": 2,
+  "delayTime": 0.03,
   "effectDuration": 0.6,
-  "rootMargin": "top 90%",
+  "rootMargin": "top 50%",
   "markers": true
 }
