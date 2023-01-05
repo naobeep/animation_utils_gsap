@@ -44,6 +44,7 @@ textAnimationItems.forEach(item => {
   );
   itemClassList.forEach(name => {
     switch (name) {
+      // easing
       case 'back':
         easeProp.ease = Back.easeOut;
         break;
@@ -53,6 +54,8 @@ textAnimationItems.forEach(item => {
       case 'elastic':
         easeProp.ease = Elastic.easeOut;
         break;
+
+      // start-point
       case 'shuffle':
         staggerProps.from = 'random';
         break;
@@ -65,21 +68,22 @@ textAnimationItems.forEach(item => {
       case 'edges':
         staggerProps.from = 'edges';
         break;
-      case 'repeat':
-        staggerProps.repeat = -1;
-        break;
+      // case 'repeat':
+        // easeProp.repeat = -1;
+        // break;
+
+      // delay-style
       case 'amount':
         delete staggerProps.each;
         staggerProps.amount = amountTime;
         break;
       case 'collapse':
         delete staggerProps.each;
-        // ここに014_animation_modulesと同じ処理を入れる
-        console.log(getCollapseDelay(chars));
-        const collapseDelayTimes = getCollapseDelay(chars)
-        setCollapseDelay(collapseDelayTimes,chars)
-
+        const collapseDelayTimes = getCollapseDelay(chars);
+        setCollapseDelay(collapseDelayTimes, chars);
         break;
+
+      // direction
       case 'horizontal':
         fromProps.y = 0;
         fromProps.x = '100vh';
@@ -91,14 +95,21 @@ textAnimationItems.forEach(item => {
       case 'rise':
         fromProps.y = 100;
         break;
+
+      // scale
       case 'scale-down':
         fromProps.scale = 5;
+        break;
+      case 'scale-up':
+        fromProps.scale = 0;
         break;
 
       default:
         break;
     }
   });
+
+  console.log(fromProps, easeProp, staggerProps);
 
   gsap.fromTo(
     chars,
