@@ -52,7 +52,7 @@ textAnimationItems.forEach(item => {
         easeProp.ease = Bounce.easeOut;
         break;
       case 'elastic':
-        easeProp.ease = Elastic.easeOut.config(1.5, 0.2);
+        easeProp.ease = Elastic.easeOut.config(1, 0.2);
         break;
 
       // start-point
@@ -112,7 +112,7 @@ textAnimationItems.forEach(item => {
         fromProps.rotationX = 360;
         break;
       case 'rotateY':
-        fromProps.rotationX = 360;
+        fromProps.rotationY = 360;
         break;
 
       default:
@@ -132,7 +132,8 @@ textAnimationItems.forEach(item => {
       x: 0,
       y: 0,
       scale: 1,
-      skew: 0,
+      skewX: 0,
+      skewY: 0,
       rotation: 0,
       rotationX: 0,
       rotationY: 0,
