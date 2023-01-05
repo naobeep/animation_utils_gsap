@@ -9,7 +9,8 @@ body {
   padding: 20px;
 }
 
-h1,h2 {
+h1,
+h2 {
   text-transform: capitalize;
 }
 .dummy-box {
@@ -27,4 +28,13 @@ h1,h2 {
 
 .item ul {
   padding-left: 2rem;
+}
+
+dl.nav {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+}
+
+.nav dt {
+  margin-bottom: 5px;
 }

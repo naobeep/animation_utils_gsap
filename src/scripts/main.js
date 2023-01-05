@@ -1,13 +1,30 @@
 import { gsap, Bounce, Back, Elastic } from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { SplittingText } from './modules/splittingText.module';
-import '/styles/text-animation.css'
+import '/styles/text-animation.css';
 gsap.registerPlugin(ScrollTrigger);
 
 new SplittingText('.text-animation');
 const settings = await fetch('/settings.json').then(res => res.json());
-const { delayTime, effectDuration, convergenceDuration, rootMargin, markers } =
-  settings;
+const { delayTime, effectDuration, amountTime, rootMargin, markers } = settings;
+
+const getCollapseDelay = chars => {
+  const subtractedTime = amountTime - effectDuration;
+  let collapseDelayTimes = Array.from(chars).map(() => {
+    const actualDuration = Math.random() * Math.random() * amountTime;
+    return actualDuration > subtractedTime
+      ? subtractedTime
+      : subtractedTime - actualDuration;
+  });
+  collapseDelayTimes = collapseDelayTimes.sort(() => Math.random() - 0.5);
+  return collapseDelayTimes;
+};
+const setCollapseDelay = (collapseDelayTimes, chars) => {
+  //  charにtransition-delayをsetする
+  chars.forEach((char, i) => {
+    char.setAttribute('style', `transition-delay: ${collapseDelayTimes[i]}s`);
+  });
+};
 
 const textAnimationItems = document.querySelectorAll('.text-animation');
 
@@ -51,26 +68,16 @@ textAnimationItems.forEach(item => {
       case 'repeat':
         staggerProps.repeat = -1;
         break;
-      case 'convergence':
+      case 'amount':
         delete staggerProps.each;
-        staggerProps.amount = convergenceDuration;
+        staggerProps.amount = amountTime;
         break;
-      case 'avalanche':
+      case 'collapse':
         delete staggerProps.each;
         // ここに014_animation_modulesと同じ処理を入れる
-
-        //   const subtractedTime = convergenceDuration - effectDuration;
-        //   let delayNums = textArray.map(() => {
-        //     const actualDuration =
-        //       Math.random() * Math.random() * convergenceDuration;
-        //     return actualDuration > subtractedTime
-        //       ? subtractedTime
-        //       : subtractedTime - actualDuration;
-        //   });
-
-        //   delayNums = delayNums.sort(() => Math.random() - 0.5);
-
-        //  charにanimation-delayをsetする
+        console.log(getCollapseDelay(chars));
+        const collapseDelayTimes = getCollapseDelay(chars)
+        setCollapseDelay(collapseDelayTimes,chars)
 
         break;
       case 'horizontal':
