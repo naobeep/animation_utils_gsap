@@ -46,13 +46,13 @@ textAnimationItems.forEach(item => {
     switch (name) {
       // easing
       case 'back':
-        easeProp.ease = Back.easeOut;
+        easeProp.ease = Back.easeOut.config(4);
         break;
       case 'bounce':
         easeProp.ease = Bounce.easeOut;
         break;
       case 'elastic':
-        easeProp.ease = Elastic.easeOut;
+        easeProp.ease = Elastic.easeOut.config(1.5, 0.2);
         break;
 
       // start-point
@@ -69,8 +69,8 @@ textAnimationItems.forEach(item => {
         staggerProps.from = 'edges';
         break;
       // case 'repeat':
-        // easeProp.repeat = -1;
-        // break;
+      // easeProp.repeat = -1;
+      // break;
 
       // delay-style
       case 'amount':
