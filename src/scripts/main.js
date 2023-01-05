@@ -104,6 +104,17 @@ textAnimationItems.forEach(item => {
         fromProps.scale = 0;
         break;
 
+      // rotate
+      case 'rotate':
+        fromProps.rotation = 360;
+        break;
+      case 'rotateX':
+        fromProps.rotationX = 360;
+        break;
+      case 'rotateY':
+        fromProps.rotationX = 360;
+        break;
+
       default:
         break;
     }
@@ -121,7 +132,10 @@ textAnimationItems.forEach(item => {
       x: 0,
       y: 0,
       scale: 1,
-      rotate: 0,
+      skew: 0,
+      rotation: 0,
+      rotationX: 0,
+      rotationY: 0,
       color: 'red',
       duration: effectDuration,
       ...easeProp,
