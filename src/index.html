@@ -28,6 +28,49 @@
           <dt><a href="#rotate">rotate</a></dt>
           <dd>文字の回転</dd>
         </dl>
+        <div class="attention">
+          <ul>
+            <li>text-animationのクラスを付与したタグに入れ子にした場合。子要素はテキストのみ抽出されてタグは全て無視されます。一例としてテキストの一部をspanで区切ってスタイルを当てようとしても無効になります
+              <ul>
+                <li>text-animationのクラスを付与したタグ自体に当てたスタイルは有効です</li>
+              </ul>
+            </li>
+            <li>同じ項目のユーティリティは最後に書いたものに上書きされます
+              <ul>
+                <li>項目の違うユーティリティは併用可能です</li>
+              </ul>
+            </li>
+            <li></li>
+          </ul>
+        </div>
+        <div class="settings">
+          <h2>setting.json</h2>
+          <p>発火から完了までの時間など、一部の項目はsettings.jsonの編集によりカスタマイズできます</p>
+          <dl>
+            <dt>amountTime</dt>
+            <dd class="desc">amountが指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br>
+            個々の文字同士のラグはamount÷文字数になる</dd>
+            <dd class="default">初期値： 2</dd>
+            <dt>backConfig:</dt>
+            <dd class="desc">easingにbackを指定した際の揺り戻しの大きさ</dd>
+            <dd class="default">初期値： 4</dd>
+            <dt>delayTime:</dt>
+            <dd class="desc">通常時、次の文字が動き出すまでのラグ(単位：秒)</dd>
+            <dd class="default">初期値： 0.02</dd>
+            <dt>elasticConfig:</dt>
+            <dd class="desc">easingにelasticを指定した際の振幅と周波数</dd>
+            <dd class="default">初期値： [1, 0.2]</dd>
+            <dt>effectDuration:</dt>
+            <dd class="desc">アニメーションの始動から終了までにかかる時間</dd>
+            <dd class="default">初期値： 0.6(単位：秒)</dd>
+            <dt>markers:</dt>
+            <dd class="desc">開発用。アニメーション発火地点のマーカーを表示する</dd>
+            <dd class="default">初期値： false</dd>
+            <dt>rootMargin:</dt>
+            <dd class="desc">発火地点を指定</dd>
+            <dd class="default">初期値：'top 90%'</dd>
+          </dl>
+        </div>
         <div class="item">
           <h3>sample: scale-down rotateY elastic rise"</h3>
           <p class="text-animation large-text scale-down rotateY elastic rise">
@@ -307,8 +350,7 @@
       </section>
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
     </div>
-    <script src="./scripts/main.js" type="module"></script>
+    <script src="./scripts/text-animation.utils.js" type="module"></script>
   </body>
 </html>

@@ -7,6 +7,7 @@ body {
   margin: 0 auto;
   background-color: #fff;
   padding: 20px;
+  overflow: hidden;
 }
 
 h1,
@@ -37,4 +38,21 @@ dl.nav {
 
 .nav dt {
   margin-bottom: 5px;
+}
+
+
+.attention ul {
+  padding-left: 2rem;
+}
+
+.settings dt {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 1rem 0 0.3rem;
+}
+
+.settings dd {
+  padding-left: 4rem;
+  line-height: 1.2rem;
+  margin-bottom: 0.25rem;
 }

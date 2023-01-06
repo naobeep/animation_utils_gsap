@@ -6,7 +6,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 new SplittingText('.text-animation');
 const settings = await fetch('/settings.json').then(res => res.json());
-const { delayTime, effectDuration, amountTime, rootMargin, markers } = settings;
+const {
+  amountTime,
+  backConfig,
+  delayTime,
+  elasticConfig,
+  effectDuration,
+  markers,
+  rootMargin,
+} = settings;
 
 const getCollapseDelay = chars => {
   const subtractedTime = amountTime - effectDuration;
@@ -22,7 +30,10 @@ const getCollapseDelay = chars => {
 const setCollapseDelay = (collapseDelayTimes, chars) => {
   //  charにtransition-delayをsetする
   chars.forEach((char, i) => {
-    char.setAttribute('style', `transition-delay: ${collapseDelayTimes[i]}s`);
+    char.setAttribute(
+      'style',
+      `transition-delay: ${collapseDelayTimes[i]}s; transition-property: all;`
+    );
   });
 };
 
@@ -31,10 +42,10 @@ const textAnimationItems = document.querySelectorAll('.text-animation');
 textAnimationItems.forEach(item => {
   const chars = item.querySelectorAll('.char');
   const fromProps = {
-    opacity: 0.3,
+    opacity: 0,
     y: -100,
   };
-  const easeProp = {};
+  const toProps = {};
   const staggerProps = {
     each: delayTime,
   };
@@ -46,13 +57,16 @@ textAnimationItems.forEach(item => {
     switch (name) {
       // easing
       case 'back':
-        easeProp.ease = Back.easeOut.config(4);
+        toProps.ease = Back.easeOut.config(backConfig);
         break;
       case 'bounce':
-        easeProp.ease = Bounce.easeOut;
+        toProps.ease = Bounce.easeOut;
         break;
       case 'elastic':
-        easeProp.ease = Elastic.easeOut.config(1, 0.2);
+        toProps.ease = Elastic.easeOut.config(
+          elasticConfig[0],
+          elasticConfig[1]
+        );
         break;
 
       // start-point
@@ -69,7 +83,7 @@ textAnimationItems.forEach(item => {
         staggerProps.from = 'edges';
         break;
       // case 'repeat':
-      // easeProp.repeat = -1;
+      // toProps.repeat = -1;
       // break;
 
       // delay-style
@@ -120,8 +134,6 @@ textAnimationItems.forEach(item => {
     }
   });
 
-  console.log(fromProps, easeProp, staggerProps);
-
   gsap.fromTo(
     chars,
     {
@@ -139,7 +151,7 @@ textAnimationItems.forEach(item => {
       rotationY: 0,
       color: 'red',
       duration: effectDuration,
-      ...easeProp,
+      ...toProps,
       stagger: {
         ...staggerProps,
       },

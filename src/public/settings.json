@@ -1,7 +1,9 @@
 {
   "amountTime": 2,
-  "delayTime": 0.03,
+  "backConfig": 4,
+  "delayTime": 0.2,
+  "elasticConfig": [1, 0.2],
   "effectDuration": 0.6,
-  "rootMargin": "top 50%",
-  "markers": true
+  "markers": true,
+  "rootMargin": "top 50%"
 }
