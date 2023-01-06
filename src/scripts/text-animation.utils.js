@@ -5,7 +5,7 @@ import '/styles/text-animation.css';
 gsap.registerPlugin(ScrollTrigger);
 
 new SplittingText('.text-animation');
-const settings = await fetch('/settings.json').then(res => res.json());
+const jsonSettings = await fetch('/settings.json').then(res => res.json());
 const {
   amountTime,
   backConfig,
@@ -14,7 +14,21 @@ const {
   effectDuration,
   markers,
   rootMargin,
-} = settings;
+} = jsonSettings;
+
+const defaultSettings = {
+  amountTime: 2,
+  backConfig: 4,
+  delayTime: 0.2,
+  elasticConfig: [1, 0.2],
+  effectDuration: 0.6,
+  markers: false,
+  rootMargin: 'top 90%',
+};
+
+const settings = { ...defaultSettings, ...jsonSettings };
+
+console.log(settings);
 
 const getCollapseDelay = chars => {
   const subtractedTime = amountTime - effectDuration;
@@ -28,7 +42,6 @@ const getCollapseDelay = chars => {
   return collapseDelayTimes;
 };
 const setCollapseDelay = (collapseDelayTimes, chars) => {
-  //  charにtransition-delayをsetする
   chars.forEach((char, i) => {
     char.setAttribute(
       'style',
@@ -55,20 +68,6 @@ textAnimationItems.forEach(item => {
   );
   itemClassList.forEach(name => {
     switch (name) {
-      // easing
-      case 'back':
-        toProps.ease = Back.easeOut.config(backConfig);
-        break;
-      case 'bounce':
-        toProps.ease = Bounce.easeOut;
-        break;
-      case 'elastic':
-        toProps.ease = Elastic.easeOut.config(
-          elasticConfig[0],
-          elasticConfig[1]
-        );
-        break;
-
       // start-point
       case 'shuffle':
         staggerProps.from = 'random';
@@ -82,9 +81,6 @@ textAnimationItems.forEach(item => {
       case 'edges':
         staggerProps.from = 'edges';
         break;
-      // case 'repeat':
-      // toProps.repeat = -1;
-      // break;
 
       // delay-style
       case 'amount':
@@ -110,6 +106,20 @@ textAnimationItems.forEach(item => {
         fromProps.y = 100;
         break;
 
+      // easing
+      case 'back':
+        toProps.ease = Back.easeOut.config(backConfig);
+        break;
+      case 'bounce':
+        toProps.ease = Bounce.easeOut;
+        break;
+      case 'elastic':
+        toProps.ease = Elastic.easeOut.config(
+          elasticConfig[0],
+          elasticConfig[1]
+        );
+        break;
+
       // scale
       case 'scale-down':
         fromProps.scale = 5;
@@ -128,6 +138,10 @@ textAnimationItems.forEach(item => {
       case 'rotateY':
         fromProps.rotationY = 360;
         break;
+
+      // case 'repeat':
+      // toProps.repeat = -1;
+      // break;
 
       default:
         break;
