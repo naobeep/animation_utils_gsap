@@ -5,7 +5,28 @@ import '/styles/text-animation.css';
 gsap.registerPlugin(ScrollTrigger);
 
 new SplittingText('.text-animation');
-const jsonSettings = await fetch('/settings.json').then(res => res.json());
+
+const getSettingsJson = async () => {
+  try {
+    const jsonSettings = await fetch('/settings.json').then(res => res.json());
+    return jsonSettings;
+  } catch {
+    console.log('ルート直下にsettings.jsonを格納してください');
+  }
+};
+const settingsJson = await getSettingsJson();
+
+const defaultSettings = {
+  amountTime: 2,
+  backConfig: 4,
+  delayTime: 0.2,
+  elasticConfig: [1, 0.2],
+  effectDuration: 0.3,
+  markers: false,
+  rootMargin: 'top 90%',
+};
+
+const settings = { ...defaultSettings, ...settingsJson };
 const {
   amountTime,
   backConfig,
@@ -14,21 +35,7 @@ const {
   effectDuration,
   markers,
   rootMargin,
-} = jsonSettings;
-
-const defaultSettings = {
-  amountTime: 2,
-  backConfig: 4,
-  delayTime: 0.2,
-  elasticConfig: [1, 0.2],
-  effectDuration: 0.6,
-  markers: false,
-  rootMargin: 'top 90%',
-};
-
-const settings = { ...defaultSettings, ...jsonSettings };
-
-console.log(settings);
+} = settings;
 
 const getCollapseDelay = chars => {
   const subtractedTime = amountTime - effectDuration;
