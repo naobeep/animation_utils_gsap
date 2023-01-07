@@ -79,6 +79,20 @@ const getProps = name => {
     case 'rise':
       fromProps.y = 100;
       break;
+    case 'item-left':
+      fromProps.y = 0;
+      fromProps.x = '100%';
+      break;
+    case 'item-right':
+      fromProps.y = 0;
+      fromProps.x = '-100%';
+      break;
+    case 'item-fall':
+      fromProps.y = '-100%';
+      break;
+    case 'item-rise':
+      fromProps.y = '100%';
+      break;
 
     // easing
     case 'back':
@@ -196,7 +210,7 @@ animationTargets.forEach(target => {
     const props = setProps(item);
 
     console.log(props);
-    gsapFunc(props, items, target);
+    gsapFunc(props, item, target);
   });
 
 });
