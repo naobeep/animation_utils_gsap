@@ -11,7 +11,7 @@ const getSettingsJson = async () => {
     const jsonSettings = await fetch('/settings.json').then(res => res.json());
     return jsonSettings;
   } catch {
-    console.log('ルート直下にsettings.jsonを格納してください');
+    console.log('settings.jsonをルート直下に格納してください');
   }
 };
 const settingsJson = await getSettingsJson();
