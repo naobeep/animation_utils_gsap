@@ -63,7 +63,6 @@ textAnimationItems.forEach(item => {
   const chars = item.querySelectorAll('.char');
   const fromProps = {
     opacity: 0,
-    y: -100,
   };
   const toProps = {};
   const staggerProps = {
@@ -105,9 +104,8 @@ textAnimationItems.forEach(item => {
         fromProps.y = 0;
         fromProps.x = '100vh';
         break;
-      case 'moveless':
-        fromProps.y = 0;
-        fromProps.x = 0;
+      case 'fall':
+        fromProps.y = -100;
         break;
       case 'rise':
         fromProps.y = 100;
