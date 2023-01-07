@@ -19,7 +19,7 @@ const settingsJson = await getSettingsJson();
 const defaultSettings = {
   amountTime: 2,
   backConfig: 4,
-  delayTime: 0.2,
+  delayTime: 0.03,
   elasticConfig: [1, 0.2],
   effectDuration: 0.3,
   markers: false,
