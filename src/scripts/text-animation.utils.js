@@ -242,25 +242,18 @@ textAnimationItems.forEach(item => {
     const props = setProps(name);
     return props;
   });
-  const fromProps = props.map(prop=>prop.fromProps)
-  const toProps = props.map(prop=>prop.toProps)
-  const staggerProps = props.map(prop=>prop.staggerProps)
 
-  const mergeFromProps = fromProps.reduce((accu, curr) => {
-    return { ...accu, ...curr };
-  });
-  const mergeToProps = toProps.reduce((accu, curr) => {
-    return { ...accu, ...curr };
-  });
-  const mergeStaggerProps = staggerProps.reduce((accu, curr) => {
-    return { ...accu, ...curr };
-  });
-  console.log( 'loop end',mergeFromProps);
+  let fromProps, toProps, staggerProps;
+  for (const prop of props) {
+    fromProps = { ...fromProps, ...prop.fromProps };
+    toProps = { ...toProps, ...prop.toProps };
+    staggerProps = { ...staggerProps, ...prop.staggerProps };
+  }
 
   gsap.fromTo(
     chars,
     {
-      ...mergeFromProps,
+      ...fromProps,
     },
     {
       autoAlpha: 1,
@@ -273,9 +266,9 @@ textAnimationItems.forEach(item => {
       rotationX: 0,
       rotationY: 0,
       duration: effectDuration,
-      ...mergeToProps,
+      ...toProps,
       stagger: {
-        ...mergeStaggerProps,
+        ...staggerProps,
       },
       scrollTrigger: {
         trigger: item,
