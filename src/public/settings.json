@@ -3,7 +3,7 @@
   "backConfig": 4,
   "delayTime": 0.03,
   "elasticConfig": [1, 0.2],
-  "effectDuration": 0.3,
+  "effectDuration": 5,
   "markers": true,
   "rootMargin": "top 50%"
 }

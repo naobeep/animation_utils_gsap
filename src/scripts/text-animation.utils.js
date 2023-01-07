@@ -2,6 +2,7 @@ import { gsap, Bounce, Back, Elastic } from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { SplittingText } from './modules/splittingText.module';
 import '/styles/text-animation.css';
+import '/styles/object-animation.css';
 gsap.registerPlugin(ScrollTrigger);
 
 new SplittingText('.text-animation');
@@ -37,9 +38,7 @@ const {
   rootMargin,
 } = settings;
 
-const textAnimationItems = document.querySelectorAll('.text-animation');
-
-const setProps = name => {
+const getProps = name => {
   const fromProps = {
     autoAlpha: 0,
   };
@@ -122,13 +121,10 @@ const setProps = name => {
   return { fromProps, toProps, staggerProps };
 };
 
-textAnimationItems.forEach(item => {
-  const chars = item.querySelectorAll('.char');
-  item.classList.remove('text-animation');
-
+const setProps = item => {
   // ユーティリティに対応するプロパティの取得
   const props = Array.from(item.classList).map(name => {
-    const props = setProps(name);
+    const props = getProps(name);
     return props;
   });
 
@@ -143,8 +139,16 @@ textAnimationItems.forEach(item => {
     staggerProps = { ...staggerProps, ...prop.staggerProps };
   }
 
+  return { fromProps, toProps, staggerProps };
+};
+
+const gsapFunc = (
+  { fromProps, toProps, staggerProps },
+  animationItems,
+  triggerTarget
+) => {
   gsap.fromTo(
-    chars,
+    animationItems,
     {
       ...fromProps,
     },
@@ -164,10 +168,35 @@ textAnimationItems.forEach(item => {
         ...staggerProps,
       },
       scrollTrigger: {
-        trigger: item,
+        trigger: triggerTarget,
         start: rootMargin,
         markers: markers,
       },
     }
   );
+};
+
+const textAnimationItems = document.querySelectorAll('.text-animation');
+textAnimationItems.forEach(item => {
+  const chars = item.querySelectorAll('.char');
+  item.classList.remove('text-animation');
+
+  const props = setProps(item);
+
+  gsapFunc(props, chars, item);
+});
+
+const animationTargets = document.querySelectorAll('.animation-target');
+
+animationTargets.forEach(target => {
+  const items = target.querySelectorAll('.animation-item');
+  console.log(items);
+
+  items.forEach(item => {
+    const props = setProps(item);
+
+    console.log(props);
+    gsapFunc(props, items, target);
+  });
+
 });
