@@ -168,7 +168,6 @@ textAnimationItems.forEach(item => {
       rotation: 0,
       rotationX: 0,
       rotationY: 0,
-      color: 'red',
       duration: effectDuration,
       ...toProps,
       stagger: {
