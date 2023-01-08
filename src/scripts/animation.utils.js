@@ -3,28 +3,9 @@ import '/styles/text-animation.css';
 import '/styles/object-animation.css';
 new SplittingText('.text-animation');
 
-import { getProps } from './modules/getProps.module';
-import { gsapFunc } from './modules/gsapFunc.module';
+import { textAnimationFunc } from './modules/textAnimationFunc.module';
+import { objectAnimationFunc } from './modules/objectAnimationFunc.module';
 
-const textAnimationItems = document.querySelectorAll('.text-animation');
-textAnimationItems.forEach(item => {
-  const chars = item.querySelectorAll('.char');
-  item.classList.remove('text-animation');
+textAnimationFunc();
 
-  const props = getProps(item);
-
-  gsapFunc(props, chars, item);
-});
-
-const animationTargets = document.querySelectorAll('.animation-target');
-
-animationTargets.forEach(target => {
-  const items = target.querySelectorAll('.animation-item');
-  console.log(items);
-
-  items.forEach(item => {
-    const props = getProps(item);
-
-    gsapFunc(props, item, target);
-  });
-});
+objectAnimationFunc();

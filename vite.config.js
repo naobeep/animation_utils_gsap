@@ -10,6 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'src', 'index.html'),
+        sub: resolve(__dirname, 'src', 'object.html'),
       },
       output: {
         entryFileNames: `assets/[name].js`,
