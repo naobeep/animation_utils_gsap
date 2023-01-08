@@ -1,3 +1,25 @@
+:root {
+  --cover-translate: -70% 0;
+}
+
 .animation-target .animation-item {
   opacity: 0;
+}
+
+.cover-slide {
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-slide::after {
+  content: '';
+  position: absolute;
+  z-index: 300;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #f00;
+  /* opacity: 0; */
+  translate: var(--cover-translate);
 }

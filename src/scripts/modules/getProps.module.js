@@ -1,44 +1,8 @@
-import { gsap, Bounce, Back, Elastic } from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
-import { SplittingText } from './modules/splittingText.module';
-import '/styles/text-animation.css';
-import '/styles/object-animation.css';
-gsap.registerPlugin(ScrollTrigger);
+import { Bounce, Back, Elastic } from 'gsap';
+import { settings } from './getSettings.module';
+const { amountTime, backConfig, delayTime, elasticConfig } = settings;
 
-new SplittingText('.text-animation');
-
-const getSettingsJson = async () => {
-  try {
-    const jsonSettings = await fetch('/settings.json').then(res => res.json());
-    return jsonSettings;
-  } catch {
-    console.log('settings.jsonをルート直下に格納してください');
-  }
-};
-const settingsJson = await getSettingsJson();
-
-const defaultSettings = {
-  amountTime: 2,
-  backConfig: 4,
-  delayTime: 0.03,
-  elasticConfig: [1, 0.2],
-  effectDuration: 0.3,
-  markers: false,
-  rootMargin: 'top 90%',
-};
-
-const settings = { ...defaultSettings, ...settingsJson };
-const {
-  amountTime,
-  backConfig,
-  delayTime,
-  elasticConfig,
-  effectDuration,
-  markers,
-  rootMargin,
-} = settings;
-
-const getProps = name => {
+const collectProps = name => {
   const fromProps = {
     autoAlpha: 0,
   };
@@ -70,7 +34,6 @@ const getProps = name => {
 
     // direction
     case 'horizontal':
-      fromProps.y = 0;
       fromProps.x = '100vh';
       break;
     case 'fall':
@@ -80,11 +43,9 @@ const getProps = name => {
       fromProps.y = 100;
       break;
     case 'item-left':
-      fromProps.y = 0;
       fromProps.x = '100%';
       break;
     case 'item-right':
-      fromProps.y = 0;
       fromProps.x = '-100%';
       break;
     case 'item-fall':
@@ -135,10 +96,10 @@ const getProps = name => {
   return { fromProps, toProps, staggerProps };
 };
 
-const setProps = item => {
+const getProps = item => {
   // ユーティリティに対応するプロパティの取得
   const props = Array.from(item.classList).map(name => {
-    const props = getProps(name);
+    const props = collectProps(name);
     return props;
   });
 
@@ -156,61 +117,4 @@ const setProps = item => {
   return { fromProps, toProps, staggerProps };
 };
 
-const gsapFunc = (
-  { fromProps, toProps, staggerProps },
-  animationItems,
-  triggerTarget
-) => {
-  gsap.fromTo(
-    animationItems,
-    {
-      ...fromProps,
-    },
-    {
-      autoAlpha: 1,
-      x: 0,
-      y: 0,
-      scale: 1,
-      skewX: 0,
-      skewY: 0,
-      rotation: 0,
-      rotationX: 0,
-      rotationY: 0,
-      duration: effectDuration,
-      ...toProps,
-      stagger: {
-        ...staggerProps,
-      },
-      scrollTrigger: {
-        trigger: triggerTarget,
-        start: rootMargin,
-        markers: markers,
-      },
-    }
-  );
-};
-
-const textAnimationItems = document.querySelectorAll('.text-animation');
-textAnimationItems.forEach(item => {
-  const chars = item.querySelectorAll('.char');
-  item.classList.remove('text-animation');
-
-  const props = setProps(item);
-
-  gsapFunc(props, chars, item);
-});
-
-const animationTargets = document.querySelectorAll('.animation-target');
-
-animationTargets.forEach(target => {
-  const items = target.querySelectorAll('.animation-item');
-  console.log(items);
-
-  items.forEach(item => {
-    const props = setProps(item);
-
-    console.log(props);
-    gsapFunc(props, item, target);
-  });
-
-});
+export { getProps, settings };
