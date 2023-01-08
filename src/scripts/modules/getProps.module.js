@@ -1,17 +1,61 @@
 import { Bounce, Back, Elastic } from 'gsap';
 import { settings } from './getSettings.module';
-const { amountTime, backConfig, delayTime, elasticConfig } = settings;
+const { amountTime, backConfig, delayTime, elasticConfig, rootMargin } =
+  settings;
 
 const collectProps = name => {
-  const fromProps = {
-    autoAlpha: 0,
-  };
+  const fromProps = {};
   const toProps = {};
-  const staggerProps = {
-    each: delayTime,
-  };
+  const staggerProps = {};
+  const triggerProps = {};
 
   switch (name) {
+    // root-margin
+    case 'root-margin100':
+      triggerProps.start = 'top 100%';
+      break;
+    case 'root-margin90':
+      triggerProps.start = 'top 90%';
+      break;
+    case 'root-margin80':
+      triggerProps.start = 'top 80%';
+      break;
+    case 'root-margin70':
+      triggerProps.start = 'top 70%';
+      break;
+    case 'root-margin60':
+      triggerProps.start = 'top 60%';
+      break;
+    case 'root-margin50':
+      triggerProps.start = 'top 50%';
+      break;
+    case 'root-margin40':
+      triggerProps.start = 'top 40%';
+      break;
+    case 'root-margin30':
+      triggerProps.start = 'top 30%';
+      break;
+    case 'root-margin20':
+      triggerProps.start = 'top 20%';
+      break;
+    case 'root-margin10':
+      triggerProps.start = 'top 10%';
+      break;
+
+    // visibility
+    case 'visible-start':
+      fromProps.autoAlpha = 1;
+      break;
+    case 'visible-50':
+      fromProps.autoAlpha = 0.5;
+      break;
+    case 'visible-70':
+      fromProps.autoAlpha = 0.7;
+      break;
+    case 'visible-30':
+      fromProps.autoAlpha = 0.3;
+      break;
+
     // start-point
     case 'shuffle':
       staggerProps.from = 'random';
@@ -97,7 +141,7 @@ const collectProps = name => {
       break;
   }
 
-  return { fromProps, toProps, staggerProps };
+  return { fromProps, toProps, staggerProps, triggerProps };
 };
 
 const getProps = item => {
@@ -109,16 +153,18 @@ const getProps = item => {
 
   let fromProps = { autoAlpha: 0 },
     toProps,
-    staggerProps = { each: delayTime };
+    staggerProps = { each: delayTime },
+    triggerProps = { start: rootMargin };
 
   // プロパティのマージ
   for (const prop of props) {
     fromProps = { ...fromProps, ...prop.fromProps };
     toProps = { ...toProps, ...prop.toProps };
     staggerProps = { ...staggerProps, ...prop.staggerProps };
+    triggerProps = { ...triggerProps, ...prop.triggerProps };
   }
 
-  return { fromProps, toProps, staggerProps };
+  return { fromProps, toProps, staggerProps, triggerProps };
 };
 
 export { getProps, settings };

@@ -5,5 +5,12 @@
   "elasticConfig": [1, 0.2],
   "effectDuration": 0.3,
   "markers": true,
-  "rootMargin": "top 50%"
+  "rootMargin": "top 50%",
+  "itemAmountTime": 2,
+  "itemBackConfig": 4,
+  "itemDelayTime": 0.03,
+  "itemElasticConfig": [1, 0.2],
+  "itemEffectDuration": 0.6,
+  "itemMarkers": true,
+  "itemRootMargin": "top 50%"
 }

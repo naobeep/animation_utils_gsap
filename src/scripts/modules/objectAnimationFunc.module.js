@@ -6,7 +6,7 @@ export const objectAnimationFunc = () => {
     const items = target.querySelectorAll('.animation-item');
     items.forEach(item => {
       const props = getProps(item);
-      gsapFunc(props, item, target);
+      gsapFunc(props, item, target, false);
     });
   });
 };

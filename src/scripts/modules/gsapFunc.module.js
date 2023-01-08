@@ -4,12 +4,20 @@ gsap.registerPlugin(ScrollTrigger);
 
 import { settings } from './getSettings.module';
 
-const { effectDuration, markers, rootMargin } = settings;
+const {
+  effectDuration,
+  markers,
+  rootMargin,
+  itemEffectDuration,
+  itemMarkers,
+  itemRootMargin,
+} = settings;
 
 const gsapFunc = (
-  { fromProps, toProps, staggerProps },
+  { fromProps, toProps, staggerProps, triggerProps },
   animationItems,
-  triggerTarget
+  triggerTarget,
+  isText = true
 ) => {
   gsap.fromTo(
     animationItems,
@@ -26,15 +34,15 @@ const gsapFunc = (
       rotation: 0,
       rotationX: 0,
       rotationY: 0,
-      duration: effectDuration,
+      duration: isText ? effectDuration : itemEffectDuration,
       ...toProps,
       stagger: {
         ...staggerProps,
       },
       scrollTrigger: {
         trigger: triggerTarget,
-        start: rootMargin,
-        markers: markers,
+        ...triggerProps,
+        markers: isText ? markers : itemMarkers,
       },
     }
   );
