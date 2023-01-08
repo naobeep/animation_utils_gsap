@@ -43,16 +43,16 @@ const collectProps = name => {
       break;
 
     // visibility
-    case 'visible-start':
+    case 'alpha100':
       fromProps.autoAlpha = 1;
       break;
-    case 'visible-50':
+    case 'alpha50':
       fromProps.autoAlpha = 0.5;
       break;
-    case 'visible-70':
+    case 'alpha70':
       fromProps.autoAlpha = 0.7;
       break;
-    case 'visible-30':
+    case 'alpha30':
       fromProps.autoAlpha = 0.3;
       break;
 
