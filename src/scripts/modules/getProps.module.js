@@ -85,6 +85,10 @@ const collectProps = name => {
       fromProps.rotationY = 360;
       break;
 
+    // case 'cover-slide':
+    //   fromProps.autoAlpha = 1;
+    //   break;
+
     // case 'repeat':
     // toProps.repeat = -1;
     // break;

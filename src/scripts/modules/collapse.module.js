@@ -18,8 +18,5 @@ const setCollapseDelay = (collapseDelayTimes, chars) => {
   });
 };
 
-// case 'collapse':
-//   delete staggerProps.each;
 const collapseDelayTimes = getCollapseDelay(chars);
 setCollapseDelay(collapseDelayTimes, chars);
-// break;

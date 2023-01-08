@@ -1,5 +1,5 @@
 :root {
-  --cover-translate: -70% 0;
+  --cover-translate: -100% 0;
 }
 
 .animation-target .animation-item {
@@ -9,6 +9,7 @@
 .cover-slide {
   position: relative;
   overflow: hidden;
+  opacity: 1;
 }
 
 .cover-slide::after {
@@ -19,7 +20,11 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #f00;
+  background-color: #ccc;
   /* opacity: 0; */
   translate: var(--cover-translate);
+}
+
+.animation-target .cover-slide img {
+  opacity: 0;
 }
