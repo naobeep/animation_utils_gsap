@@ -17,9 +17,19 @@
         <li><a href="./index.html">text-animation</a></li>
       </ul>
       <section id="object-animation">
+        <div class="animation-target thumbnails-delay flex delay">
+          <div class="animation-item cover-slide">
+            <img src="./images/001.jpg" alt="" />
+          </div>
+          <div class="animation-item cover-slide">
+            <img src="./images/001.jpg" alt="" />
+          </div>
+        </div>
         <h2>object-animation</h2>
-        <p>.animation-targetが規定の位置に到達することをトリガーとして<br>
-          配下にある.animation-itemがアニメーションします。</p>
+        <p>
+          .animation-targetが規定の位置に到達することをトリガーとして<br />
+          配下にある.animation-itemがアニメーションします。
+        </p>
         <div class="animation-target flex">
           <div class="animation-item item-rise">
             <img src="./images/001.jpg" alt="" />
@@ -308,7 +318,10 @@
             </div>
           </div>
           <ul>
-            <li>拡大されたアイテムが規定値まで縮小<br>※サンプルはラッパー部分にoverflow: hidden;をかけています</li>
+            <li>
+              拡大されたアイテムが規定値まで縮小<br />※サンプルはラッパー部分にoverflow:
+              hidden;をかけています
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -375,6 +388,29 @@
             <li>Y軸を中心に一回転</li>
           </ul>
           <div class="dummy-box"></div>
+        </div>
+      </section>
+      <section id="thumbnail">
+        <h2>thumbnail</h2>
+        <p>回転</p>
+        <ul>
+          <li>rotate</li>
+          <li>rotateX</li>
+          <li>rotateY</li>
+        </ul>
+        <div class="item">
+          <h3>default</h3>
+          <div class="animation-target thumbnails-delay flex">
+            <div class="animation-item cover-slide">
+              <img src="./images/001.jpg" alt="" />
+            </div>
+            <div class="animation-item cover-slide">
+              <img src="./images/001.jpg" alt="" />
+            </div>
+          </div>
+          <ul>
+            <li>無回転</li>
+          </ul>
         </div>
       </section>
       <div class="dummy-box"></div>
