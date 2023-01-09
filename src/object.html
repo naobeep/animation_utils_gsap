@@ -16,10 +16,9 @@
       <ul>
         <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
         <li>
-          <a href="./thumbnails.html"
-            >サムネイルのシャッターアニメーションはこちら</a
-          >
+          <a href="./thumbnails.html">サムネイルのシャッターアニメーションはこちら</a>
         </li>
+          <li><a href="./settings.html">settings.jsonの説明はこちら</a></li>
       </ul>
       <section id="object-animation">
         <h2>object-animation</h2>
@@ -46,7 +45,8 @@
           <dt><a href="#delay">delay</a></dt>
           <dd>ディレイ</dd>
         </dl>
-        <div class="attention">
+        <div class="usage">
+          <h2>usage</h2>
           <pre>
             <code>
               &lt;div class="animation-target"&gt;
@@ -58,7 +58,7 @@
           </pre>
           <ul>
             <li>
-              animation-targetの直下にanimation-itemを配置してください
+              animation-targetの配下にanimation-itemを配置してください。入れ子の内側であれば、間にラッパーが噛んでいても問題ありません。
               <ul>
                 <li>
                   animation-target同士は入れ子にしないでください。入れ子にすると一番外側のanimation-targetが発火点に到達した時点で全てのanimation-itemが発火します
@@ -71,46 +71,22 @@
                 <li>項目の違うユーティリティは併用可能です</li>
               </ul>
             </li>
+            <li>
+              cssで.animation-itemにtransformプロパティに属するスタイルを加えた場合。
+              <ul>
+                <li>
+                  cssが適用された状態でアニメーションが開始し、完了後cssで加えたスタイルは無効化されます。
+                </li>
+                <li>
+                  アニメーションはcssで追加されたスタイルとユーティリティで指定された動きの合成されたものになります
+                </li>
+                <li>
+                  要素の位置調整にtranslateを使用する際は.animation-itemを囲んだラッパーに当てるようにしてください
+                </li>
+              </ul>
+            </li>
           </ul>
         </div>
-        <div class="settings">
-          <h2>setting.json</h2>
-          <p>
-            発火から完了までの時間など、一部の項目はsettings.jsonの編集によりカスタマイズできます
-          </p>
-          <dl>
-            <dt>amountTime</dt>
-            <dd class="desc">
-              amountが指定された際に最後のアイテムが動き出すまでにかかる時間。(単位：秒)<br />
-              個々のアイテム同士のラグはamount÷アイテム数になる
-            </dd>
-            <dd class="default">初期値： 2</dd>
-            <dt>backConfig:</dt>
-            <dd class="desc">easingにbackを指定した際の揺り戻しの大きさ</dd>
-            <dd class="default">初期値： 4</dd>
-            <dt>itemDelayTime:</dt>
-            <dd class="desc">
-              delay,
-              shuffleを設定した際、次のアイテムが動き出すまでのラグ(単位：秒)
-            </dd>
-            <dd class="default">初期値： 0.02</dd>
-            <dt>elasticConfig:</dt>
-            <dd class="desc">easingにelasticを指定した際の振幅と周波数</dd>
-            <dd class="default">初期値： [1, 0.2]</dd>
-            <dt>itemEffectDuration:</dt>
-            <dd class="desc">アニメーションの始動から終了までにかかる時間</dd>
-            <dd class="default">初期値： 0.3(単位：秒)</dd>
-            <dt>itemMarkers:</dt>
-            <dd class="desc">
-              開発用。アニメーション発火地点のマーカーを表示する
-            </dd>
-            <dd class="default">初期値： false</dd>
-            <dt>itemRootMargin:</dt>
-            <dd class="desc">発火地点を指定</dd>
-            <dd class="default">初期値：'top 90%'</dd>
-          </dl>
-        </div>
-        <div class="dummy-box"></div>
       </section>
       <section id="root-margin">
         <h2>root-margin</h2>
@@ -127,7 +103,6 @@
           <li>中略</li>
           <li>root-margin100 (10%刻み)</li>
         </ul>
-        <div class="dummy-box"></div>
       </section>
       <section id="auto-alpha">
         <h2>auto-alpha</h2>
@@ -142,7 +117,6 @@
           <li>alpha50</li>
           <li>alpha30</li>
         </ul>
-        <div class="dummy-box"></div>
       </section>
       <section id="direction">
         <h2>direction</h2>
@@ -361,7 +335,6 @@
           <ul>
             <li>Y軸を中心に一回転</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
       </section>
       <section id="delay">
@@ -441,10 +414,7 @@
           <p>※サンプルはラッパー部分にoverflow: hidden;をかけています</p>
         </div>
       </section>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
+      <a href="#">goto top</a>
       <div class="dummy-box"></div>
     </div>
     <script src="./scripts/animation.utils.js" type="module"></script>

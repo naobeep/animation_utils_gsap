@@ -15,7 +15,7 @@ h2 {
   text-transform: capitalize;
 }
 .dummy-box {
-  height: 100px;
+  height: 500px;
 }
 
 .large-text {
@@ -89,4 +89,12 @@ pre {
 
 p,li {
   margin: 0.5rem ;
+}
+
+section {
+  margin-bottom: 200px;
+}
+
+.settings dl {
+  margin-bottom: 100px;
 }

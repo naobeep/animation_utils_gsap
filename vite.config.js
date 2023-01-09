@@ -12,6 +12,7 @@ export default defineConfig({
         main: resolve(__dirname, 'src', 'index.html'),
         obj: resolve(__dirname, 'src', 'object.html'),
         thumb: resolve(__dirname, 'src', 'thumbnails.html'),
+        settings: resolve(__dirname, 'src', 'settings.html'),
       },
       output: {
         entryFileNames: `assets/[name].js`,

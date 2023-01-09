@@ -16,6 +16,7 @@
         <ul>
           <li><a href="./object.html">要素のアニメーションはこちら</a></li>
           <li><a href="./thumbnails.html">サムネイルのシャッターアニメーションはこちら</a></li>
+          <li><a href="./settings.html">settings.jsonの説明はこちら</a></li>
         </ul>
         <h2>text-animation</h2>
         <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
@@ -38,7 +39,7 @@
           <dt><a href="#rotate">rotate</a></dt>
           <dd>文字の回転</dd>
         </dl>
-        <div class="attention">
+        <div class="usage">
           <pre>
             <code>
               &lt;p class="text-animation"&gt;動かしたい文字列&lt;/p&gt;
@@ -63,51 +64,6 @@
             <li></li>
           </ul>
         </div>
-        <div class="settings">
-          <h2>setting.json</h2>
-          <p>
-            発火から完了までの時間など、一部の項目はsettings.jsonの編集によりカスタマイズできます
-          </p>
-          <dl>
-            <dt>amountTime</dt>
-            <dd class="desc">
-              amountが指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br />
-              個々の文字同士のラグはamount÷文字数になる
-            </dd>
-            <dd class="default">初期値： 2</dd>
-            <dt>backConfig:</dt>
-            <dd class="desc">easingにbackを指定した際の揺り戻しの大きさ</dd>
-            <dd class="default">初期値： 4</dd>
-            <dt>delayTime:</dt>
-            <dd class="desc">通常時、次の文字が動き出すまでのラグ(単位：秒)</dd>
-            <dd class="default">初期値： 0.02</dd>
-            <dt>elasticConfig:</dt>
-            <dd class="desc">easingにelasticを指定した際の振幅と周波数</dd>
-            <dd class="default">初期値： [1, 0.2]</dd>
-            <dt>effectDuration:</dt>
-            <dd class="desc">アニメーションの始動から終了までにかかる時間</dd>
-            <dd class="default">初期値： 0.3(単位：秒)</dd>
-            <dt>markers:</dt>
-            <dd class="desc">
-              開発用。アニメーション発火地点のマーカーを表示する
-            </dd>
-            <dd class="default">初期値： false</dd>
-            <dt>rootMargin:</dt>
-            <dd class="desc">発火地点を指定</dd>
-            <dd class="default">初期値：'top 90%'</dd>
-            <dt>slowMoConfig:</dt>
-            <dd class="desc">
-              easingにslowMoを指定した際の減速度と動きの大きさ<br />
-              <ul>
-                <li>第1引数：大きいほど減速度が急角度になる。1で直角</li>
-                <li>
-                  第2引数：大きいほど減速時の動きが緩やかになる。1で水平、1より大きいと戻りが発生する
-                </li>
-              </ul>
-            </dd>
-            <dd class="default">初期値： [0.7, 0.7]</dd>
-          </dl>
-        </div>
         <div class="item">
           <h3>sample: scale-down rotateY elastic rise"</h3>
           <p class="text-animation large-text scale-down rotate elastic rise">
@@ -119,9 +75,7 @@
             <li>elastic: バネのように収束する動き</li>
             <li>rise: 上方向に100px移動</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
-        <div class="dummy-box"></div>
       </section>
       <section id="root-margin">
         <h2>root-margin</h2>
@@ -135,7 +89,6 @@
               settings.jsonで指定した値（このサンプルでは'top 50%'）に来たら発火
             </li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>root-margin100</h3>
@@ -145,7 +98,6 @@
           <ul>
             <li>画面上から100%（＝画面領域に入ると同時）にきたら発火</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>root-margin70</h3>
@@ -155,7 +107,6 @@
           <ul>
             <li>画面上から70%の地点にきたら発火</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>root-margin50</h3>
@@ -165,7 +116,6 @@
           <ul>
             <li>画面上から50%の地点にきたら発火</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>root-margin20</h3>
@@ -173,7 +123,6 @@
             Lorem ipsum dolor sit amet.
           </p>
           <p>画面上から20%の地点にきたら発火</p>
-          <div class="dummy-box"></div>
         </div>
       </section>
       <section id="auto-alpha">
@@ -191,7 +140,6 @@
           <ul>
             <li>最初は非表示</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>alpha100</h3>
@@ -203,7 +151,6 @@
               最初から表示<br />※わかりやすくするために発火時に回転を加えています
             </li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>alpha70</h3>
@@ -213,7 +160,6 @@
           <ul>
             <li>透明度70%からスタート</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>alpha50</h3>
@@ -223,7 +169,6 @@
           <ul>
             <li>透明度50%からスタート</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>alpha30</h3>
@@ -231,7 +176,6 @@
             Lorem ipsum dolor sit amet.
           </p>
           <p>透明度30%からスタート</p>
-          <div class="dummy-box"></div>
         </div>
       </section>
       <section id="start-point">
@@ -249,7 +193,6 @@
           <ul>
             <li>左端から順番に発火</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>shuffle</h3>
@@ -259,7 +202,6 @@
           <ul>
             <li>ランダムな順番で発火</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>center</h3>
@@ -269,7 +211,6 @@
           <ul>
             <li>中央から左右に向かって順次発火</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>end</h3>
@@ -279,7 +220,6 @@
           <ul>
             <li>右端から順番に発火</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>edges</h3>
@@ -287,7 +227,6 @@
             Lorem ipsum dolor sit amet.
           </p>
           <p>両端から中央に向かって順次発火</p>
-          <div class="dummy-box"></div>
         </div>
       </section>
       <section id="delay-style">
@@ -308,7 +247,6 @@
             <li>一定間隔で発火</li>
             <li>文字数が多くなるとUXを損なう懸念がある</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>amount</h3>
@@ -325,7 +263,6 @@
               文字数に対して設定時間が短すぎると1文字ずつに区切った意味が薄れる
             </li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <!-- <div class="item">
           <h3>collapse</h3>
@@ -344,7 +281,6 @@
               </ul>
             </li>
           </ul>
-          <div class="dummy-box"></div>
         </div> -->
       </section>
       <section id="direction">
@@ -361,7 +297,6 @@
           <ul>
             <li>初期位置から動きません</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>fall</h3>
@@ -371,7 +306,6 @@
           <ul>
             <li>上から下に100px移動</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>horizontal</h3>
@@ -381,7 +315,6 @@
           <ul>
             <li>ブラウザの右端から左に向かって水平に移動</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>rise</h3>
@@ -391,7 +324,6 @@
           <ul>
             <li>下から上に100px移動</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
       </section>
       <section id="easing">
@@ -412,7 +344,6 @@
           <ul>
             <li>終点に向かって緩やかになる動き。通常のease-outと同じ</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>linear</h3>
@@ -422,7 +353,6 @@
           <ul>
             <li>直線的な動き。通常のlinearと同じ</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>back</h3>
@@ -432,7 +362,6 @@
           <ul>
             <li>一度終点を通り過ぎて戻ってくる動き</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>bounce</h3>
@@ -442,7 +371,6 @@
           <ul>
             <li>終点を壁としてバウンドする動き</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>elastic</h3>
@@ -452,7 +380,6 @@
           <ul>
             <li>終点で収束するバネのような動き</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>slowMo</h3>
@@ -462,7 +389,6 @@
           <ul>
             <li>途中で一度スローモーションになる</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
       </section>
       <section id="scale">
@@ -478,7 +404,6 @@
           <ul>
             <li>変動なし</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>scale-down</h3>
@@ -488,7 +413,6 @@
           <ul>
             <li>拡大された文字が規定値まで縮小</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>scale-up</h3>
@@ -498,7 +422,6 @@
           <ul>
             <li>縮小された文字が規定値まで拡大</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
       </section>
       <section id="rotate">
@@ -515,7 +438,6 @@
           <ul>
             <li>無回転</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>rotate</h3>
@@ -525,7 +447,6 @@
           <ul>
             <li>反時計回りに一回転</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>rotateX</h3>
@@ -535,7 +456,6 @@
           <ul>
             <li>X軸を中心に一回転</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
         <div class="item">
           <h3>rotateY</h3>
@@ -545,13 +465,9 @@
           <ul>
             <li>Y軸を中心に一回転</li>
           </ul>
-          <div class="dummy-box"></div>
         </div>
       </section>
       <a href="#">goto top</a>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
     <script src="./scripts/animation.utils.js" type="module"></script>

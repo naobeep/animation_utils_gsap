@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>settings</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>settings</h1>
+      <p>
+        settings.jsonを編集することで初期設定のカスタマイズが可能になります。
+      </p>
+      <ul>
+        <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
+        <li><a href="./object.html">要素のアニメーションはこちら</a></li>
+        <li>
+          <a href="./thumbnails.html"
+            >サムネイルのシャッターアニメーションはこちら</a
+          >
+        </li>
+      </ul>
+      <section class="usage">
+        <h2>usage</h2>
+        <ul>
+          <li>
+            settings.jsonはルート直下に格納してください
+            <ul>
+              <li>
+                ルート直下にsettings.jsonが見当たらない場合はanimation.util.jsに記載された初期値が適用されます
+              </li>
+            </ul>
+          </li>
+          <li>
+            一部の項目はテキストアニメーションとそれ以外で参照値が違うことに注意。
+          </li>
+        </ul>
+      </section>
+      <section class="settings">
+        <h2>setting.json</h2>
+        <ul>
+          <li>
+            共通
+            <dl>
+              <dt>backConfig:</dt>
+              <dd class="desc">easingにbackを指定した際の揺り戻しの大きさ</dd>
+              <dd class="default">初期値： 4</dd>
+              <dt>elasticConfig:</dt>
+              <dd class="desc">easingにelasticを指定した際の振幅と周波数</dd>
+              <dd class="default">初期値： [1, 0.2]</dd>
+              <dt>scaleDownFrom:</dt>
+              <dd class="desc">scale-down, サムネイルアニメーションに使用する画像の初期拡大値</dd>
+              <dd class="default">初期値： 5</dd>
+              <dt>slowMoConfig:</dt>
+              <dd class="desc">
+                easingにslowMoを指定した際の減速度と動きの大きさ<br />
+                <ul>
+                  <li>第1引数：大きいほど減速度が急角度になる。1で直角</li>
+                  <li>
+                    第2引数：大きいほど減速時の動きが緩やかになる。1で水平、1より大きいと戻りが発生する
+                  </li>
+                </ul>
+              </dd>
+              <dd class="default">初期値： [0.7, 0.7]</dd>
+              <dt>elasticConfig:</dt>
+              <dd class="desc">easingにelasticを指定した際の振幅と周波数</dd>
+              <dd class="default">初期値： [1, 0.2]</dd>
+            </dl>
+          </li>
+          <li>
+            テキストアニメーション関連
+            <dl>
+              <dt>amountTime</dt>
+              <dd class="desc">
+                amountが指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br />
+                個々の文字同士のラグはamount÷文字数になる
+              </dd>
+              <dd class="default">初期値： 2</dd>
+              <dt>delayTime:</dt>
+              <dd class="desc">
+                通常時、次の文字が動き出すまでのラグ(単位：秒)
+              </dd>
+              <dd class="default">初期値： 0.02</dd>
+              <dt>effectDuration:</dt>
+              <dd class="desc">
+                アニメーションの始動から終了までにかかる時間(単位：秒)
+              </dd>
+              <dd class="default">初期値： 0.3</dd>
+              <dt>markers:</dt>
+              <dd class="desc">
+                開発用。アニメーション発火地点のマーカーを表示する
+              </dd>
+              <dd class="default">初期値： false</dd>
+              <dt>rootMargin:</dt>
+              <dd class="desc">発火地点を指定</dd>
+              <dd class="default">初期値：'top 90%'</dd>
+            </dl>
+          </li>
+          <li>
+            オブジェクト・サムネイル関連
+            <dl>
+              <dt>coverColor:</dt>
+              <dd class="desc">
+                サムネイルのカバーアニメーションで初期表示されるカバーの色
+              </dd>
+              <dd class="default">初期値： #dedede</dd>
+              <dt>itemDelayTime:</dt>
+              <dd class="desc">
+                オブジェクトアニメーションでdelay,
+                shuffleを指定した際、次のアイテムが動き出すまでのラグ(単位：秒)
+              </dd>
+              <dd class="default">初期値： 0.6</dd>
+              <dt>itemEffectDuration:</dt>
+              <dd class="desc">
+                オブジェクトアニメーションの始動から終了までにかかる時間(単位：秒)
+              </dd>
+              <dd class="default">初期値： 0.6</dd>
+              <dt>itemMarkers:</dt>
+              <dd class="desc">
+                開発用。オブジェクトアニメーション発火地点のマーカーを表示する
+              </dd>
+              <dd class="default">初期値： false</dd>
+              <dt>itemRootMargin:</dt>
+              <dd class="desc">オブジェクトアニメーション発火地点を指定</dd>
+              <dd class="default">初期値：'top 90%'</dd>
+            </dl>
+          </li>
+        </ul>
+      </section>
+      <a href="#">goto top</a>
+      <div class="dummy-box"></div>
+    </div>
+    <script src="./scripts/animation.utils.js" type="module"></script>
+  </body>
+</html>

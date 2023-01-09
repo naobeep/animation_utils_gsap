@@ -16,6 +16,7 @@
       <ul>
         <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
         <li><a href="./object.html">要素のアニメーションはこちら</a></li>
+        <li><a href="./settings.html">settings.jsonの説明はこちら</a></li>
       </ul>
       <section id="thumbnails-animation">
         <h2>thumbnails-animation</h2>
@@ -45,38 +46,14 @@
                 <li>.animation-itemは不要です</li>
               </ul>
             </li>
-            <li>カバーのサイズは.cover-slideと同じになります
+            <li>
+              カバーのサイズは.cover-slideと同じになります
               <ul>
                 <li>画像のサイズではないことに注意してください</li>
               </ul>
             </li>
           </ul>
         </div>
-        <div class="settings">
-          <h2>setting.json</h2>
-          <p>
-            発火から完了までの時間など、一部の項目はsettings.jsonの編集によりカスタマイズできます
-          </p>
-          <dl>
-            <dt>itemDelayTime:</dt>
-            <dd class="desc">
-              通常時、次のアイテムが動き出すまでのラグ(単位：秒)
-            </dd>
-            <dd class="default">初期値： 0.02</dd>
-            <dt>itemEffectDuration:</dt>
-            <dd class="desc">アニメーションの始動から終了までにかかる時間</dd>
-            <dd class="default">初期値： 0.3(単位：秒)</dd>
-            <dt>itemMarkers:</dt>
-            <dd class="desc">
-              開発用。アニメーション発火地点のマーカーを表示する
-            </dd>
-            <dd class="default">初期値： false</dd>
-            <dt>itemRootMargin:</dt>
-            <dd class="desc">発火地点を指定</dd>
-            <dd class="default">初期値：'top 90%'</dd>
-          </dl>
-        </div>
-        <div class="dummy-box"></div>
       </section>
       <section id="thumbnails">
         <h2>thumbnails</h2>
@@ -127,7 +104,10 @@
             </div>
           </div>
           <ul>
-            <li>animation-target に.delayのクラスを付与すると、配下のcover-slideは時間差で開く</li>
+            <li>
+              animation-target
+              に.delayのクラスを付与すると、配下のcover-slideは時間差で開く
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -150,7 +130,10 @@
             </div>
           </div>
           <ul>
-            <li>animation-target に.shuffleのクラスを付与すると、開く順番がランダムになる</li>
+            <li>
+              animation-target
+              に.shuffleのクラスを付与すると、開く順番がランダムになる
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -158,21 +141,18 @@
           <div class="animation-target flex shuffle">
             <div class="item-wrapper">
               <div class="cover-slide">
-                <p class="large-text">意図した挙動ではありませんが、<br>
-                  こういう用法も可能です。</p>
+                <p class="large-text">
+                  意図した挙動ではありませんが、<br />
+                  こういう用法も可能です。
+                </p>
               </div>
             </div>
           </div>
           <ul>
-            <li>カバーが開くときに透過とscaleがかかるのは画像だけです</li>
+            <li>カバーが開くときに透過とscaleがかかるのはimg要素だけです</li>
           </ul>
         </div>
       </section>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
     <script src="./scripts/animation.utils.js" type="module"></script>
