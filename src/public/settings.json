@@ -7,11 +7,7 @@
   "markers": true,
   "rootMargin": "top 50%",
   "slowMoConfig": [0.7, 0.7],
-  "itemAmountTime": 2,
-  "itemBackConfig": 4,
-  "itemDelayTime": 0.03,
-  "itemElasticConfig": [1, 0.2],
   "itemEffectDuration": 0.6,
   "itemMarkers": true,
-  "itemRootMargin": "top 50%"
+  "scaleDownFrom": 5
 }
