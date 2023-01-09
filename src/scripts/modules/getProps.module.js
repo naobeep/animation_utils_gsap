@@ -1,7 +1,15 @@
-import { Bounce, Back, Elastic } from 'gsap';
+import { Bounce, Back, Elastic, Power0 } from 'gsap';
+import { SlowMo } from 'gsap/EasePack';
 import { settings } from './getSettings.module';
-const { amountTime, backConfig, delayTime, elasticConfig, rootMargin } =
-  settings;
+const {
+  amountTime,
+  backConfig,
+  delayTime,
+  elasticConfig,
+  rootMargin,
+  slowMoConfig,
+  scaleDownFrom
+} = settings;
 
 const collectProps = name => {
   const fromProps = {};
@@ -43,16 +51,16 @@ const collectProps = name => {
       break;
 
     // visibility
-    case 'visible-start':
+    case 'alpha100':
       fromProps.autoAlpha = 1;
       break;
-    case 'visible-50':
+    case 'alpha50':
       fromProps.autoAlpha = 0.5;
       break;
-    case 'visible-70':
+    case 'alpha70':
       fromProps.autoAlpha = 0.7;
       break;
-    case 'visible-30':
+    case 'alpha30':
       fromProps.autoAlpha = 0.3;
       break;
 
@@ -100,6 +108,9 @@ const collectProps = name => {
       break;
 
     // easing
+    case 'linear':
+      toProps.ease = Power0.easeNone;
+      break;
     case 'back':
       toProps.ease = Back.easeOut.config(backConfig);
       break;
@@ -109,10 +120,17 @@ const collectProps = name => {
     case 'elastic':
       toProps.ease = Elastic.easeOut.config(elasticConfig[0], elasticConfig[1]);
       break;
+    case 'slowMo':
+      toProps.ease = SlowMo.ease.config(
+        slowMoConfig[0],
+        slowMoConfig[1],
+        false
+      );
+      break;
 
     // scale
     case 'scale-down':
-      fromProps.scale = 5;
+      fromProps.scale = scaleDownFrom;
       break;
     case 'scale-up':
       fromProps.scale = 0;
@@ -129,13 +147,15 @@ const collectProps = name => {
       fromProps.rotationY = 360;
       break;
 
-    // case 'cover-slide':
-    //   fromProps.autoAlpha = 1;
-    //   break;
+    // development
+    case 'marker':
+      triggerProps.markers = true;
+      break;
 
-    // case 'repeat':
-    // toProps.repeat = -1;
-    // break;
+    // repeat
+    case 'repeat':
+      toProps.repeat = -1;
+      break;
 
     default:
       break;

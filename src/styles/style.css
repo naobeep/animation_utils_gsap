@@ -60,3 +60,13 @@ dl.nav {
 .flex {
   display: flex;
 }
+
+section ul{
+  padding-left: 2rem;
+}
+
+.item-wrapper {
+  width: 150px;
+  margin: 0 5px;
+  overflow: hidden;
+}
