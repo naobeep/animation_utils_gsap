@@ -11,3 +11,17 @@ export const coverSlideAnimationFunc = () => {
     });
   });
 };
+
+
+const coverSlides = document.querySelectorAll('.cover-slide');
+console.log(coverSlides);
+
+coverSlides.forEach(thumbnail => {
+  const cover = document.createElement('div');
+  cover.classList.add('cover');
+  const { width, height } = thumbnail.getBoundingClientRect();
+  console.log(width, height);
+  cover.setAttribute('style', `width: ${width}px; height: ${height}px`);
+  thumbnail.append(cover);
+  console.log(cover);
+});
