@@ -1,10 +1,8 @@
-import { Linear } from 'gsap';
 import { getProps } from './getProps.module';
 import { settings } from './getSettings.module';
 import { gsapFunc } from './gsapFunc.module';
 
-const { itemDelayTime, itemRootMargin, itemEffectDuration, coverColor } =
-  settings;
+const { itemDelayTime, itemRootMargin, itemEffectDuration } = settings;
 
 const coveredImgs = document.querySelectorAll('.cover-slide');
 
@@ -50,13 +48,12 @@ export const coverSlideAnimationFunc = () => {
           start: itemRootMargin,
         },
       };
-      const props = getProps(coverSlides[i])
+      const coverProps = getProps(coverSlides[i]);
       if (delayNums) {
-        props.toProps.delay=delayNums[i]
+        coverProps.toProps.delay = delayNums[i];
         coveredImgProps.toProps.delay = delayNums[i];
       }
-      console.log(props.fromProps);
-      gsapFunc(props, covers[i], target, false);
+      gsapFunc(coverProps, covers[i], target, false);
       gsapFunc(coveredImgProps, coveredImgs[i], target, false);
     }
   });
