@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>thumbnails animation utils</title>
+    <link rel="shortcut icon" href="#" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>thumbnails animation utils</h1>
+      <ul>
+        <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
+        <li><a href="./object.html">要素のアニメーションはこちら</a></li>
+      </ul>
+      <section id="thumbnails-animation">
+        <h2>thumbnails-animation</h2>
+        <p>
+          .animation-targetが規定の位置に到達することをトリガーとして<br />
+          配下にある.cover-slideのカバーが開き画像が表示されます。
+        </p>
+        <div class="animation-target flex">
+          <div class="cover-slide">
+            <img src="./images/001.jpg" alt="" />
+          </div>
+        </div>
+        <div class="attention">
+          <pre>
+            <code>
+              &lt;div class="animation-target"&gt;
+                &lt;div class="cover-slide"&gt;
+                  &lt;img src="xxx.jpg" alt="xxx"&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            </code>
+          </pre>
+          <ul>
+            <li>
+              .animation-targetの直下に.cover-slideを入れてください
+              <ul>
+                <li>.animation-itemは不要です</li>
+              </ul>
+            </li>
+            <li>カバーのサイズは.cover-slideと同じになります
+              <ul>
+                <li>画像のサイズではないことに注意してください</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="settings">
+          <h2>setting.json</h2>
+          <p>
+            発火から完了までの時間など、一部の項目はsettings.jsonの編集によりカスタマイズできます
+          </p>
+          <dl>
+            <dt>itemDelayTime:</dt>
+            <dd class="desc">
+              通常時、次のアイテムが動き出すまでのラグ(単位：秒)
+            </dd>
+            <dd class="default">初期値： 0.02</dd>
+            <dt>itemEffectDuration:</dt>
+            <dd class="desc">アニメーションの始動から終了までにかかる時間</dd>
+            <dd class="default">初期値： 0.3(単位：秒)</dd>
+            <dt>itemMarkers:</dt>
+            <dd class="desc">
+              開発用。アニメーション発火地点のマーカーを表示する
+            </dd>
+            <dd class="default">初期値： false</dd>
+            <dt>itemRootMargin:</dt>
+            <dd class="desc">発火地点を指定</dd>
+            <dd class="default">初期値：'top 90%'</dd>
+          </dl>
+        </div>
+        <div class="dummy-box"></div>
+      </section>
+      <section id="thumbnails">
+        <h2>thumbnails</h2>
+        <p>サムネイルのカバースライドアニメーション</p>
+        <ul>
+          <li>cover-slide</li>
+        </ul>
+        <div class="item">
+          <h3>cover-slide</h3>
+          <div class="animation-target flex">
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+            </div>
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+            </div>
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/002.jpg" alt="" />
+              </div>
+            </div>
+          </div>
+          <ul>
+            <li>特に指定しなければ同時に開く</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>cover-slide delay</h3>
+          <div class="animation-target flex delay">
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+            </div>
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/002.jpg" alt="" />
+              </div>
+            </div>
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+            </div>
+          </div>
+          <ul>
+            <li>animation-target に.delayのクラスを付与すると、配下のcover-slideは時間差で開く</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>cover-slide shuffle</h3>
+          <div class="animation-target flex shuffle">
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/002.jpg" alt="" />
+              </div>
+            </div>
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+            </div>
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+            </div>
+          </div>
+          <ul>
+            <li>animation-target に.shuffleのクラスを付与すると、開く順番がランダムになる</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>cover-slide text</h3>
+          <div class="animation-target flex shuffle">
+            <div class="item-wrapper">
+              <div class="cover-slide">
+                <p class="large-text">意図した挙動ではありませんが、<br>
+                  こういう用法も可能です。</p>
+              </div>
+            </div>
+          </div>
+          <ul>
+            <li>カバーが開くときに透過とscaleがかかるのは画像だけです</li>
+          </ul>
+        </div>
+      </section>
+      <div class="dummy-box"></div>
+      <div class="dummy-box"></div>
+      <div class="dummy-box"></div>
+      <div class="dummy-box"></div>
+      <div class="dummy-box"></div>
+      <div class="dummy-box"></div>
+    </div>
+    <script src="./scripts/animation.utils.js" type="module"></script>
+  </body>
+</html>

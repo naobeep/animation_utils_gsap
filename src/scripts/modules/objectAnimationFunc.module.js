@@ -2,10 +2,10 @@ import { getProps } from './getProps.module';
 import { gsapFunc } from './gsapFunc.module';
 import { settings } from './getSettings.module';
 const { itemDelayTime } = settings;
-let delayNums = [];
 
 export const objectAnimationFunc = () => {
   document.querySelectorAll('.animation-target').forEach(target => {
+    let delayNums = [];
     const items = target.querySelectorAll('.animation-item');
     if (
       target.classList.contains('delay') ||

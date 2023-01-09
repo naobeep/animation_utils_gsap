@@ -40,7 +40,6 @@ dl.nav {
   margin-bottom: 5px;
 }
 
-
 .attention ul {
   padding-left: 2rem;
 }
@@ -61,12 +60,33 @@ dl.nav {
   display: flex;
 }
 
-section ul{
+section ul {
   padding-left: 2rem;
 }
 
 .item-wrapper {
-  width: 150px;
+  width: fit-content;
   margin: 0 5px;
   overflow: hidden;
+}
+
+.box {
+  width: 150px;
+  height: 150px;
+  background-color: #015db2;
+}
+
+pre {
+  font-family: 'inconsolata-g', メイリオ, Meiryo, 'ヒラギノ角ゴ ProN W3',
+    HiraKakuProN-W3, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
+    sans-serif;
+  word-wrap: break-word;
+  background-color: #f4f4f4;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 1.1rem;
+}
+
+p,li {
+  margin: 0.5rem ;
 }
