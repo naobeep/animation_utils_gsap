@@ -7,10 +7,8 @@ import { settings } from './getSettings.module';
 const {
   effectDuration,
   markers,
-  rootMargin,
   itemEffectDuration,
   itemMarkers,
-  itemRootMargin,
 } = settings;
 
 const gsapFunc = (

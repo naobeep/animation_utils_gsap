@@ -8,7 +8,5 @@ import { objectAnimationFunc } from './modules/objectAnimationFunc.module';
 import { coverSlideAnimationFunc } from './modules/coverSlide.module';
 
 textAnimationFunc();
-
 objectAnimationFunc();
-
 coverSlideAnimationFunc();

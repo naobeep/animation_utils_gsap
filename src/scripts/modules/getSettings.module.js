@@ -16,6 +16,13 @@ const defaultSettings = {
   effectDuration: 0.3,
   markers: false,
   rootMargin: 'top 90%',
+  slowMoConfig: [0.7, 0.7],
+  itemEffectDuration: 0.6,
+  itemDelayTime: 0.6,
+  itemMarkers: false,
+  scaleDownFrom: 5,
+  itemRootMargin: 'top 90%',
+  coverColor: '#dedede',
 };
 
 const settings = { ...defaultSettings, ...settingsJson };

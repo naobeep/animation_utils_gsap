@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# animation-utils
-=======
 # animation.utils.js
 
 ## change log
@@ -8,6 +5,7 @@
 - 0.5.0 20230109
   - easing に linear, slowMo を追加
   - オブジェクトアニメーションのディレイユーティリティ
+  - カバースライドアニメーション追加
 - 0.4.0 20230108
   - 関数をモジュール化
   - オブジェクトアニメーションを実装
@@ -16,10 +14,6 @@
 
 ## future tasks
 
-<<<<<<< HEAD
-* cover-slideアニメーション
-* オブジェクトアニメーションのディレイユーティリティ
->>>>>>> object-animation
-=======
-- cover-slide アニメーション
->>>>>>> object-animation
+- thumnailsにバリエーション追加
+- thumnails実装の再検討
+- コードのリファクタリング
