@@ -1,1 +1,14 @@
-# gsap_text_animation
+# animation.utils.js
+
+## change log
+
+* 0.4.0 20230108
+  * 関数をモジュール化
+  * オブジェクトアニメーションを実装
+  * autoAlpha, rootMarginをユーティリティ化
+  * テキストとオブジェクトで一部初期設定を振り分け
+
+## future tasks
+
+* cover-slideアニメーション
+* オブジェクトアニメーションのディレイユーティリティ

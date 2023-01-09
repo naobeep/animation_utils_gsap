@@ -6,6 +6,7 @@
   "effectDuration": 0.3,
   "markers": true,
   "rootMargin": "top 50%",
+  "slowMoConfig": [0.7, 0.7],
   "itemAmountTime": 2,
   "itemBackConfig": 4,
   "itemDelayTime": 0.03,

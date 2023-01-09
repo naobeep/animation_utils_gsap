@@ -1,7 +1,14 @@
-import { Bounce, Back, Elastic } from 'gsap';
+import { Bounce, Back, Elastic, Power0} from 'gsap';
+import { SlowMo } from "gsap/EasePack";
 import { settings } from './getSettings.module';
-const { amountTime, backConfig, delayTime, elasticConfig, rootMargin } =
-  settings;
+const {
+  amountTime,
+  backConfig,
+  delayTime,
+  elasticConfig,
+  rootMargin,
+  slowMoConfig,
+} = settings;
 
 const collectProps = name => {
   const fromProps = {};
@@ -100,6 +107,9 @@ const collectProps = name => {
       break;
 
     // easing
+    case 'linear':
+      toProps.ease = Power0.easeNone;
+      break;
     case 'back':
       toProps.ease = Back.easeOut.config(backConfig);
       break;
@@ -108,6 +118,9 @@ const collectProps = name => {
       break;
     case 'elastic':
       toProps.ease = Elastic.easeOut.config(elasticConfig[0], elasticConfig[1]);
+      break;
+    case 'slowMo':
+      toProps.ease = SlowMo.ease.config(slowMoConfig[0], slowMoConfig[1], false);
       break;
 
     // scale

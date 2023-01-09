@@ -86,6 +86,14 @@
             <dt>rootMargin:</dt>
             <dd class="desc">発火地点を指定</dd>
             <dd class="default">初期値：'top 90%'</dd>
+            <dt>slowMoConfig:</dt>
+            <dd class="desc">easingにslowMoを指定した際の減速度と動きの大きさ<br>
+              <ul>
+                <li>第1引数：大きいほど減速度が急角度になる。1で直角</li>
+                <li>第2引数：大きいほど減速時の動きが緩やかになる。1で水平、1より大きいと戻りが発生する</li>
+              </ul>
+          </dd>
+            <dd class="default">初期値： [0.7, 0.7]</dd>
           </dl>
         </div>
         <div class="item">
@@ -106,6 +114,7 @@
       <section id="root-margin">
         <h2>root-margin</h2>
         <p>発火地点</p>
+        <p>root-margin10 ~ root-margin100 (10%刻み)</p>
         <div class="item">
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
@@ -156,6 +165,12 @@
       <section id="auto-alpha">
         <h2>auto-alpha</h2>
         <p>初期透明度</p>
+        <ul>
+          <li>alpha100</li>
+          <li>alpha70</li>
+          <li>alpha50</li>
+          <li>alpha30</li>
+        </ul>
         <div class="item">
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
@@ -208,6 +223,12 @@
       <section id="start-point">
         <h2>start-point</h2>
         <p>発火開始点</p>
+        <ul>
+          <li>shuffle</li>
+          <li>center</li>
+          <li>end</li>
+          <li>edges</li>
+        </ul>
         <div class="item">
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
@@ -258,6 +279,9 @@
       <section id="delay-style">
         <h2>delay-style</h2>
         <p>発火間隔</p>
+        <ul>
+          <li>amount</li>
+        </ul>
         <div class="item">
           <h3>default</h3>
           <p class="text-animation large-text">
@@ -312,6 +336,11 @@
       <section id="direction">
         <h2>direction</h2>
         <p>動く方向</p>
+        <ul>
+          <li>fall</li>
+          <li>horizontal</li>
+          <li>rise</li>
+        </ul>
         <div class="item">
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
@@ -354,6 +383,13 @@
       <section id="easing">
         <h2>easing</h2>
         <p>動きのアクセント</p>
+        <ul>
+          <li>linear</li>
+          <li>back</li>
+          <li>bounce</li>
+          <li>elastic</li>
+          <li>slowMo</li>
+        </ul>
         <div class="item">
           <h3>default</h3>
           <p class="text-animation large-text fall">
@@ -361,6 +397,16 @@
           </p>
           <ul>
             <li>終点に向かって緩やかになる動き。通常のease-outと同じ</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>linear</h3>
+          <p class="text-animation large-text fall linear">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>直線的な動き。通常のlinearと同じ</li>
           </ul>
           <div class="dummy-box"></div>
         </div>
@@ -391,6 +437,16 @@
           </p>
           <ul>
             <li>終点で収束するバネのような動き</li>
+          </ul>
+          <div class="dummy-box"></div>
+        </div>
+        <div class="item">
+          <h3>slowMo</h3>
+          <p class="text-animation large-text fall slowMo">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>途中で一度スローモーションになる</li>
           </ul>
           <div class="dummy-box"></div>
         </div>
@@ -430,6 +486,11 @@
       <section id="rotate">
         <h2>rotate</h2>
         <p>回転</p>
+        <ul>
+          <li>rotate</li>
+          <li>rotateX</li>
+          <li>rotateY</li>
+        </ul>
         <div class="item">
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
