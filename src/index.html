@@ -11,12 +11,15 @@
   <body>
     <div class="container">
       <h1>animation utils</h1>
+      <p>HTMLのタグにクラスを付与するだけで、お手軽にテキスト、オブジェクト、サムネイルにアニメーションを実装できるユーティリティです。<br>アニメーションライブラリには<a href="https://greensock.com/gsap/">GSAP</a>を使用しています。</p>
       <section id="text-animation">
         <ul>
-          <li><a href="./object.html">object-animation</a></li>
+          <li><a href="./object.html">要素のアニメーションはこちら</a></li>
+          <li><a href="./thumbnails.html">サムネイルのシャッターアニメーションはこちら</a></li>
         </ul>
         <h2>text-animation</h2>
         <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
+        <p>.text-animationの付与されたタグが規定の位置までスクロールするとアニメーションが発火します</p>
         <dl class="nav">
           <dt><a href="#root-margin">root-margin</a></dt>
           <dd>発火地点</dd>
@@ -36,9 +39,15 @@
           <dd>文字の回転</dd>
         </dl>
         <div class="attention">
+          <pre>
+            <code>
+              &lt;p class="text-animation"&gt;動かしたい文字列&lt;/p&gt;
+              &lt;!-- テキストが入っていればタグは何でも良い --&gt;
+            </code>
+          </pre>
           <ul>
             <li>
-              text-animationのクラスを付与したタグに入れ子にした場合。子要素はテキストのみ抽出されてタグは全て無視されます。一例としてテキストの一部をspanで区切ってスタイルを当てようとしても無効になります
+              text-animationのクラスを付与したタグに他のタグを入れ子にした場合。子要素はテキストのみ抽出されてタグは全て無視されます。一例としてテキストの一部をspanで区切ってスタイルを当てようとしても無効になります
               <ul>
                 <li>
                   text-animationのクラスを付与したタグ自体に当てたスタイルは有効です
@@ -87,12 +96,15 @@
             <dd class="desc">発火地点を指定</dd>
             <dd class="default">初期値：'top 90%'</dd>
             <dt>slowMoConfig:</dt>
-            <dd class="desc">easingにslowMoを指定した際の減速度と動きの大きさ<br>
+            <dd class="desc">
+              easingにslowMoを指定した際の減速度と動きの大きさ<br />
               <ul>
                 <li>第1引数：大きいほど減速度が急角度になる。1で直角</li>
-                <li>第2引数：大きいほど減速時の動きが緩やかになる。1で水平、1より大きいと戻りが発生する</li>
+                <li>
+                  第2引数：大きいほど減速時の動きが緩やかになる。1で水平、1より大きいと戻りが発生する
+                </li>
               </ul>
-          </dd>
+            </dd>
             <dd class="default">初期値： [0.7, 0.7]</dd>
           </dl>
         </div>
@@ -119,7 +131,9 @@
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
           <ul>
-            <li>settings.jsonで指定した値（このサンプルでは'top 50%'）に来たら発火</li>
+            <li>
+              settings.jsonで指定した値（このサンプルでは'top 50%'）に来たら発火
+            </li>
           </ul>
           <div class="dummy-box"></div>
         </div>

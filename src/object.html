@@ -14,26 +14,17 @@
     <div class="container">
       <h1>object animation utils</h1>
       <ul>
-        <li><a href="./index.html">text-animation</a></li>
+        <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
+        <li><a href="./thumbnails.html">サムネイルのシャッターアニメーションはこちら</a></li>
       </ul>
       <section id="object-animation">
-        <div class="animation-target thumbnails-delay flex delay">
-          <div class="animation-item cover-slide">
-            <img src="./images/001.jpg" alt="" />
-          </div>
-          <div class="animation-item cover-slide">
-            <img src="./images/001.jpg" alt="" />
-          </div>
-        </div>
         <h2>object-animation</h2>
         <p>
           .animation-targetが規定の位置に到達することをトリガーとして<br />
-          配下にある.animation-itemがアニメーションします。
+          配下にある.animation-item boxがアニメーションします。
         </p>
         <div class="animation-target flex">
-          <div class="animation-item item-rise">
-            <img src="./images/001.jpg" alt="" />
-          </div>
+          <div class="animation-item box item-rise box"></div>
         </div>
         <dl class="nav">
           <dt><a href="#root-margin">root-margin</a></dt>
@@ -48,16 +39,34 @@
           <dd>アイテムサイズの変動</dd>
           <dt><a href="#rotate">rotate</a></dt>
           <dd>アイテムの回転</dd>
+          <dt><a href="#delay">delay</a></dt>
+          <dd>ディレイ</dd>
         </dl>
         <div class="attention">
+          <pre>
+            <code>
+              &lt;div class="animation-target"&gt;
+                &lt;div class="animation-item"&gt;
+                  &lt;!-- コンテンツ --&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            </code>
+          </pre>
           <ul>
+            <li>
+              animation-targetの直下にanimation-itemを配置してください
+              <ul>
+                <li>
+                  animation-target同士は入れ子にしないでください。入れ子にすると一番外側のanimation-targetが発火点に到達した時点で全てのanimation-itemが発火します
+                </li>
+              </ul>
+            </li>
             <li>
               同じ項目のユーティリティは最後に書いたものに上書きされます
               <ul>
                 <li>項目の違うユーティリティは併用可能です</li>
               </ul>
             </li>
-            <li></li>
           </ul>
         </div>
         <div class="settings">
@@ -75,9 +84,9 @@
             <dt>backConfig:</dt>
             <dd class="desc">easingにbackを指定した際の揺り戻しの大きさ</dd>
             <dd class="default">初期値： 4</dd>
-            <dt>delayTime:</dt>
+            <dt>itemDelayTime:</dt>
             <dd class="desc">
-              通常時、次のアイテムが動き出すまでのラグ(単位：秒)
+              delay, shuffleを設定した際、次のアイテムが動き出すまでのラグ(単位：秒)
             </dd>
             <dd class="default">初期値： 0.02</dd>
             <dt>elasticConfig:</dt>
@@ -86,12 +95,12 @@
             <dt>itemEffectDuration:</dt>
             <dd class="desc">アニメーションの始動から終了までにかかる時間</dd>
             <dd class="default">初期値： 0.3(単位：秒)</dd>
-            <dt>markers:</dt>
+            <dt>itemMarkers:</dt>
             <dd class="desc">
               開発用。アニメーション発火地点のマーカーを表示する
             </dd>
             <dd class="default">初期値： false</dd>
-            <dt>rootMargin:</dt>
+            <dt>itemRootMargin:</dt>
             <dd class="desc">発火地点を指定</dd>
             <dd class="default">初期値：'top 90%'</dd>
           </dl>
@@ -106,7 +115,7 @@
           >に同じ
         </p>
         <p>
-          footerなど最下部に配置している要素をアニメーションさせる際は発火地点に注意が必要
+          footerなど最下部に配置している要素をアニメーションさせる際は、<br>要素が発火地点に到達できるか注意が必要
         </p>
         <ul>
           <li>root-margin10</li>
@@ -151,11 +160,9 @@
           </li>
         </ul>
         <div class="item">
+          <h3>default</h3>
           <div class="animation-target flex">
-            <div class="animation-item">
-              <h3>default</h3>
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box"></div>
           </div>
           <li>初期位置から動きません</li>
           <ul></ul>
@@ -164,36 +171,28 @@
           <div class="animation-target flex">
             <div class="item-wrapper">
               <h3>item-fall</h3>
-              <div class="animation-item item-fall">
-                <img src="./images/001.jpg" alt="" />
-              </div>
+              <div class="animation-item box item-fall"></div>
               <ul>
                 <li>上から下に要素の高さ分移動</li>
               </ul>
             </div>
             <div class="item-wrapper">
               <h3>item-left</h3>
-              <div class="animation-item item-left">
-                <img src="./images/001.jpg" alt="" />
-              </div>
+              <div class="animation-item box item-left"></div>
               <ul>
                 <li>右から左に要素の幅分移動</li>
               </ul>
             </div>
             <div class="item-wrapper">
               <h3>item-right</h3>
-              <div class="animation-item item-right">
-                <img src="./images/001.jpg" alt="" />
-              </div>
+              <div class="animation-item box item-right"></div>
               <ul>
                 <li>左から右に要素の幅分移動</li>
               </ul>
             </div>
             <div class="item-wrapper">
               <h3>item-rise</h3>
-              <div class="animation-item item-rise">
-                <img src="./images/001.jpg" alt="" />
-              </div>
+              <div class="animation-item box item-rise"></div>
               <ul>
                 <li>下から上に要素の高さ分移動</li>
               </ul>
@@ -204,12 +203,11 @@
         <div class="item">
           <h3>horizontal</h3>
           <div class="animation-target flex">
-            <div class="animation-item horizontal">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box horizontal"></div>
           </div>
           <ul>
             <li>ブラウザの右端から左に向かって移動</li>
+            <li>セクションやラッパーごとスライドさせると効果的です</li>
           </ul>
         </div>
       </section>
@@ -226,9 +224,7 @@
         <div class="item">
           <h3>default</h3>
           <div class="animation-target flex">
-            <div class="animation-item">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box"></div>
           </div>
           <ul>
             <li>終点に向かって緩やかになる動き。通常のease-outと同じ</li>
@@ -237,9 +233,7 @@
         <div class="item">
           <h3>linear</h3>
           <div class="animation-target flex">
-            <div class="animation-item item-fall linear">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box item-fall linear"></div>
           </div>
           <ul>
             <li>直線的な動き。通常のlinearと同じ</li>
@@ -248,9 +242,7 @@
         <div class="item">
           <h3>back</h3>
           <div class="animation-target flex">
-            <div class="animation-item item-fall back">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box item-fall back"></div>
           </div>
           <ul>
             <li>一度終点を通り過ぎて戻ってくる動き</li>
@@ -259,9 +251,7 @@
         <div class="item">
           <h3>bounce</h3>
           <div class="animation-target flex">
-            <div class="animation-item item-fall bounce">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box item-fall bounce"></div>
           </div>
           <ul>
             <li>終点を壁としてバウンドする動き</li>
@@ -270,9 +260,7 @@
         <div class="item">
           <h3>elastic</h3>
           <div class="animation-target flex">
-            <div class="animation-item item-fall elastic">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box item-fall elastic"></div>
           </div>
           <ul>
             <li>終点で収束するバネのような動き</li>
@@ -281,9 +269,7 @@
         <div class="item">
           <h3>slowMo</h3>
           <div class="animation-target flex">
-            <div class="animation-item item-fall slowMo">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box item-fall slowMo"></div>
           </div>
           <ul>
             <li>途中で速度がスローモーションになる動き</li>
@@ -300,9 +286,7 @@
         <div class="item">
           <h3>default</h3>
           <div class="animation-target flex">
-            <div class="animation-item">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box"></div>
           </div>
           <ul>
             <li>変動なし</li>
@@ -312,9 +296,7 @@
           <div class="item-wrapper">
             <h3>scale-down</h3>
             <div class="animation-target flex">
-              <div class="animation-item scale-down">
-                <img src="./images/001.jpg" alt="" />
-              </div>
+              <div class="animation-item box scale-down"></div>
             </div>
           </div>
           <ul>
@@ -327,9 +309,7 @@
         <div class="item">
           <h3>scale-up</h3>
           <div class="animation-target flex">
-            <div class="animation-item scale-up">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box scale-up"></div>
           </div>
           <ul>
             <li>縮小されたアイテムが規定値まで拡大</li>
@@ -347,9 +327,7 @@
         <div class="item">
           <h3>default</h3>
           <div class="animation-target flex">
-            <div class="animation-item">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box"></div>
           </div>
           <ul>
             <li>無回転</li>
@@ -358,9 +336,7 @@
         <div class="item">
           <h3>rotate</h3>
           <div class="animation-target flex">
-            <div class="animation-item rotate">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box rotate"></div>
           </div>
           <ul>
             <li>反時計回りに一回転</li>
@@ -369,9 +345,7 @@
         <div class="item">
           <h3>rotateX</h3>
           <div class="animation-target flex">
-            <div class="animation-item rotateX">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box rotateX"></div>
           </div>
           <ul>
             <li>X軸を中心に一回転</li>
@@ -380,9 +354,7 @@
         <div class="item">
           <h3>rotateY</h3>
           <div class="animation-target flex">
-            <div class="animation-item rotateY">
-              <img src="./images/001.jpg" alt="" />
-            </div>
+            <div class="animation-item box rotateY"></div>
           </div>
           <ul>
             <li>Y軸を中心に一回転</li>
@@ -390,29 +362,85 @@
           <div class="dummy-box"></div>
         </div>
       </section>
-      <section id="thumbnail">
-        <h2>thumbnail</h2>
-        <p>回転</p>
+      <section id="delay">
+        <h2>ディレイ</h2>
+        <p>発火の時間差</p>
+        <p>
+          テキストアニメーションと違い、デフォルトでは同じanimation-targetをラッパーとしたanimation-itemは同時に発火する。
+        </p>
+        <p>この項目のみanimation-targetの方にユーティリティを加える</p>
         <ul>
-          <li>rotate</li>
-          <li>rotateX</li>
-          <li>rotateY</li>
+          <li>delay</li>
+          <li>shuffle</li>
         </ul>
         <div class="item">
           <h3>default</h3>
-          <div class="animation-target thumbnails-delay flex">
-            <div class="animation-item cover-slide">
-              <img src="./images/001.jpg" alt="" />
+          <div class="animation-target flex">
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
             </div>
-            <div class="animation-item cover-slide">
-              <img src="./images/001.jpg" alt="" />
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
             </div>
           </div>
           <ul>
-            <li>無回転</li>
+            <li>デフォルトでは同時に発火</li>
           </ul>
+          <p>※サンプルはラッパー部分にoverflow: hidden;をかけています</p>
+        </div>
+        <div class="item">
+          <h3>delay</h3>
+          <div class="animation-target flex delay">
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+          </div>
+          <ul>
+            <li>
+              animation-targetにdelayを加えるとitemDelayTimeの値に沿って時間差で発火
+            </li>
+          </ul>
+          <p>※サンプルはラッパー部分にoverflow: hidden;をかけています</p>
+        </div>
+        <div class="item">
+          <h3>shuffle</h3>
+          <div class="animation-target flex shuffle">
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+            <div class="item-wrapper">
+              <div class="animation-item box item-fall"></div>
+            </div>
+          </div>
+          <ul>
+            <li>animation-targetにshuffleを加えるとランダムな順番で発火</li>
+          </ul>
+          <p>※サンプルはラッパー部分にoverflow: hidden;をかけています</p>
         </div>
       </section>
+      <div class="dummy-box"></div>
+      <div class="dummy-box"></div>
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>

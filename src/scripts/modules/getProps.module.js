@@ -1,4 +1,4 @@
-import { Bounce, Back, Elastic, Power0 } from 'gsap';
+import { Bounce, Back, Elastic, Power0} from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
 import { settings } from './getSettings.module';
 const {
@@ -8,7 +8,10 @@ const {
   elasticConfig,
   rootMargin,
   slowMoConfig,
-  scaleDownFrom
+  scaleDownFrom,
+  coverColor,
+  itemEffectDuration,
+  itemRootMargin,
 } = settings;
 
 const collectProps = name => {
@@ -86,7 +89,7 @@ const collectProps = name => {
 
     // direction
     case 'horizontal':
-      fromProps.x = '100vh';
+      fromProps.x = '90vh';
       break;
     case 'fall':
       fromProps.y = -100;
@@ -155,6 +158,17 @@ const collectProps = name => {
     // repeat
     case 'repeat':
       toProps.repeat = -1;
+      break;
+
+    // thumbnails
+    case 'cover-slide':
+      fromProps.autoAlpha = 1;
+      fromProps.backgroundColor = coverColor;
+      fromProps.x = '0%';
+      toProps.x = '100%';
+      toProps.duration = itemEffectDuration;
+      toProps.ease = Power0.easeNone;
+      triggerProps.start = itemRootMargin;
       break;
 
     default:

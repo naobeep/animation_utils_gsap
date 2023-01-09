@@ -5,7 +5,10 @@ new SplittingText('.text-animation');
 
 import { textAnimationFunc } from './modules/textAnimationFunc.module';
 import { objectAnimationFunc } from './modules/objectAnimationFunc.module';
+import { coverSlideAnimationFunc } from './modules/coverSlide.module';
 
 textAnimationFunc();
 
 objectAnimationFunc();
+
+coverSlideAnimationFunc();
