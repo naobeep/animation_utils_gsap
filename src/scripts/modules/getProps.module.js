@@ -1,4 +1,4 @@
-import { Bounce, Back, Elastic, Power0} from 'gsap';
+import { Bounce, Back, Elastic, Power0 } from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
 import { settings } from './getSettings.module';
 const {
@@ -86,6 +86,15 @@ const collectProps = name => {
       delete staggerProps.each;
       staggerProps.amount = amountTime;
       break;
+    case 'delay1':
+      toProps.delay = itemEffectDuration;
+      break;
+    case 'delay2':
+      toProps.delay = itemEffectDuration * 2;
+      break;
+    case 'delay3':
+      toProps.delay = itemEffectDuration * 2;
+      break;
 
     // direction
     case 'horizontal':
@@ -158,7 +167,8 @@ const collectProps = name => {
     // repeat
     case 'repeat':
       toProps.repeat = -1;
-      toProps.yoyo = true
+      toProps.repeatDelay = 1;
+      toProps.yoyo = true;
       break;
 
     // thumbnails
