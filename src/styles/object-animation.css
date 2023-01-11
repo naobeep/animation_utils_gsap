@@ -1,24 +1,3 @@
-:root {
-  --cover-translate: -100% 0;
-}
-
 .animation-target .animation-item {
   opacity: 0;
-}
-
-.cover-slide {
-  position: relative;
-  overflow: hidden;
-  opacity: 1;
-}
-
-.animation-target .cover-slide img {
-  opacity: 0;
-}
-
-.cover {
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: #ccc;
 }

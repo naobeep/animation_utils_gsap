@@ -20,19 +20,19 @@
       <section id="thumbnails-animation">
         <h2>thumbnails-animation</h2>
         <p>
-          .animation-targetが規定の位置に到達することをトリガーとして<br />
-          配下にある.cover-slideのカバーが開き画像が表示されます。
+          .thumbnail-targetが規定の位置に到達することをトリガーとして<br />
+          配下にある.animation-thumbnail cover-slideのカバーが開き画像が表示されます。
         </p>
-        <div class="animation-target flex">
-          <div class="cover-slide">
+        <div class="thumbnail-target flex">
+          <div class="animation-thumbnail cover-slide">
             <img src="./images/001.jpg" alt="" />
           </div>
         </div>
         <div class="usage">
           <pre>
             <code>
-              &lt;div class="animation-target"&gt;
-                &lt;div class="cover-slide"&gt;
+              &lt;div class="thumbnail-target"&gt;
+                &lt;div class="animation-thumbnail cover-slide"&gt;
                   &lt;img src="xxx.jpg" alt="xxx"&gt;
                 &lt;/div&gt;
               &lt;/div&gt;
@@ -40,13 +40,13 @@
           </pre>
           <ul>
             <li>
-              .animation-targetの直下に.cover-slideを入れてください
+              .thumbnail-targetの直下に.animation-thumbnail cover-slideを入れてください
               <ul>
                 <li>.animation-itemは不要です</li>
               </ul>
             </li>
             <li>
-              カバーのサイズは.cover-slideと同じになります
+              カバーのサイズは.animation-thumbnail cover-slideと同じになります
               <ul>
                 <li>画像のサイズではないことに注意してください</li>
               </ul>
@@ -58,23 +58,23 @@
         <h2>thumbnails</h2>
         <p>サムネイルのカバースライドアニメーション</p>
         <ul>
-          <li>cover-slide</li>
+          <li>animation-thumbnail cover-slide</li>
         </ul>
         <div class="item">
-          <h3>cover-slide</h3>
-          <div class="animation-target flex">
+          <h3>animation-thumbnail cover-slide</h3>
+          <div class="thumbnail-target flex">
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/002.jpg" alt="" />
               </div>
             </div>
@@ -84,62 +84,62 @@
           </ul>
         </div>
         <div class="item">
-          <h3>cover-slide delay</h3>
-          <div class="animation-target flex delay">
+          <h3>animation-thumbnail cover-slide delay</h3>
+          <div class="thumbnail-target flex delay">
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/002.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
           </div>
           <ul>
             <li>
-              animation-target
-              に.delayのクラスを付与すると、配下のcover-slideは時間差で開く
+              thumbnail-target
+              に.delayのクラスを付与すると、配下のanimation-thumbnail cover-slideは時間差で開く
             </li>
           </ul>
         </div>
         <div class="item">
-          <h3>cover-slide shuffle</h3>
-          <div class="animation-target flex shuffle">
+          <h3>animation-thumbnail cover-slide shuffle</h3>
+          <div class="thumbnail-target flex shuffle">
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/002.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
           </div>
           <ul>
             <li>
-              animation-target
+              thumbnail-target
               に.shuffleのクラスを付与すると、開く順番がランダムになる
             </li>
           </ul>
         </div>
         <div class="item">
-          <h3>cover-slide text</h3>
-          <div class="animation-target flex shuffle">
+          <h3>animation-thumbnail cover-slide text</h3>
+          <div class="thumbnail-target flex shuffle">
             <div class="item-wrapper">
-              <div class="cover-slide">
+              <div class="animation-thumbnail cover-slide">
                 <p class="large-text">
                   意図した挙動ではありませんが、<br />
                   こういう用法も可能です。
@@ -152,6 +152,7 @@
           </ul>
         </div>
       </section>
+      <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
     <script src="./scripts/animation.utils.js" type="module"></script>

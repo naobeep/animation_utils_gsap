@@ -15,7 +15,7 @@ coveredImgs.forEach(thumbnail => {
 });
 
 export const coverSlideAnimationFunc = () => {
-  document.querySelectorAll('.animation-target').forEach(target => {
+  document.querySelectorAll('.thumbnail-target').forEach(target => {
     let delayNums = [];
     const coverSlides = target.querySelectorAll('.cover-slide');
     const covers = target.querySelectorAll('.cover');

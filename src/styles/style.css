@@ -15,7 +15,7 @@ h2 {
   text-transform: capitalize;
 }
 .dummy-box {
-  height: 500px;
+  height: 200px;
 }
 
 .large-text {
@@ -73,7 +73,7 @@ section ul {
 .box {
   width: 150px;
   height: 150px;
-  background-color: #015db2;
+  background-color: #6785c1;
   color: #fff;
   padding: 10px;
 }

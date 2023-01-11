@@ -12,6 +12,7 @@ const {
   coverColor,
   itemEffectDuration,
   itemRootMargin,
+  effectDuration,
 } = settings;
 
 const collectProps = name => {
@@ -67,6 +68,17 @@ const collectProps = name => {
       fromProps.autoAlpha = 0.3;
       break;
 
+    // duration
+    case 'duration2':
+      toProps.duration = effectDuration * 2;
+      break;
+    case 'duration3':
+      toProps.duration = effectDuration * 3;
+      break;
+    case 'duration4':
+      toProps.duration = effectDuration * 4;
+      break;
+
     // start-point
     case 'shuffle':
       staggerProps.from = 'random';
@@ -93,7 +105,10 @@ const collectProps = name => {
       toProps.delay = itemEffectDuration * 2;
       break;
     case 'delay3':
-      toProps.delay = itemEffectDuration * 2;
+      toProps.delay = itemEffectDuration * 3;
+      break;
+    case 'delay4':
+      toProps.delay = itemEffectDuration * 4;
       break;
 
     // direction
@@ -161,13 +176,13 @@ const collectProps = name => {
     case 'whirl-wind':
       fromProps.transformOrigin = '200px center';
       fromProps.y = -200;
-      fromProps.rotationY = 360;
+      fromProps.rotation = 360;
       toProps.duration = 1;
       break;
-      case 'whirl-wind2':
-        fromProps.transformOrigin = '200px center';
-        fromProps.y = -200;
-      fromProps.rotationY = 720;
+    case 'whirl-wind2':
+      fromProps.transformOrigin = '200px center';
+      fromProps.y = -200;
+      fromProps.rotation = 720;
       toProps.duration = 1;
       break;
 
@@ -189,6 +204,15 @@ const collectProps = name => {
       fromProps.backgroundColor = coverColor;
       fromProps.x = '0%';
       toProps.x = '100%';
+      toProps.duration = itemEffectDuration;
+      toProps.ease = Power0.easeNone;
+      triggerProps.start = itemRootMargin;
+      break;
+    case 'cover-slide2':
+      fromProps.autoAlpha = 1;
+      fromProps['--bg-cover'] = coverColor;
+      fromProps['--cover-scaleX'] = '100%';
+      toProps['--cover-scaleX'] = '0%';
       toProps.duration = itemEffectDuration;
       toProps.ease = Power0.easeNone;
       triggerProps.start = itemRootMargin;
