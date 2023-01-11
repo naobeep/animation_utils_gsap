@@ -22,7 +22,7 @@ const defaultSettings = {
   itemMarkers: false,
   scaleDownFrom: 5,
   itemRootMargin: 'top 90%',
-  coverColor: '#dedede',
+  coverColor: '#6785c1',
 };
 
 const settings = { ...defaultSettings, ...settingsJson };

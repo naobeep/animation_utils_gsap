@@ -158,6 +158,18 @@ const collectProps = name => {
     case 'rotateY':
       fromProps.rotationY = 360;
       break;
+    case 'whirl-wind':
+      fromProps.transformOrigin = '200px center';
+      fromProps.y = -200;
+      fromProps.rotationY = 360;
+      toProps.duration = 1;
+      break;
+      case 'whirl-wind2':
+        fromProps.transformOrigin = '200px center';
+        fromProps.y = -200;
+      fromProps.rotationY = 720;
+      toProps.duration = 1;
+      break;
 
     // development
     case 'marker':
