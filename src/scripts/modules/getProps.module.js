@@ -167,6 +167,9 @@ const collectProps = name => {
     case 'rotate':
       fromProps.rotation = 360;
       break;
+    case 'rotate2':
+      fromProps.rotation = 720;
+      break;
     case 'rotateX':
       fromProps.rotationX = 360;
       break;
@@ -174,16 +177,32 @@ const collectProps = name => {
       fromProps.rotationY = 360;
       break;
     case 'whirl-wind':
-      fromProps.transformOrigin = '200px center';
-      fromProps.y = -200;
+      fromProps.transformOrigin = `150px center`;
       fromProps.rotation = 360;
       toProps.duration = 1;
       break;
     case 'whirl-wind2':
-      fromProps.transformOrigin = '200px center';
-      fromProps.y = -200;
+      fromProps.transformOrigin = `150px center`;
       fromProps.rotation = 720;
       toProps.duration = 1;
+      break;
+    case 'rotate-radius05':
+      fromProps.transformOrigin = `50px center`;
+      break;
+    case 'rotate-radius1':
+      fromProps.transformOrigin = `100px center`;
+      break;
+    case 'rotate-radius15':
+      fromProps.transformOrigin = `150px center`;
+      break;
+    case 'rotate-radius2':
+      fromProps.transformOrigin = `200px center`;
+      break;
+    case 'rotate-radius25':
+      fromProps.transformOrigin = `250px center`;
+      break;
+    case 'rotate-radius3':
+      fromProps.transformOrigin = `300px center`;
       break;
 
     // development

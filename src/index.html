@@ -10,17 +10,30 @@
   <body>
     <div class="container">
       <h1>animation utils</h1>
-      <p>HTMLのタグにクラスを付与するだけで、お手軽にテキスト、オブジェクト、サムネイルにアニメーションを実装できるユーティリティです。<br>アニメーションライブラリには<a href="https://greensock.com/gsap/">GSAP</a>を使用しています。</p>
+      <p>
+        HTMLのタグにクラスを付与するだけで、お手軽にテキスト、オブジェクト、サムネイルにアニメーションを実装できるユーティリティです。<br />アニメーションライブラリには<a
+          href="https://greensock.com/gsap/"
+          >GSAP</a
+        >を使用しています。
+      </p>
       <section id="text-animation">
         <ul>
-          <li style="list-style: none; opacity: 0.1;"><a href="./test.html">test</a></li>
+          <li style="list-style: none; opacity: 0.1">
+            <a href="./test.html">test</a>
+          </li>
           <li><a href="./object.html">要素のアニメーションはこちら</a></li>
-          <li><a href="./thumbnails.html">サムネイルのシャッターアニメーションはこちら</a></li>
+          <li>
+            <a href="./thumbnails.html"
+              >サムネイルのシャッターアニメーションはこちら</a
+            >
+          </li>
           <li><a href="./settings.html">settings.jsonの説明はこちら</a></li>
         </ul>
         <h2>text-animation</h2>
         <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
-        <p>.text-animationの付与されたタグが規定の位置までスクロールするとアニメーションが発火します</p>
+        <p>
+          .text-animationの付与されたタグが規定の位置までスクロールするとアニメーションが発火します
+        </p>
         <dl class="nav">
           <dt><a href="#root-margin">root-margin</a></dt>
           <dd>発火地点</dd>
@@ -449,6 +462,26 @@
           </ul>
         </div>
         <div class="item">
+          <h3>rotate2</h3>
+          <p class="text-animation large-text rotate2">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>反時計回りに2回転。下記rotate-radiusと組み合わせることで効果を発揮する</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>rotate-radius05~3</h3>
+          <p class="text-animation large-text rotate rotate-radius15">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>
+              rotateの回転軸を50～300pxずらし、回転半径を広げる。（50px刻み）
+            </li>
+          </ul>
+        </div>
+        <div class="item">
           <h3>rotateX</h3>
           <p class="text-animation large-text rotateX">
             Lorem ipsum dolor sit amet.
@@ -472,8 +505,10 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>風に巻かれるように一回転</li>
-            <li>※この項目のdurationは1秒固定。effectDurationの値には影響されない</li>
+            <li>風に巻かれるように一回転(rotate rotate-radius15 duration3とほぼ同等）</li>
+            <li>
+              ※この項目のdurationは1秒固定。effectDurationの値には影響されない
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -482,8 +517,10 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>風に巻かれるように2回転</li>
-            <li>※この項目のdurationは1秒固定。effectDurationの値には影響されない</li>
+            <li>風に巻かれるように2回転(rotate2 rotate-radius15 duration3とほぼ同等）</li>
+            <li>
+              ※この項目のdurationは1秒固定。effectDurationの値には影響されない
+            </li>
           </ul>
         </div>
       </section>
