@@ -19,7 +19,7 @@ export default defineConfig({
       input: inputFiles,
       output: {
         entryFileNames: `assets/[name].js`,
-        chunkFileNames: `assets/[name].js`,
+        chunkFileNames: `assets/[name].min.js`,
         assetFileNames: `assets/[name].[ext]`,
       },
     },
