@@ -10,6 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'src', 'index.html'),
+        txt: resolve(__dirname, 'src', 'text.html'),
         obj: resolve(__dirname, 'src', 'object.html'),
         thumb: resolve(__dirname, 'src', 'thumbnail.html'),
         settings: resolve(__dirname, 'src', 'settings.html'),
