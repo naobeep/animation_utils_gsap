@@ -172,3 +172,8 @@ header {
 ol.install {
   padding-left: 2rem;
 }
+
+h2 a {
+  text-decoration: none;
+  color: #070f26;
+}
