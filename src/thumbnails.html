@@ -11,12 +11,17 @@
 
   <body>
     <div class="container">
-      <h1>thumbnails animation utils</h1>
-      <ul>
-        <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
-        <li><a href="./object.html">要素のアニメーションはこちら</a></li>
-        <li><a href="./settings.html">settings.jsonの説明はこちら</a></li>
-      </ul>
+      <header>
+        <h1>thumbnails animation utils</h1>
+        <nav>
+          <ul>
+            <li><a href="./index.html">text-animation</a></li>
+            <li><a href="./object.html">object-animation</a></li>
+            <li class="active"><a href="./thumbnails.html">thumbnail-animation</a></li>
+            <li><a href="./settings.html">settings</a></li>
+          </ul>
+        </nav>
+      </header>
       <section id="thumbnails-animation">
         <h2>thumbnails-animation</h2>
         <p>
@@ -30,20 +35,17 @@
         </div>
         <div class="usage">
           <pre>
-            <code>
-              &lt;div class="thumbnail-target"&gt;
-                &lt;div class="animation-thumbnail"&gt;
-                  &lt;img src="xxx.jpg" alt="xxx"&gt;
-                &lt;/div&gt;
-              &lt;/div&gt;
-            </code>
+<code>
+  &lt;div class="thumbnail-target"&gt;
+    &lt;div class="animation-thumbnail"&gt;
+      &lt;img src="xxx.jpg" alt="xxx"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+</code>
           </pre>
           <ul>
             <li>
               .thumbnail-targetの直下に.animation-thumbnailを入れてください
-              <ul>
-                <li>.animation-itemは不要です</li>
-              </ul>
             </li>
             <li>
               カバーのサイズは.animation-thumbnailと同じになります
@@ -53,6 +55,12 @@
             </li>
             <li>画像にユーティリティを付与しても無効です。</li>
           </ul>
+        </div>
+        <div class="index">
+          <h3>utils</h3>
+          <dl>
+            <li><a href="#delay-option">delay-option</a></li>
+          </dl>
         </div>
       </section>
       <section id="cover-action">

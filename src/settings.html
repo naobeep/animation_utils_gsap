@@ -9,19 +9,22 @@
   </head>
   <body>
     <div class="container">
-      <h1>settings</h1>
-      <p>
-        settings.jsonを編集することで初期設定のカスタマイズが可能になります。
-      </p>
-      <ul>
-        <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
-        <li><a href="./object.html">要素のアニメーションはこちら</a></li>
-        <li>
-          <a href="./thumbnails.html"
-            >サムネイルのシャッターアニメーションはこちら</a
-          >
-        </li>
-      </ul>
+      <header>
+        <h1>settings</h1>
+        <p>
+          settings.jsonを編集することで初期設定のカスタマイズが可能になります。
+        </p>
+        <nav>
+          <ul>
+            <li><a href="./index.html">text-animation</a></li>
+            <li><a href="./object.html">object-animation</a></li>
+            <li>
+              <a href="./thumbnails.html">thumbnail-animation</a>
+            </li>
+            <li class="active"><a href="./settings.html">settings</a></li>
+          </ul>
+        </nav>
+      </header>
       <section class="usage">
         <h2>usage</h2>
         <ul>
@@ -47,9 +50,18 @@
               <dt>backConfig:</dt>
               <dd class="desc">easingにbackを指定した際の揺り戻しの大きさ</dd>
               <dd class="default">初期値： 4</dd>
+              <dt>effectDuration:</dt>
+              <dd class="desc">
+                アニメーションの始動から終了までにかかる時間(単位：秒) <br />
+                delayユーティリティ、durationユーティリティはこの値が基準となる。
+              </dd>
+              <dd class="default">初期値： 0.3</dd>
               <dt>elasticConfig:</dt>
               <dd class="desc">easingにelasticを指定した際の振幅と周波数</dd>
               <dd class="default">初期値： [1, 0.2]</dd>
+              <dt>rootMargin:</dt>
+              <dd class="desc">発火地点を指定</dd>
+              <dd class="default">初期値：'top 80%'</dd>
               <dt>scaleDownFrom:</dt>
               <dd class="desc">scale-downを指定した際の初期拡大値</dd>
               <dd class="default">初期値： 5</dd>
@@ -64,9 +76,6 @@
                 </ul>
               </dd>
               <dd class="default">初期値： [0.7, 0.7]</dd>
-              <dt>elasticConfig:</dt>
-              <dd class="desc">easingにelasticを指定した際の振幅と周波数</dd>
-              <dd class="default">初期値： [1, 0.2]</dd>
             </dl>
           </li>
           <li>
@@ -83,19 +92,11 @@
                 通常時、次の文字が動き出すまでのラグ(単位：秒)
               </dd>
               <dd class="default">初期値： 0.02</dd>
-              <dt>effectDuration:</dt>
-              <dd class="desc">
-                アニメーションの始動から終了までにかかる時間(単位：秒)
-              </dd>
-              <dd class="default">初期値： 0.3</dd>
               <dt>markers:</dt>
               <dd class="desc">
                 開発用。アニメーション発火地点のマーカーを表示する
               </dd>
               <dd class="default">初期値： false</dd>
-              <dt>rootMargin:</dt>
-              <dd class="desc">発火地点を指定</dd>
-              <dd class="default">初期値：'top 80%'</dd>
             </dl>
           </li>
           <li>
@@ -111,15 +112,10 @@
                   >#6785c1</span
                 >
               </dd>
-              <dt>delayTime:</dt>
+              <dt>thumbnailDelayTime:</dt>
               <dd class="desc">
-                オブジェクトアニメーションでdelay,
+                サムネイルアニメーションでdelay,
                 shuffleを指定した際、次のアイテムが動き出すまでのラグ(単位：秒)
-              </dd>
-              <dd class="default">初期値： 0.6</dd>
-              <dt>effectDuration:</dt>
-              <dd class="desc">
-                オブジェクトアニメーションの始動から終了までにかかる時間(単位：秒)
               </dd>
               <dd class="default">初期値： 0.6</dd>
               <dt>itemMarkers:</dt>
@@ -127,9 +123,6 @@
                 開発用。オブジェクトアニメーション発火地点のマーカーを表示する
               </dd>
               <dd class="default">初期値： false</dd>
-              <dt>itemRootMargin:</dt>
-              <dd class="desc">オブジェクトアニメーション発火地点を指定</dd>
-              <dd class="default">初期値：'top 80%'</dd>
             </dl>
           </li>
         </ul>

@@ -11,43 +11,26 @@
 
   <body>
     <div class="container">
-      <h1>object animation utils</h1>
-      <ul>
-        <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
-        <li>
-          <a href="./thumbnails.html"
-            >サムネイルのシャッターアニメーションはこちら</a
-          >
-        </li>
-        <li><a href="./settings.html">settings.jsonの説明はこちら</a></li>
-      </ul>
+      <header>
+        <h1>object animation utils</h1>
+        <nav>
+          <ul>
+            <li><a href="./index.html">text-animation</a></li>
+            <li class="active"><a href="./object.html">object-animation</a></li>
+            <li><a href="./thumbnails.html">thumbnail-animation</a></li>
+            <li><a href="./settings.html">settings</a></li>
+          </ul>
+        </nav>
+      </header>
       <section id="object-animation">
         <h2>object-animation</h2>
         <p>
-          .animation-targetが規定の位置に到達することをトリガーとして<br />
-          配下にある.animation-item boxがアニメーションします。
+          .animation-targetが規定の位置まで到達すると、配下にある.animation-itemがアニメーションします。
         </p>
         <div class="animation-target flex">
           <div class="animation-item box item-rise box"></div>
         </div>
-        <dl class="nav">
-          <dt><a href="#root-margin">root-margin</a></dt>
-          <dd>発火地点</dd>
-          <dt><a href="#auto-alpha">auto-alpha</a></dt>
-          <dd>初期透明度</dd>
-          <dt><a href="#duration">duration</a></dt>
-          <dd>ディレイ</dd>
-          <dt><a href="#delay">delay</a></dt>
-          <dd>ディレイ</dd>
-          <dt><a href="#direction">direction</a></dt>
-          <dd>動きの方向</dd>
-          <dt><a href="#easing">easing</a></dt>
-          <dd>動きのアクセント</dd>
-          <dt><a href="#scale">scale</a></dt>
-          <dd>アイテムサイズの変動</dd>
-          <dt><a href="#rotate">rotate</a></dt>
-          <dd>アイテムの回転</dd>
-        </dl>
+
         <div class="usage">
           <h2>usage</h2>
           <pre>
@@ -94,6 +77,27 @@
             </li>
           </ul>
         </div>
+                <div class="index">
+          <h3 class="utils-list">utility</h3>
+          <dl class="nav">
+            <dt><a href="#root-margin">root-margin</a></dt>
+            <dd>発火地点</dd>
+            <dt><a href="#auto-alpha">auto-alpha</a></dt>
+            <dd>初期透明度</dd>
+            <dt><a href="#duration">duration</a></dt>
+            <dd>ディレイ</dd>
+            <dt><a href="#delay">delay</a></dt>
+            <dd>ディレイ</dd>
+            <dt><a href="#direction">direction</a></dt>
+            <dd>動きの方向</dd>
+            <dt><a href="#easing">easing</a></dt>
+            <dd>動きのアクセント</dd>
+            <dt><a href="#scale">scale</a></dt>
+            <dd>アイテムサイズの変動</dd>
+            <dt><a href="#rotate">rotate</a></dt>
+            <dd>アイテムの回転</dd>
+          </dl>
+        </div>
       </section>
       <section id="root-margin">
         <h2>root-margin</h2>
@@ -106,9 +110,7 @@
           footerなど最下部に配置している要素をアニメーションさせる際は、<br />要素が発火地点に到達できるか注意が必要
         </p>
         <ul>
-          <li>root-margin10</li>
-          <li>中略</li>
-          <li>root-margin100 (10%刻み)</li>
+          <li>root-margin10~100 (10%刻み)</li>
         </ul>
       </section>
       <section id="auto-alpha">
@@ -186,9 +188,7 @@
           <h3>アニメーションの多段発火</h3>
           <div class="animation-target flex">
             <div class="animation-item box item-rise">
-              <p class="text-animation delay1 ">
-                Lorem ipsum dolor
-              </p>
+              <p class="text-animation delay1">Lorem ipsum dolor</p>
             </div>
           </div>
           <pre>
@@ -204,7 +204,9 @@
             <li>
               ボックスのアニメーションが完了してからテキストアニメーションが発火
             </li>
-            <li>テキストアニメーションの発火位置はボックスにかけられたpaddingの分だけずれることに注意してください。</li>
+            <li>
+              テキストアニメーションの発火位置はボックスにかけられたpaddingの分だけずれることに注意してください。
+            </li>
             <li>
               item-fallやitem-riseなど、ボックスの初期位置に作用するユーティリティが使用されているanimation-itemにテキストアニメーションを入れ子にした場合、テキストアニメーションの発火位置がそれに合わせて上下にずれます。その場合テキストにroot-marginを掛けることである程度ズレを吸収できます。
             </li>
@@ -215,9 +217,7 @@
           <div class="animation-target flex">
             <div class="content animation-item horizontal">
               <div class="animation-item box delay2">
-                <p class="text-animation fall delay4">
-                  Lorem ipsum dolor
-                </p>
+                <p class="text-animation fall delay4">Lorem ipsum dolor</p>
               </div>
             </div>
           </div>
@@ -238,7 +238,9 @@
             <li>テキストアニメーションが発火(delay4)</li>
           </ol>
           <ul>
-            <li>テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれることに注意してください。</li>
+            <li>
+              テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれることに注意してください。
+            </li>
             <li>
               item-fallやitem-riseなど、ボックスの初期位置に作用するユーティリティが使用されているanimation-itemにテキストアニメーションを入れ子にした場合、テキストアニメーションの発火位置がそれに合わせて上下にずれます。その場合テキストにroot-marginを掛けることである程度ズレを吸収できます。
             </li>

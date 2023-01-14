@@ -1,15 +1,16 @@
 {
-  "amountTime": 2,
   "backConfig": 4,
-  "delayTime": 0.03,
   "elasticConfig": [1, 0.2],
   "effectDuration": 0.3,
-  "markers": true,
   "rootMargin": "top 50%",
   "slowMoConfig": [0.7, 0.7],
-  "itemDelayTime": 0.3,
-  "itemMarkers": true,
   "scaleDownFrom": 5,
-  "itemRootMargin": "top 50%",
-  "coverColor": "#6785c1"
+
+  "amountTime": 2,
+  "delayTime": 0.03,
+  "markers": true,
+
+  "coverColor": "#6785c1",
+  "thumbnailDelayTime": 0.3,
+  "itemMarkers": true
 }

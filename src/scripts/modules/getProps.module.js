@@ -11,7 +11,6 @@ const {
   scaleDownFrom,
   coverColor,
   effectDuration,
-  itemRootMargin,
 } = settings;
 
 const collectProps = name => {
@@ -272,7 +271,6 @@ const collectProps = name => {
       toProps.autoAlpha = 1;
       toProps.duration = effectDuration;
       toProps.ease = Power0.easeNone;
-      triggerProps.start = itemRootMargin;
       break;
 
     default:

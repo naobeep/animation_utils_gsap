@@ -2,8 +2,7 @@ import { getProps } from './getProps.module';
 import { settings } from './getSettings.module';
 import { gsapFunc } from './gsapFunc.module';
 
-const { itemDelayTime, itemRootMargin, effectDuration } = settings;
-
+const { thumbnailDelayTime, rootMargin } = settings;
 const coveredImgs = document.querySelectorAll('.animation-thumbnail');
 
 coveredImgs.forEach(thumbnail => {
@@ -25,12 +24,13 @@ export const thumbnailAnimationFunc = () => {
       target.classList.contains('shuffle')
     ) {
       for (let i = 0; i < covers.length; i++) {
-        delayNums[i] = itemDelayTime * i;
+        delayNums[i] = thumbnailDelayTime * i;
       }
     }
     if (target.classList.contains('shuffle')) {
       delayNums = delayNums.sort(() => Math.random() - 0.5);
     }
+    console.log(delayNums);
 
     for (let i = 0; i < coverSlides.length; i++) {
       const coverProps = getProps(coverSlides[i]);
@@ -46,7 +46,7 @@ export const thumbnailAnimationFunc = () => {
         },
         staggerProps: {},
         triggerProps: {
-          start: itemRootMargin,
+          start: rootMargin,
         },
       };
       if (delayNums) {
