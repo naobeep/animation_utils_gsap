@@ -22,12 +22,12 @@ export default defineConfig({
     },
     outDir: '../dist',
     target: 'esnext',
-    //  minify: 'terser',
-    //  terserOptions: {
-    //    compress: {
-    //      drop_console: true,
-    //    },
-    //  },
+    // minify: 'terser',
+    // terserOptions: {
+    //   compress: {
+    //     drop_console: true,
+    //   },
+    // },
   },
   base: './',
   server: {
