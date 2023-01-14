@@ -1,5 +1,5 @@
 import { SplittingText } from './modules/splittingText.module';
-import '/styles/style.css';
+// import '/styles/style.css';
 import '/styles/text-animation.css';
 import '/styles/object-animation.css';
 import '/styles/thumbnail-animation.css';

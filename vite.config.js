@@ -9,7 +9,6 @@ const filenameList = fs.readdirSync(resolve(__dirname, 'src'));
 const htmlFileList = filenameList.filter(file => /.html$/.test(file));
 const inputFiles = {};
 for (const file of htmlFileList) {
-  console.log(file);
   inputFiles[file.slice(0, -5)] = resolve(__dirname, 'src', file);
 }
 

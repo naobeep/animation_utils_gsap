@@ -1,5 +1,5 @@
 body {
-  background-color: #ccc;
+  background-color: #070f26;
 }
 
 .container {
@@ -7,7 +7,6 @@ body {
   margin: 0 auto;
   background-color: #fff;
   padding: 20px;
-  /* overflow: hidden; */
 }
 
 h1,
@@ -46,9 +45,9 @@ dl.nav {
   margin-bottom: 5px;
 }
 
-.attention ul {
+/* .attention ul {
   padding-left: 2rem;
-}
+} */
 
 .settings dt {
   font-weight: 700;
