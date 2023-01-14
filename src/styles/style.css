@@ -7,12 +7,18 @@ body {
   margin: 0 auto;
   background-color: #fff;
   padding: 20px;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 h1,
 h2 {
   text-transform: capitalize;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: #070f26;
 }
 .dummy-box {
   height: 200px;
@@ -87,8 +93,8 @@ pre {
 }
 code {
   font-family: 'inconsolata-g', メイリオ, Meiryo, 'ヒラギノ角ゴ ProN W3',
-  HiraKakuProN-W3, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
-  sans-serif;
+    HiraKakuProN-W3, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
+    sans-serif;
   font-size: 1.1rem;
   word-wrap: break-word;
 }
@@ -99,7 +105,8 @@ li {
 }
 
 section {
-  margin-bottom: 200px;
+  margin: 200px 0;
+  overflow: hidden;
 }
 
 .settings dl {
@@ -113,38 +120,55 @@ section {
   overflow: hidden;
 }
 
-nav {
+nav.global-nav {
   width: 100%;
   background-color: #070f26;
+  position: sticky;
+  top: 0;
+  z-index: 500;
 }
 
-nav ul {
+nav.global-nav ul {
   display: flex;
   justify-content: space-around;
   list-style: none;
 }
+nav.global-nav ul li {
+  width: 20%;
+  padding: 5px;
+  text-align: center;
+}
 
-nav ul li a {
+nav.global-nav ul li a {
   color: #fff;
   text-decoration: none;
-  padding: 5px;
+  text-transform: capitalize;
+  display: block;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
 }
-nav ul li.active,nav ul li:hover {
+nav.global-nav ul li.active,
+nav.global-nav ul li:hover {
   color: #fff;
   background-color: #6785c1;
 }
 
 header {
-  margin-bottom: 100px;
+  margin-bottom: 50px;
 }
 
 .index {
   margin-top: 50px;
 }
 
-nav ul li {
-  width: 25%;
-  /* background-color: pink; */
-  text-align: center;
-  padding: 5px;
+.usage {
+  margin-top: 60px;
+}
+
+ol.install {
+  padding-left: 2rem;
 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>thumbnail animation utils</title>
+    <title>animation utils|thumbnail</title>
     <link rel="shortcut icon" href="/vite.svg" type="image/x-icon" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
   </head>
@@ -12,18 +12,20 @@
   <body>
     <div class="container">
       <header>
-        <h1>thumbnail animation utils</h1>
-        <nav>
-          <ul>
-            <li><a href="./index.html">text-animation</a></li>
-            <li><a href="./object.html">object-animation</a></li>
-            <li class="active">
-              <a href="./thumbnail.html">thumbnail-animation</a>
-            </li>
-            <li><a href="./settings.html">settings</a></li>
-          </ul>
-        </nav>
+        <div class="thumbnail-target">
+          <h1 class="animation-thumbnail duration3">thumbnail animation</h1>
+          <p>サムネイルにシャッターアニメーションを追加します。</p>
+        </div>
       </header>
+      <nav class="global-nav">
+        <ul>
+          <li><a href="./index.html">top</a></li>
+          <li><a href="./text.html">text-animation</a></li>
+          <li><a href="./object.html">object-animation</a></li>
+          <li class="active"><a href="./thumbnail.html">thumbnail-animation</a></li>
+          <li><a href="./settings.html">settings</a></li>
+        </ul>
+      </nav>
       <section id="thumbnail-animation">
         <h2>thumbnail-animation</h2>
         <p>
@@ -100,7 +102,7 @@
             <li>カバーが開くときに透過とscaleがかかるのはimg要素だけです</li>
           </ul>
         </div>
-      <a href="#">goto top</a>
+        <a href="#">goto top</a>
       </section>
       <section id="delay-option">
         <h2>delay-option</h2>
