@@ -1,5 +1,7 @@
 # animation.utils.js
 
+HTML上でタグにユーティリティクラスを付与するだけで、GSAPによるアニメーションが実装できるライブラリです。
+
 ## install
 
 1. ルート直下に`settings.json`を格納
@@ -109,12 +111,13 @@
 | delay              | サムネイル             | .animation-target に指定。ラッパー内の要素を時間差で発火                                                                     |
 | shuffle            | サムネイル             | .animation-target に指定。ラッパー内の要素をランダムな順番でで発火                                                           |
 | marker             | 開発                   | 付与したタグのマーカーを表示（markers: false の状況で使用。特定要素の動作確認に用いる）。リリース時には削除する              |
-| repeat             | テキスト・オブジェクト | **実験段階**アニメーションをエンドレスで繰り返す                                                                             |
+| repeat             | テキスト・オブジェクト | （**実験段階**）アニメーションをエンドレスで繰り返す                                                                             |
 
 ## change log
 
 - 1.0.0 20230114
   - duration, delay ユーティリティを追加。それに伴いオブジェクトラッパーの delay オプションを撤廃
+  - ユーティリティにrotate2, rotate-radius, whirl-wind, whirl-wind2,を追加
   - thumbnail のクラス名を変更
 - 0.5.0 20230109
   - easing に linear, slowMo を追加
@@ -128,7 +131,7 @@
 
 ## future tasks
 
-- thumnails にバリエーション追加
+- thumnails にカバーアクションのバリエーション追加
 - thumnails 実装の再検討
 - コードのリファクタリング
 - ドキュメントの整備
