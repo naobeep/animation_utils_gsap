@@ -30,7 +30,6 @@ export const thumbnailAnimationFunc = () => {
     if (target.classList.contains('shuffle')) {
       delayNums = delayNums.sort(() => Math.random() - 0.5);
     }
-    console.log(delayNums);
 
     for (let i = 0; i < coverSlides.length; i++) {
       const coverProps = getProps(coverSlides[i]);
