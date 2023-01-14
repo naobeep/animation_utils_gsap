@@ -17,7 +17,7 @@ const defaultSettings = {
   markers: false,
   rootMargin: 'top 90%',
   slowMoConfig: [0.7, 0.7],
-  itemEffectDuration: 0.6,
+  effectDuration: 0.6,
   itemDelayTime: 0.6,
   itemMarkers: false,
   scaleDownFrom: 5,

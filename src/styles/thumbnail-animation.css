@@ -1,16 +1,10 @@
-:root {
-  --cover-scaleX: 100%;
-  --bg-cover: #6785c1;
-
-}
-
 .animation-thumbnail {
   position: relative;
   overflow: hidden;
   opacity: 1;
 }
 
-.animation-target .animation-thumbnail img {
+.thumbnail-target .animation-thumbnail img {
   opacity: 0;
 }
 
@@ -18,16 +12,5 @@
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #ccc;
-}
-
-.cover::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  background-color: var(--bg-cover);
-  transform: scaleX(var(--cover-scaleX));
+  background-color: #6785c1;
 }

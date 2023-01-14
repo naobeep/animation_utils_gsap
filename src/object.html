@@ -15,9 +15,11 @@
       <ul>
         <li><a href="./index.html">文字列のアニメーションはこちら</a></li>
         <li>
-          <a href="./thumbnails.html">サムネイルのシャッターアニメーションはこちら</a>
+          <a href="./thumbnails.html"
+            >サムネイルのシャッターアニメーションはこちら</a
+          >
         </li>
-          <li><a href="./settings.html">settings.jsonの説明はこちら</a></li>
+        <li><a href="./settings.html">settings.jsonの説明はこちら</a></li>
       </ul>
       <section id="object-animation">
         <h2>object-animation</h2>
@@ -33,6 +35,10 @@
           <dd>発火地点</dd>
           <dt><a href="#auto-alpha">auto-alpha</a></dt>
           <dd>初期透明度</dd>
+          <dt><a href="#duration">duration</a></dt>
+          <dd>ディレイ</dd>
+          <dt><a href="#delay">delay</a></dt>
+          <dd>ディレイ</dd>
           <dt><a href="#direction">direction</a></dt>
           <dd>動きの方向</dd>
           <dt><a href="#easing">easing</a></dt>
@@ -41,19 +47,17 @@
           <dd>アイテムサイズの変動</dd>
           <dt><a href="#rotate">rotate</a></dt>
           <dd>アイテムの回転</dd>
-          <dt><a href="#delay">delay</a></dt>
-          <dd>ディレイ</dd>
         </dl>
         <div class="usage">
           <h2>usage</h2>
           <pre>
-            <code>
-              &lt;div class="animation-target"&gt;
-                &lt;div class="animation-item"&gt;
-                  &lt;!-- コンテンツ --&gt;
-                &lt;/div&gt;
-              &lt;/div&gt;
-            </code>
+<code>
+  &lt;div class="animation-target"&gt;
+    &lt;div class="animation-item"&gt;
+      &lt;!-- コンテンツ --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+</code>
           </pre>
           <ul>
             <li>
@@ -84,7 +88,10 @@
                 </li>
               </ul>
             </li>
-            <li>.animation-itemを付与した要素をラッパーで囲み、ラッパーにoverflow: hidden;を掛けるのが基本的な使い方になります。</li>
+            <li>
+              .animation-itemを付与した要素をラッパーで囲み、ラッパーにoverflow:
+              hidden;を掛けるのが基本的な使い方になります。
+            </li>
           </ul>
         </div>
       </section>
@@ -117,6 +124,129 @@
           <li>alpha50</li>
           <li>alpha30</li>
         </ul>
+      </section>
+      <section id="duration">
+        <h2>duration</h2>
+        <p>
+          アニメーションに要する時間<br />
+          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字はsettings.jsonに記されたeffectDurationの数値に対する倍率になる
+        </p>
+        <p>
+          bounceやelasticなどの複雑の動きや、ボックスなどの大きなものを動かすときはdurationを長めに取るほうが動きが映える
+        </p>
+        <ul>
+          <li>duration2~6</li>
+        </ul>
+        <div class="item">
+          <div class="animation-target flex">
+            <div class="item-wrapper">
+              <h3>default</h3>
+              <div class="animation-item box item-rise elastic"></div>
+              <ul>
+                <li>通常。</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h3>duration2</h3>
+              <div class="animation-item box duration2 item-rise elastic"></div>
+              <ul>
+                <li>2倍</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h3>duration4</h3>
+              <div class="animation-item box duration4 item-rise elastic"></div>
+              <ul>
+                <li>4倍</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h3>duration6</h3>
+              <div
+                class="animation-item box duration12 item-rise elastic"
+              ></div>
+              <ul>
+                <li>12倍</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="delay">
+        <h2>delay</h2>
+        <p>アニメーションの遅延</p>
+        <p>
+          アニメーションの発火を遅延させる。末尾の数字はeffectDuration（アニメーションの始動から完了までに要する時間）に対する倍率になる。アニメーションの所要時間分発火を遅らせることで多段アニメーションが可能になる
+        </p>
+        <ul>
+          <li>delay1~12</li>
+        </ul>
+        <div class="item">
+          <p class="text-animation root-margin50">Lorem, ipsum dolor.</p>
+          <h3>アニメーションの多段発火</h3>
+          <div class="animation-target flex">
+            <div class="animation-item box item-rise">
+              <p class="text-animation delay1 ">
+                Lorem ipsum dolor
+              </p>
+            </div>
+          </div>
+          <pre>
+<code>
+&lt;div class="animation-target flex"&gt;
+  &lt;div class="animation-item box item-rise"&gt;
+    &lt;p class="text-animation delay1"&gt;Lorem ipsum dolor&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code>
+          </pre>
+          <ul>
+            <li>
+              ボックスのアニメーションが完了してからテキストアニメーションが発火
+            </li>
+            <li>テキストアニメーションの発火位置はボックスにかけられたpaddingの分だけずれることに注意してください。</li>
+            <li>
+              item-fallやitem-riseなど、ボックスの初期位置に作用するユーティリティが使用されているanimation-itemにテキストアニメーションを入れ子にした場合、テキストアニメーションの発火位置がそれに合わせて上下にずれます。その場合テキストにroot-marginを掛けることである程度ズレを吸収できます。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>3段アニメーション</h3>
+          <div class="animation-target flex">
+            <div class="content animation-item horizontal">
+              <div class="animation-item box delay2">
+                <p class="text-animation fall delay4">
+                  Lorem ipsum dolor
+                </p>
+              </div>
+            </div>
+          </div>
+          <pre>
+<code>
+&lt;div class="animation-target flex"&gt;
+  &lt;div class="content animation-item horizontal"&gt;
+    &lt;div class="animation-item delay2"&gt;
+      &lt;p class="text-animation delay4"&gt;Lorem ipsum dolor&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code>
+            </pre>
+          <ol>
+            <li>コンテンツがスライド（遅延なし）</li>
+            <li>boxにかけられたアニメーションが発火（delay2）</li>
+            <li>テキストアニメーションが発火(delay4)</li>
+          </ol>
+          <ul>
+            <li>テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれることに注意してください。</li>
+            <li>
+              item-fallやitem-riseなど、ボックスの初期位置に作用するユーティリティが使用されているanimation-itemにテキストアニメーションを入れ子にした場合、テキストアニメーションの発火位置がそれに合わせて上下にずれます。その場合テキストにroot-marginを掛けることである程度ズレを吸収できます。
+            </li>
+            <li>
+              コンテンツとボックスは共通のターゲットをトリガーとして発火しているので、親要素の上下動により発火位置がずれることはありません。
+            </li>
+          </ul>
+        </div>
       </section>
       <section id="direction">
         <h2>direction</h2>
@@ -336,84 +466,8 @@
           </ul>
         </div>
       </section>
-      <section id="delay">
-        <h2>ディレイ</h2>
-        <p>発火の時間差</p>
-        <p>
-          テキストアニメーションと違い、デフォルトでは同じanimation-targetをラッパーとしたanimation-itemは同時に発火する。
-        </p>
-        <p>この項目のみanimation-targetの方にユーティリティを加える</p>
-        <ul>
-          <li>delay</li>
-          <li>shuffle</li>
-        </ul>
-        <div class="item">
-          <h3>default</h3>
-          <div class="animation-target flex">
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-          </div>
-          <ul>
-            <li>デフォルトでは同時に発火</li>
-          </ul>
-          <p>※サンプルはラッパー部分にoverflow: hidden;をかけています</p>
-        </div>
-        <div class="item">
-          <h3>delay</h3>
-          <div class="animation-target flex delay">
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-          </div>
-          <ul>
-            <li>
-              animation-targetにdelayを加えるとitemDelayTimeの値に沿って時間差で発火
-            </li>
-          </ul>
-          <p>※サンプルはラッパー部分にoverflow: hidden;をかけています</p>
-        </div>
-        <div class="item">
-          <h3>shuffle</h3>
-          <div class="animation-target flex shuffle">
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-            <div class="item-wrapper">
-              <div class="animation-item box item-fall"></div>
-            </div>
-          </div>
-          <ul>
-            <li>animation-targetにshuffleを加えるとランダムな順番で発火</li>
-          </ul>
-          <p>※サンプルはラッパー部分にoverflow: hidden;をかけています</p>
-        </div>
-      </section>
       <a href="#">goto top</a>
+      <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
     <script src="./scripts/animation.utils.js" type="module"></script>

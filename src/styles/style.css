@@ -79,18 +79,23 @@ section ul {
 }
 
 pre {
-  font-family: 'inconsolata-g', メイリオ, Meiryo, 'ヒラギノ角ゴ ProN W3',
-    HiraKakuProN-W3, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
-    sans-serif;
-  word-wrap: break-word;
   background-color: #f4f4f4;
   padding: 10px;
   border-radius: 5px;
+  margin: 10px 0;
+  width: 700px;
+}
+code {
+  font-family: 'inconsolata-g', メイリオ, Meiryo, 'ヒラギノ角ゴ ProN W3',
+  HiraKakuProN-W3, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
+  sans-serif;
   font-size: 1.1rem;
+  word-wrap: break-word;
 }
 
-p,li {
-  margin: 0.5rem ;
+p,
+li {
+  margin: 0.5rem;
 }
 
 section {
@@ -99,4 +104,11 @@ section {
 
 .settings dl {
   margin-bottom: 100px;
+}
+
+.content {
+  width: 700px;
+  height: 200px;
+  background-color: #eee;
+  overflow: hidden;
 }

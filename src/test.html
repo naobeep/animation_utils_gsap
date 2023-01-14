@@ -18,23 +18,35 @@
         <li><a href="./object.html">要素のアニメーションはこちら</a></li>
       </ul>
 
-      <div class="animation-target">
+      <!-- <div class="animation-target">
         <div class="animation-item horizontal box">
           <p class="text-animation delay1">Lorem ipsum dolor sit amet.</p>
         </div>
+      </div> -->
+      <div class="animation-target flex">
+        <div class="item-wrapper">
+          <h3>text-animation delay1</h3>
+          <div class="content animation-item horizontal">
+            <div class="animation-item box item-rise delay1">
+              <p class="text-animation delay3">Lorem ipsum dolor sit amet.</p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              ボックスのアニメーションが完了してからテキストアニメーションが発火
+            </li>
+          </ul>
+        </div>
       </div>
-      <p class="text-animation large-text whirl-wind rotate-radius2">
+      <!-- <p class="text-animation large-text whirl-wind rotate-radius2">
         Lorem ipsum dolor sit amet.
       </p>
       <p
         class="text-animation large-text rotate rotate-radius2 duration3"
       >
         Lorem ipsum dolor sit amet.
-      </p>
-      <div class="dummy-box"></div>
-      <!-- <p class="text-animation large-text scale-down back whirl-wind">
-        Lorem ipsum dolor sit amet.
       </p> -->
+      <div class="dummy-box"></div>
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>

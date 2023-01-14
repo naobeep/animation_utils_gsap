@@ -8,12 +8,7 @@ gsap.config({
 
 import { settings } from './getSettings.module';
 
-const {
-  effectDuration,
-  markers,
-  itemEffectDuration,
-  itemMarkers,
-} = settings;
+const { effectDuration, markers, itemMarkers } = settings;
 
 const gsapFunc = (
   { fromProps, toProps, staggerProps, triggerProps },
@@ -36,7 +31,7 @@ const gsapFunc = (
       rotation: 0,
       rotationX: 0,
       rotationY: 0,
-      duration: isText ? effectDuration : itemEffectDuration,
+      duration: effectDuration,
       ...toProps,
       stagger: {
         ...staggerProps,

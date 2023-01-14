@@ -10,9 +10,8 @@ const {
   slowMoConfig,
   scaleDownFrom,
   coverColor,
-  itemEffectDuration,
-  itemRootMargin,
   effectDuration,
+  itemRootMargin,
 } = settings;
 
 const collectProps = name => {
@@ -78,6 +77,30 @@ const collectProps = name => {
     case 'duration4':
       toProps.duration = effectDuration * 4;
       break;
+    case 'duration5':
+      toProps.duration = effectDuration * 5;
+      break;
+    case 'duration6':
+      toProps.duration = effectDuration * 6;
+      break;
+    case 'duration7':
+      toProps.duration = effectDuration * 7;
+      break;
+    case 'duration8':
+      toProps.duration = effectDuration * 8;
+      break;
+    case 'duration9':
+      toProps.duration = effectDuration * 9;
+      break;
+    case 'duration10':
+      toProps.duration = effectDuration * 10;
+      break;
+    case 'duration11':
+      toProps.duration = effectDuration * 11;
+      break;
+    case 'duration12':
+      toProps.duration = effectDuration * 12;
+      break;
 
     // start-point
     case 'shuffle':
@@ -99,16 +122,40 @@ const collectProps = name => {
       staggerProps.amount = amountTime;
       break;
     case 'delay1':
-      toProps.delay = itemEffectDuration;
+      toProps.delay = effectDuration;
       break;
     case 'delay2':
-      toProps.delay = itemEffectDuration * 2;
+      toProps.delay = effectDuration * 2;
       break;
     case 'delay3':
-      toProps.delay = itemEffectDuration * 3;
+      toProps.delay = effectDuration * 3;
       break;
     case 'delay4':
-      toProps.delay = itemEffectDuration * 4;
+      toProps.delay = effectDuration * 4;
+      break;
+    case 'delay5':
+      toProps.delay = effectDuration * 5;
+      break;
+    case 'delay6':
+      toProps.delay = effectDuration * 6;
+      break;
+    case 'delay7':
+      toProps.delay = effectDuration * 7;
+      break;
+    case 'delay8':
+      toProps.delay = effectDuration * 8;
+      break;
+    case 'delay9':
+      toProps.delay = effectDuration * 9;
+      break;
+    case 'delay10':
+      toProps.delay = effectDuration * 10;
+      break;
+    case 'delay11':
+      toProps.delay = effectDuration * 11;
+      break;
+    case 'delay12':
+      toProps.delay = effectDuration * 12;
       break;
 
     // direction
@@ -189,19 +236,19 @@ const collectProps = name => {
     case 'rotate-radius05':
       fromProps.transformOrigin = `50px center`;
       break;
-    case 'rotate-radius1':
+    case 'rotate-radius10':
       fromProps.transformOrigin = `100px center`;
       break;
     case 'rotate-radius15':
       fromProps.transformOrigin = `150px center`;
       break;
-    case 'rotate-radius2':
+    case 'rotate-radius20':
       fromProps.transformOrigin = `200px center`;
       break;
     case 'rotate-radius25':
       fromProps.transformOrigin = `250px center`;
       break;
-    case 'rotate-radius3':
+    case 'rotate-radius30':
       fromProps.transformOrigin = `300px center`;
       break;
 
@@ -218,21 +265,12 @@ const collectProps = name => {
       break;
 
     // thumbnails
-    case 'cover-slide':
+    case 'animation-thumbnail':
       fromProps.autoAlpha = 1;
       fromProps.backgroundColor = coverColor;
-      fromProps.x = '0%';
       toProps.x = '100%';
-      toProps.duration = itemEffectDuration;
-      toProps.ease = Power0.easeNone;
-      triggerProps.start = itemRootMargin;
-      break;
-    case 'cover-slide2':
-      fromProps.autoAlpha = 1;
-      fromProps['--bg-cover'] = coverColor;
-      fromProps['--cover-scaleX'] = '100%';
-      toProps['--cover-scaleX'] = '0%';
-      toProps.duration = itemEffectDuration;
+      toProps.autoAlpha = 1;
+      toProps.duration = effectDuration;
       toProps.ease = Power0.easeNone;
       triggerProps.start = itemRootMargin;
       break;
@@ -263,7 +301,6 @@ const getProps = item => {
     staggerProps = { ...staggerProps, ...prop.staggerProps };
     triggerProps = { ...triggerProps, ...prop.triggerProps };
   }
-
   return { fromProps, toProps, staggerProps, triggerProps };
 };
 
