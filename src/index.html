@@ -12,19 +12,19 @@
       <header>
         <h1>animation utils</h1>
         <p>
-          HTMLのタグにクラスを付与するだけで、お手軽にテキスト、オブジェクト、サムネイルにアニメーションを実装できるユーティリティです。<br />アニメーションライブラリには<a
-          href="https://greensock.com/gsap/"
-          >GSAP</a
+          HTMLのタグにクラスを付与するだけで、テキスト、オブジェクト、サムネイルにアニメーションを実装できるユーティリティです。<br />アニメーションライブラリには<a
+            href="https://greensock.com/gsap/"
+            >GSAP</a
           >を使用しています。
         </p>
         <nav>
           <ul>
             <li class="active"><a href="./index.html">text-animation</a></li>
-              <li><a href="./object.html">object-animation</a></li>
-              <li><a href="./thumbnails.html">thumbnail-animation</a></li>
-              <li><a href="./settings.html">settings</a></li>
-            </ul>
-          </nav>
+            <li><a href="./object.html">object-animation</a></li>
+            <li><a href="./thumbnail.html">thumbnail-animation</a></li>
+            <li><a href="./settings.html">settings</a></li>
+          </ul>
+        </nav>
       </header>
       <section id="text-animation">
         <h2>text-animation</h2>
@@ -38,6 +38,9 @@
 <code>
   &lt;p class="text-animation"&gt;動かしたい文字列&lt;/p&gt;
   &lt;!-- テキストが入っていればタグは何でも良い --&gt;
+
+  &lt;p class="text-animation fall back"&gt;動かしたい文字列&lt;/p&gt;
+  &lt;!-- ユーティリティはtext-animationに続けて記述します --&gt;
 </code>
           </pre>
           <ul>
@@ -58,7 +61,7 @@
           </ul>
         </div>
 
-                <div class="index">
+        <div class="index">
           <h3>utils</h3>
           <dl class="nav">
             <dt><a href="#root-margin">root-margin</a></dt>
@@ -80,17 +83,28 @@
           </dl>
         </div>
         <div class="item">
-          <h3>sample: scale-down rotateY elastic rise"</h3>
-          <p class="text-animation large-text scale-down rotate elastic rise">
+          <h3>sample</h3>
+          <p
+            class="text-animation large-text rotate rotate-radius15 duration3 back"
+          >
             Lorem ipsum dolor sit amet.
           </p>
+          <pre>
+<code>
+  &lt;p class="text-animation large-text rotate rotate-radius15
+  duration3 back"&gt;
+    Lorem ipsum dolor sit amet.
+  &lt;/p&gt;
+</code>
+          </pre>
           <ul>
-            <li>scale-down: 初期設定で文字を拡大し縮小して配置</li>
             <li>rotate: 反時計回りに一回転</li>
-            <li>elastic: バネのように収束する動き</li>
-            <li>rise: 上方向に100px移動</li>
+            <li>rotate-radius: 回転半径150px</li>
+            <li>duration3: アニメーションに要する時間を基準の3倍にする</li>
+            <li>back: easingにbackを指定</li>
           </ul>
         </div>
+      <a href="#">goto top</a>
       </section>
       <section id="root-margin">
         <h2>root-margin</h2>
@@ -139,6 +153,7 @@
           </p>
           <p>画面上から20%の地点にきたら発火</p>
         </div>
+      <a href="#">goto top</a>
       </section>
       <section id="auto-alpha">
         <h2>auto-alpha</h2>
@@ -192,6 +207,7 @@
           </p>
           <p>透明度30%からスタート</p>
         </div>
+      <a href="#">goto top</a>
       </section>
       <section id="start-point">
         <h2>start-point</h2>
@@ -243,6 +259,7 @@
           </p>
           <p>両端から中央に向かって順次発火</p>
         </div>
+      <a href="#">goto top</a>
       </section>
       <section id="delay-style">
         <h2>delay-style</h2>
@@ -279,6 +296,7 @@
             </li>
           </ul>
         </div>
+      <a href="#">goto top</a>
       </section>
       <section id="direction">
         <h2>direction</h2>
@@ -322,6 +340,7 @@
             <li>下から上に100px移動</li>
           </ul>
         </div>
+      <a href="#">goto top</a>
       </section>
       <section id="easing">
         <h2>easing</h2>
@@ -387,6 +406,7 @@
             <li>途中で一度スローモーションになる</li>
           </ul>
         </div>
+      <a href="#">goto top</a>
       </section>
       <section id="scale">
         <h2>scale</h2>
@@ -420,6 +440,7 @@
             <li>縮小された文字が規定値まで拡大</li>
           </ul>
         </div>
+      <a href="#">goto top</a>
       </section>
       <section id="rotate">
         <h2>rotate</h2>
@@ -451,7 +472,9 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>反時計回りに2回転。下記rotate-radiusと組み合わせることで効果を発揮する</li>
+            <li>
+              反時計回りに2回転。下記rotate-radiusと組み合わせることで効果を発揮する
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -489,7 +512,10 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>風に巻かれるように一回転(rotate rotate-radius15 duration3とほぼ同等）</li>
+            <li>
+              風に巻かれるように一回転(rotate rotate-radius15
+              duration3とほぼ同等）
+            </li>
             <li>
               ※この項目のdurationは1秒固定。effectDurationの値には影響されない
             </li>
@@ -501,7 +527,10 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>風に巻かれるように2回転(rotate2 rotate-radius15 duration3とほぼ同等）</li>
+            <li>
+              風に巻かれるように2回転(rotate2 rotate-radius15
+              duration3とほぼ同等）
+            </li>
             <li>
               ※この項目のdurationは1秒固定。effectDurationの値には影響されない
             </li>

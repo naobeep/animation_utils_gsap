@@ -263,7 +263,7 @@ const collectProps = name => {
       toProps.yoyo = true;
       break;
 
-    // thumbnails
+    // thumbnail
     case 'animation-thumbnail':
       fromProps.autoAlpha = 1;
       fromProps.backgroundColor = coverColor;
