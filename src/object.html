@@ -184,17 +184,16 @@
           <li>delay1~12</li>
         </ul>
         <div class="item">
-          <p class="text-animation root-margin50">Lorem, ipsum dolor.</p>
           <h3>アニメーションの多段発火</h3>
           <div class="animation-target flex">
-            <div class="animation-item box item-rise">
+            <div class="animation-item box horizontal">
               <p class="text-animation delay1">Lorem ipsum dolor</p>
             </div>
           </div>
           <pre>
 <code>
 &lt;div class="animation-target flex"&gt;
-  &lt;div class="animation-item box item-rise"&gt;
+  &lt;div class="animation-item box horizontal"&gt;
     &lt;p class="text-animation delay1"&gt;Lorem ipsum dolor&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -208,7 +207,7 @@
               テキストアニメーションの発火位置はボックスにかけられたpaddingの分だけずれることに注意してください。
             </li>
             <li>
-              item-fallやitem-riseなど、ボックスの初期位置に作用するユーティリティが使用されているanimation-itemにテキストアニメーションを入れ子にした場合、テキストアニメーションの発火位置がそれに合わせて上下にずれます。その場合テキストにroot-marginを掛けることである程度ズレを吸収できます。
+              item-fallやitem-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれます。その場合テキストにroot-marginを掛けることである程度ズレを吸収できます。
             </li>
           </ul>
         </div>
