@@ -1,0 +1,279 @@
+import { Bounce, Back, Elastic, Power0 } from 'gsap';
+import { SlowMo } from 'gsap/EasePack';
+import { settings } from './getSettings.module';
+const {
+  amountTime,
+  backConfig,
+  elasticConfig,
+  slowMoConfig,
+  scaleDownFrom,
+  coverColor,
+  effectDuration,
+} = settings;
+
+export const collectProps = name => {
+  const fromProps = {};
+  const toProps = {};
+  const staggerProps = {};
+  const triggerProps = {};
+
+  switch (name) {
+    // root-margin
+    case 'root-margin100':
+      triggerProps.start = 'top 100%';
+      break;
+    case 'root-margin90':
+      triggerProps.start = 'top 90%';
+      break;
+    case 'root-margin80':
+      triggerProps.start = 'top 80%';
+      break;
+    case 'root-margin70':
+      triggerProps.start = 'top 70%';
+      break;
+    case 'root-margin60':
+      triggerProps.start = 'top 60%';
+      break;
+    case 'root-margin50':
+      triggerProps.start = 'top 50%';
+      break;
+    case 'root-margin40':
+      triggerProps.start = 'top 40%';
+      break;
+    case 'root-margin30':
+      triggerProps.start = 'top 30%';
+      break;
+    case 'root-margin20':
+      triggerProps.start = 'top 20%';
+      break;
+    case 'root-margin10':
+      triggerProps.start = 'top 10%';
+      break;
+
+    // visibility
+    case 'alpha100':
+      fromProps.autoAlpha = 1;
+      break;
+    case 'alpha50':
+      fromProps.autoAlpha = 0.5;
+      break;
+    case 'alpha70':
+      fromProps.autoAlpha = 0.7;
+      break;
+    case 'alpha30':
+      fromProps.autoAlpha = 0.3;
+      break;
+
+    // duration
+    case 'duration2':
+      toProps.duration = effectDuration * 2;
+      break;
+    case 'duration3':
+      toProps.duration = effectDuration * 3;
+      break;
+    case 'duration4':
+      toProps.duration = effectDuration * 4;
+      break;
+    case 'duration5':
+      toProps.duration = effectDuration * 5;
+      break;
+    case 'duration6':
+      toProps.duration = effectDuration * 6;
+      break;
+    case 'duration7':
+      toProps.duration = effectDuration * 7;
+      break;
+    case 'duration8':
+      toProps.duration = effectDuration * 8;
+      break;
+    case 'duration9':
+      toProps.duration = effectDuration * 9;
+      break;
+    case 'duration10':
+      toProps.duration = effectDuration * 10;
+      break;
+    case 'duration11':
+      toProps.duration = effectDuration * 11;
+      break;
+    case 'duration12':
+      toProps.duration = effectDuration * 12;
+      break;
+
+    // start-point
+    case 'shuffle':
+      staggerProps.from = 'random';
+      break;
+    case 'center':
+      staggerProps.from = 'center';
+      break;
+    case 'end':
+      staggerProps.from = 'end';
+      break;
+    case 'edges':
+      staggerProps.from = 'edges';
+      break;
+
+    // delay-style
+    case 'amount':
+      delete staggerProps.each;
+      staggerProps.amount = amountTime;
+      break;
+    case 'delay1':
+      toProps.delay = effectDuration;
+      break;
+    case 'delay2':
+      toProps.delay = effectDuration * 2;
+      break;
+    case 'delay3':
+      toProps.delay = effectDuration * 3;
+      break;
+    case 'delay4':
+      toProps.delay = effectDuration * 4;
+      break;
+    case 'delay5':
+      toProps.delay = effectDuration * 5;
+      break;
+    case 'delay6':
+      toProps.delay = effectDuration * 6;
+      break;
+    case 'delay7':
+      toProps.delay = effectDuration * 7;
+      break;
+    case 'delay8':
+      toProps.delay = effectDuration * 8;
+      break;
+    case 'delay9':
+      toProps.delay = effectDuration * 9;
+      break;
+    case 'delay10':
+      toProps.delay = effectDuration * 10;
+      break;
+    case 'delay11':
+      toProps.delay = effectDuration * 11;
+      break;
+    case 'delay12':
+      toProps.delay = effectDuration * 12;
+      break;
+
+    // direction
+    case 'horizontal':
+      fromProps.x = '90vh';
+      break;
+    case 'fall':
+      fromProps.y = -100;
+      break;
+    case 'rise':
+      fromProps.y = 100;
+      break;
+    case 'item-left':
+      fromProps.x = '100%';
+      break;
+    case 'item-right':
+      fromProps.x = '-100%';
+      break;
+    case 'item-fall':
+      fromProps.y = '-100%';
+      break;
+    case 'item-rise':
+      fromProps.y = '100%';
+      break;
+
+    // easing
+    case 'linear':
+      toProps.ease = Power0.easeNone;
+      break;
+    case 'back':
+      toProps.ease = Back.easeOut.config(backConfig);
+      break;
+    case 'bounce':
+      toProps.ease = Bounce.easeOut;
+      break;
+    case 'elastic':
+      toProps.ease = Elastic.easeOut.config(elasticConfig[0], elasticConfig[1]);
+      break;
+    case 'slowMo':
+      toProps.ease = SlowMo.ease.config(
+        slowMoConfig[0],
+        slowMoConfig[1],
+        false
+      );
+      break;
+
+    // scale
+    case 'scale-down':
+      fromProps.scale = scaleDownFrom;
+      break;
+    case 'scale-up':
+      fromProps.scale = 0;
+      break;
+
+    // rotate
+    case 'rotate':
+      fromProps.rotation = 360;
+      break;
+    case 'rotate2':
+      fromProps.rotation = 720;
+      break;
+    case 'rotateX':
+      fromProps.rotationX = 360;
+      break;
+    case 'rotateY':
+      fromProps.rotationY = 360;
+      break;
+    case 'whirl-wind':
+      fromProps.transformOrigin = `150px center`;
+      fromProps.rotation = 360;
+      toProps.duration = 1;
+      break;
+    case 'whirl-wind2':
+      fromProps.transformOrigin = `150px center`;
+      fromProps.rotation = 720;
+      toProps.duration = 1;
+      break;
+    case 'rotate-radius05':
+      fromProps.transformOrigin = `50px center`;
+      break;
+    case 'rotate-radius10':
+      fromProps.transformOrigin = `100px center`;
+      break;
+    case 'rotate-radius15':
+      fromProps.transformOrigin = `150px center`;
+      break;
+    case 'rotate-radius20':
+      fromProps.transformOrigin = `200px center`;
+      break;
+    case 'rotate-radius25':
+      fromProps.transformOrigin = `250px center`;
+      break;
+    case 'rotate-radius30':
+      fromProps.transformOrigin = `300px center`;
+      break;
+
+    // development
+    case 'marker':
+      triggerProps.markers = true;
+      break;
+
+    // repeat
+    case 'repeat':
+      toProps.repeat = -1;
+      toProps.repeatDelay = 1;
+      toProps.yoyo = true;
+      break;
+
+    // thumbnail
+    case 'animation-thumbnail':
+      fromProps.autoAlpha = 1;
+      fromProps.backgroundColor = coverColor;
+      toProps.x = '100%';
+      toProps.autoAlpha = 1;
+      toProps.duration = effectDuration;
+      toProps.ease = Power0.easeNone;
+      break;
+
+    default:
+      break;
+  }
+
+  return { fromProps, toProps, staggerProps, triggerProps };
+};

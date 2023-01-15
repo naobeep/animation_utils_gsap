@@ -139,13 +139,13 @@
         <h2>duration</h2>
         <p>
           アニメーションに要する時間<br />
-          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字はsettings.jsonに記されたeffectDurationの数値に対する倍率になる
+          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字は settings.json に記された effectDuration の数値に対する倍率になる
         </p>
         <p>
-          bounceやelasticなどの複雑の動きや、ボックスなどの大きなものを動かすときはdurationを長めに取るほうが動きが映える
+          bounce や elastic などの複雑の動きや、ボックスなどの大きなものを動かすときは duration を長めに取るほうが動きが映える
         </p>
         <ul>
-          <li>duration2~6</li>
+          <li>duration2~12</li>
         </ul>
         <div class="item">
           <div class="animation-target flex">
@@ -171,7 +171,7 @@
               </ul>
             </div>
             <div class="item-wrapper">
-              <h3>duration6</h3>
+              <h3>duration12</h3>
               <div
                 class="animation-item box duration12 item-rise elastic"
               ></div>
@@ -185,9 +185,10 @@
       </section>
       <section id="delay">
         <h2>delay</h2>
-        <p>アニメーションの遅延</p>
+        <p>始動の遅延</p>
         <p>
-          アニメーションの発火を遅延させる。末尾の数字はeffectDuration（アニメーションの始動から完了までに要する時間）に対する倍率になる。アニメーションの所要時間分発火を遅らせることで多段アニメーションが可能になる
+          アニメーションの発火を遅延させる。末尾の数字は effectDuration（アニメーションの始動から完了までに要する時間）に対する倍率になる。</p>
+          <p>アニメーションの所要時間分、発火を遅らせることで、ユーザーサイドからは多段アニメーションのような振る舞いになる。
         </p>
         <ul>
           <li>delay1~12</li>
@@ -210,7 +211,7 @@
           </pre>
           <ul>
             <li>
-              ボックスのアニメーションが完了してからテキストアニメーションが発火
+              ボックスの移動時間分テキストにディレイを掛けることで、見た目には連続したアニメーションに見える
             </li>
             <li>
               テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれることに注意してください。
