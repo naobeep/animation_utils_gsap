@@ -47,7 +47,7 @@
           </pre>
           <ul>
             <li>
-              text-animationのクラスを付与したタグに他のタグを入れ子にした場合。子要素はテキストのみ抽出されてタグは全て無視されます。一例としてテキストの一部をspanで区切ってスタイルを当てようとしても無効になります
+              text-animationのクラスを付与したタグに他のタグを入れ子にした場合。子要素はテキストのみ抽出されてタグはすべて無視されます。一例としてテキストの一部をspanで区切ってスタイルを当てようとしても無効になります
               <ul>
                 <li>
                   text-animationのクラスを付与したタグ自体に当てたスタイルは有効です
@@ -106,7 +106,7 @@
           <ul>
             <li>rotate: 反時計回りに一回転</li>
             <li>rotate-radius: 回転半径150px</li>
-            <li>duration3: アニメーションに要する時間を基準の3倍にする</li>
+            <li>duration3: アニメーションに要する時間を基準の3倍にします</li>
             <li>back: easingにbackを指定</li>
           </ul>
         </div>
@@ -115,13 +115,14 @@
       <section id="root-margin">
         <h2>root-margin</h2>
         <p>発火地点</p>
-        <p>root-margin10 ~ root-margin100 (10%刻み)</p>
+        <p>root-margin10 ~ root-margin100（10%刻み）</p>
+        <p>末尾の数字は画面上部からの距離（%）</p>
         <div class="item">
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
           <ul>
             <li>
-              settings.jsonで指定した値（このサンプルでは'top 50%'）に来たら発火
+              settings.jsonで指定した値（このサンプルでは'top 50%'）に来たら発火します。
             </li>
           </ul>
         </div>
@@ -131,7 +132,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>画面上から100%（＝画面領域に入ると同時）にきたら発火</li>
+            <li>画面上から100%（＝画面領域に入ると同時）にきたら発火します。</li>
           </ul>
         </div>
         <div class="item">
@@ -140,7 +141,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>画面上から70%の地点にきたら発火</li>
+            <li>画面上から70%の地点にきたら発火します。</li>
           </ul>
         </div>
         <div class="item">
@@ -149,7 +150,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>画面上から50%の地点にきたら発火</li>
+            <li>画面上から50%の地点にきたら発火します。</li>
           </ul>
         </div>
         <div class="item">
@@ -157,7 +158,7 @@
           <p class="text-animation large-text root-margin20">
             Lorem ipsum dolor sit amet.
           </p>
-          <p>画面上から20%の地点にきたら発火</p>
+          <p>画面上から20%の地点にきたら発火します。</p>
         </div>
         <a href="#">goto top</a>
       </section>
@@ -194,7 +195,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>透明度70%からスタート</li>
+            <li>透明度70%からスタートします。</li>
           </ul>
         </div>
         <div class="item">
@@ -203,7 +204,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>透明度50%からスタート</li>
+            <li>透明度50%からスタートします。</li>
           </ul>
         </div>
         <div class="item">
@@ -211,7 +212,7 @@
           <p class="text-animation large-text alpha30 rotate">
             Lorem ipsum dolor sit amet.
           </p>
-          <p>透明度30%からスタート</p>
+          <p>透明度30%からスタートします。</p>
         </div>
         <a href="#">goto top</a>
       </section>
@@ -228,7 +229,7 @@
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
           <ul>
-            <li>左端から順番に発火</li>
+            <li>先頭から順番に発火します。</li>
           </ul>
         </div>
         <div class="item">
@@ -237,7 +238,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>ランダムな順番で発火</li>
+            <li>ランダムな順番で発火します。</li>
           </ul>
         </div>
         <div class="item">
@@ -246,7 +247,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>中央から左右に向かって順次発火</li>
+            <li>中央から前後に向かって順次発火します。</li>
           </ul>
         </div>
         <div class="item">
@@ -255,7 +256,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>右端から順番に発火</li>
+            <li>末尾から逆順で発火します。</li>
           </ul>
         </div>
         <div class="item">
@@ -263,7 +264,7 @@
           <p class="text-animation large-text edges">
             Lorem ipsum dolor sit amet.
           </p>
-          <p>両端から中央に向かって順次発火</p>
+          <p>両端から中央に向かって順次発火します。</p>
         </div>
         <a href="#">goto top</a>
       </section>
@@ -283,7 +284,7 @@
           </p>
           <ul>
             <li>一定間隔で発火</li>
-            <li>文字数が多くなるとUXを損なう懸念がある</li>
+            <li>文字数が多くなるとUXを損なう虞れがあります。</li>
           </ul>
         </div>
         <div class="item">
@@ -295,12 +296,12 @@
             nemo amet expedita!
           </p>
           <ul>
-            <li>最初の発火から最後の発火までの時間を規定</li>
-            <li>設定した時間を文字数で割ったものが発火間隔となる</li>
+            <li>最初の発火から最後の発火までの時間を規定します。</li>
+            <li>設定した時間を文字数で割ったものが発火間隔となります。</li>
             <li>
-              文字数に対して設定時間が短すぎると1文字ずつに区切った意味が薄れる
+              文字数に対して設定時間が短すぎると一塊のブロックのような動きになります。
             </li>
-            <li>shuffleと相性が良い</li>
+            <li>shuffleと併用すると効果的です。</li>
           </ul>
         </div>
         <a href="#">goto top</a>
@@ -326,7 +327,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>上から下に100px移動</li>
+            <li>上から下に100px移動します。</li>
           </ul>
         </div>
         <div class="item">
@@ -335,7 +336,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>ブラウザの右端から左に向かって水平に移動</li>
+            <li>ブラウザの右端から左に向かって水平に移動します。</li>
           </ul>
         </div>
         <div class="item">
@@ -344,14 +345,14 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>下から上に100px移動</li>
+            <li>下から上に100px移動します。</li>
           </ul>
         </div>
         <a href="#">goto top</a>
       </section>
       <section id="easing">
         <h2>easing</h2>
-        <p>動きのアクセント</p>
+        <p>変化のアクセント</p>
         <ul>
           <li>linear</li>
           <li>back</li>
@@ -365,7 +366,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>終点に向かって緩やかになる動き。通常のease-outと同じ</li>
+            <li>終点に向かって緩やかになる変化。通常のease-outと同じです。</li>
           </ul>
         </div>
         <div class="item">
@@ -374,7 +375,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>直線的な動き。通常のlinearと同じ</li>
+            <li>直線的な変化。通常のlinearと同じです。</li>
           </ul>
         </div>
         <div class="item">
@@ -383,7 +384,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>一度終点を通り過ぎて戻ってくる動き</li>
+            <li>一度終点を通り過ぎて戻ってくる変化です。</li>
           </ul>
         </div>
         <div class="item">
@@ -392,7 +393,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>終点を壁としてバウンドする動き</li>
+            <li>終点を壁としてバウンドする変化です。</li>
           </ul>
         </div>
         <div class="item">
@@ -401,7 +402,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>終点で収束するバネのような動き</li>
+            <li>終点で収束するバネのような変化です。</li>
           </ul>
         </div>
         <div class="item">
@@ -410,7 +411,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>途中で一度スローモーションになる</li>
+            <li>途中で一度スローモーションになる変化です。</li>
           </ul>
         </div>
         <a href="#">goto top</a>
@@ -435,7 +436,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>拡大された文字が規定値まで縮小</li>
+            <li>拡大された文字が規定値まで縮小します。</li>
           </ul>
         </div>
         <div class="item">
@@ -444,7 +445,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>縮小された文字が規定値まで拡大</li>
+            <li>縮小された文字が規定値まで拡大します。</li>
           </ul>
         </div>
         <a href="#">goto top</a>
@@ -470,7 +471,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>反時計回りに一回転</li>
+            <li>反時計回りに一回転します。</li>
           </ul>
         </div>
         <div class="item">
@@ -480,7 +481,7 @@
           </p>
           <ul>
             <li>
-              反時計回りに2回転。下記rotate-radiusと組み合わせることで効果を発揮する
+              反時計回りに2回転します。下記rotate-radiusと組み合わせると効果的です
             </li>
           </ul>
         </div>
@@ -491,7 +492,7 @@
           </p>
           <ul>
             <li>
-              rotateの回転軸を50～300pxずらし、回転半径を広げる。（50px刻み）
+              rotateの回転軸を50～300pxずらし、回転半径を広げます。（50px刻み）
             </li>
           </ul>
         </div>
@@ -501,7 +502,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>X軸を中心に一回転</li>
+            <li>X軸を中心に一回転します。</li>
           </ul>
         </div>
         <div class="item">
@@ -510,7 +511,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>Y軸を中心に一回転</li>
+            <li>Y軸を中心に一回転します。</li>
           </ul>
         </div>
         <div class="item">
@@ -520,11 +521,13 @@
           </p>
           <ul>
             <li>
-              風に巻かれるように一回転(rotate rotate-radius15
+              風に巻かれるように一回転します。<br>
+              (rotate rotate-radius15
               duration3とほぼ同等。微々たるものですがこちらのほうがパフォーマンスが向上します。）
             </li>
             <li>
-              ※この項目のdurationは1秒固定。effectDurationの値には影響されない
+              ※この項目のdurationは1秒固定です。effectDurationの値には影響されません。<br>
+              （durationユーティリティによる上書きは可能です。）
             </li>
           </ul>
         </div>
@@ -535,11 +538,13 @@
           </p>
           <ul>
             <li>
-              風に巻かれるように2回転(rotate2 rotate-radius15
+              風に巻かれるように2回転します。<br>
+              (rotate2 rotate-radius15
               duration3とほぼ同等。微々たるものですがこちらのほうがパフォーマンスが向上します。）
             </li>
             <li>
-              ※この項目のdurationは1秒固定。effectDurationの値には影響されない
+              ※この項目のdurationは1秒固定です。effectDurationの値には影響されません。<br>
+              （durationユーティリティによる上書きは可能です。）
             </li>
           </ul>
         </div>
