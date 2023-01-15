@@ -1,11 +1,13 @@
 # animation.utils.js
 
-HTML 上でタグにユーティリティクラスを付与するだけで、GSAP によるアニメーションが実装できるライブラリです。
+スクロールに合わせてテキスト、オブジェクト、サムネイルをアニメーションさせるユーティリティです。
+アニメーションさせたいタグにクラスを付与するだけでアニメーションを実装できます。
+アニメーションライブラリにはGSAPを使用しています。
 
 ## install
 
 1. ルート直下に`settings.json`を格納
-2. HTML で`animation.css`,`animation.utils.js`を読み込む
+2. HTMLで`animation.css`,`animation.utils.js`を読み込む
 
 ```html
 <link rel="stylesheet" href="./animation.css" />
@@ -115,25 +117,28 @@ HTML 上でタグにユーティリティクラスを付与するだけで、GSA
 ## change log
 
 - 1.1.0 20230115
-  - postcssの追加
+  - postcssの追加（css-declaration-sorter, autoprefixer, cssnano）
+  - output設定の変更（vite）
+  - getProps.module.jsのリファクタリング
+  - ドキュメントの校正
 - 1.0.0 20230114
   - 設定項目の調整
-  - duration, delay ユーティリティ追加。それに伴いオブジェクトラッパーの delay オプションを撤廃
-  - ユーティリティに rotate2, rotate-radius, whirl-wind, whirl-wind2,を追加
-  - thumbnail のクラス名を変更
+  - duration, delayユーティリティ追加。それに伴いオブジェクトラッパーのdelayオプションを撤廃
+  - ユーティリティにrotate2, rotate-radius, whirl-wind, whirl-wind2、を追加
+  - thumbnailのクラス名を変更
 - 0.5.0 20230109
-  - easing に linear, slowMo を追加
+  - easingにlinear, slowMoを追加
   - オブジェクトアニメーションのディレイユーティリティ追加
   - カバースライドアニメーション追加
 - 0.4.0 20230108
   - 関数をモジュール化
   - オブジェクトアニメーションを実装
-  - autoAlpha, rootMargin をユーティリティ化
+  - autoAlpha, rootMarginをユーティリティ化
   - テキストとオブジェクトで一部初期設定を振り分け
 
 ## future tasks
 
-- thumbnail にカバーアクションのバリエーション追加
-- thumbnail 実装方法の再検討
+- thumbnailにカバーアクションのバリエーション追加
+- thumbnail実装方法の再検討
 - リファクタリング
 - ドキュメントの整備
