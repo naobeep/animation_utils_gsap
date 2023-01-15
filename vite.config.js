@@ -23,6 +23,7 @@ export default defineConfig({
         assetFileNames: `assets/[name].[ext]`,
       },
     },
+    cssCodeSplit: true,
     outDir: '../dist',
     target: 'esnext',
     // minify: 'terser',
