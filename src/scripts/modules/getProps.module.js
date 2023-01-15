@@ -281,16 +281,18 @@ const collectProps = name => {
 };
 
 const getProps = item => {
+
+  let fromProps = { autoAlpha: 0 },
+  toProps,
+  staggerProps = { each: delayTime },
+  triggerProps = { start: rootMargin };
+
   // ユーティリティに対応するプロパティの取得
   const props = Array.from(item.classList).map(name => {
+    console.log(name);
     const props = collectProps(name);
     return props;
   });
-
-  let fromProps = { autoAlpha: 0 },
-    toProps,
-    staggerProps = { each: delayTime },
-    triggerProps = { start: rootMargin };
 
   // プロパティのマージ
   for (const prop of props) {
