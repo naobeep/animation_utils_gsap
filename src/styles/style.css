@@ -100,9 +100,11 @@ code {
 
 p {
   margin: 0.5rem;
+  line-height: 1.5rem;
 }
 li {
   margin: 0.5rem;
+  line-height: 1.5rem;
 }
 
 section {

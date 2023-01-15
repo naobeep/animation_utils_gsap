@@ -29,11 +29,20 @@
           <li><a href="./settings.html">settings</a></li>
         </ul>
       </nav>
-      <section class="animation-utils">
+      <div class="index">
+        <h3>index</h3>
+        <ul>
+          <li><a href="#install">install</a></li>
+          <li><a href="#text-animation">text-animation</a></li>
+          <li><a href="#object-animation">object-animation</a></li>
+          <li><a href="#thumbnail-animation">thumbnail-animation</a></li>
+        </ul>
+      </div>
+      <section id="#install">
         <h2>install</h2>
         <ol class="install">
-          <li>ルート直下にsettings.jsonを格納する</li>
-          <li>HTMLでanimation.css, animation.utils.jsを読み込む</li>
+          <li>ルート直下にsettings.jsonを格納する。</li>
+          <li>HTMLでanimation.css, animation.utils.jsを読み込む。</li>
         </ol>
         <pre>
 <code>
@@ -46,7 +55,7 @@
         <h2><a href="./text.html">text-animation</a></h2>
         <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
         <p>
-          .text-animationの付与されたタグが規定の位置までスクロールするとアニメーションが発火します
+          text-animationのクラスを付与されたタグが規定の位置までスクロールするとアニメーションが発火します。
         </p>
 
         <div class="usage">
@@ -62,15 +71,15 @@
           </pre>
           <ul>
             <li>
-              text-animationのクラスを付与したタグに他のタグを入れ子にした場合。子要素はテキストのみ抽出されてタグは全て無視されます。一例としてテキストの一部をspanで区切ってスタイルを当てようとしても無効になります
+              text-animationのクラスを付与したタグに他のタグを入れ子にした場合。子要素はテキストのみ抽出されてタグはすべて無視されます。一例としてテキストの一部をspanで区切ってスタイルを当てようとしても無効になります。
               <ul>
                 <li>
-                  text-animationのクラスを付与したタグ自体に当てたスタイルは有効です
+                  text-animationのクラスを付与したタグ自体に当てたスタイルは有効です。
                 </li>
               </ul>
             </li>
             <li>
-              同じ項目に作用するユーティリティは最後に書いたものに上書きされます
+              同じ項目に作用するユーティリティは最後に書いたものに上書きされます。
               <ul>
                 <li>項目の違うユーティリティは併用可能です</li>
               </ul>
@@ -94,10 +103,10 @@
 </code>
           </pre>
           <ul>
-            <li>rotate: 反時計回りに一回転</li>
+            <li>rotate: 反時計回りに一回転させます。</li>
             <li>rotate-radius15: 回転半径150px</li>
-            <li>duration3: アニメーションに要する時間を基準の3倍にする</li>
-            <li>back: easingにbackを指定</li>
+            <li>duration3: アニメーションに要する時間を基準の3倍にします。</li>
+            <li>back: easingにbackを指定します。</li>
           </ul>
         </div>
         <a href="#">goto top</a>
@@ -105,7 +114,7 @@
       <section id="object-animation">
         <h2><a href="./object.html">object-animation</a></h2>
         <p>
-          .animation-targetが規定の位置まで到達すると、配下にある.animation-itemがアニメーションします。
+          animation-targetが規定の位置まで到達すると、配下にあるanimation-itemがアニメーションします。
         </p>
         <div class="animation-target flex">
           <div class="animation-item box"></div>
@@ -124,21 +133,27 @@
           </pre>
           <ul>
             <li>
-              animation-targetの配下にanimation-itemを配置してください。入れ子の内側であれば、間にラッパーが噛んでいても問題ありません。
+              animation-targetの配下にanimation-itemを配置してください。
               <ul>
                 <li>
-                  animation-target同士は入れ子にしないでください。入れ子にすると一番外側のanimation-targetが発火点に到達した時点で全てのanimation-itemが発火します
+                  入れ子の内側であれば、間にラッパーが噛んでいても問題ありません。
+                </li>
+                <li>
+                  同じanimation-targetの配下にあるanimation-itemは同時に発火します。
+                </li>
+                <li>
+                  animation-target同士は入れ子にしないでください。入れ子にすると一番外側のanimation-targetが発火点に到達した時点ですべてのanimation-itemが発火します。
                 </li>
               </ul>
             </li>
             <li>
-              同じ項目に作用するユーティリティは最後に書いたもので上書きされます
+              同じ項目に作用するユーティリティは最後に書いたもので上書きされます。
               <ul>
-                <li>項目の違うユーティリティは併用可能です</li>
+                <li>項目の違うユーティリティは併用可能です。</li>
               </ul>
             </li>
             <li>
-              cssで.animation-itemにtransformプロパティに属するスタイルを加えた場合。
+              cssで.animation-itemが付与されたタグにtransformプロパティに属するスタイルを加えた場合、
               <ul>
                 <li>
                   cssが適用された状態でアニメーションが開始し、完了後cssで加えたスタイルは無効化されます。
@@ -147,12 +162,12 @@
                   アニメーションはcssで追加されたスタイルとユーティリティで指定された動きの合成されたものになります
                 </li>
                 <li>
-                  要素の位置調整にtranslateを使用する際は.animation-itemをラッパーで囲み、ラッパースタイルを当てるようにしてください
+                  要素の位置調整にtranslateを使用する際はanimation-itemをラッパーで囲み、ラッパーにスタイルを当てるようにしてください。
                 </li>
               </ul>
             </li>
             <li>
-              .animation-itemを付与した要素をラッパーで囲み、ラッパーにoverflow:
+              animation-itemを付与した要素をラッパーで囲み、ラッパーにoverflow:
               hidden;を掛けるのが基本的な使い方になります。
             </li>
           </ul>
@@ -160,29 +175,31 @@
         <div class="item">
           <h3>sample</h3>
           <div class="animation-target flex">
-            <div class="animation-item box item-fall elastic duration6"></div>
+            <div class="animation-item box horizontal elastic duration6"></div>
           </div>
           <pre>
 <code>
   &lt;div class="animation-target flex"&gt;
-    &lt;div class="animation-item box item-fall
+    &lt;div class="animation-item box horizontal
       elastic duration6 "&gt;&lt;/div&gt;
   &lt;/div&gt;
 
 </code>
           </pre>
           <ul>
-            <li>item-fall:上から下に要素の高さ分移動して所定の位置に収まる</li>
-            <li>elastic:easing設定。バネのように終点で収束する変化</li>
-            <li>duration6:アニメーションに要する時間を基準の6倍に設定</li>
+            <li>horizontal:画面右端から所定の位置まで水平に移動します。</li>
+            <li>elastic:終点で収束するバネのようなeasingを加えます。</li>
+            <li>
+              duration6:アニメーションに要する時間を基準の6倍に設定します。
+            </li>
           </ul>
         </div>
       </section>
       <section id="thumbnail-animation">
         <h2><a href="./thumbnail.html">thumbnail-animation</a></h2>
         <p>
-          .thumbnail-targetが規定の位置に到達することをトリガーとして<br />
-          配下にある.animation-thumbnailのカバーが開き画像が表示されます。
+          .thumbnail-targetが規定の位置までスクロールすると、<br />
+          配下にあるanimation-thumbnailのカバーが開き、画像が表示されます。
         </p>
         <div class="thumbnail-target flex">
           <div class="animation-thumbnail cover-slide">
@@ -202,12 +219,12 @@
           </pre>
           <ul>
             <li>
-              .thumbnail-targetの直下に.animation-thumbnailを入れてください
+              thumbnail-targetの直下にanimation-thumbnailを入れてください。
             </li>
             <li>
-              カバーのサイズは.animation-thumbnailと同じになります
+              カバーのサイズはanimation-thumbnailと同じになります
               <ul>
-                <li>画像のサイズではないことに注意してください</li>
+                <li>画像のサイズではないことに注意してください。</li>
               </ul>
             </li>
             <li>画像にユーティリティを付与しても無効です。</li>
@@ -245,7 +262,7 @@
 </code>
           </pre>
           <ul>
-            <li>delay: サムネイルの表示に時間差をつける</li>
+            <li>delay: サムネイルの表示に時間差をつけます。</li>
           </ul>
         </div>
       </section>

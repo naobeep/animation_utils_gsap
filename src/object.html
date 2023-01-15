@@ -32,7 +32,7 @@
       <section id="object-animation">
         <h2>object-animation</h2>
         <p>
-          .animation-targetが規定の位置までスクロールすると、配下のanimation-itemにかけられたアニメーションが発火します。
+          animation-targetが規定の位置までスクロールすると、配下のanimation-itemにかけられたアニメーションが発火します。
         </p>
         <div class="animation-target flex">
           <div class="animation-item box item-rise box"></div>
@@ -51,8 +51,10 @@
           </pre>
           <ul>
             <li>
-              animation-targetの配下にanimation-itemを配置してください。入れ子の内側であれば、間にラッパーが噛んでいても問題ありません。
+              animation-targetの配下にanimation-itemを配置してください。
               <ul>
+                <li>入れ子の内側であれば、間にラッパーが噛んでいても問題ありません。</li>
+                <li>同じanimation-targetの配下にあるanimation-itemは同時に発火します。</li>
                 <li>
                   animation-target同士は入れ子にしないでください。入れ子にすると一番外側のanimation-targetが発火点に到達した時点ですべてのanimation-itemが発火します
                 </li>
