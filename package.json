@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "delete-dummy": "npx rimraf ./dist/dummy.html",
     "preview": "vite preview",
     "clean": "npx rimraf ./dist",
-    "clean-build": "run-s clean build"
+    "clean-build": "run-s clean build delete-dummy"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.13",
