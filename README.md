@@ -11,7 +11,8 @@
 
 ```html
 <link rel="stylesheet" href="./animation.css" />
-<script src="./animation.utils.js"></script>
+<script type="module" src="./animation.utils.js"></script>
+<!-- top-level-awaitを使用しているので type="module"が必須になります -->
 ```
 
 ## usage
@@ -116,6 +117,9 @@
 
 ## change log
 
+- 1.1.1 20230117
+  - ドキュメントの修正
+  - packageのupdate
 - 1.1.0 20230115
   - postcssの追加（css-declaration-sorter, autoprefixer, cssnano）
   - output設定の変更（vite）
