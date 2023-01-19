@@ -11,6 +11,6 @@
   "markers": true,
 
   "coverColor": "#6785c1",
-  "thumbnailDelayTime": 0.3,
+  "thumbnailDelayTime": 0.1,
   "itemMarkers": true
 }
