@@ -52,8 +52,8 @@ export const thumbnailAnimationFunc = () => {
         coverProps.toProps.delay = delayNums[i];
         coveredImgProps.toProps.delay = delayNums[i];
       }
-      gsapFunc(coverProps, covers[i], target, false);
-      gsapFunc(coveredImgProps, coveredImgs[i], target, false);
+      gsapFunc(covers[i], target, coverProps, false);
+      gsapFunc(coveredImgs[i], target, coveredImgProps, false);
     }
   });
 };

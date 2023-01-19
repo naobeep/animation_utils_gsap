@@ -5,9 +5,9 @@ export const objectAnimationFunc = () => {
   document.querySelectorAll('.animation-target').forEach(target => {
     const items = target.querySelectorAll('.animation-item');
     items.forEach((item, i) => {
-      item.classList.remove('animation-item')
+      item.classList.remove('animation-item');
       const props = getProps(item);
-      gsapFunc(props, item, target, false);
+      gsapFunc(item, target, props, false);
     });
   });
 };

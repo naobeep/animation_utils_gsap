@@ -11,9 +11,9 @@ import { settings } from './getSettings.module';
 const { effectDuration, markers, itemMarkers } = settings;
 
 const gsapFunc = (
-  { fromProps, toProps, staggerProps, triggerProps },
   animationItems,
   triggerTarget,
+  { fromProps, toProps, staggerProps, triggerProps },
   isText = true
 ) => {
   gsap.fromTo(

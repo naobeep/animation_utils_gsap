@@ -6,6 +6,6 @@ export const textAnimationFunc = () => {
     const chars = item.querySelectorAll('.char');
     item.classList.remove('text-animation');
     const props = getProps(item);
-    gsapFunc(props, chars, item);
+    gsapFunc(chars, item, props);
   });
 };
