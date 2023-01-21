@@ -1,24 +1,18 @@
 import { getProps } from './getProps.module';
 import { settings } from './getSettings.module';
 import { gsapFunc } from './gsapFunc.module';
+import { createCovers } from './createCovers.module';
 
 const { thumbnailDelayTime, rootMargin } = settings;
-const coveredImgs = document.querySelectorAll('.animation-thumbnail');
-
-coveredImgs.forEach(thumbnail => {
-  const { width, height } = thumbnail.getBoundingClientRect();
-  const cover = document.createElement('div');
-  cover.classList.add('cover');
-  cover.setAttribute('style', `width: ${width}px; height: ${height}px`);
-  thumbnail.append(cover);
-});
+const thumbnails = document.querySelectorAll('.animation-thumbnail');
+createCovers(thumbnails);
 
 export const thumbnailAnimationFunc = () => {
   document.querySelectorAll('.thumbnail-target').forEach(target => {
     let delayNums = [];
-    const coverSlides = target.querySelectorAll('.animation-thumbnail');
+    const thumbnails = target.querySelectorAll('.animation-thumbnail');
     const covers = target.querySelectorAll('.cover');
-    const coveredImgs = target.querySelectorAll('.animation-thumbnail img');
+    const images = target.querySelectorAll('.animation-thumbnail img');
     if (
       target.classList.contains('delay') ||
       target.classList.contains('shuffle')
@@ -31,29 +25,18 @@ export const thumbnailAnimationFunc = () => {
       delayNums = delayNums.sort(() => Math.random() - 0.5);
     }
 
-    for (let i = 0; i < coverSlides.length; i++) {
-      const coverProps = getProps(coverSlides[i]);
-      const coveredImgProps = {
-        fromProps: {
-          autoAlpha: 0,
-          scale: 5,
-        },
-        toProps: {
-          autoAlpha: 1,
-          scale: 1,
-          duration: coverProps.toProps.duration,
-        },
-        staggerProps: {},
-        triggerProps: {
-          start: rootMargin,
-        },
-      };
+    for (let i = 0; i < thumbnails.length; i++) {
+      const coverProps = getProps(thumbnails[i]);
       if (delayNums) {
         coverProps.toProps.delay = delayNums[i];
-        coveredImgProps.toProps.delay = delayNums[i];
+        // coveredImgProps.toProps.delay = delayNums[i];
       }
       gsapFunc(covers[i], target, coverProps, false);
-      gsapFunc(coveredImgs[i], target, coveredImgProps, false);
+      if (images[i]) {
+        images[i].classList.add('scale-down');
+        const coveredImgProps = getProps(images[i]);
+        gsapFunc(images[i], target, coveredImgProps, false);
+      }
     }
   });
 };
