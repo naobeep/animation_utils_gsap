@@ -1,6 +1,6 @@
 import { getProps } from './getProps.module';
 import { settings } from './getSettings.module';
-import { gsapFunc } from './gsapFunc.module';
+import { setAnimation } from './setAnimation.module';
 import { createCovers } from './createCovers.module';
 
 const { thumbnailDelayTime, rootMargin } = settings;
@@ -31,11 +31,11 @@ export const thumbnailAnimationFunc = () => {
         coverProps.toProps.delay = delayNums[i];
         // coveredImgProps.toProps.delay = delayNums[i];
       }
-      gsapFunc(covers[i], target, coverProps, false);
+      setAnimation(covers[i], target, coverProps, false);
       if (images[i]) {
         images[i].classList.add('scale-down');
         const coveredImgProps = getProps(images[i]);
-        gsapFunc(images[i], target, coveredImgProps, false);
+        setAnimation(images[i], target, coveredImgProps, false);
       }
     }
   });

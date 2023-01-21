@@ -10,7 +10,7 @@ import { settings } from './getSettings.module';
 
 const { effectDuration, markers, itemMarkers } = settings;
 
-const gsapFunc = (
+const setAnimation = (
   animationItems,
   triggerTarget,
   { fromProps, toProps, staggerProps, triggerProps },
@@ -45,4 +45,4 @@ const gsapFunc = (
   );
 };
 
-export { gsapFunc };
+export { setAnimation };
