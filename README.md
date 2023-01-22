@@ -2,12 +2,12 @@
 
 スクロールに合わせてテキスト、オブジェクト、サムネイルをアニメーションさせるユーティリティです。
 アニメーションさせたいタグにクラスを付与するだけでアニメーションを実装できます。
-アニメーションライブラリにはGSAPを使用しています。
+アニメーションライブラリには GSAP を使用しています。
 
 ## install
 
 1. ルート直下に`settings.json`を格納
-2. HTMLで`animation.css`,`animation.utils.js`を読み込む
+2. HTML で`animation.css`,`animation.utils.js`を読み込む
 
 ```html
 <link rel="stylesheet" href="./animation.css" />
@@ -76,6 +76,30 @@
   <!-- delayオプションはthumbnail-target側に記述する -->
   ```
 
+## configuration
+
+ルート直下に格納された`settings.json`で設定をカスタマイズできます。
+
+| param                          | description                                                                                                                                                                                                             | default    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **共通**                       |
+| backConfig                     | easing に .back を指定した際の揺り戻しの大きさ。                                                                                                                                                                        | 4          |
+| effectDuration                 | アニメーションの始動から終了までにかかる時間(単位：秒) <br>delay ユーティリティ、duration ユーティリティはこの値が基準となる。                                                                                          | 0.3        |
+| elasticConfig                  | easing に .elastic を指定した際の振幅と周波数。                                                                                                                                                                         | [1, 0.2]   |
+| rootMargin                     | 発火地点。                                                                                                                                                                                                              | "top 80%"  |
+| scaleDownFrom                  | .scale-down を指定した際の初期拡大値。                                                                                                                                                                                  | 5          |
+| slowMoConfig                   | easing に slowMo を指定した際の減速度と変化の大きさ。<br>第 1 引数：大きいほど減速度が急角度になります。1 で直角。 <br> 第 2 引数：大きいほど減速時の動きが緩やかになります。1 で水平、1 より大きいと戻りが発生します。 | [0.7, 0.7] |
+| **テキストアニメーション**     |                                                                                                                                                                                                                         |            |
+| textAmountTime                 | amount が指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br>個々の文字同士のラグは amount÷ 文字数になります。                                                                                            | 2          |
+| textDelayTime                  | 通常時、次の文字が動き出すまでのラグ(単位：秒)                                                                                                                                                                          | 0.03       |
+| markers                        | 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。                                                                                                                                     | false      |
+| **オブジェクトアニメーショ**ン |                                                                                                                                                                                                                         |            |
+| itemMarkers                    | 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。                                                                                                                                     | false      |
+| **サムネイルアニメーション**   |
+| coverColor                     | サムネイルにかけるカバーの色                                                                                                                                                                                            | "#6785c1"  |
+| thumbnailDelayTime             | .thumbnail-target に .delay を付与したときの遅延時間                                                                                                                                                                    | 0.2        |
+| thumbnailAmountTime            | .thumbnail-target に .t-amount を付与した際、最後のサムネイルが発火するまでの時間                                                                                                                                       | 1          |
+
 ## utils
 
 | utility            | 用途                   | 解説                                                                                                                         |
@@ -110,49 +134,50 @@
 | item-rise          | オブジェクト           | 要素の高さ分、上に移動して所定の位置に収まる                                                                                 |
 | item-left          | オブジェクト           | 要素の幅分、左に移動して所定の位置に収まる                                                                                   |
 | item-right         | オブジェクト           | 要素の幅分、右に移動して所定の位置に収まる                                                                                   |
-| delay              | サムネイル             | .animation-target に指定。サムネイルの表示に時間差をつける                                                                     |
-| shuffle            | サムネイル             | .animation-target に指定。サムネイルをランダムな順番で表示する                                                           |
-| marker             | 開発                   | 付与したアイテムのマーカーを表示（settings.markers: false の状況で使用。特定要素の動作確認に用いる）。リリース時には削除する              |
+| delay              | サムネイル             | .animation-target に指定。サムネイルの表示に時間差をつける                                                                   |
+| shuffle            | サムネイル             | .animation-target に指定。サムネイルをランダムな順番で表示する                                                               |
+| marker             | 開発                   | 付与したアイテムのマーカーを表示（settings.markers: false の状況で使用。特定要素の動作確認に用いる）。リリース時には削除する |
 | repeat             | テキスト・オブジェクト | （**試験運用**）アニメーションをエンドレスで繰り返す                                                                         |
 
 ## change log
 
 - 2.0.0 20230122
   - **破壊的変更**
-    - サムネイルアニメーションのshuffleユーティリティ廃止
-  - thumbnailAnimation.module.jsのリファクタリング
+    - サムネイルアニメーションの shuffle ユーティリティ廃止
+  - thumbnailAnimation.module.js のリファクタリング
   - モジュールの整備
-  - サムネイルアニメーションにt-amountユーティリティ追加
+  - サムネイルアニメーションに t-amount ユーティリティ追加
   - 関数名、ファイル名、変数名変更
 - 1.1.2 20230121
-  - text-animationにおいて、スクリプトが実行されるまでテキストが表示されてしまう問題を改善
+  - テキストアニメーションの際、スクリプトが実行されるまでテキストが表示されてしまう問題を改善
   - 軽微なリファクタリング
 - 1.1.1 20230117
   - ドキュメントの修正
   - package update
 - 1.1.0 20230115
-  - postcssの追加（css-declaration-sorter, autoprefixer, cssnano）
-  - output設定の変更（vite）
-  - getProps.module.jsのリファクタリング
+  - postcss の追加（css-declaration-sorter, autoprefixer, cssnano）
+  - output 設定の変更（vite）
+  - getProps.module.js のリファクタリング
   - ドキュメントの校正
 - 1.0.0 20230114
   - **破壊的変更**
-    - thumbnailのクラス名を変更
+    - thumbnail のクラス名を変更
+    - オブジェクトラッパーの delay オプションを廃止
   - 設定項目の調整
-  - duration, delayユーティリティ追加。それに伴いオブジェクトラッパーのdelayオプションを撤廃
-  - ユーティリティにrotate2, rotate-radius, whirl-wind, whirl-wind2、を追加
+  - duration, delay ユーティリティ追加。
+  - ユーティリティに rotate2, rotate-radius, whirl-wind, whirl-wind2、を追加
 - 0.5.0 20230109
-  - easingにlinear, slowMoを追加
+  - easing に linear, slowMo を追加
   - オブジェクトアニメーションのディレイユーティリティ追加
   - カバースライドアニメーション追加
 - 0.4.0 20230108
   - 関数をモジュール化
   - オブジェクトアニメーションを実装
-  - autoAlpha, rootMarginをユーティリティ化
+  - autoAlpha, rootMargin をユーティリティ化
   - テキストとオブジェクトで一部初期設定を振り分け
 
 ## future tasks
 
-- thumbnailにカバーアクションのバリエーション追加
+- thumbnail にカバーアクションのバリエーション追加
 - リファクタリング
 - ドキュメントの整備
