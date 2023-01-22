@@ -3,15 +3,15 @@
   "elasticConfig": [1, 0.2],
   "effectDuration": 0.3,
   "rootMargin": "top 50%",
-  "slowMoConfig": [0.7, 0.7],
   "scaleDownFrom": 5,
+  "slowMoConfig": [0.7, 0.7],
 
   "textAmountTime": 2,
   "textDelayTime": 0.03,
   "markers": true,
 
-  "itemMarkers": true,
   "coverColor": "#6785c1",
-  "thumbnailDelayTime": 0.2,
-  "thumbnailAmountTime": 1
+  "itemMarkers": true,
+  "thumbnailAmountTime": 1,
+  "thumbnailDelayTime": 0.2
 }
