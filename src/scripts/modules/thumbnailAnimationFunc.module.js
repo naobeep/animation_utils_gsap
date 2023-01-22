@@ -12,8 +12,8 @@ export const thumbnailAnimationFunc = () => {
     const images = target.querySelectorAll('.animation-thumbnail img');
     const imageProps = getProps(target);
     const coverProps = getProps(thumbnails[0]);
-    coverProps.staggerProps = imageProps.staggerProps
-    setAnimation(covers, target, coverProps);
-    setAnimation(images, target, imageProps);
+    coverProps.staggerProps = imageProps.staggerProps;
+    setAnimation(covers, target, coverProps, false);
+    setAnimation(images, target, imageProps, false);
   });
 };
