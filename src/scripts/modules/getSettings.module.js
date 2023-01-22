@@ -9,18 +9,19 @@ const getSettingsJson = async () => {
 const settingsJson = await getSettingsJson();
 
 const defaultSettings = {
-  textAmountTime: 2,
   backConfig: 4,
-  coverColor: '#6785c1',
-  textDelayTime: 0.03,
-  elasticConfig: [1, 0.2],
   effectDuration: 0.3,
-  itemMarkers: false,
-  markers: false,
-  rootMargin: 'top 90%',
-  slowMoConfig: [0.7, 0.7],
+  elasticConfig: [1, 0.2],
+  rootMargin: 'top 80%',
   scaleDownFrom: 5,
+  slowMoConfig: [0.7, 0.7],
+  textAmountTime: 2,
+  textDelayTime: 0.03,
+  markers: false,
+  coverColor: '#6785c1',
+  itemMarkers: false,
   thumbnailDelayTime: 0.3,
+  thumbnailDelayTime: 0.2,
 };
 
 const settings = { ...defaultSettings, ...settingsJson };
