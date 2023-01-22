@@ -14,3 +14,7 @@
   left: 0;
   background-color: #6785c1;
 }
+
+.thumbnail-target {
+  opacity: 0;
+}
