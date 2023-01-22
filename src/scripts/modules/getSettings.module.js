@@ -9,10 +9,10 @@ const getSettingsJson = async () => {
 const settingsJson = await getSettingsJson();
 
 const defaultSettings = {
-  amountTime: 2,
+  textAmountTime: 2,
   backConfig: 4,
   coverColor: '#6785c1',
-  delayTime: 0.03,
+  textDelayTime: 0.03,
   elasticConfig: [1, 0.2],
   effectDuration: 0.3,
   itemMarkers: false,

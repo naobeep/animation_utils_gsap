@@ -6,11 +6,12 @@
   "slowMoConfig": [0.7, 0.7],
   "scaleDownFrom": 5,
 
-  "amountTime": 2,
-  "delayTime": 0.03,
+  "textAmountTime": 2,
+  "textDelayTime": 0.03,
   "markers": true,
 
+  "itemMarkers": true,
   "coverColor": "#6785c1",
-  "thumbnailDelayTime": 0.1,
-  "itemMarkers": true
+  "thumbnailDelayTime": 0.5,
+  "thumbnailAmountTime": 1
 }

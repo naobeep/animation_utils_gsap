@@ -1,17 +1,12 @@
 import { settings } from './getSettings.module';
-import { collectProps } from "./collectProps.module";
-const {
-  delayTime,
-  rootMargin,
-} = settings;
-
+import { collectProps } from './collectProps.module';
+const { textDelayTime, rootMargin } = settings;
 
 const getProps = item => {
-
   let fromProps = { autoAlpha: 0 },
-  toProps,
-  staggerProps = { each: delayTime },
-  triggerProps = { start: rootMargin };
+    toProps,
+    staggerProps = { each: textDelayTime },
+    triggerProps = { start: rootMargin };
 
   // ユーティリティに対応するプロパティの取得
   Array.from(item.classList).map(name => {

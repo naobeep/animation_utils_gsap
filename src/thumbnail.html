@@ -23,7 +23,9 @@
           <li><a href="./index.html">top</a></li>
           <li><a href="./text.html">text-animation</a></li>
           <li><a href="./object.html">object-animation</a></li>
-          <li class="active"><a href="./thumbnail.html">thumbnail-animation</a></li>
+          <li class="active">
+            <a href="./thumbnail.html">thumbnail-animation</a>
+          </li>
           <li><a href="./settings.html">settings</a></li>
         </ul>
       </nav>
@@ -108,10 +110,12 @@
       <section id="delay-option">
         <h2>delay-option</h2>
         <p>同一ラッパー内にあるサムネイルの遅延発火</p>
-        <p>この項目はラッパー側（.thumbnail-target）にオプションを記述します。</p>
+        <p>
+          この項目はラッパー側（.thumbnail-target）にオプションを記述します。
+        </p>
         <ul>
           <li>delay</li>
-          <li>shuffle</li>
+          <li>t-amount</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -163,34 +167,86 @@
           </ul>
         </div>
         <div class="item">
-          <h3>shuffle</h3>
-          <div class="thumbnail-target flex shuffle">
-            <div class="item-wrapper">
-              <div class="animation-thumbnail">
-                <img src="./images/002.jpg" alt="" />
+          <h3>t-amount</h3>
+          <div class="thumbnail-target t-amount">
+            <div class="row-wrapper flex">
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
               </div>
             </div>
-            <div class="item-wrapper">
-              <div class="animation-thumbnail">
-                <img src="./images/001.jpg" alt="" />
+            <div class="row-wrapper flex">
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
               </div>
             </div>
-            <div class="item-wrapper">
-              <div class="animation-thumbnail">
-                <img src="./images/001.jpg" alt="" />
+            <div class="row-wrapper flex">
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="animation-thumbnail">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
               </div>
             </div>
           </div>
           <ul>
             <li>
-              thumbnail-target
-              にshuffleのクラスを付与すると、開く順番がランダムになります。
+              thumbnail-targetにt-amountのクラスを付与すると、thumbnailAmountTimeで指定した時間内にすべてのサムネイルが発火します。
+              <ul>
+                <li>テキストと違い、shuffleには対応していません。</li>
+              </ul>
             </li>
           </ul>
         </div>
       </section>
       <a href="#">goto top</a>
-      <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
     <script src="./scripts/animation.utils.js" type="module"></script>

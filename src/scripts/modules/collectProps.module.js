@@ -2,13 +2,15 @@ import { Bounce, Back, Elastic, Power0 } from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
 import { settings } from './getSettings.module';
 const {
-  amountTime,
+  textAmountTime,
   backConfig,
   elasticConfig,
   slowMoConfig,
   scaleDownFrom,
   coverColor,
   effectDuration,
+  thumbnailDelayTime,
+  thumbnailAmountTime,
 } = settings;
 
 export const collectProps = name => {
@@ -116,7 +118,7 @@ export const collectProps = name => {
     // delay-style
     case 'amount':
       delete staggerProps.each;
-      staggerProps.amount = amountTime;
+      staggerProps.amount = textAmountTime;
       break;
     case 'delay1':
       toProps.delay = effectDuration;
@@ -269,6 +271,16 @@ export const collectProps = name => {
       toProps.autoAlpha = 1;
       toProps.duration = effectDuration;
       toProps.ease = Power0.easeNone;
+      break;
+    case 'thumbnail-target':
+      fromProps.scale = scaleDownFrom;
+      break;
+    case 'delay':
+      staggerProps.each = thumbnailDelayTime;
+      break;
+    case 't-amount':
+      delete staggerProps.each;
+      staggerProps.amount = thumbnailAmountTime;
       break;
 
     default:
