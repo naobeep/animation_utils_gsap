@@ -232,6 +232,11 @@ export const collectProps = name => {
       fromProps.rotation = 720;
       toProps.duration = 1;
       break;
+    case 'standup':
+      fromProps.rotationX = 90;
+      fromProps.transformOrigin = `bottom`;
+      toProps.rotationX = 0;
+      break;
     case 'rotate-radius05':
       fromProps.transformOrigin = `50px center`;
       break;
