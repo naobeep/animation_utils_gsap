@@ -1,9 +1,11 @@
 const getSettingsJson = async () => {
   try {
-    const jsonSettings = await fetch('/settings.json').then(res => res.json());
+    const jsonSettings = await fetch('/anim.config.json').then(res =>
+      res.json()
+    );
     return jsonSettings;
   } catch {
-    console.log('settings.jsonをルート直下に格納してください');
+    console.log('anim.config.jsonをルート直下に格納してください');
   }
 };
 const settingsJson = await getSettingsJson();

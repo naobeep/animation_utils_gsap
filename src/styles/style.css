@@ -98,7 +98,6 @@ code {
   word-wrap: break-word;
 }
 
-
 p {
   margin: 0.5rem;
   line-height: 1.5rem;
@@ -152,7 +151,6 @@ nav.global-nav ul li a {
   display: flex;
   justify-content: center;
   align-items: center;
-
 }
 nav.global-nav ul li.active,
 nav.global-nav ul li:hover {
@@ -183,4 +181,12 @@ h2 a {
 
 .row-wrapper {
   margin-bottom: 10px;
+}
+
+.file {
+  background-color: #eee;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 1.1rem;
 }
