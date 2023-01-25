@@ -1,3 +1,7 @@
+/**
+ * anim.config.jsonのjsonデータを取得し、オブジェクトに変換して返却します。
+ * @returns jsonSettings
+ */
 const getSettingsJson = async () => {
   try {
     const jsonSettings = await fetch('/anim.config.json').then(res =>
@@ -10,6 +14,24 @@ const getSettingsJson = async () => {
 };
 const settingsJson = await getSettingsJson();
 
+/**
+ * 設定の既定値です。anim.config.jsonが見当たらない場合、こちらの値が適用されます。
+ * @type {
+ * backConfig: number,
+ * effectDuration: number,
+ * elasticConfig: [number, number],
+ * rootMargin: string,
+ * scaleDownFrom: number,
+ * slowMoConfig: [number, number],
+ * textAmountTime: number,
+ * textDelayTime: number,
+ * markers: boolean,
+ * coverColor: string,
+ * itemMarkers: boolean,
+ * thumbnailDelayTime: number,
+ * thumbnailDelayTime: number,
+ * }
+ */
 const defaultSettings = {
   backConfig: 4,
   effectDuration: 0.3,
@@ -26,6 +48,7 @@ const defaultSettings = {
   thumbnailDelayTime: 0.2,
 };
 
+// 設定のマージ
 const settings = { ...defaultSettings, ...settingsJson };
 
 export { settings };

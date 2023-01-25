@@ -1,3 +1,7 @@
+/**
+ * サムネイルにカバーを付ける関数です。
+ * @param {nodeList} thumbnails サムネイルのノードリストです。
+ */
 export const createCovers = thumbnails => {
   thumbnails.forEach(thumbnail => {
     const { width, height } = thumbnail.getBoundingClientRect();

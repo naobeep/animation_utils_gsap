@@ -10,16 +10,18 @@ import { settings } from './getSettings.module';
 
 const { effectDuration, markers, itemMarkers } = settings;
 
-const setAnimation = (
-  animationItems,
-  triggerTarget,
-  { fromProps, toProps, staggerProps, triggerProps },
-  isText = true
-) => {
+/**
+ * 指定したアイテムにアニメーションのプロパティを設定します。
+ * @param {nodeList} animationItems アニメーションを付与する対象をノードリストで指定します。
+ * @param {HTMLElement} triggerTarget アニメーション発火のトリガーとなる要素です。
+ * @param {{fromProps: GSAPTweenVars, toProps: GSAPTweenVars, staggerProps: GSAPStaggerVars, triggerProps: GSAPTweenTarget}} props GSAPに使用するプロパティです。
+ * @param {boolean} isText animationItemsがテキストか否か。
+ */
+const setAnimation = (animationItems, triggerTarget, props, isText = true) => {
   gsap.fromTo(
     animationItems,
     {
-      ...fromProps,
+      ...props.fromProps,
     },
     {
       autoAlpha: 1,
@@ -32,13 +34,13 @@ const setAnimation = (
       rotationX: 0,
       rotationY: 0,
       duration: effectDuration,
-      ...toProps,
+      ...props.toProps,
       stagger: {
-        ...staggerProps,
+        ...props.staggerProps,
       },
       scrollTrigger: {
         trigger: triggerTarget,
-        ...triggerProps,
+        ...props.triggerProps,
         markers: isText ? markers : itemMarkers,
       },
     }

@@ -1,4 +1,8 @@
 export class SplittingText {
+  /**
+   * セレクタで指定した要素のtextContentを取得し、1文字ずつspanで区切ります。
+   * @param {string} target テキストを分割する要素のセレクタです。
+   */
   constructor(target) {
     this.target = document.querySelectorAll(target);
     this._splitText();

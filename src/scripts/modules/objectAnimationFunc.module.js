@@ -1,6 +1,10 @@
+import '/styles/object-animation.css';
 import { getProps } from './getProps.module';
 import { setAnimation } from './setAnimation.module';
 
+/**
+ * ブロック要素のアニメーションを実行します。
+ */
 export const objectAnimationFunc = () => {
   document.querySelectorAll('.animation-target').forEach(target => {
     const items = target.querySelectorAll('.animation-item');

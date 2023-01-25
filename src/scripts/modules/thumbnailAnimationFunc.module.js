@@ -1,3 +1,4 @@
+import '/styles/thumbnail-animation.css';
 import { getProps } from './getProps.module';
 import { setAnimation } from './setAnimation.module';
 import { createCovers } from './createCovers.module';
@@ -5,6 +6,9 @@ import { createCovers } from './createCovers.module';
 const thumbnails = document.querySelectorAll('.animation-thumbnail');
 createCovers(thumbnails);
 
+/**
+ * サムネイルにシャッターアニメーションを追加します。
+ */
 export const thumbnailAnimationFunc = () => {
   document.querySelectorAll('.thumbnail-target').forEach(target => {
     target.style.opacity = 1;

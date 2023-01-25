@@ -13,6 +13,11 @@ const {
   thumbnailAmountTime,
 } = settings;
 
+/**
+ * クラス名に対応するプロパティを収集し、オブジェクトとして返却します。
+ * @param {string} name クラス名です。
+ * @returns { fromProps, toProps, staggerProps, triggerProps }
+ */
 export const collectProps = name => {
   const fromProps = {};
   const toProps = {};
@@ -117,7 +122,6 @@ export const collectProps = name => {
 
     // delay-style
     case 'amount':
-      delete staggerProps.each;
       staggerProps.amount = textAmountTime;
       break;
     case 'delay1':
@@ -278,13 +282,14 @@ export const collectProps = name => {
       toProps.ease = Power0.easeNone;
       break;
     case 'thumbnail-target':
+      staggerProps.each = 0;
       fromProps.scale = scaleDownFrom;
+      fromProps.autoAlpha = 1;
       break;
     case 'delay':
       staggerProps.each = thumbnailDelayTime;
       break;
     case 't-amount':
-      delete staggerProps.each;
       staggerProps.amount = thumbnailAmountTime;
       break;
 

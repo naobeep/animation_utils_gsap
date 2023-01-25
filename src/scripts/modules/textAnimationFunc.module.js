@@ -1,7 +1,11 @@
+import '/styles/text-animation.css';
 import { SplittingText } from './splittingText.module';
 import { getProps } from './getProps.module';
 import { setAnimation } from './setAnimation.module';
 
+/**
+ * テキストアニメーションを実行します。
+ */
 export const textAnimationFunc = async () => {
   await new SplittingText('.text-animation');
   document.querySelectorAll('.text-animation').forEach(item => {

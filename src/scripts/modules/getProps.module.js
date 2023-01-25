@@ -2,6 +2,11 @@ import { settings } from './getSettings.module';
 import { collectProps } from './collectProps.module';
 const { textDelayTime, rootMargin } = settings;
 
+/**
+ * 要素に付与されたクラスに対応するプロパティをマージしてオブジェクトとして返却します。
+ * @param {HTMLElement} item プロパティを取得したい要素です。
+ * @returns { fromProps, toProps, staggerProps, triggerProps }
+ */
 const getProps = item => {
   let fromProps = { autoAlpha: 0 },
     toProps,
@@ -9,8 +14,7 @@ const getProps = item => {
     triggerProps = { start: rootMargin };
 
   // ユーティリティに対応するプロパティの取得
-  Array.from(item.classList).map(name => {
-    // console.log(name);
+  item.classList.forEach(name => {
     const props = collectProps(name);
 
     // プロパティのマージ
