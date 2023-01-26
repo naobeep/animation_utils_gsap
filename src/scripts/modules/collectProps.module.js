@@ -166,7 +166,7 @@ export const collectProps = name => {
 
     // direction
     case 'horizontal':
-      fromProps.x = '90vh';
+      fromProps.x = '100vh';
       break;
     case 'fall':
       fromProps.y = -100;
