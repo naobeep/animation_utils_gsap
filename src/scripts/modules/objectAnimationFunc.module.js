@@ -1,6 +1,6 @@
 import '/styles/object-animation.css';
 import { getProps } from './getProps.module';
-import { setAnimation } from './setAnimation.module';
+import { setProps } from './setProps.module';
 
 /**
  * ブロック要素のアニメーションを実行します。
@@ -10,7 +10,7 @@ export const objectAnimationFunc = () => {
     const items = target.querySelectorAll('.animation-item');
     items.forEach((item, i) => {
       const props = getProps(item);
-      setAnimation(item, target, props, false);
+      setProps(item, target, props, false);
     });
   });
 };

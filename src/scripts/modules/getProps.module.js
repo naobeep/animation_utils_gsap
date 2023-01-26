@@ -1,6 +1,6 @@
 import { settings } from './getSettings.module';
 import { collectProps } from './collectProps.module';
-const { textDelayTime, rootMargin } = settings;
+const { textDelayTime, rootMargin, initialTransparency } = settings;
 
 /**
  * 要素に付与されたクラスに対応するプロパティをマージしてオブジェクトとして返却します。
@@ -8,7 +8,7 @@ const { textDelayTime, rootMargin } = settings;
  * @returns { fromProps, toProps, staggerProps, triggerProps }
  */
 const getProps = item => {
-  let fromProps = { autoAlpha: 0 },
+  let fromProps = { autoAlpha: initialTransparency },
     toProps,
     staggerProps = { each: textDelayTime },
     triggerProps = { start: rootMargin };

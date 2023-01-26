@@ -17,7 +17,7 @@ const { effectDuration, markers, itemMarkers } = settings;
  * @param {{fromProps: GSAPTweenVars, toProps: GSAPTweenVars, staggerProps: GSAPStaggerVars, triggerProps: GSAPTweenTarget}} props GSAPに使用するプロパティです。
  * @param {boolean} isText animationItemsがテキストか否か。
  */
-const setAnimation = (animationItems, triggerTarget, props, isText = true) => {
+const setProps = (animationItems, triggerTarget, props, isText = true) => {
   gsap.fromTo(
     animationItems,
     {
@@ -47,4 +47,4 @@ const setAnimation = (animationItems, triggerTarget, props, isText = true) => {
   );
 };
 
-export { setAnimation };
+export { setProps };

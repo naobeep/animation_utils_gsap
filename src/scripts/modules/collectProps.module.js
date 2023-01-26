@@ -70,6 +70,9 @@ export const collectProps = name => {
     case 'alpha30':
       fromProps.autoAlpha = 0.3;
       break;
+    case 'alpha0':
+      fromProps.autoAlpha = 0;
+      break;
 
     // duration
     case 'duration2':

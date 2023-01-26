@@ -1,6 +1,6 @@
 import '/styles/thumbnail-animation.css';
 import { getProps } from './getProps.module';
-import { setAnimation } from './setAnimation.module';
+import { setProps } from './setProps.module';
 import { createCovers } from './createCovers.module';
 
 const thumbnails = document.querySelectorAll('.animation-thumbnail');
@@ -18,7 +18,7 @@ export const thumbnailAnimationFunc = () => {
     const imageProps = getProps(target);
     const coverProps = getProps(thumbnails[0]);
     coverProps.staggerProps = imageProps.staggerProps;
-    setAnimation(covers, target, coverProps, false);
-    setAnimation(images, target, imageProps, false);
+    setProps(covers, target, coverProps, false);
+    setProps(images, target, imageProps, false);
   });
 };

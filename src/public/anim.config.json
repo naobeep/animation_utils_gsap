@@ -2,6 +2,7 @@
   "backConfig": 4,
   "effectDuration": 0.3,
   "elasticConfig": [1, 0.2],
+  "initialTransparency": 0,
   "rootMargin": "top 50%",
   "scaleDownFrom": 5,
   "slowMoConfig": [0.7, 0.7],
