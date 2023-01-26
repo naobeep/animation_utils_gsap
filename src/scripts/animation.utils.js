@@ -1,7 +1,7 @@
-import { textAnimationFunc } from './modules/textAnimationFunc.module';
-import { objectAnimationFunc } from './modules/objectAnimationFunc.module';
-import { thumbnailAnimationFunc } from './modules/thumbnailAnimationFunc.module';
+import { setTextAnimation } from './modules/setTextAnimation.module';
+import { setObjectAnimation } from './modules/setObjectAnimation.module';
+import { setThumbnailAnimation } from './modules/setThumbnailAnimation.module';
 
-textAnimationFunc();
-objectAnimationFunc();
-thumbnailAnimationFunc();
+setTextAnimation();
+setObjectAnimation();
+setThumbnailAnimation();

@@ -5,7 +5,7 @@ import { setProps } from './setProps.module';
 /**
  * ブロック要素のアニメーションを実行します。
  */
-export const objectAnimationFunc = () => {
+export const setObjectAnimation = () => {
   document.querySelectorAll('.animation-target').forEach(target => {
     const items = target.querySelectorAll('.animation-item');
     items.forEach((item, i) => {

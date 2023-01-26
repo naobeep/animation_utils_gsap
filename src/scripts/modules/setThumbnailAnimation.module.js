@@ -9,7 +9,7 @@ createCovers(thumbnails);
 /**
  * サムネイルにシャッターアニメーションを追加します。
  */
-export const thumbnailAnimationFunc = () => {
+export const setThumbnailAnimation = () => {
   document.querySelectorAll('.thumbnail-target').forEach(target => {
     target.style.opacity = 1;
     const thumbnails = target.querySelectorAll('.animation-thumbnail');

@@ -6,7 +6,7 @@ import { setProps } from './setProps.module';
 /**
  * テキストアニメーションを実行します。
  */
-export const textAnimationFunc = async () => {
+export const setTextAnimation = async () => {
   await new SplittingText('.text-animation');
   document.querySelectorAll('.text-animation').forEach(item => {
     item.style.opacity = 1;
