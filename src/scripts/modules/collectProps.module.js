@@ -1,4 +1,4 @@
-import { Bounce, Back, Elastic, Power0 } from 'gsap';
+import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
 import { settings } from './getSettings.module';
 const {
@@ -9,6 +9,7 @@ const {
   scaleDownFrom,
   coverColor,
   effectDuration,
+  textDelayTime,
   thumbnailDelayTime,
   thumbnailAmountTime,
 } = settings;
@@ -229,21 +230,6 @@ export const collectProps = name => {
     case 'rotateY':
       fromProps.rotationY = 360;
       break;
-    case 'whirl-wind':
-      fromProps.transformOrigin = `150px center`;
-      fromProps.rotation = 360;
-      toProps.duration = 1;
-      break;
-    case 'whirl-wind2':
-      fromProps.transformOrigin = `150px center`;
-      fromProps.rotation = 720;
-      toProps.duration = 1;
-      break;
-    case 'standup':
-      fromProps.rotationX = 90;
-      fromProps.transformOrigin = `bottom`;
-      toProps.rotationX = 0;
-      break;
     case 'rotate-radius05':
       fromProps.transformOrigin = `50px center`;
       break;
@@ -261,6 +247,28 @@ export const collectProps = name => {
       break;
     case 'rotate-radius30':
       fromProps.transformOrigin = `300px center`;
+      break;
+
+    // special
+    case 'whirl-wind':
+      fromProps.transformOrigin = `150px center`;
+      fromProps.rotation = 360;
+      toProps.duration = 1;
+      break;
+    case 'whirl-wind2':
+      fromProps.transformOrigin = `150px center`;
+      fromProps.rotation = 720;
+      toProps.duration = 1;
+      break;
+    case 'standup':
+      fromProps.rotationX = 90;
+      fromProps.transformOrigin = `bottom`;
+      toProps.rotationX = 0;
+      break;
+    case 'typewriter':
+      fromProps.scale = 3;
+      toProps.ease = SteppedEase.config(2);
+      staggerProps.each = textDelayTime * 6;
       break;
 
     // development

@@ -83,6 +83,8 @@
             <dd>文字サイズの変動</dd>
             <dt><a href="#rotate">rotate</a></dt>
             <dd>文字の回転</dd>
+            <dt><a href="#special">special</a></dt>
+            <dd>特殊なエフェクト</dd>
           </dl>
         </div>
         <div class="item">
@@ -176,7 +178,9 @@
           <h3>default</h3>
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
           <ul>
-            <li>initialTransparencyで指定した透過度が適用されます。（初期値： 0）</li>
+            <li>
+              initialTransparencyで指定した透過度が適用されます。（初期値： 0）
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -465,9 +469,6 @@
           <li>rotate</li>
           <li>rotateX</li>
           <li>rotateY</li>
-          <li>standup</li>
-          <li>whirl-wind</li>
-          <li>whirl-wind2</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -525,6 +526,16 @@
             <li>Y軸を中心に一回転します。</li>
           </ul>
         </div>
+      </section>
+      <section id="special">
+        <h2>special</h2>
+        <p>特殊なエフェクト</p>
+        <ul>
+          <li>standup</li>
+          <li>whirl-wind</li>
+          <li>whirl-wind2</li>
+          <li>typewriter</li>
+        </ul>
         <div class="item">
           <h3>standup</h3>
           <p class="text-animation large-text standup">
@@ -566,6 +577,16 @@
               ※この項目のdurationは1秒固定です。effectDurationの値には影響されません。<br />
               （durationユーティリティによる上書きは可能です。）
             </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>typewriter</h3>
+          <p class="text-animation large-text typewriter">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>タイプライター風に文字を表示します。</li>
+            <li>打鍵間隔はtextDelayTimeの7倍固定です。</li>
           </ul>
         </div>
       </section>
