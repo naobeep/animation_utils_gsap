@@ -201,6 +201,9 @@ export const collectProps = name => {
     case 'elastic':
       toProps.ease = Elastic.easeOut.config(elasticConfig[0], elasticConfig[1]);
       break;
+    case 'stepped':
+      toProps.ease = SteppedEase.config(2);
+      break;
     case 'slowMo':
       toProps.ease = SlowMo.ease.config(
         slowMoConfig[0],
@@ -266,9 +269,9 @@ export const collectProps = name => {
       toProps.rotationX = 0;
       break;
     case 'typewriter':
-      fromProps.scale = 3;
+      fromProps.scale = 5;
       toProps.ease = SteppedEase.config(2);
-      staggerProps.each = textDelayTime * 6;
+      staggerProps.each = textDelayTime * 7;
       break;
 
     // development
