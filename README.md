@@ -142,6 +142,8 @@
 
 ## change log
 
+- 2.3.0 20230128
+  - typewriterユーティリティ、steppedユーティリティ追加
 - 2.2.0 20230127
   - anim.config.jsonにinitialTransparencyプロパティ追加
   - ユーティリティにalpha0追加
