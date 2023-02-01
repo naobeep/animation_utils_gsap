@@ -1,5 +1,5 @@
-// import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
-// import { SlowMo } from 'gsap/EasePack';
+import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
+import { SlowMo } from 'gsap/EasePack';
 import { settings } from './getSettings.module';
 const {
   textAmountTime,
