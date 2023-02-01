@@ -76,13 +76,13 @@
               cssで.animation-itemにtransformプロパティに属するスタイルを加えた場合。
               <ul>
                 <li>
-                  cssが適用された状態でアニメーションが開始し、完了後cssで加えたスタイルは無効化されます。
+                  cssが適用された状態でアニメーションが開始し、cssで加えたスタイルは完了後無効化されます。
                 </li>
                 <li>
-                  アニメーションはcssで追加されたスタイルとユーティリティで指定された動きの合成されたものになります
+                  アニメーションはcssで追加されたスタイルとユーティリティで指定された動きの合成されたものになります。cssで指定した項目がユーティリティの項目とバッティングする場合はユーティリティの設定が優先されます。
                 </li>
                 <li>
-                  要素の位置調整にtranslateを使用する際は.animation-itemをラッパーで囲み、ラッパースタイルを当てるようにしてください
+                  要素の位置調整にtranslateを使用する際は.animation-itemをラッパーで囲み、ラッパーにスタイルを当てるようにしてください
                 </li>
               </ul>
             </li>
@@ -111,6 +111,8 @@
             <dd>アイテムサイズの変動</dd>
             <dt><a href="#rotate">rotate</a></dt>
             <dd>アイテムの回転</dd>
+            <dt><a href="#special">special</a></dt>
+            <dd>特殊なエフェクト</dd>
           </dl>
         </div>
       </section>
@@ -228,10 +230,10 @@
           </pre>
           <ul>
             <li>
-              ボックスの移動時間分テキストにディレイを掛けることで、見た目には連続したアニメーションに見えます
+              ボックスの移動時間分テキストにディレイを掛けることで、擬似的に多段アニメーションを実現しています。
             </li>
             <li>
-              テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれることに注意してください。
+              画面左の<span class="start-marker">start</span>のマーカーが二重になっていることに注目してください。上の<span class="start-marker">start</span>はanimation-target、下の<span class="start-marker">start</span>はtext-animationの発火点です。テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれてしまうことに注意してください。
             </li>
             <li>
               item-fallやitem-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれます。<br />
@@ -348,6 +350,28 @@
           </div>
         </div>
         <div class="item">
+          <h3>vertical</h3>
+          <div class="animation-target flex">
+            <div class="animation-item box vertical">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>ブラウザの上端から下に向かって移動</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>vertical-up</h3>
+          <div class="animation-target flex">
+            <div class="animation-item box vertical-up">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>ブラウザの下端から上に向かって移動</li>
+          </ul>
+        </div>
+        <div class="item">
           <h3>horizontal</h3>
           <div class="animation-target flex">
             <div class="animation-item box horizontal">
@@ -370,6 +394,7 @@
           <li>bounce</li>
           <li>elastic</li>
           <li>slowMo</li>
+          <li>stepped</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -435,6 +460,17 @@
             <li>途中で速度がスローモーションになる変化です</li>
           </ul>
         </div>
+        <div class="item">
+          <h3>stepped</h3>
+          <div class="animation-target flex">
+            <div class="animation-item box item-fall stepped">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>中間で一度だけ表示し、前後を省略する変化です</li>
+          </ul>
+        </div>
         <a href="#">goto top</a>
       </section>
       <section id="scale">
@@ -486,7 +522,6 @@
           <li>rotate</li>
           <li>rotateX</li>
           <li>rotateY</li>
-          <li>standup</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -530,6 +565,14 @@
             <li>Y軸を中心に一回転します。</li>
           </ul>
         </div>
+      </section>
+      <section id="special">
+        <h2>special</h2>
+        <p>特殊なエフェクト</p>
+        <ul>
+          <li>standup</li>
+          <li>hang-down</li>
+        </ul>
         <div class="item">
           <h3>standup</h3>
           <div class="animation-target flex">
@@ -539,6 +582,19 @@
           </div>
           <ul>
             <li>奥側に倒れた状態から立ち上がります。</li>
+            <li>ヒーロービューなどに向いています</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>hang-down</h3>
+          <div class="animation-target flex">
+            <div class="animation-item box hang-down">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>水平状態から垂れ下がります。</li>
+            <li>ヒーロービューなどに向いています</li>
           </ul>
         </div>
       </section>
