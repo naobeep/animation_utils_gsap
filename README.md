@@ -149,7 +149,6 @@
 ## change log
 
 - 2.4.0 20230202
-  - 階層ごとに設定を変えられるように`anim.config.json`の格納先を変更。
   - `vertical`, `vertical-up`, `hang-down`ユーティリティ追加。
 - 2.3.0 20230128
   - `typewriter` ユーティリティ、`stepped` ユーティリティ追加
