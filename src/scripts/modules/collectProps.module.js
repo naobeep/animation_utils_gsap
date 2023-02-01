@@ -166,8 +166,17 @@ export const collectProps = name => {
       break;
 
     // direction
+    case 'vertical':
+      fromProps.y = '-100vh';
+      break;
+    case 'vertical-down':
+      fromProps.y = '-100vh';
+      break;
+    case 'vertical-up':
+      fromProps.y = '100vh';
+      break;
     case 'horizontal':
-      fromProps.x = '100vh';
+      fromProps.x = '100vw';
       break;
     case 'fall':
       fromProps.y = -100;
@@ -266,6 +275,11 @@ export const collectProps = name => {
     case 'standup':
       fromProps.rotationX = 90;
       fromProps.transformOrigin = `bottom`;
+      toProps.rotationX = 0;
+      break;
+    case 'hang-down':
+      fromProps.rotationX = 90;
+      fromProps.transformOrigin = `top`;
       toProps.rotationX = 0;
       break;
     case 'typewriter':

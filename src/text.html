@@ -8,10 +8,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <script
-    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"
-    integrity="sha512-f8mwTB+Bs8a5c46DEm7HQLcJuHMBaH/UFlcgyetMqqkvTcYg4g5VXsYR71b3qC82lZytjNYvBj2pf0VekA9/FQ=="
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer"
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"
+      integrity="sha512-f8mwTB+Bs8a5c46DEm7HQLcJuHMBaH/UFlcgyetMqqkvTcYg4g5VXsYR71b3qC82lZytjNYvBj2pf0VekA9/FQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     ></script>
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"
@@ -341,8 +341,10 @@
         <p>動く方向</p>
         <ul>
           <li>fall</li>
-          <li>horizontal</li>
           <li>rise</li>
+          <li>vertical</li>
+          <li>vertical-up</li>
+          <li>horizontal</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -361,8 +363,17 @@
           </ul>
         </div>
         <div class="item">
-          <h3>horizontal</h3>
-          <p class="text-animation large-text horizontal">
+          <h3>rise</h3>
+          <p class="text-animation large-text rise">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>下から上に100px移動します。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>vertical</h3>
+          <p class="text-animation large-text vertical">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -370,12 +381,21 @@
           </ul>
         </div>
         <div class="item">
-          <h3>rise</h3>
-          <p class="text-animation large-text rise">
+          <h3>vertical-up</h3>
+          <p class="text-animation large-text vertical-up">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>下から上に100px移動します。</li>
+            <li>ブラウザの右端から左に向かって水平に移動します。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>horizontal</h3>
+          <p class="text-animation large-text horizontal">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの右端から左に向かって水平に移動します。</li>
           </ul>
         </div>
         <a href="#">goto top</a>
@@ -576,6 +596,15 @@
           </ul>
         </div>
         <div class="item">
+          <h3>hang-down</h3>
+          <p class="text-animation large-text hang-down">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>水平の状態から垂れ下がります。</li>
+          </ul>
+        </div>
+        <div class="item">
           <h3>whirl-wind</h3>
           <p class="text-animation large-text whirl-wind">
             Lorem ipsum dolor sit amet.
@@ -617,7 +646,6 @@
           <ul>
             <li>タイプライター風に文字を表示します。</li>
             <li>打鍵間隔はtextDelayTimeの7倍固定です。</li>
-            <li>信頼度：★★★</li>
           </ul>
         </div>
       </section>
