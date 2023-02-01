@@ -142,25 +142,28 @@
 
 ## change log
 
+- 2.4.0 20230202
+  - 階層ごとに設定を変えられるように`anim.config.json`の格納先を変更。
+  - `vertical`, `vertical-up`, `hang-down`ユーティリティ追加。
 - 2.3.0 20230128
-  - typewriterユーティリティ、steppedユーティリティ追加
+  - `typewriter` ユーティリティ、`stepped` ユーティリティ追加
 - 2.2.0 20230127
-  - anim.config.jsonにinitialTransparencyプロパティ追加
-  - ユーティリティにalpha0追加
+  - `anim.config.json` に `initialTransparency` プロパティ追加
+  - ユーティリティに alpha0 追加
   - ファイル名、関数名変更
 - 2.1.1 20230126
   - JSDoc 追加
   - 軽微なリファクタリング
 - 2.1.0 20230124
   - ページ遷移直後のパフォーマンスを若干改善
-  - standup ユーティリティ追加
+  - `standup` ユーティリティ追加
 - 2.0.1 20230123
   - 軽微なバグ修正
   - 軽微なリファクタリング
 - 2.0.0 20230122
   - **破壊的変更**
     - サムネイルアニメーションの shuffle ユーティリティ廃止
-  - thumbnailAnimation.module.js のリファクタリング
+  - `thumbnailAnimation.module.js` のリファクタリング
   - モジュールの整備
   - サムネイルアニメーションに t-amount ユーティリティ追加
   - 関数名、ファイル名、変数名変更
@@ -173,23 +176,23 @@
 - 1.1.0 20230115
   - postcss の追加（css-declaration-sorter, autoprefixer, cssnano）
   - output 設定の変更（vite）
-  - getProps.module.js のリファクタリング
+  - `getProps.module.js` のリファクタリング
   - ドキュメントの校正
 - 1.0.0 20230114
   - **破壊的変更**
     - thumbnail のクラス名を変更
     - オブジェクトラッパーの delay オプションを廃止
   - 設定項目の調整
-  - duration, delay ユーティリティ追加。
-  - ユーティリティに rotate2, rotate-radius, whirl-wind, whirl-wind2、を追加
+  - `duration`, `delay` ユーティリティ追加。
+  - ユーティリティに `rotate2`, `rotate-radius`, `whirl-wind`, `whirl-wind2`を追加
 - 0.5.0 20230109
-  - easing に linear, slowMo を追加
+  - easing に `linear`, `slowMo` を追加
   - オブジェクトアニメーションのディレイユーティリティ追加
   - カバースライドアニメーション追加
 - 0.4.0 20230108
   - 関数をモジュール化
   - オブジェクトアニメーションを実装
-  - autoAlpha, rootMargin をユーティリティ化
+  - `autoAlpha`, `rootMargin` をユーティリティ化
   - テキストとオブジェクトで一部初期設定を振り分け
 
 ## future tasks
