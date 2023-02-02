@@ -243,49 +243,54 @@ export const collectProps = name => {
       fromProps.rotationY = 360;
       break;
     case 'rotate-radius05':
-      fromProps.transformOrigin = `50px center`;
+      fromProps.transformOrigin = '50px center';
       break;
     case 'rotate-radius10':
-      fromProps.transformOrigin = `100px center`;
+      fromProps.transformOrigin = '100px center';
       break;
     case 'rotate-radius15':
-      fromProps.transformOrigin = `150px center`;
+      fromProps.transformOrigin = '150px center';
       break;
     case 'rotate-radius20':
-      fromProps.transformOrigin = `200px center`;
+      fromProps.transformOrigin = '200px center';
       break;
     case 'rotate-radius25':
-      fromProps.transformOrigin = `250px center`;
+      fromProps.transformOrigin = '250px center';
       break;
     case 'rotate-radius30':
-      fromProps.transformOrigin = `300px center`;
+      fromProps.transformOrigin = '300px center';
       break;
 
     // special
     case 'whirl-wind':
-      fromProps.transformOrigin = `150px center`;
+      fromProps.transformOrigin = '150px center';
       fromProps.rotation = 360;
       toProps.duration = 1;
       break;
     case 'whirl-wind2':
-      fromProps.transformOrigin = `150px center`;
+      fromProps.transformOrigin = '150px center';
       fromProps.rotation = 720;
       toProps.duration = 1;
       break;
     case 'standup':
       fromProps.rotationX = 90;
-      fromProps.transformOrigin = `bottom`;
+      fromProps.transformOrigin = 'bottom';
       toProps.rotationX = 0;
       break;
     case 'hang-down':
       fromProps.rotationX = 90;
-      fromProps.transformOrigin = `top`;
+      fromProps.transformOrigin = 'top';
       toProps.rotationX = 0;
       break;
     case 'typewriter':
       fromProps.scale = 5;
       toProps.ease = SteppedEase.config(2);
       staggerProps.each = textDelayTime * 7;
+      break;
+    case 'blur':
+      fromProps.autoAlpha = 100;
+      fromProps.filter = 'blur(4px)';
+      toProps.filter = 'blur(0)';
       break;
 
     // development
