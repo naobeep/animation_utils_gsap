@@ -8,7 +8,7 @@ import { setProps } from './setProps.module';
 export const setObjectAnimation = () => {
   document.querySelectorAll('.animation-target').forEach(target => {
     const items = target.querySelectorAll('.animation-item');
-    items.forEach((item, i) => {
+    items.forEach((item) => {
       const props = getProps(item);
       setProps(item, target, props, false);
     });
