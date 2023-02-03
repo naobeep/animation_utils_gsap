@@ -1,6 +1,6 @@
 {
   "backConfig": 4,
-  "effectDuration": 0.3,
+  "effectDuration": 0.6,
   "elasticConfig": [1, 0.2],
   "initialTransparency": 0,
   "rootMargin": "top 50%",
