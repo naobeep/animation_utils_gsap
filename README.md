@@ -1,7 +1,7 @@
 # animation.utils.js
 
-スクロールに合わせてテキスト、オブジェクト、サムネイルをアニメーションさせるユーティリティです。
-アニメーションさせたいタグにクラスを付与するだけでアニメーションを実装できます。
+スクロールに合わせてテキスト、ボックス、サムネイルをアニメーションさせるユーティリティです。
+アニメーションさせたい要素にクラスを付与するだけでアニメーションを実装できます。
 アニメーションライブラリには GSAP を使用しています。
 
 ## install
@@ -29,20 +29,23 @@
   <!-- ユーティリティはtext-animation に続けて記述する-->
   ```
 
-- オブジェクトアニメーション
+- ボックスアニメーション
 
-  - アニメーションしたい要素を`.animation-target`のラッパーで囲み、`.animation-item`のクラスを付与する
+  - `.animation-item`のクラスを付与すると自動的に`.animation-target`でラップされる。
 
   ```html
+  <div class="animation-item">
+    <!-- コンテンツ -->
+  </div>
+
+  <!-- -- ↓↓↓ラッパーが自動生成される↓↓↓ -->
+
   <div class="animation-target">
     <div class="animation-item">
       <!-- コンテンツ -->
     </div>
   </div>
-  <!--
-      .animation-itemをanimation-targetで囲む
-      animation-targetが所定の位置に到達すると発火する
-     -->
+  <!-- animation-targetが所定の位置に到達すると発火する -->
 
   <div class="animation-target flex">
     <div class="animation-item item-rise elastic"></div>
@@ -52,28 +55,33 @@
 
 - サムネイルアニメーション
 
-  - `.thumbnail-target`のラッパー内にサムネイルを格納し、`.animation-thumbnail`のクラスを付与する
+  - `.animation-thumbnail`のクラスを付与すると自動的に`.thumbnail-target`でラップされる
 
   ```html
+  <div class="animation-thumbnail">
+    <img src="xxx.jpg" alt="" />
+  </div>
+
+  <!-- -- ↓↓↓ラッパーが自動生成される↓↓↓ -->
+
   <div class="thumbnail-target">
     <div class="animation-thumbnail">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="animation-thumbnail">
-      <img src="xxx.jpg" alt="" />
-    </div>
   </div>
-  <!-- 画像をanimation-thumbnailで囲み、thumbnail-target内に配置する -->
 
-  <div class="thumbnail-target delay">
+  <div>
     <div class="animation-thumbnail">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="animation-thumbnail">
+    <div class="animation-thumbnail delay1">
+      <img src="xxx.jpg" alt="" />
+    </div>
+    <div class="animation-thumbnail delay2">
       <img src="xxx.jpg" alt="" />
     </div>
   </div>
-  <!-- delayオプションはthumbnail-target側に記述する -->
+  <!-- 時間差をつけたいときはanimation-thumbnailに個別にdelayユーティリティを付与する -->
   ```
 
 ## configuration
@@ -98,8 +106,6 @@
 | itemMarkers                    | 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。                                                                                                                                                       | false      |
 | **サムネイルアニメーション**   |
 | coverColor                     | サムネイルにかけるカバーの色                                                                                                                                                                                                              | "#6785c1"  |
-| thumbnailDelayTime             | .thumbnail-target に .delay を付与したときの遅延時間                                                                                                                                                                                      | 0.2        |
-| thumbnailAmountTime            | .thumbnail-target に .t-amount を付与した際、最後のサムネイルが発火するまでの時間                                                                                                                                                         | 1          |
 
 ## utils
 
@@ -115,7 +121,7 @@
 | amount             | テキスト               | 時間内にすべてのアニメーションを発火させる                                                                                   |
 | fall               | テキスト               | 上から下に 100px 移動する。                                                                                                  |
 | rise               | テキスト               | 下から上に 100px 移動する。                                                                                                  |
-| blur               | テキスト               | 初期状態にぼかしを入れる。                                                                                               |
+| blur               | テキスト               | 初期状態にぼかしを入れる。                                                                                                   |
 | typewriter         | テキスト               | タイプライターで文字を打つようなエフェクト。                                                                                 |
 | delay1~12          | テキスト・オブジェクト | アニメーションの発火を遅らせる。末尾の数字は effectDuration に対する倍率。多段アニメーションの際に使用する                   |
 | vertical           | テキスト・オブジェクト | 画面上端から規定の位置まで垂直移動                                                                                           |
@@ -142,8 +148,6 @@
 | item-rise          | オブジェクト           | 要素の高さ分、上に移動して所定の位置に収まる                                                                                 |
 | item-left          | オブジェクト           | 要素の幅分、左に移動して所定の位置に収まる                                                                                   |
 | item-right         | オブジェクト           | 要素の幅分、右に移動して所定の位置に収まる                                                                                   |
-| delay              | サムネイル             | .thumbnail-target に指定。サムネイルの表示に時間差をつける                                                                   |
-| shuffle            | サムネイル             | .thumbnail-target に指定。サムネイルをランダムな順番で表示する                                                               |
 | marker             | 開発                   | 付与したアイテムのマーカーを表示（settings.markers: false の状況で使用。特定要素の動作確認に用いる）。リリース時には削除する |
 | repeat             | テキスト・オブジェクト | （**試験運用**）アニメーションをエンドレスで繰り返す                                                                         |
 
@@ -151,9 +155,13 @@
 
 - 3.0.0 20230204
   - **破壊的変更**
-    - animation-target, thumbnail-target廃止
-      - 上記のラッパーはJavaScriptによる自動生成に変更
+    - animation-target, thumbnail-target 廃止
+      - 上記のラッパーは JavaScript による自動生成に変更
     - サムネイルアニメーションの`delay`, `t-amount`廃止
+    - `anim.config.json`から thumbnailAmountTime, thumbnailDelayTime パラメーター削除
+  - オブジェクトアニメーションをボックスアニメーションに名称変更
+  - ボックスアニメーション、サムネイルアニメーションの実装を簡略化
+  - ドキュメント修正
 - 2.5.0 20230203
   - `blur`ユーティリティ追加
 - 2.4.0 20230202
@@ -212,8 +220,8 @@
 
 ## future tasks
 
+- 肥大化した switch 文の分割&並列処理化
 - thumbnail にカバーアクションのバリエーション追加
 - リファクタリング
 - ドキュメントの整備
 - 湯婆婆に名前を奪われるエフェクト
-- object, thumbnail における target ラッパーの自動生成
