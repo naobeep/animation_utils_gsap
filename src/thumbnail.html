@@ -13,7 +13,9 @@
   <body>
     <div class="container">
       <header>
-        <h1 class="animation-thumbnail duration3">Thumbnail Animation</h1>
+        <h1 class="animation-thumbnail duration3 center">
+          Thumbnail Animation
+        </h1>
         <p>サムネイルにシャッターアニメーションを追加します。</p>
       </header>
       <nav class="global-nav">
@@ -37,6 +39,12 @@
                 上記ラッパーは<span class="file">.animation-thumbnail</span
                 >それぞれに対して自動生成されるようになりました。
               </li>
+            </ul>
+          </li>
+          <li>
+            <span class="file">delay</span>,
+            <span class="file">t-amount</span>ユーティリティ廃止
+            <ul>
               <li>
                 <span class="file">anim.config.json</span>の
                 <ul>
@@ -45,12 +53,6 @@
                 </ul>
                 パラメーターも廃止となります。
               </li>
-            </ul>
-          </li>
-          <li>
-            <span class="file">delay</span>,
-            <span class="file">t-amount</span>ユーティリティ廃止
-            <ul>
               <li>
                 <span class="file">delay</span>は<span class="file"
                   >.animation-thumbnail</span
@@ -65,17 +67,22 @@
       <section id="thumbnail-animation">
         <h2>thumbnail-animation</h2>
         <p>
-          thumbnail-targetが規定の位置までスクロールすると、<br />
-          配下にあるanimation-thumbnailのカバーが開き、画像が表示されます。
+          .animation-thumbnailのクラスを付与すると自動でカバーが生成され、<br />
+          所定の位置までスクロールするとカバーがスライドし、画像が表示されます。
         </p>
-        <div class="flex">
-          <div class="animation-thumbnail">
-            <img src="./images/001.jpg" alt="" />
-          </div>
+        <div class="animation-thumbnail">
+          <img src="./images/001.jpg" alt="" />
         </div>
+        <div class="flex"></div>
         <div class="usage">
           <pre>
-<code>
+            <code>
+  &lt;div class="animation-thumbnail"&gt;
+    &lt;img src="xxx.jpg" alt="xxx"&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
+
   &lt;div class="thumbnail-target"&gt;
     &lt;div class="animation-thumbnail"&gt;
       &lt;img src="xxx.jpg" alt="xxx"&gt;
@@ -85,7 +92,7 @@
           </pre>
           <ul>
             <li>
-              .thumbnail-targetの直下に.animation-thumbnailを入れてください
+              シャッターアクションを行いたいサムネイルに.animation-thumbnailを付与してください。
             </li>
             <li>
               カバーのサイズは.animation-thumbnailと同じになります。
@@ -123,7 +130,7 @@
         <div class="item">
           <h3>animation-thumbnail + text</h3>
           <div class="thumbnail-target">
-            <div class="animation-thumbnail cover-slide duration2">
+            <div class="animation-thumbnail duration2">
               <p class="large-text">
                 意図した挙動ではありませんが、<br />
                 こういう用法も可能です。
@@ -139,9 +146,7 @@
       <section id="delay-option">
         <h2>delay-option</h2>
         <p>検討中</p>
-        <p>
-          同じ高さにあるanimation-thumbnailは同時に発火します。
-        </p>
+        <p>同じ高さにあるanimation-thumbnailは同時に発火します。</p>
         <ul>
           <li>delay</li>
         </ul>
@@ -188,7 +193,9 @@
             </div>
           </div>
           <ul>
-            <li>animation-thumbnailにdelayユーティリティを付与すると時間差で発火させられます。</li>
+            <li>
+              個々のanimation-thumbnailにそれぞれdelayユーティリティを付与すれば時間差で発火させられます。
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -265,6 +272,7 @@
             <li>
               animation-thumbnailそれぞれに対してターゲットラッパーが生成されるので、同じ高さにあるアイテムは同時に発火します。
             </li>
+            <li>高さの違うアイテムを同時に発火させることはできません。</li>
           </ul>
         </div>
       </section>

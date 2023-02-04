@@ -29,8 +29,6 @@ const settingsJson = await getSettingsJson();
  * markers: boolean,
  * coverColor: string,
  * itemMarkers: boolean,
- * thumbnailDelayTime: number,
- * thumbnailDelayTime: number,
  * }
  */
 const defaultSettings = {
@@ -46,8 +44,6 @@ const defaultSettings = {
   markers: false,
   coverColor: '#6785c1',
   itemMarkers: false,
-  thumbnailDelayTime: 0.3,
-  thumbnailDelayTime: 0.2,
 };
 
 // 設定のマージ
