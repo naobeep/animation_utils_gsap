@@ -194,3 +194,10 @@ h2 a {
 .start-marker{
   color: rgb(4, 170, 4);
 }
+
+span.comment {
+  font-size: 0.9rem;
+  color: red;
+  display: inline-block;
+  margin: 0 1rem;
+}

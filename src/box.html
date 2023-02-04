@@ -27,9 +27,26 @@
           <li><a href="./settings.html">settings</a></li>
         </ul>
       </nav>
+      <section id="changelog">
+        <h2>version3の破壊的変更</h2>
+        <ul>
+          <li>
+            <span class="file">.animation-target</span>廃止
+            <ul>
+              <li>ターゲットラッパーで囲まなくとも<span class="file">.animation-item</span>だけでアニメーションの指定ができるようにしました。</li>
+              <li>
+                上記ラッパーは<span class="file">.animation-item</span
+                >それぞれに対して自動生成されます。
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
       <section id="box-animation">
         <h2>box-animation</h2>
-        <p>.animation-itemを囲むラッパーを自動生成し、ラッパーが所定の位置までスクロールしたらアニメーションが発火します。</p>
+        <p>
+          .animation-itemを囲むラッパーを自動生成し、ラッパーが所定の位置までスクロールしたらアニメーションが発火します。
+        </p>
         <div class="animation-item box item-rise">
           Lorem ipsum dolor sit amet.
         </div>

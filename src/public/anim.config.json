@@ -1,6 +1,6 @@
 {
   "backConfig": 4,
-  "effectDuration": 0.6,
+  "effectDuration": 0.3,
   "elasticConfig": [1, 0.2],
   "initialTransparency": 0,
   "rootMargin": "top 50%",
@@ -12,7 +12,6 @@
   "markers": true,
 
   "coverColor": "#6785c1",
-  "itemMarkers": true,
-  "thumbnailAmountTime": 1,
-  "thumbnailDelayTime": 0.2
+  "itemDelayTime": 0.2,
+  "itemMarkers": true
 }

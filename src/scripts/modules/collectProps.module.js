@@ -10,8 +10,7 @@ const {
   coverColor,
   effectDuration,
   textDelayTime,
-  thumbnailDelayTime,
-  thumbnailAmountTime,
+  itemDelayTime
 } = settings;
 
 /**
@@ -129,40 +128,40 @@ export const collectProps = name => {
       staggerProps.amount = textAmountTime;
       break;
     case 'delay1':
-      toProps.delay = effectDuration;
+      toProps.delay = itemDelayTime;
       break;
     case 'delay2':
-      toProps.delay = effectDuration * 2;
+      toProps.delay = itemDelayTime * 2;
       break;
     case 'delay3':
-      toProps.delay = effectDuration * 3;
+      toProps.delay = itemDelayTime * 3;
       break;
     case 'delay4':
-      toProps.delay = effectDuration * 4;
+      toProps.delay = itemDelayTime * 4;
       break;
     case 'delay5':
-      toProps.delay = effectDuration * 5;
+      toProps.delay = itemDelayTime * 5;
       break;
     case 'delay6':
-      toProps.delay = effectDuration * 6;
+      toProps.delay = itemDelayTime * 6;
       break;
     case 'delay7':
-      toProps.delay = effectDuration * 7;
+      toProps.delay = itemDelayTime * 7;
       break;
     case 'delay8':
-      toProps.delay = effectDuration * 8;
+      toProps.delay = itemDelayTime * 8;
       break;
     case 'delay9':
-      toProps.delay = effectDuration * 9;
+      toProps.delay = itemDelayTime * 9;
       break;
     case 'delay10':
-      toProps.delay = effectDuration * 10;
+      toProps.delay = itemDelayTime * 10;
       break;
     case 'delay11':
-      toProps.delay = effectDuration * 11;
+      toProps.delay = itemDelayTime * 11;
       break;
     case 'delay12':
-      toProps.delay = effectDuration * 12;
+      toProps.delay = itemDelayTime * 12;
       break;
 
     // direction
@@ -305,8 +304,7 @@ export const collectProps = name => {
       toProps.yoyo = true;
       break;
 
-    // thumbnail
-    case 'animation-thumbnail':
+    case 'cover':
       fromProps.autoAlpha = 1;
       fromProps.backgroundColor = coverColor;
       toProps.x = '100%';
@@ -314,16 +312,9 @@ export const collectProps = name => {
       toProps.duration = effectDuration;
       toProps.ease = Power0.easeNone;
       break;
-    case 'thumbnail-target':
-      staggerProps.each = 0;
+    case 'animation-thumbnail':
       fromProps.scale = scaleDownFrom;
       fromProps.autoAlpha = 1;
-      break;
-    case 'delay':
-      staggerProps.each = thumbnailDelayTime;
-      break;
-    case 't-amount':
-      staggerProps.amount = thumbnailAmountTime;
       break;
 
     default:

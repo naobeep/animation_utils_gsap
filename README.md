@@ -149,6 +149,11 @@
 
 ## change log
 
+- 3.0.0 20230204
+  - **破壊的変更**
+    - animation-target, thumbnail-target廃止
+      - 上記のラッパーはJavaScriptによる自動生成に変更
+    - サムネイルアニメーションの`delay`, `t-amount`廃止
 - 2.5.0 20230203
   - `blur`ユーティリティ追加
 - 2.4.0 20230202
