@@ -13,59 +13,46 @@
   <body>
     <div class="container">
       <header>
-        <div class="animation-target">
-          <h1 class="animation-item item-fall elastic duration3">
-            Object Animation
-          </h1>
-          <p>ブロック要素にアニメーションを加えます。</p>
-        </div>
+        <h1 class="animation-item item-fall elastic duration3">
+          Box Animation
+        </h1>
+        <p>ブロック要素にアニメーションを加えます。</p>
       </header>
       <nav class="global-nav">
         <ul>
           <li><a href="./index.html">top</a></li>
           <li><a href="./text.html">text-animation</a></li>
-          <li class="active"><a href="./object.html">object-animation</a></li>
+          <li class="active"><a href="./box.html">box-animation</a></li>
           <li><a href="./thumbnail.html">thumbnail-animation</a></li>
           <li><a href="./settings.html">settings</a></li>
         </ul>
       </nav>
-      <section id="object-animation">
-        <h2>object-animation</h2>
-        <p>
-          animation-targetが規定の位置までスクロールすると、配下のanimation-itemにかけられたアニメーションが発火します。
-        </p>
-        <div class="animation-target flex">
-          <div class="animation-item box item-rise">
-            Lorem ipsum dolor sit amet.
-          </div>
+      <section id="box-animation">
+        <h2>box-animation</h2>
+        <p>.animation-itemを囲むラッパーを自動生成し、ラッパーが所定の位置までスクロールしたらアニメーションが発火します。</p>
+        <div class="animation-item box item-rise">
+          Lorem ipsum dolor sit amet.
         </div>
 
         <div class="usage">
           <h2>usage</h2>
           <pre>
 <code>
+  &lt;div class="animation-item"&gt;
+    &lt;!-- コンテンツ --&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
+
   &lt;div class="animation-target"&gt;
     &lt;div class="animation-item"&gt;
       &lt;!-- コンテンツ --&gt;
     &lt;/div&gt;
   &lt;/div&gt;
+
 </code>
           </pre>
           <ul>
-            <li>
-              animation-targetの配下にanimation-itemを配置してください。
-              <ul>
-                <li>
-                  入れ子の内側であれば、間にラッパーが噛んでいても問題ありません。
-                </li>
-                <li>
-                  同じanimation-targetの配下にあるanimation-itemは同時に発火します。
-                </li>
-                <li>
-                  animation-target同士は入れ子にしないでください。入れ子にすると一番外側のanimation-targetが発火点に到達した時点ですべてのanimation-itemが発火します
-                </li>
-              </ul>
-            </li>
             <li>
               同じ項目のユーティリティは最後に書いたものに上書きされます
               <ul>
@@ -159,7 +146,7 @@
           <li>duration2~12</li>
         </ul>
         <div class="item">
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="item-wrapper">
               <h3>default</h3>
               <div class="animation-item box item-rise elastic">
@@ -214,14 +201,14 @@
         </ul>
         <div class="item">
           <h3>アニメーションの多段発火</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box horizontal">
               <p class="text-animation delay1">Lorem ipsum dolor</p>
             </div>
           </div>
           <pre>
 <code>
-&lt;div class="animation-target flex"&gt;
+&lt;div class="flex"&gt;
   &lt;div class="animation-item box horizontal"&gt;
     &lt;p class="text-animation delay1"&gt;Lorem ipsum dolor&lt;/p&gt;
   &lt;/div&gt;
@@ -233,7 +220,12 @@
               ボックスの移動時間分テキストにディレイを掛けることで、擬似的に多段アニメーションを実現しています。
             </li>
             <li>
-              画面左の<span class="start-marker">start</span>のマーカーが二重になっていることに注目してください。上の<span class="start-marker">start</span>はanimation-target、下の<span class="start-marker">start</span>はtext-animationの発火点です。テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれてしまうことに注意してください。
+              画面左の<span class="start-marker">start</span
+              >のマーカーが二重になっていることに注目してください。上の<span
+                class="start-marker"
+                >start</span
+              >はanimation-target、下の<span class="start-marker">start</span
+              >はtext-animationの発火点です。テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれてしまうことに注意してください。
             </li>
             <li>
               item-fallやitem-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれます。<br />
@@ -243,7 +235,7 @@
         </div>
         <div class="item">
           <h3>3段アニメーション</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="content animation-item horizontal">
               <div class="animation-item box delay2">
                 <p class="text-animation fall delay4">Lorem ipsum dolor</p>
@@ -252,19 +244,17 @@
           </div>
           <pre>
 <code>
-&lt;div class="animation-target flex"&gt;
   &lt;div class="content animation-item horizontal"&gt;
-    &lt;div class="animation-item delay2"&gt;
-      &lt;p class="text-animation delay4"&gt;Lorem ipsum dolor&lt;/p&gt;
+    &lt;div class="animation-item delay1"&gt;
+      &lt;p class="text-animation delay2"&gt;Lorem ipsum dolor&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;
 </code>
             </pre>
           <ol>
             <li>コンテンツがスライド（遅延なし）</li>
-            <li>boxにかけられたアニメーションが発火（delay2）</li>
-            <li>テキストアニメーションが発火(delay4)</li>
+            <li>boxにかけられたアニメーションが発火（delay1）</li>
+            <li>テキストアニメーションが発火(delay2)</li>
           </ol>
           <ul>
             <li>
@@ -273,9 +263,6 @@
             <li>
               item-fallやitem-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれます。<br />
               そういうときはテキストにroot-marginを掛けることである程度ズレを吸収できることがあります。
-            </li>
-            <li>
-              オブジェクト同士は共通のターゲットをトリガーとして発火しているので、親要素の上下動により発火位置がずれることはありません。
             </li>
           </ul>
         </div>
@@ -303,14 +290,14 @@
         </ul>
         <div class="item">
           <h3>default</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box">Lorem ipsum dolor sit amet.</div>
           </div>
           <li>初期位置から動きません</li>
           <ul></ul>
         </div>
         <div class="item">
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="item-wrapper">
               <h3>item-fall</h3>
               <div class="animation-item box item-fall">
@@ -351,7 +338,7 @@
         </div>
         <div class="item">
           <h3>vertical</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box vertical">
               Lorem ipsum dolor sit amet.
             </div>
@@ -362,7 +349,7 @@
         </div>
         <div class="item">
           <h3>vertical-up</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box vertical-up">
               Lorem ipsum dolor sit amet.
             </div>
@@ -373,7 +360,7 @@
         </div>
         <div class="item">
           <h3>horizontal</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box horizontal">
               Lorem ipsum dolor sit amet.
             </div>
@@ -398,7 +385,7 @@
         </ul>
         <div class="item">
           <h3>default</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box">Lorem ipsum dolor sit amet.</div>
           </div>
           <ul>
@@ -407,7 +394,7 @@
         </div>
         <div class="item">
           <h3>linear</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box item-fall linear">
               Lorem ipsum dolor sit amet.
             </div>
@@ -418,7 +405,7 @@
         </div>
         <div class="item">
           <h3>back</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box item-fall back">
               Lorem ipsum dolor sit amet.
             </div>
@@ -429,7 +416,7 @@
         </div>
         <div class="item">
           <h3>bounce</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box item-fall bounce">
               Lorem ipsum dolor sit amet.
             </div>
@@ -440,7 +427,7 @@
         </div>
         <div class="item">
           <h3>elastic</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box item-fall elastic">
               Lorem ipsum dolor sit amet.
             </div>
@@ -451,7 +438,7 @@
         </div>
         <div class="item">
           <h3>slowMo</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box item-fall slowMo">
               Lorem ipsum dolor sit amet.
             </div>
@@ -462,7 +449,7 @@
         </div>
         <div class="item">
           <h3>stepped</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box item-fall stepped">
               Lorem ipsum dolor sit amet.
             </div>
@@ -482,7 +469,7 @@
         </ul>
         <div class="item">
           <h3>default</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box">Lorem ipsum dolor sit amet.</div>
           </div>
           <ul>
@@ -492,7 +479,7 @@
         <div class="item">
           <div>
             <h3>scale-down</h3>
-            <div class="animation-target flex">
+            <div class="flex">
               <div class="animation-item box scale-down">
                 Lorem ipsum dolor sit amet.
               </div>
@@ -504,7 +491,7 @@
         </div>
         <div class="item">
           <h3>scale-up</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box scale-up">
               Lorem ipsum dolor sit amet.
             </div>
@@ -525,7 +512,7 @@
         </ul>
         <div class="item">
           <h3>default</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box">Lorem ipsum dolor sit amet.</div>
           </div>
           <ul>
@@ -534,7 +521,7 @@
         </div>
         <div class="item">
           <h3>rotate</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box rotate">
               Lorem ipsum dolor sit amet.
             </div>
@@ -545,7 +532,7 @@
         </div>
         <div class="item">
           <h3>rotateX</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box rotateX">
               Lorem ipsum dolor sit amet.
             </div>
@@ -556,7 +543,7 @@
         </div>
         <div class="item">
           <h3>rotateY</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box rotateY">
               Lorem ipsum dolor sit amet.
             </div>
@@ -575,7 +562,7 @@
         </ul>
         <div class="item">
           <h3>standup</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box standup">
               Lorem ipsum dolor sit amet.
             </div>
@@ -587,7 +574,7 @@
         </div>
         <div class="item">
           <h3>hang-down</h3>
-          <div class="animation-target flex">
+          <div class="flex">
             <div class="animation-item box hang-down">
               Lorem ipsum dolor sit amet.
             </div>

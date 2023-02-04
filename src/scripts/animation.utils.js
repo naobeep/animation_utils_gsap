@@ -1,5 +1,5 @@
 import { setTextAnimation } from './modules/setTextAnimation.module';
-import { setObjectAnimation } from './modules/setObjectAnimation.module';
+import { setBoxAnimation } from './modules/setBoxAnimation.module';
 import { setThumbnailAnimation } from './modules/setThumbnailAnimation.module';
 
 export class AnimUtils {
@@ -10,7 +10,7 @@ export class AnimUtils {
     setTextAnimation();
   }
   _object() {
-    setObjectAnimation();
+    setBoxAnimation();
   }
   _thumbnail() {
     setThumbnailAnimation();
