@@ -62,7 +62,7 @@
     <img src="xxx.jpg" alt="" />
   </div>
 
-  <!-- -- ↓↓↓ラッパーが自動生成される↓↓↓ -->
+  <!-- ↓↓↓ラッパーが自動生成される↓↓↓ -->
 
   <div class="thumbnail-target">
     <div class="animation-thumbnail">
