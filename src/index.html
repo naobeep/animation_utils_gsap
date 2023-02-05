@@ -55,11 +55,11 @@
         <h3 class="download">Download</h3>
         <p>
           <a href="./animation.utils.zip">animation.utils.zip</a>
-          (ver3.0.0) 20230205
+          (ver3.0.0) 20230206
         </p>
         <p>
           <a href="./source_code.zip">source_code</a>
-          (ver3.0.0) 20230205
+          (ver3.0.0) 20230206
         </p>
       </section>
       <section id="#install">
@@ -79,9 +79,12 @@
   &lt;link rel="stylesheet" href="./animation.css"&gt;
   &lt;script type="module" src="./animation.utils.js"&gt;&lt;/script&gt;
 
-  &lt;!-- top-level-awaitを使用しているので type="module" 属性は必須となります --&gt;
+  &lt;!-- top-level-awaitを使用しているので type="module" 属性が必須となります --&gt;
 </code>
         </pre>
+        <ul>
+          <li><span class="file">animation.utils.js</span>を読み込む際は、<span class="file">type="module"</span>属性が必須となります。</li>
+        </ul>
       </section>
       <section id="text-animation">
         <h2><a href="./text.html">text-animation</a></h2>
@@ -146,7 +149,7 @@
       <section id="box-animation">
         <h2><a href="./box.html">box-animation</a></h2>
         <p>
-          animation-targetが規定の位置まで到達すると、配下にあるanimation-itemがアニメーションします。
+          animation-itemが所定の位置までスクロールするとアニメーションが発火します。
         </p>
         <div class="animation-target flex">
           <div class="animation-item box"></div>
@@ -156,6 +159,12 @@
           <h3>usage</h3>
           <pre>
 <code>
+  &lt;div class="animation-item"&gt;
+    &lt;!-- コンテンツ --&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
+
   &lt;div class="animation-target"&gt;
     &lt;div class="animation-item"&gt;
       &lt;!-- コンテンツ --&gt;
@@ -165,17 +174,9 @@
           </pre>
           <ul>
             <li>
-              animation-targetの配下にanimation-itemを配置してください。
+              アニメーションさせたい要素にanimation-itemを付与してください。
               <ul>
-                <li>
-                  入れ子の内側であれば、間にラッパーが噛んでいても問題ありません。
-                </li>
-                <li>
-                  同じanimation-targetの配下にあるanimation-itemは同時に発火します。
-                </li>
-                <li>
-                  animation-target同士は入れ子にしないでください。入れ子にすると一番外側のanimation-targetが発火点に到達した時点ですべてのanimation-itemが発火します。
-                </li>
+                <li>自動的に.animation-targetでラップされます。</li>
               </ul>
             </li>
             <li>
@@ -206,15 +207,10 @@
         </div>
         <div class="item">
           <h3>sample</h3>
-          <div class="animation-target flex">
-            <div class="animation-item box horizontal elastic duration6"></div>
-          </div>
+          <div class="animation-item box horizontal elastic duration6"></div>
           <pre>
 <code>
-  &lt;div class="animation-target flex"&gt;
-    &lt;div class="animation-item box horizontal elastic duration6 "&gt;&lt;/div&gt;
-  &lt;/div&gt;
-
+  &lt;div class="animation-item horizontal elastic duration6 "&gt;&lt;/div&gt;
 </code>
           </pre>
           <ul>
@@ -229,8 +225,7 @@
       <section id="thumbnail-animation">
         <h2><a href="./thumbnail.html">thumbnail-animation</a></h2>
         <p>
-          .thumbnail-targetが規定の位置までスクロールすると、<br />
-          配下にあるanimation-thumbnailのカバーが開き、画像が表示されます。
+          .animation-thumbnailが規定の位置までスクロールするとカバーが開き、画像が表示されます。
         </p>
         <div class="thumbnail-target flex">
           <div class="animation-thumbnail cover-slide">
@@ -241,6 +236,12 @@
           <h3>usage</h3>
           <pre>
 <code>
+  &lt;div class="animation-thumbnail"&gt;
+    &lt;img src="xxx.jpg" alt="xxx"&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
+
   &lt;div class="thumbnail-target"&gt;
     &lt;div class="animation-thumbnail"&gt;
       &lt;img src="xxx.jpg" alt="xxx"&gt;
@@ -250,7 +251,7 @@
           </pre>
           <ul>
             <li>
-              thumbnail-targetの直下にanimation-thumbnailを入れてください。
+              シャッターアクションを加えたい画像をラッパーで囲み、animation-thumbnailを付与してください。
             </li>
             <li>
               カバーのサイズはanimation-thumbnailと同じになります
@@ -263,28 +264,38 @@
         </div>
         <div class="item">
           <h3>sample</h3>
-          <div class="thumbnail-target flex delay">
+          <div class="flex">
             <div class="item-wrapper">
               <div class="animation-thumbnail">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="animation-thumbnail">
+              <div class="animation-thumbnail delay1">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="animation-thumbnail">
+              <div class="animation-thumbnail delay2">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
           </div>
           <pre>
 <code>
-  &lt;div class="thumbnail-target delay"&gt;
+  &lt;div class="flex"&gt;
     &lt;div class="item-wrapper"&gt;
       &lt;div class="animation-thumbnail"&gt;
+        &lt;img src="xxx.jpg" alt="" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="item-wrapper"&gt;
+      &lt;div class="animation-thumbnail delay1"&gt;
+        &lt;img src="xxx.jpg" alt="" /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="item-wrapper"&gt;
+      &lt;div class="animation-thumbnail delay2"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -293,7 +304,7 @@
 </code>
           </pre>
           <ul>
-            <li>delay: サムネイルの表示に時間差をつけます。</li>
+            <li>delay: アニメーションの発火を遅延させます。</li>
           </ul>
         </div>
       </section>

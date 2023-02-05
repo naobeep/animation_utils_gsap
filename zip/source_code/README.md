@@ -62,7 +62,7 @@
     <img src="xxx.jpg" alt="" />
   </div>
 
-  <!-- -- ↓↓↓ラッパーが自動生成される↓↓↓ -->
+  <!-- ↓↓↓ラッパーが自動生成される↓↓↓ -->
 
   <div class="thumbnail-target">
     <div class="animation-thumbnail">
@@ -159,8 +159,8 @@
       - 上記のラッパーは JavaScript による自動生成に変更
     - サムネイルアニメーションの`delay`, `t-amount`廃止
     - `anim.config.json`から thumbnailAmountTime, thumbnailDelayTime パラメーター削除
-  - オブジェクトアニメーションをボックスアニメーションに名称変更
-  - ボックスアニメーション、サムネイルアニメーションの実装を簡略化
+    - オブジェクトアニメーションをボックスアニメーションに名称変更
+    - ボックスアニメーション、サムネイルアニメーションの実装を簡略化
   - ドキュメント修正
 - 2.5.0 20230203
   - `blur`ユーティリティ追加
