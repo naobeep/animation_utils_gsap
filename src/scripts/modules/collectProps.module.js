@@ -176,6 +176,12 @@ export const collectProps = name => {
     case 'horizontal':
       fromProps.x = '100vw';
       break;
+    case 'horizontal-left':
+      fromProps.x = '100vw';
+      break;
+    case 'horizontal-right':
+      fromProps.x = '-100vw';
+      break;
     case 'fall':
       fromProps.y = -100;
       break;

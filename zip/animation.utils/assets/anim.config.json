@@ -3,14 +3,14 @@
   "effectDuration": 0.3,
   "elasticConfig": [1, 0.2],
   "initialTransparency": 0,
-  "rootMargin": "top 80%",
+  "rootMargin": "top 50%",
   "scaleDownFrom": 5,
   "slowMoConfig": [0.7, 0.7],
 
   "textAmountTime": 2,
   "textDelayTime": 0.03,
-  "markers": false,
+  "markers": true,
 
   "coverColor": "#6785c1",
-  "itemMarkers": false
+  "itemMarkers": true
 }

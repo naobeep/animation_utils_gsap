@@ -153,8 +153,11 @@
 
 ## change log
 
-- 3.0.0 20230204
+- 3.0.0 20230206
   - **破壊的変更**
+    - クラス名変更
+      - animation-item → box-animation
+      - animation-thumbnail → thumbnail-animation
     - animation-target, thumbnail-target 廃止
       - 上記のラッパーは JavaScript による自動生成に変更
     - サムネイルアニメーションの`delay`, `t-amount`廃止
