@@ -299,8 +299,6 @@ export const collectProps = name => {
     // repeat
     case 'repeat':
       toProps.repeat = -1;
-      toProps.repeatDelay = 1;
-      toProps.yoyo = true;
       break;
 
     case 'cover':
