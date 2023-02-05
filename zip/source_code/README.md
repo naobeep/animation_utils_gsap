@@ -153,14 +153,18 @@
 
 ## change log
 
-- 3.0.0 20230204
+- 3.0.0 20230206
   - **破壊的変更**
+    - クラス名変更
+      - animation-item → box-animation
+      - animation-thumbnail → thumbnail-animation
     - animation-target, thumbnail-target 廃止
       - 上記のラッパーは JavaScript による自動生成に変更
     - サムネイルアニメーションの`delay`, `t-amount`廃止
     - `anim.config.json`から thumbnailAmountTime, thumbnailDelayTime パラメーター削除
     - オブジェクトアニメーションをボックスアニメーションに名称変更
     - ボックスアニメーション、サムネイルアニメーションの実装を簡略化
+  - ボックスアニメーションに`horizontal-right`ユーティリティ追加
   - ドキュメント修正
 - 2.5.0 20230203
   - `blur`ユーティリティ追加

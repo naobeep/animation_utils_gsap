@@ -176,6 +176,12 @@ export const collectProps = name => {
     case 'horizontal':
       fromProps.x = '100vw';
       break;
+    case 'horizontal-left':
+      fromProps.x = '100vw';
+      break;
+    case 'horizontal-right':
+      fromProps.x = '-100vw';
+      break;
     case 'fall':
       fromProps.y = -100;
       break;
@@ -299,8 +305,6 @@ export const collectProps = name => {
     // repeat
     case 'repeat':
       toProps.repeat = -1;
-      toProps.repeatDelay = 1;
-      toProps.yoyo = true;
       break;
 
     case 'cover':
