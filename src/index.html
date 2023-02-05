@@ -39,28 +39,47 @@
         </ul>
       </div>
       <section class="changelog">
-        <h2>Version3の破壊的な変更</h2>
+        <h2>Version3</h2>
         <ul>
-          <li>
-            animation-target, thumbnail-target廃止
-            <ul>
-              <li>上記ラッパーはJavaScriptによる自動生成に変更</li>
-            </ul>
-          </li>
-          <li>
-            サムネイルアニメーションからdelayオプション、t-amountオプション削除
-          </li>
+          <li>wordpressへの実装が容易になりました。</li>
         </ul>
+        <div class="item">
+          <h3>versionの破壊的な変更</h3>
+          <ul>
+            <li>
+              クラス名変更
+              <ul>
+                <li>
+                  <span class="file">animation-item</span> →
+                  <span class="file">box-animation</span>
+                </li>
+                <li>
+                  <span class="file">animation-thumbnail</span> →
+                  <span class="file">.thumbnail-animation</span>
+                </li>
+              </ul>
+            </li>
+            <li>
+              animation-target, thumbnail-target廃止
+              <ul>
+                <li>上記ラッパーはJavaScriptによる自動生成に変更</li>
+              </ul>
+            </li>
+            <li>
+              サムネイルアニメーションからdelayオプション、t-amountオプション削除
+            </li>
+          </ul>
 
-        <h3 class="download">Download</h3>
-        <p>
-          <a href="./animation.utils.zip">animation.utils.zip</a>
-          (ver3.0.0) 20230206
-        </p>
-        <p>
-          <a href="./source_code.zip">source_code</a>
-          (ver3.0.0) 20230206
-        </p>
+          <h3 class="download">Download</h3>
+          <p>
+            <a href="./animation.utils.zip">animation.utils.zip</a>
+            (ver3.0.0) 20230206
+          </p>
+          <p>
+            <a href="./source_code.zip">source_code</a>
+            (ver3.0.0) 20230206
+          </p>
+        </div>
       </section>
       <section id="#install">
         <h2>install</h2>
@@ -83,7 +102,12 @@
 </code>
         </pre>
         <ul>
-          <li><span class="file">animation.utils.js</span>を読み込む際は、<span class="file">type="module"</span>属性が必須となります。</li>
+          <li>
+            <span class="file">animation.utils.js</span>を読み込む際は、<span
+              class="file"
+              >type="module"</span
+            >属性が必須となります。
+          </li>
         </ul>
       </section>
       <section id="text-animation">
@@ -149,24 +173,24 @@
       <section id="box-animation">
         <h2><a href="./box.html">box-animation</a></h2>
         <p>
-          animation-itemが所定の位置までスクロールするとアニメーションが発火します。
+          box-animationが所定の位置までスクロールするとアニメーションが発火します。
         </p>
         <div class="animation-target flex">
-          <div class="animation-item box"></div>
+          <div class="box-animation box"></div>
         </div>
 
         <div class="usage">
           <h3>usage</h3>
           <pre>
 <code>
-  &lt;div class="animation-item"&gt;
+  &lt;div class="box-animation"&gt;
     &lt;!-- コンテンツ --&gt;
   &lt;/div&gt;
 
   &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
 
   &lt;div class="animation-target"&gt;
-    &lt;div class="animation-item"&gt;
+    &lt;div class="box-animation"&gt;
       &lt;!-- コンテンツ --&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -174,7 +198,7 @@
           </pre>
           <ul>
             <li>
-              アニメーションさせたい要素にanimation-itemを付与してください。
+              アニメーションさせたい要素にbox-animationを付与してください。
               <ul>
                 <li>自動的に.animation-targetでラップされます。</li>
               </ul>
@@ -186,7 +210,7 @@
               </ul>
             </li>
             <li>
-              cssで.animation-itemが付与されたタグにtransformプロパティに属するスタイルを加えた場合、
+              cssで.box-animationが付与されたタグにtransformプロパティに属するスタイルを加えた場合、
               <ul>
                 <li>
                   cssが適用された状態でアニメーションが開始し、完了後cssで加えたスタイルは無効化されます。
@@ -195,22 +219,22 @@
                   アニメーションはcssで追加されたスタイルとユーティリティで指定された動きの合成されたものになります
                 </li>
                 <li>
-                  要素の位置調整にtranslateを使用する際はanimation-itemをラッパーで囲み、ラッパーにスタイルを当てるようにしてください。
+                  要素の位置調整にtranslateを使用する際はbox-animationをラッパーで囲み、ラッパーにスタイルを当てるようにしてください。
                 </li>
               </ul>
             </li>
             <li>
-              animation-itemを付与した要素をラッパーで囲み、ラッパーにoverflow:
+              box-animationを付与した要素をラッパーで囲み、ラッパーにoverflow:
               hidden;を掛けるのが基本的な使い方になります。
             </li>
           </ul>
         </div>
         <div class="item">
           <h3>sample</h3>
-          <div class="animation-item box horizontal elastic duration6"></div>
+          <div class="box-animation box horizontal elastic duration6"></div>
           <pre>
 <code>
-  &lt;div class="animation-item horizontal elastic duration6 "&gt;&lt;/div&gt;
+  &lt;div class="box-animation horizontal elastic duration6 "&gt;&lt;/div&gt;
 </code>
           </pre>
           <ul>
@@ -225,10 +249,10 @@
       <section id="thumbnail-animation">
         <h2><a href="./thumbnail.html">thumbnail-animation</a></h2>
         <p>
-          .animation-thumbnailが規定の位置までスクロールするとカバーが開き、画像が表示されます。
+          .thumbnail-animationが規定の位置までスクロールするとカバーが開き、画像が表示されます。
         </p>
         <div class="thumbnail-target flex">
-          <div class="animation-thumbnail cover-slide">
+          <div class="thumbnail-animation cover-slide">
             <img src="./images/001.jpg" alt="" />
           </div>
         </div>
@@ -236,14 +260,14 @@
           <h3>usage</h3>
           <pre>
 <code>
-  &lt;div class="animation-thumbnail"&gt;
+  &lt;div class="thumbnail-animation"&gt;
     &lt;img src="xxx.jpg" alt="xxx"&gt;
   &lt;/div&gt;
 
   &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
 
   &lt;div class="thumbnail-target"&gt;
-    &lt;div class="animation-thumbnail"&gt;
+    &lt;div class="thumbnail-animation"&gt;
       &lt;img src="xxx.jpg" alt="xxx"&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -251,10 +275,10 @@
           </pre>
           <ul>
             <li>
-              シャッターアクションを加えたい画像をラッパーで囲み、animation-thumbnailを付与してください。
+              シャッターアクションを加えたい画像をラッパーで囲み、thumbnail-animationを付与してください。
             </li>
             <li>
-              カバーのサイズはanimation-thumbnailと同じになります
+              カバーのサイズはthumbnail-animationと同じになります
               <ul>
                 <li>画像のサイズではないことに注意してください。</li>
               </ul>
@@ -266,17 +290,17 @@
           <h3>sample</h3>
           <div class="flex">
             <div class="item-wrapper">
-              <div class="animation-thumbnail">
+              <div class="thumbnail-animation">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="animation-thumbnail delay1">
+              <div class="thumbnail-animation delay1">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="animation-thumbnail delay2">
+              <div class="thumbnail-animation delay2">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
@@ -285,17 +309,17 @@
 <code>
   &lt;div class="flex"&gt;
     &lt;div class="item-wrapper"&gt;
-      &lt;div class="animation-thumbnail"&gt;
+      &lt;div class="thumbnail-animation"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="item-wrapper"&gt;
-      &lt;div class="animation-thumbnail delay1"&gt;
+      &lt;div class="thumbnail-animation delay1"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="item-wrapper"&gt;
-      &lt;div class="animation-thumbnail delay2"&gt;
+      &lt;div class="thumbnail-animation delay2"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;

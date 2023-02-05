@@ -1,11 +1,11 @@
-.animation-thumbnail {
+.thumbnail-animation {
   position: relative;
   overflow: hidden;
   opacity: 1;
   width: fit-content;
 }
 
-.animation-thumbnail img {
+.thumbnail-animation img {
   opacity: 0;
 }
 

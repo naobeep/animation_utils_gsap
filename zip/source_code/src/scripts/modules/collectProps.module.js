@@ -311,7 +311,7 @@ export const collectProps = name => {
       toProps.duration = effectDuration;
       toProps.ease = Power0.easeNone;
       break;
-    case 'animation-thumbnail':
+    case 'thumbnail-animation':
       fromProps.scale = scaleDownFrom;
       fromProps.autoAlpha = 1;
       break;

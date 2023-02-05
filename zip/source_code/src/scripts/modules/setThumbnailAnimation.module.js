@@ -3,7 +3,7 @@ import { getProps } from './getProps.module';
 import { setProps } from './setProps.module';
 import { createCovers } from './createCovers.module';
 
-const thumbnails = document.querySelectorAll('.animation-thumbnail');
+const thumbnails = document.querySelectorAll('.thumbnail-animation');
 // coverの生成
 createCovers(thumbnails);
 // thumbnail-targetの生成
@@ -17,9 +17,9 @@ thumbnails.forEach(thumbnail => {
 export const setThumbnailAnimation = () => {
   document.querySelectorAll('.thumbnail-target').forEach(target => {
     target.style.opacity = 1;
-    const thumbnail = target.querySelector('.animation-thumbnail');
+    const thumbnail = target.querySelector('.thumbnail-animation');
     const cover = target.querySelector('.cover');
-    const image = target.querySelector('.animation-thumbnail img');
+    const image = target.querySelector('.thumbnail-animation img');
     const thumbnailProps = getProps(thumbnail);
     const coverProps = getProps(cover);
     coverProps.toProps.delay = thumbnailProps.toProps.delay;

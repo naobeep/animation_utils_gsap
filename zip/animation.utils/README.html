@@ -1,780 +1,1819 @@
-
 <!DOCTYPE html>
 <html>
   <head>
     <title>no title</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>
-    .markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview .pagebreak,.markdown-preview .newpage{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center !important}.markdown-preview:not([for="preview"]) .code-chunk .btn-group{display:none}.markdown-preview:not([for="preview"]) .code-chunk .status{display:none}.markdown-preview:not([for="preview"]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,0.66);border:4px solid rgba(150,150,150,0.66);background-clip:content-box}html body[for="html-export"]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0}@media screen and (min-width:914px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for="html-export"]:not([data-presentation-mode]) .markdown-preview{font-size:14px !important;padding:1em}}@media print{html body[for="html-export"]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for="html-export"]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,0.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,0.66);border:4px solid rgba(150,150,150,0.66);background-clip:content-box}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p,html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div{display:inline}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% -  300px);padding:2em calc(50% - 457px -  300px/2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for="html-export"]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for="html-export"]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for="html-export"]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}/**
+      .markdown-preview {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+      }
+      .markdown-preview .pagebreak,
+      .markdown-preview .newpage {
+        page-break-before: always;
+      }
+      .markdown-preview pre.line-numbers {
+        position: relative;
+        padding-left: 3.8em;
+        counter-reset: linenumber;
+      }
+      .markdown-preview pre.line-numbers > code {
+        position: relative;
+      }
+      .markdown-preview pre.line-numbers .line-numbers-rows {
+        position: absolute;
+        pointer-events: none;
+        top: 1em;
+        font-size: 100%;
+        left: 0;
+        width: 3em;
+        letter-spacing: -1px;
+        border-right: 1px solid #999;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      .markdown-preview pre.line-numbers .line-numbers-rows > span {
+        pointer-events: none;
+        display: block;
+        counter-increment: linenumber;
+      }
+      .markdown-preview pre.line-numbers .line-numbers-rows > span:before {
+        content: counter(linenumber);
+        color: #999;
+        display: block;
+        padding-right: 0.8em;
+        text-align: right;
+      }
+      .markdown-preview .mathjax-exps .MathJax_Display {
+        text-align: center !important;
+      }
+      .markdown-preview:not([for='preview']) .code-chunk .btn-group {
+        display: none;
+      }
+      .markdown-preview:not([for='preview']) .code-chunk .status {
+        display: none;
+      }
+      .markdown-preview:not([for='preview']) .code-chunk .output-div {
+        margin-bottom: 16px;
+      }
+      .markdown-preview .md-toc {
+        padding: 0;
+      }
+      .markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link {
+        display: inline;
+        padding: 0.25rem 0;
+      }
+      .markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p,
+      .markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div {
+        display: inline;
+      }
+      .markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link {
+        font-weight: 800;
+      }
+      .scrollbar-style::-webkit-scrollbar {
+        width: 8px;
+      }
+      .scrollbar-style::-webkit-scrollbar-track {
+        border-radius: 10px;
+        background-color: transparent;
+      }
+      .scrollbar-style::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        background-color: rgba(150, 150, 150, 0.66);
+        border: 4px solid rgba(150, 150, 150, 0.66);
+        background-clip: content-box;
+      }
+      html body[for='html-export']:not([data-presentation-mode]) {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        margin: 0;
+        padding: 0;
+        overflow: auto;
+      }
+      html
+        body[for='html-export']:not([data-presentation-mode])
+        .markdown-preview {
+        position: relative;
+        top: 0;
+      }
+      @media screen and (min-width: 914px) {
+        html
+          body[for='html-export']:not([data-presentation-mode])
+          .markdown-preview {
+          padding: 2em calc(50% - 457px + 2em);
+        }
+      }
+      @media screen and (max-width: 914px) {
+        html
+          body[for='html-export']:not([data-presentation-mode])
+          .markdown-preview {
+          padding: 2em;
+        }
+      }
+      @media screen and (max-width: 450px) {
+        html
+          body[for='html-export']:not([data-presentation-mode])
+          .markdown-preview {
+          font-size: 14px !important;
+          padding: 1em;
+        }
+      }
+      @media print {
+        html
+          body[for='html-export']:not([data-presentation-mode])
+          #sidebar-toc-btn {
+          display: none;
+        }
+      }
+      html
+        body[for='html-export']:not([data-presentation-mode])
+        #sidebar-toc-btn {
+        position: fixed;
+        bottom: 8px;
+        left: 8px;
+        font-size: 28px;
+        cursor: pointer;
+        color: inherit;
+        z-index: 99;
+        width: 32px;
+        text-align: center;
+        opacity: 0.4;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        #sidebar-toc-btn {
+        opacity: 1;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 300px;
+        height: 100%;
+        padding: 32px 0 48px 0;
+        font-size: 14px;
+        box-shadow: 0 0 4px rgba(150, 150, 150, 0.33);
+        box-sizing: border-box;
+        overflow: auto;
+        background-color: inherit;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc::-webkit-scrollbar {
+        width: 8px;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc::-webkit-scrollbar-track {
+        border-radius: 10px;
+        background-color: transparent;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        background-color: rgba(150, 150, 150, 0.66);
+        border: 4px solid rgba(150, 150, 150, 0.66);
+        background-clip: content-box;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc
+        a {
+        text-decoration: none;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc
+        .md-toc {
+        padding: 0 16px;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc
+        .md-toc
+        .md-toc-link-wrapper
+        .md-toc-link {
+        display: inline;
+        padding: 0.25rem 0;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc
+        .md-toc
+        .md-toc-link-wrapper
+        .md-toc-link
+        p,
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc
+        .md-toc
+        .md-toc-link-wrapper
+        .md-toc-link
+        div {
+        display: inline;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .md-sidebar-toc
+        .md-toc
+        .md-toc-link-wrapper.highlighted
+        .md-toc-link {
+        font-weight: 800;
+      }
+      html
+        body[for='html-export']:not(
+          [data-presentation-mode]
+        )[html-show-sidebar-toc]
+        .markdown-preview {
+        left: 300px;
+        width: calc(100% - 300px);
+        padding: 2em calc(50% - 457px - 300px / 2);
+        margin: 0;
+        box-sizing: border-box;
+      }
+      @media screen and (max-width: 1274px) {
+        html
+          body[for='html-export']:not(
+            [data-presentation-mode]
+          )[html-show-sidebar-toc]
+          .markdown-preview {
+          padding: 2em;
+        }
+      }
+      @media screen and (max-width: 450px) {
+        html
+          body[for='html-export']:not(
+            [data-presentation-mode]
+          )[html-show-sidebar-toc]
+          .markdown-preview {
+          width: 100%;
+        }
+      }
+      html
+        body[for='html-export']:not([data-presentation-mode]):not(
+          [html-show-sidebar-toc]
+        )
+        .markdown-preview {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      html
+        body[for='html-export']:not([data-presentation-mode]):not(
+          [html-show-sidebar-toc]
+        )
+        .md-sidebar-toc {
+        display: none;
+      } /**
  * prism.js Github theme based on GitHub's theme.
  * @author Sam Clarke
  */
-code[class*="language-"],
-pre[class*="language-"] {
-  color: #333;
-  background: none;
-  font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
-  text-align: left;
-  white-space: pre;
-  word-spacing: normal;
-  word-break: normal;
-  word-wrap: normal;
-  line-height: 1.4;
+      code[class*='language-'],
+      pre[class*='language-'] {
+        color: #333;
+        background: none;
+        font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+        text-align: left;
+        white-space: pre;
+        word-spacing: normal;
+        word-break: normal;
+        word-wrap: normal;
+        line-height: 1.4;
 
-  -moz-tab-size: 8;
-  -o-tab-size: 8;
-  tab-size: 8;
+        -moz-tab-size: 8;
+        -o-tab-size: 8;
+        tab-size: 8;
 
-  -webkit-hyphens: none;
-  -moz-hyphens: none;
-  -ms-hyphens: none;
-  hyphens: none;
-}
+        -webkit-hyphens: none;
+        -moz-hyphens: none;
+        -ms-hyphens: none;
+        hyphens: none;
+      }
 
-/* Code blocks */
-pre[class*="language-"] {
-  padding: .8em;
-  overflow: auto;
-  /* border: 1px solid #ddd; */
-  border-radius: 3px;
-  /* background: #fff; */
-  background: #f5f5f5;
-}
+      /* Code blocks */
+      pre[class*='language-'] {
+        padding: 0.8em;
+        overflow: auto;
+        /* border: 1px solid #ddd; */
+        border-radius: 3px;
+        /* background: #fff; */
+        background: #f5f5f5;
+      }
 
-/* Inline code */
-:not(pre) > code[class*="language-"] {
-  padding: .1em;
-  border-radius: .3em;
-  white-space: normal;
-  background: #f5f5f5;
-}
+      /* Inline code */
+      :not(pre) > code[class*='language-'] {
+        padding: 0.1em;
+        border-radius: 0.3em;
+        white-space: normal;
+        background: #f5f5f5;
+      }
 
-.token.comment,
-.token.blockquote {
-  color: #969896;
-}
+      .token.comment,
+      .token.blockquote {
+        color: #969896;
+      }
 
-.token.cdata {
-  color: #183691;
-}
+      .token.cdata {
+        color: #183691;
+      }
 
-.token.doctype,
-.token.punctuation,
-.token.variable,
-.token.macro.property {
-  color: #333;
-}
+      .token.doctype,
+      .token.punctuation,
+      .token.variable,
+      .token.macro.property {
+        color: #333;
+      }
 
-.token.operator,
-.token.important,
-.token.keyword,
-.token.rule,
-.token.builtin {
-  color: #a71d5d;
-}
+      .token.operator,
+      .token.important,
+      .token.keyword,
+      .token.rule,
+      .token.builtin {
+        color: #a71d5d;
+      }
 
-.token.string,
-.token.url,
-.token.regex,
-.token.attr-value {
-  color: #183691;
-}
+      .token.string,
+      .token.url,
+      .token.regex,
+      .token.attr-value {
+        color: #183691;
+      }
 
-.token.property,
-.token.number,
-.token.boolean,
-.token.entity,
-.token.atrule,
-.token.constant,
-.token.symbol,
-.token.command,
-.token.code {
-  color: #0086b3;
-}
+      .token.property,
+      .token.number,
+      .token.boolean,
+      .token.entity,
+      .token.atrule,
+      .token.constant,
+      .token.symbol,
+      .token.command,
+      .token.code {
+        color: #0086b3;
+      }
 
-.token.tag,
-.token.selector,
-.token.prolog {
-  color: #63a35c;
-}
+      .token.tag,
+      .token.selector,
+      .token.prolog {
+        color: #63a35c;
+      }
 
-.token.function,
-.token.namespace,
-.token.pseudo-element,
-.token.class,
-.token.class-name,
-.token.pseudo-class,
-.token.id,
-.token.url-reference .token.variable,
-.token.attr-name {
-  color: #795da3;
-}
+      .token.function,
+      .token.namespace,
+      .token.pseudo-element,
+      .token.class,
+      .token.class-name,
+      .token.pseudo-class,
+      .token.id,
+      .token.url-reference .token.variable,
+      .token.attr-name {
+        color: #795da3;
+      }
 
-.token.entity {
-  cursor: help;
-}
+      .token.entity {
+        cursor: help;
+      }
 
-.token.title,
-.token.title .token.punctuation {
-  font-weight: bold;
-  color: #1d3e81;
-}
+      .token.title,
+      .token.title .token.punctuation {
+        font-weight: bold;
+        color: #1d3e81;
+      }
 
-.token.list {
-  color: #ed6a43;
-}
+      .token.list {
+        color: #ed6a43;
+      }
 
-.token.inserted {
-  background-color: #eaffea;
-  color: #55a532;
-}
+      .token.inserted {
+        background-color: #eaffea;
+        color: #55a532;
+      }
 
-.token.deleted {
-  background-color: #ffecec;
-  color: #bd2c00;
-}
+      .token.deleted {
+        background-color: #ffecec;
+        color: #bd2c00;
+      }
 
-.token.bold {
-  font-weight: bold;
-}
+      .token.bold {
+        font-weight: bold;
+      }
 
-.token.italic {
-  font-style: italic;
-}
+      .token.italic {
+        font-style: italic;
+      }
 
+      /* JSON */
+      .language-json .token.property {
+        color: #183691;
+      }
 
-/* JSON */
-.language-json .token.property {
-  color: #183691;
-}
+      .language-markup .token.tag .token.punctuation {
+        color: #333;
+      }
 
-.language-markup .token.tag .token.punctuation {
-  color: #333;
-}
+      /* CSS */
+      code.language-css,
+      .language-css .token.function {
+        color: #0086b3;
+      }
 
-/* CSS */
-code.language-css,
-.language-css .token.function {
-  color: #0086b3;
-}
+      /* YAML */
+      .language-yaml .token.atrule {
+        color: #63a35c;
+      }
 
-/* YAML */
-.language-yaml .token.atrule {
-  color: #63a35c;
-}
+      code.language-yaml {
+        color: #183691;
+      }
 
-code.language-yaml {
-  color: #183691;
-}
+      /* Ruby */
+      .language-ruby .token.function {
+        color: #333;
+      }
 
-/* Ruby */
-.language-ruby .token.function {
-  color: #333;
-}
+      /* Markdown */
+      .language-markdown .token.url {
+        color: #795da3;
+      }
 
-/* Markdown */
-.language-markdown .token.url {
-  color: #795da3;
-}
+      /* Makefile */
+      .language-makefile .token.symbol {
+        color: #795da3;
+      }
 
-/* Makefile */
-.language-makefile .token.symbol {
-  color: #795da3;
-}
+      .language-makefile .token.variable {
+        color: #183691;
+      }
 
-.language-makefile .token.variable {
-  color: #183691;
-}
+      .language-makefile .token.builtin {
+        color: #0086b3;
+      }
 
-.language-makefile .token.builtin {
-  color: #0086b3;
-}
+      /* Bash */
+      .language-bash .token.keyword {
+        color: #0086b3;
+      }
 
-/* Bash */
-.language-bash .token.keyword {
-  color: #0086b3;
-}
+      /* highlight */
+      pre[data-line] {
+        position: relative;
+        padding: 1em 0 1em 3em;
+      }
+      pre[data-line] .line-highlight-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: transparent;
+        display: block;
+        width: 100%;
+      }
 
-/* highlight */
-pre[data-line] {
-  position: relative;
-  padding: 1em 0 1em 3em;
-}
-pre[data-line] .line-highlight-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: transparent;
-  display: block;
-  width: 100%;
-}
+      pre[data-line] .line-highlight {
+        position: absolute;
+        left: 0;
+        right: 0;
+        padding: inherit 0;
+        margin-top: 1em;
+        background: hsla(24, 20%, 50%, 0.08);
+        background: linear-gradient(
+          to right,
+          hsla(24, 20%, 50%, 0.1) 70%,
+          hsla(24, 20%, 50%, 0)
+        );
+        pointer-events: none;
+        line-height: inherit;
+        white-space: pre;
+      }
 
-pre[data-line] .line-highlight {
-  position: absolute;
-  left: 0;
-  right: 0;
-  padding: inherit 0;
-  margin-top: 1em;
-  background: hsla(24, 20%, 50%,.08);
-  background: linear-gradient(to right, hsla(24, 20%, 50%,.1) 70%, hsla(24, 20%, 50%,0));
-  pointer-events: none;
-  line-height: inherit;
-  white-space: pre;
-}
+      pre[data-line] .line-highlight:before,
+      pre[data-line] .line-highlight[data-end]:after {
+        content: attr(data-start);
+        position: absolute;
+        top: 0.4em;
+        left: 0.6em;
+        min-width: 1em;
+        padding: 0 0.5em;
+        background-color: hsla(24, 20%, 50%, 0.4);
+        color: hsl(24, 20%, 95%);
+        font: bold 65%/1.5 sans-serif;
+        text-align: center;
+        vertical-align: 0.3em;
+        border-radius: 999px;
+        text-shadow: none;
+        box-shadow: 0 1px white;
+      }
 
-pre[data-line] .line-highlight:before, 
-pre[data-line] .line-highlight[data-end]:after {
-  content: attr(data-start);
-  position: absolute;
-  top: .4em;
-  left: .6em;
-  min-width: 1em;
-  padding: 0 .5em;
-  background-color: hsla(24, 20%, 50%,.4);
-  color: hsl(24, 20%, 95%);
-  font: bold 65%/1.5 sans-serif;
-  text-align: center;
-  vertical-align: .3em;
-  border-radius: 999px;
-  text-shadow: none;
-  box-shadow: 0 1px white;
-}
-
-pre[data-line] .line-highlight[data-end]:after {
-  content: attr(data-end);
-  top: auto;
-  bottom: .4em;
-}.emoji {
-  height: 0.8em;
-}html body{font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ul,html body>ol{margin-bottom:16px}html body ul,html body ol{padding-left:2em}html body ul.no-list,html body ol.no-list{padding:0;list-style-type:none}html body ul ul,html body ul ol,html body ol ol,html body ol ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:bold;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:bold}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em !important;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::before,html body code::after{letter-spacing:-0.2em;content:"\00a0"}html body pre>code{padding:0;margin:0;font-size:.85em !important;word-break:normal;white-space:pre;background:transparent;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;font-size:.85em !important;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:before,html body pre tt:before,html body pre code:after,html body pre tt:after{content:normal}html body p,html body blockquote,html body ul,html body ol,html body dl,html body pre{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body pre,html body code{word-wrap:break-word;white-space:pre}}
-    /* Please visit the URL below for more information: */
-/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
-
+      pre[data-line] .line-highlight[data-end]:after {
+        content: attr(data-end);
+        top: auto;
+        bottom: 0.4em;
+      }
+      .emoji {
+        height: 0.8em;
+      }
+      html body {
+        font-family: 'Helvetica Neue', Helvetica, 'Segoe UI', Arial, freesans,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #333;
+        background-color: #fff;
+        overflow: initial;
+        box-sizing: border-box;
+        word-wrap: break-word;
+      }
+      html body > :first-child {
+        margin-top: 0;
+      }
+      html body h1,
+      html body h2,
+      html body h3,
+      html body h4,
+      html body h5,
+      html body h6 {
+        line-height: 1.2;
+        margin-top: 1em;
+        margin-bottom: 16px;
+        color: #000;
+      }
+      html body h1 {
+        font-size: 2.25em;
+        font-weight: 300;
+        padding-bottom: 0.3em;
+      }
+      html body h2 {
+        font-size: 1.75em;
+        font-weight: 400;
+        padding-bottom: 0.3em;
+      }
+      html body h3 {
+        font-size: 1.5em;
+        font-weight: 500;
+      }
+      html body h4 {
+        font-size: 1.25em;
+        font-weight: 600;
+      }
+      html body h5 {
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      html body h6 {
+        font-size: 1em;
+        font-weight: 600;
+      }
+      html body h1,
+      html body h2,
+      html body h3,
+      html body h4,
+      html body h5 {
+        font-weight: 600;
+      }
+      html body h5 {
+        font-size: 1em;
+      }
+      html body h6 {
+        color: #5c5c5c;
+      }
+      html body strong {
+        color: #000;
+      }
+      html body del {
+        color: #5c5c5c;
+      }
+      html body a:not([href]) {
+        color: inherit;
+        text-decoration: none;
+      }
+      html body a {
+        color: #08c;
+        text-decoration: none;
+      }
+      html body a:hover {
+        color: #00a3f5;
+        text-decoration: none;
+      }
+      html body img {
+        max-width: 100%;
+      }
+      html body > p {
+        margin-top: 0;
+        margin-bottom: 16px;
+        word-wrap: break-word;
+      }
+      html body > ul,
+      html body > ol {
+        margin-bottom: 16px;
+      }
+      html body ul,
+      html body ol {
+        padding-left: 2em;
+      }
+      html body ul.no-list,
+      html body ol.no-list {
+        padding: 0;
+        list-style-type: none;
+      }
+      html body ul ul,
+      html body ul ol,
+      html body ol ol,
+      html body ol ul {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      html body li {
+        margin-bottom: 0;
+      }
+      html body li.task-list-item {
+        list-style: none;
+      }
+      html body li > p {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      html body .task-list-item-checkbox {
+        margin: 0 0.2em 0.25em -1.8em;
+        vertical-align: middle;
+      }
+      html body .task-list-item-checkbox:hover {
+        cursor: pointer;
+      }
+      html body blockquote {
+        margin: 16px 0;
+        font-size: inherit;
+        padding: 0 15px;
+        color: #5c5c5c;
+        background-color: #f0f0f0;
+        border-left: 4px solid #d6d6d6;
+      }
+      html body blockquote > :first-child {
+        margin-top: 0;
+      }
+      html body blockquote > :last-child {
+        margin-bottom: 0;
+      }
+      html body hr {
+        height: 4px;
+        margin: 32px 0;
+        background-color: #d6d6d6;
+        border: 0 none;
+      }
+      html body table {
+        margin: 10px 0 15px 0;
+        border-collapse: collapse;
+        border-spacing: 0;
+        display: block;
+        width: 100%;
+        overflow: auto;
+        word-break: normal;
+        word-break: keep-all;
+      }
+      html body table th {
+        font-weight: bold;
+        color: #000;
+      }
+      html body table td,
+      html body table th {
+        border: 1px solid #d6d6d6;
+        padding: 6px 13px;
+      }
+      html body dl {
+        padding: 0;
+      }
+      html body dl dt {
+        padding: 0;
+        margin-top: 16px;
+        font-size: 1em;
+        font-style: italic;
+        font-weight: bold;
+      }
+      html body dl dd {
+        padding: 0 16px;
+        margin-bottom: 16px;
+      }
+      html body code {
+        font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+        font-size: 0.85em !important;
+        color: #000;
+        background-color: #f0f0f0;
+        border-radius: 3px;
+        padding: 0.2em 0;
+      }
+      html body code::before,
+      html body code::after {
+        letter-spacing: -0.2em;
+        content: '\00a0';
+      }
+      html body pre > code {
+        padding: 0;
+        margin: 0;
+        font-size: 0.85em !important;
+        word-break: normal;
+        white-space: pre;
+        background: transparent;
+        border: 0;
+      }
+      html body .highlight {
+        margin-bottom: 16px;
+      }
+      html body .highlight pre,
+      html body pre {
+        padding: 1em;
+        overflow: auto;
+        font-size: 0.85em !important;
+        line-height: 1.45;
+        border: #d6d6d6;
+        border-radius: 3px;
+      }
+      html body .highlight pre {
+        margin-bottom: 0;
+        word-break: normal;
+      }
+      html body pre code,
+      html body pre tt {
+        display: inline;
+        max-width: initial;
+        padding: 0;
+        margin: 0;
+        overflow: initial;
+        line-height: inherit;
+        word-wrap: normal;
+        background-color: transparent;
+        border: 0;
+      }
+      html body pre code:before,
+      html body pre tt:before,
+      html body pre code:after,
+      html body pre tt:after {
+        content: normal;
+      }
+      html body p,
+      html body blockquote,
+      html body ul,
+      html body ol,
+      html body dl,
+      html body pre {
+        margin-top: 0;
+        margin-bottom: 16px;
+      }
+      html body kbd {
+        color: #000;
+        border: 1px solid #d6d6d6;
+        border-bottom: 2px solid #c7c7c7;
+        padding: 2px 4px;
+        background-color: #f0f0f0;
+        border-radius: 3px;
+      }
+      @media print {
+        html body {
+          background-color: #fff;
+        }
+        html body h1,
+        html body h2,
+        html body h3,
+        html body h4,
+        html body h5,
+        html body h6 {
+          color: #000;
+          page-break-after: avoid;
+        }
+        html body blockquote {
+          color: #5c5c5c;
+        }
+        html body pre {
+          page-break-inside: avoid;
+        }
+        html body table {
+          display: table;
+        }
+        html body img {
+          display: block;
+          max-width: 100%;
+          max-height: 100%;
+        }
+        html body pre,
+        html body code {
+          word-wrap: break-word;
+          white-space: pre;
+        }
+      }
+      /* Please visit the URL below for more information: */
+      /*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
     </style>
-    
   </head>
   <body for="html-export">
     <div class="mume markdown-preview">
-    <html><head></head><body><div><h1 class="mume-header" id="-animationutilsjs-" ebook-toc-level-1 heading="animation.utils.js">animation.utils.js</h1>
+      <html>
+        <head></head>
+        <body>
+          <div>
+            <h1
+              class="mume-header"
+              id="-animationutilsjs-"
+              ebook-toc-level-1
+              heading="animation.utils.js"
+            >
+              animation.utils.js
+            </h1>
 
-<p>&#x30B9;&#x30AF;&#x30ED;&#x30FC;&#x30EB;&#x306B;&#x5408;&#x308F;&#x305B;&#x3066;&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x3001;&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x3001;&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x3092;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3055;&#x305B;&#x308B;&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x3067;&#x3059;&#x3002;<br>
-&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3055;&#x305B;&#x305F;&#x3044;&#x8981;&#x7D20;&#x306B;&#x30AF;&#x30E9;&#x30B9;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B;&#x3060;&#x3051;&#x3067;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x5B9F;&#x88C5;&#x3067;&#x304D;&#x307E;&#x3059;&#x3002;<br>
-&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x30E9;&#x30A4;&#x30D6;&#x30E9;&#x30EA;&#x306B;&#x306F; GSAP &#x3092;&#x4F7F;&#x7528;&#x3057;&#x3066;&#x3044;&#x307E;&#x3059;&#x3002;</p>
-<h2 class="mume-header" id="-install-" ebook-toc-level-2 heading="install">install</h2>
+            <p>
+              &#x30B9;&#x30AF;&#x30ED;&#x30FC;&#x30EB;&#x306B;&#x5408;&#x308F;&#x305B;&#x3066;&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x3001;&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x3001;&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x3092;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3055;&#x305B;&#x308B;&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x3067;&#x3059;&#x3002;<br />
+              &#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3055;&#x305B;&#x305F;&#x3044;&#x8981;&#x7D20;&#x306B;&#x30AF;&#x30E9;&#x30B9;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B;&#x3060;&#x3051;&#x3067;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x5B9F;&#x88C5;&#x3067;&#x304D;&#x307E;&#x3059;&#x3002;<br />
+              &#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x30E9;&#x30A4;&#x30D6;&#x30E9;&#x30EA;&#x306B;&#x306F;
+              GSAP
+              &#x3092;&#x4F7F;&#x7528;&#x3057;&#x3066;&#x3044;&#x307E;&#x3059;&#x3002;
+            </p>
+            <h2
+              class="mume-header"
+              id="-install-"
+              ebook-toc-level-2
+              heading="install"
+            >
+              install
+            </h2>
 
-<ol>
-<li>&#x30EB;&#x30FC;&#x30C8;&#x76F4;&#x4E0B;&#x306B;<code>anim.config.json</code>&#x3092;&#x683C;&#x7D0D;</li>
-<li>HTML &#x3067;<code>animation.css</code>,<code>animation.utils.js</code>&#x3092;&#x8AAD;&#x307F;&#x8FBC;&#x3080;</li>
-</ol>
-<pre data-role="codeBlock" data-info="html" class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>stylesheet<span class="token punctuation">&quot;</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>./animation.css<span class="token punctuation">&quot;</span></span> <span class="token punctuation">/&gt;</span></span>
+            <ol>
+              <li>
+                &#x30EB;&#x30FC;&#x30C8;&#x76F4;&#x4E0B;&#x306B;<code>anim.config.json</code>&#x3092;&#x683C;&#x7D0D;
+              </li>
+              <li>
+                HTML
+                &#x3067;<code>animation.css</code>,<code>animation.utils.js</code>&#x3092;&#x8AAD;&#x307F;&#x8FBC;&#x3080;
+              </li>
+            </ol>
+            <pre
+              data-role="codeBlock"
+              data-info="html"
+              class="language-html"
+            ><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>stylesheet<span class="token punctuation">&quot;</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>./animation.css<span class="token punctuation">&quot;</span></span> <span class="token punctuation">/&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>module<span class="token punctuation">&quot;</span></span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>./animation.utils.js<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span>
 <span class="token comment">&lt;!-- top-level-await&#x3092;&#x4F7F;&#x7528;&#x3057;&#x3066;&#x3044;&#x308B;&#x306E;&#x3067; type=&quot;module&quot;&#x304C;&#x5FC5;&#x9808;&#x306B;&#x306A;&#x308A;&#x307E;&#x3059; --&gt;</span>
-</pre><h2 class="mume-header" id="-usage-" ebook-toc-level-2 heading="usage">usage</h2>
+</pre>
+            <h2
+              class="mume-header"
+              id="-usage-"
+              ebook-toc-level-2
+              heading="usage"
+            >
+              usage
+            </h2>
 
-<ul>
-<li>
-<p>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;</p>
-<ul>
-<li>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x884C;&#x3044;&#x305F;&#x3044;&#x30BF;&#x30B0;&#x306B;<code>.text-animation</code>&#x306E;&#x30AF;&#x30E9;&#x30B9;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B;</li>
-</ul>
-<pre data-role="codeBlock" data-info="html" class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>text-animation<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>Lorem ipsum dolor sit amet.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+            <ul>
+              <li>
+                <p>
+                  &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;
+                </p>
+                <ul>
+                  <li>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x884C;&#x3044;&#x305F;&#x3044;&#x30BF;&#x30B0;&#x306B;<code>.text-animation</code>&#x306E;&#x30AF;&#x30E9;&#x30B9;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B;
+                  </li>
+                </ul>
+                <pre
+                  data-role="codeBlock"
+                  data-info="html"
+                  class="language-html"
+                ><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>text-animation<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>Lorem ipsum dolor sit amet.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
 <span class="token comment">&lt;!-- &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x3092;&#x542B;&#x3093;&#x3067;&#x3044;&#x308C;&#x3070;&#x30BF;&#x30B0;&#x306F;&#x4F55;&#x3067;&#x3082;&#x826F;&#x3044; --&gt;</span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>text-animation fall scale-down<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>Lorem ipsum dolor sit amet.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
 <span class="token comment">&lt;!-- &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306F;text-animation &#x306B;&#x7D9A;&#x3051;&#x3066;&#x8A18;&#x8FF0;&#x3059;&#x308B;--&gt;</span>
-</pre></li>
-<li>
-<p>&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;</p>
-<ul>
-<li><code>.animation-item</code>&#x306E;&#x30AF;&#x30E9;&#x30B9;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B;&#x3068;&#x81EA;&#x52D5;&#x7684;&#x306B;<code>.animation-target</code>&#x3067;&#x30E9;&#x30C3;&#x30D7;&#x3055;&#x308C;&#x308B;&#x3002;</li>
-</ul>
-<pre data-role="codeBlock" data-info="html" class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-item<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
+</pre>
+              </li>
+              <li>
+                <p>
+                  &#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;
+                </p>
+                <ul>
+                  <li>
+                    <code>.box-animation</code
+                    >&#x306E;&#x30AF;&#x30E9;&#x30B9;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B;&#x3068;&#x81EA;&#x52D5;&#x7684;&#x306B;<code>.animation-target</code>&#x3067;&#x30E9;&#x30C3;&#x30D7;&#x3055;&#x308C;&#x308B;&#x3002;
+                  </li>
+                </ul>
+                <pre
+                  data-role="codeBlock"
+                  data-info="html"
+                  class="language-html"
+                ><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>box-animation<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
   <span class="token comment">&lt;!-- &#x30B3;&#x30F3;&#x30C6;&#x30F3;&#x30C4; --&gt;</span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token comment">&lt;!-- -- &#x2193;&#x2193;&#x2193;&#x30E9;&#x30C3;&#x30D1;&#x30FC;&#x304C;&#x81EA;&#x52D5;&#x751F;&#x6210;&#x3055;&#x308C;&#x308B;&#x2193;&#x2193;&#x2193; --&gt;</span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-target<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-item<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>box-animation<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
     <span class="token comment">&lt;!-- &#x30B3;&#x30F3;&#x30C6;&#x30F3;&#x30C4; --&gt;</span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 <span class="token comment">&lt;!-- animation-target&#x304C;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x5230;&#x9054;&#x3059;&#x308B;&#x3068;&#x767A;&#x706B;&#x3059;&#x308B; --&gt;</span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-target flex<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-item item-rise elastic<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>box-animation item-rise elastic<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-<span class="token comment">&lt;!-- &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306F;.animation-item&#x5074;&#x306B;&#x8A18;&#x8FF0;&#x3059;&#x308B; --&gt;</span>
-</pre></li>
-<li>
-<p>&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;</p>
-<ul>
-<li><code>.animation-thumbnail</code>&#x306E;&#x30AF;&#x30E9;&#x30B9;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B;&#x3068;&#x81EA;&#x52D5;&#x7684;&#x306B;<code>.thumbnail-target</code>&#x3067;&#x30E9;&#x30C3;&#x30D7;&#x3055;&#x308C;&#x308B;</li>
-</ul>
-<pre data-role="codeBlock" data-info="html" class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-thumbnail<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
+<span class="token comment">&lt;!-- &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306F;.box-animation&#x5074;&#x306B;&#x8A18;&#x8FF0;&#x3059;&#x308B; --&gt;</span>
+</pre>
+              </li>
+              <li>
+                <p>
+                  &#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;
+                </p>
+                <ul>
+                  <li>
+                    <code>.thumbnail-animation</code
+                    >&#x306E;&#x30AF;&#x30E9;&#x30B9;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B;&#x3068;&#x81EA;&#x52D5;&#x7684;&#x306B;<code>.thumbnail-target</code>&#x3067;&#x30E9;&#x30C3;&#x30D7;&#x3055;&#x308C;&#x308B;
+                  </li>
+                </ul>
+                <pre
+                  data-role="codeBlock"
+                  data-info="html"
+                  class="language-html"
+                ><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>thumbnail-animation<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>xxx.jpg<span class="token punctuation">&quot;</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span><span class="token punctuation">&quot;</span></span> <span class="token punctuation">/&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token comment">&lt;!-- &#x2193;&#x2193;&#x2193;&#x30E9;&#x30C3;&#x30D1;&#x30FC;&#x304C;&#x81EA;&#x52D5;&#x751F;&#x6210;&#x3055;&#x308C;&#x308B;&#x2193;&#x2193;&#x2193; --&gt;</span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>thumbnail-target<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-thumbnail<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>thumbnail-animation<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>xxx.jpg<span class="token punctuation">&quot;</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span><span class="token punctuation">&quot;</span></span> <span class="token punctuation">/&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-thumbnail<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>thumbnail-animation<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>xxx.jpg<span class="token punctuation">&quot;</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span><span class="token punctuation">&quot;</span></span> <span class="token punctuation">/&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-thumbnail delay1<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>thumbnail-animation delay1<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>xxx.jpg<span class="token punctuation">&quot;</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span><span class="token punctuation">&quot;</span></span> <span class="token punctuation">/&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-thumbnail delay2<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>thumbnail-animation delay2<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>xxx.jpg<span class="token punctuation">&quot;</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span><span class="token punctuation">&quot;</span></span> <span class="token punctuation">/&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-<span class="token comment">&lt;!-- &#x6642;&#x9593;&#x5DEE;&#x3092;&#x3064;&#x3051;&#x305F;&#x3044;&#x3068;&#x304D;&#x306F;animation-thumbnail&#x306B;&#x500B;&#x5225;&#x306B;delay&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B; --&gt;</span>
-</pre></li>
-</ul>
-<h2 class="mume-header" id="-configuration-" ebook-toc-level-2 heading="configuration">configuration</h2>
+<span class="token comment">&lt;!-- &#x6642;&#x9593;&#x5DEE;&#x3092;&#x3064;&#x3051;&#x305F;&#x3044;&#x3068;&#x304D;&#x306F;thumbnail-animation&#x306B;&#x500B;&#x5225;&#x306B;delay&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x3092;&#x4ED8;&#x4E0E;&#x3059;&#x308B; --&gt;</span>
+</pre>
+              </li>
+            </ul>
+            <h2
+              class="mume-header"
+              id="-configuration-"
+              ebook-toc-level-2
+              heading="configuration"
+            >
+              configuration
+            </h2>
 
-<p>&#x30EB;&#x30FC;&#x30C8;&#x76F4;&#x4E0B;&#x306B;&#x683C;&#x7D0D;&#x3055;&#x308C;&#x305F;<code>anim.config.json</code>&#x3067;&#x8A2D;&#x5B9A;&#x3092;&#x30AB;&#x30B9;&#x30BF;&#x30DE;&#x30A4;&#x30BA;&#x3067;&#x304D;&#x307E;&#x3059;&#x3002;</p>
-<table>
-<thead>
-<tr>
-<th>param</th>
-<th>description</th>
-<th>default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>&#x5171;&#x901A;</strong></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>backConfig</td>
-<td>easing &#x306B; .back &#x3092;&#x6307;&#x5B9A;&#x3057;&#x305F;&#x969B;&#x306E;&#x63FA;&#x308A;&#x623B;&#x3057;&#x306E;&#x5927;&#x304D;&#x3055;&#x3002;</td>
-<td>4</td>
-</tr>
-<tr>
-<td>effectDuration</td>
-<td>&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x59CB;&#x52D5;&#x304B;&#x3089;&#x7D42;&#x4E86;&#x307E;&#x3067;&#x306B;&#x304B;&#x304B;&#x308B;&#x6642;&#x9593;(&#x5358;&#x4F4D;&#xFF1A;&#x79D2;) <br>delay &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x3001;duration &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306F;&#x3053;&#x306E;&#x5024;&#x304C;&#x57FA;&#x6E96;&#x3068;&#x306A;&#x308B;&#x3002;</td>
-<td>0.3</td>
-</tr>
-<tr>
-<td>elasticConfig</td>
-<td>easing &#x306B; .elastic &#x3092;&#x6307;&#x5B9A;&#x3057;&#x305F;&#x969B;&#x306E;&#x632F;&#x5E45;&#x3068;&#x5468;&#x6CE2;&#x6570;&#x3002;</td>
-<td>[1, 0.2]</td>
-</tr>
-<tr>
-<td>initialTransparency</td>
-<td>&#x30C7;&#x30D5;&#x30A9;&#x30EB;&#x30C8;&#x306E;&#x900F;&#x904E;&#x5EA6;&#x3002;</td>
-<td>0</td>
-</tr>
-<tr>
-<td>rootMargin</td>
-<td>&#x767A;&#x706B;&#x5730;&#x70B9;&#x3002;</td>
-<td>&quot;top 80%&quot;</td>
-</tr>
-<tr>
-<td>scaleDownFrom</td>
-<td>.scale-down &#x3092;&#x6307;&#x5B9A;&#x3057;&#x305F;&#x969B;&#x306E;&#x521D;&#x671F;&#x62E1;&#x5927;&#x5024;&#x3002;</td>
-<td>5</td>
-</tr>
-<tr>
-<td>slowMoConfig</td>
-<td>easing &#x306B; slowMo &#x3092;&#x6307;&#x5B9A;&#x3057;&#x305F;&#x969B;&#x306E;&#x6E1B;&#x901F;&#x5EA6;&#x3068;&#x5909;&#x5316;&#x306E;&#x5927;&#x304D;&#x3055;&#x3002;<ul><li>&#x7B2C; 1 &#x5F15;&#x6570;&#xFF1A;&#x5927;&#x304D;&#x3044;&#x307B;&#x3069;&#x6E1B;&#x901F;&#x5EA6;&#x304C;&#x6025;&#x89D2;&#x5EA6;&#x306B;&#x306A;&#x308A;&#x307E;&#x3059;&#x3002;1 &#x3067;&#x76F4;&#x89D2;&#x3002;</li><li>&#x7B2C; 2 &#x5F15;&#x6570;&#xFF1A;&#x5927;&#x304D;&#x3044;&#x307B;&#x3069;&#x6E1B;&#x901F;&#x6642;&#x306E;&#x52D5;&#x304D;&#x304C;&#x7DE9;&#x3084;&#x304B;&#x306B;&#x306A;&#x308A;&#x307E;&#x3059;&#x3002;1 &#x3067;&#x6C34;&#x5E73;&#x3001;1 &#x3088;&#x308A;&#x5927;&#x304D;&#x3044;&#x3068;&#x623B;&#x308A;&#x304C;&#x767A;&#x751F;&#x3057;&#x307E;&#x3059;&#x3002;</li> </ul></td>
-<td>[0.7, 0.7]</td>
-</tr>
-<tr>
-<td><strong>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;</strong></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>textAmountTime</td>
-<td>amount &#x304C;&#x6307;&#x5B9A;&#x3055;&#x308C;&#x305F;&#x969B;&#x306B;&#x6700;&#x5F8C;&#x306E;&#x6587;&#x5B57;&#x304C;&#x52D5;&#x304D;&#x51FA;&#x3059;&#x307E;&#x3067;&#x306B;&#x304B;&#x304B;&#x308B;&#x6642;&#x9593;&#x3002;(&#x5358;&#x4F4D;&#xFF1A;&#x79D2;)<br>&#x500B;&#x3005;&#x306E;&#x6587;&#x5B57;&#x540C;&#x58EB;&#x306E;&#x30E9;&#x30B0;&#x306F; amount&#xF7; &#x6587;&#x5B57;&#x6570;&#x306B;&#x306A;&#x308A;&#x307E;&#x3059;&#x3002;</td>
-<td>2</td>
-</tr>
-<tr>
-<td>textDelayTime</td>
-<td>&#x901A;&#x5E38;&#x6642;&#x3001;&#x6B21;&#x306E;&#x6587;&#x5B57;&#x304C;&#x52D5;&#x304D;&#x51FA;&#x3059;&#x307E;&#x3067;&#x306E;&#x30E9;&#x30B0;(&#x5358;&#x4F4D;&#xFF1A;&#x79D2;)</td>
-<td>0.03</td>
-</tr>
-<tr>
-<td>markers</td>
-<td>&#x958B;&#x767A;&#x7528;&#x3002;true &#x306B;&#x3059;&#x308B;&#x3068;&#x3059;&#x3079;&#x3066;&#x306E;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x767A;&#x706B;&#x5730;&#x70B9;&#x306E;&#x30DE;&#x30FC;&#x30AB;&#x30FC;&#x304C;&#x753B;&#x9762;&#x4E0A;&#x306B;&#x8868;&#x793A;&#x3055;&#x308C;&#x308B;&#x3002;</td>
-<td>false</td>
-</tr>
-<tr>
-<td><strong>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;</strong>&#x30F3;</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>itemMarkers</td>
-<td>&#x958B;&#x767A;&#x7528;&#x3002;true &#x306B;&#x3059;&#x308B;&#x3068;&#x3059;&#x3079;&#x3066;&#x306E;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x767A;&#x706B;&#x5730;&#x70B9;&#x306E;&#x30DE;&#x30FC;&#x30AB;&#x30FC;&#x304C;&#x753B;&#x9762;&#x4E0A;&#x306B;&#x8868;&#x793A;&#x3055;&#x308C;&#x308B;&#x3002;</td>
-<td>false</td>
-</tr>
-<tr>
-<td><strong>&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;</strong></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>coverColor</td>
-<td>&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x306B;&#x304B;&#x3051;&#x308B;&#x30AB;&#x30D0;&#x30FC;&#x306E;&#x8272;</td>
-<td>&quot;#6785c1&quot;</td>
-</tr>
-</tbody>
-</table>
-<h2 class="mume-header" id="-utils-" ebook-toc-level-2 heading="utils">utils</h2>
+            <p>
+              &#x30EB;&#x30FC;&#x30C8;&#x76F4;&#x4E0B;&#x306B;&#x683C;&#x7D0D;&#x3055;&#x308C;&#x305F;<code>anim.config.json</code>&#x3067;&#x8A2D;&#x5B9A;&#x3092;&#x30AB;&#x30B9;&#x30BF;&#x30DE;&#x30A4;&#x30BA;&#x3067;&#x304D;&#x307E;&#x3059;&#x3002;
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>param</th>
+                  <th>description</th>
+                  <th>default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>&#x5171;&#x901A;</strong></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>backConfig</td>
+                  <td>
+                    easing &#x306B; .back
+                    &#x3092;&#x6307;&#x5B9A;&#x3057;&#x305F;&#x969B;&#x306E;&#x63FA;&#x308A;&#x623B;&#x3057;&#x306E;&#x5927;&#x304D;&#x3055;&#x3002;
+                  </td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td>effectDuration</td>
+                  <td>
+                    &#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x59CB;&#x52D5;&#x304B;&#x3089;&#x7D42;&#x4E86;&#x307E;&#x3067;&#x306B;&#x304B;&#x304B;&#x308B;&#x6642;&#x9593;(&#x5358;&#x4F4D;&#xFF1A;&#x79D2;)
+                    <br />delay
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x3001;duration
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306F;&#x3053;&#x306E;&#x5024;&#x304C;&#x57FA;&#x6E96;&#x3068;&#x306A;&#x308B;&#x3002;
+                  </td>
+                  <td>0.3</td>
+                </tr>
+                <tr>
+                  <td>elasticConfig</td>
+                  <td>
+                    easing &#x306B; .elastic
+                    &#x3092;&#x6307;&#x5B9A;&#x3057;&#x305F;&#x969B;&#x306E;&#x632F;&#x5E45;&#x3068;&#x5468;&#x6CE2;&#x6570;&#x3002;
+                  </td>
+                  <td>[1, 0.2]</td>
+                </tr>
+                <tr>
+                  <td>initialTransparency</td>
+                  <td>
+                    &#x30C7;&#x30D5;&#x30A9;&#x30EB;&#x30C8;&#x306E;&#x900F;&#x904E;&#x5EA6;&#x3002;
+                  </td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>rootMargin</td>
+                  <td>&#x767A;&#x706B;&#x5730;&#x70B9;&#x3002;</td>
+                  <td>&quot;top 80%&quot;</td>
+                </tr>
+                <tr>
+                  <td>scaleDownFrom</td>
+                  <td>
+                    .scale-down
+                    &#x3092;&#x6307;&#x5B9A;&#x3057;&#x305F;&#x969B;&#x306E;&#x521D;&#x671F;&#x62E1;&#x5927;&#x5024;&#x3002;
+                  </td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td>slowMoConfig</td>
+                  <td>
+                    easing &#x306B; slowMo
+                    &#x3092;&#x6307;&#x5B9A;&#x3057;&#x305F;&#x969B;&#x306E;&#x6E1B;&#x901F;&#x5EA6;&#x3068;&#x5909;&#x5316;&#x306E;&#x5927;&#x304D;&#x3055;&#x3002;
+                    <ul>
+                      <li>
+                        &#x7B2C; 1
+                        &#x5F15;&#x6570;&#xFF1A;&#x5927;&#x304D;&#x3044;&#x307B;&#x3069;&#x6E1B;&#x901F;&#x5EA6;&#x304C;&#x6025;&#x89D2;&#x5EA6;&#x306B;&#x306A;&#x308A;&#x307E;&#x3059;&#x3002;1
+                        &#x3067;&#x76F4;&#x89D2;&#x3002;
+                      </li>
+                      <li>
+                        &#x7B2C; 2
+                        &#x5F15;&#x6570;&#xFF1A;&#x5927;&#x304D;&#x3044;&#x307B;&#x3069;&#x6E1B;&#x901F;&#x6642;&#x306E;&#x52D5;&#x304D;&#x304C;&#x7DE9;&#x3084;&#x304B;&#x306B;&#x306A;&#x308A;&#x307E;&#x3059;&#x3002;1
+                        &#x3067;&#x6C34;&#x5E73;&#x3001;1
+                        &#x3088;&#x308A;&#x5927;&#x304D;&#x3044;&#x3068;&#x623B;&#x308A;&#x304C;&#x767A;&#x751F;&#x3057;&#x307E;&#x3059;&#x3002;
+                      </li>
+                    </ul>
+                  </td>
+                  <td>[0.7, 0.7]</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong
+                      >&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;</strong
+                    >
+                  </td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>textAmountTime</td>
+                  <td>
+                    amount
+                    &#x304C;&#x6307;&#x5B9A;&#x3055;&#x308C;&#x305F;&#x969B;&#x306B;&#x6700;&#x5F8C;&#x306E;&#x6587;&#x5B57;&#x304C;&#x52D5;&#x304D;&#x51FA;&#x3059;&#x307E;&#x3067;&#x306B;&#x304B;&#x304B;&#x308B;&#x6642;&#x9593;&#x3002;(&#x5358;&#x4F4D;&#xFF1A;&#x79D2;)<br />&#x500B;&#x3005;&#x306E;&#x6587;&#x5B57;&#x540C;&#x58EB;&#x306E;&#x30E9;&#x30B0;&#x306F;
+                    amount&#xF7;
+                    &#x6587;&#x5B57;&#x6570;&#x306B;&#x306A;&#x308A;&#x307E;&#x3059;&#x3002;
+                  </td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>textDelayTime</td>
+                  <td>
+                    &#x901A;&#x5E38;&#x6642;&#x3001;&#x6B21;&#x306E;&#x6587;&#x5B57;&#x304C;&#x52D5;&#x304D;&#x51FA;&#x3059;&#x307E;&#x3067;&#x306E;&#x30E9;&#x30B0;(&#x5358;&#x4F4D;&#xFF1A;&#x79D2;)
+                  </td>
+                  <td>0.03</td>
+                </tr>
+                <tr>
+                  <td>markers</td>
+                  <td>
+                    &#x958B;&#x767A;&#x7528;&#x3002;true
+                    &#x306B;&#x3059;&#x308B;&#x3068;&#x3059;&#x3079;&#x3066;&#x306E;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x767A;&#x706B;&#x5730;&#x70B9;&#x306E;&#x30DE;&#x30FC;&#x30AB;&#x30FC;&#x304C;&#x753B;&#x9762;&#x4E0A;&#x306B;&#x8868;&#x793A;&#x3055;&#x308C;&#x308B;&#x3002;
+                  </td>
+                  <td>false</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong
+                      >&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;</strong
+                    >&#x30F3;
+                  </td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>itemMarkers</td>
+                  <td>
+                    &#x958B;&#x767A;&#x7528;&#x3002;true
+                    &#x306B;&#x3059;&#x308B;&#x3068;&#x3059;&#x3079;&#x3066;&#x306E;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x767A;&#x706B;&#x5730;&#x70B9;&#x306E;&#x30DE;&#x30FC;&#x30AB;&#x30FC;&#x304C;&#x753B;&#x9762;&#x4E0A;&#x306B;&#x8868;&#x793A;&#x3055;&#x308C;&#x308B;&#x3002;
+                  </td>
+                  <td>false</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong
+                      >&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;</strong
+                    >
+                  </td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>coverColor</td>
+                  <td>
+                    &#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x306B;&#x304B;&#x3051;&#x308B;&#x30AB;&#x30D0;&#x30FC;&#x306E;&#x8272;
+                  </td>
+                  <td>&quot;#6785c1&quot;</td>
+                </tr>
+              </tbody>
+            </table>
+            <h2
+              class="mume-header"
+              id="-utils-"
+              ebook-toc-level-2
+              heading="utils"
+            >
+              utils
+            </h2>
 
-<table>
-<thead>
-<tr>
-<th>utility</th>
-<th>&#x7528;&#x9014;</th>
-<th>&#x89E3;&#x8AAC;</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>root-margin10~100</td>
-<td>&#x5171;&#x901A;</td>
-<td>&#x767A;&#x706B;&#x5730;&#x70B9;&#x3092;&#x500B;&#x5225;&#x306B;&#x8A2D;&#x5B9A;&#x3059;&#x308B;&#x3002;&#x672B;&#x5C3E;&#x306E;&#x6570;&#x5B57;&#x306F;&#x753B;&#x9762;&#x4E0A;&#x90E8;&#x304B;&#x3089;&#x306E;&#xFF05;&#xFF08;10%&#x523B;&#x307F;&#xFF09;&#x3002;root-margin100 &#x306A;&#x3089;&#x30D6;&#x30E9;&#x30A6;&#x30B6;&#x9818;&#x57DF;&#x5185;&#x306B;&#x5165;&#x308B;&#x3068;&#x540C;&#x6642;&#x306B;&#x767A;&#x706B;&#x3059;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>alpha0~100</td>
-<td>&#x5171;&#x901A;</td>
-<td>&#x521D;&#x671F;&#x900F;&#x904E;&#x5EA6;&#x3002;0, 30, 50, 70, 100 &#x306E; 4 &#x6BB5;&#x968E;&#x3002;alpha100 &#x306A;&#x3089;&#x6700;&#x521D;&#x304B;&#x3089;&#x8868;&#x793A;&#x3055;&#x308C;&#x305F;&#x72B6;&#x614B;&#x304B;&#x3089;&#x59CB;&#x307E;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>duration2~12</td>
-<td>&#x5171;&#x901A;</td>
-<td>&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x8981;&#x3059;&#x308B;&#x6642;&#x9593;&#x3092;&#x9577;&#x304F;&#x3059;&#x308B;&#x3002;&#x672B;&#x5C3E;&#x306E;&#x6570;&#x5B57;&#x306F; effectDuration &#x306B;&#x5BFE;&#x3059;&#x308B;&#x500D;&#x7387;&#x3002;</td>
-</tr>
-<tr>
-<td>shuffle</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x767A;&#x706B;&#x9806;&#x3092;&#x30E9;&#x30F3;&#x30C0;&#x30E0;&#x306B;&#x3059;&#x308B;</td>
-</tr>
-<tr>
-<td>center</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x4E2D;&#x592E;&#x306E;&#x6587;&#x5B57;&#x304B;&#x3089;&#x767A;&#x706B;&#x3057;&#x3001;&#x5DE6;&#x53F3;&#x306B;&#x6CE2;&#x53CA;&#x3059;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>end</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x6700;&#x5F8C;&#x306E;&#x6587;&#x5B57;&#x304B;&#x3089;&#x9006;&#x9806;&#x3067;&#x767A;&#x706B;&#x3059;&#x308B;</td>
-</tr>
-<tr>
-<td>edges</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x4E21;&#x7AEF;&#x304B;&#x3089;&#x767A;&#x706B;&#x3057;&#x4E2D;&#x592E;&#x306B;&#x6CE2;&#x53CA;&#x3059;&#x308B;</td>
-</tr>
-<tr>
-<td>amount</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x6642;&#x9593;&#x5185;&#x306B;&#x3059;&#x3079;&#x3066;&#x306E;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x767A;&#x706B;&#x3055;&#x305B;&#x308B;</td>
-</tr>
-<tr>
-<td>fall</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x4E0A;&#x304B;&#x3089;&#x4E0B;&#x306B; 100px &#x79FB;&#x52D5;&#x3059;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>rise</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x4E0B;&#x304B;&#x3089;&#x4E0A;&#x306B; 100px &#x79FB;&#x52D5;&#x3059;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>blur</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x521D;&#x671F;&#x72B6;&#x614B;&#x306B;&#x307C;&#x304B;&#x3057;&#x3092;&#x5165;&#x308C;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>typewriter</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
-<td>&#x30BF;&#x30A4;&#x30D7;&#x30E9;&#x30A4;&#x30BF;&#x30FC;&#x3067;&#x6587;&#x5B57;&#x3092;&#x6253;&#x3064;&#x3088;&#x3046;&#x306A;&#x30A8;&#x30D5;&#x30A7;&#x30AF;&#x30C8;&#x3002;</td>
-</tr>
-<tr>
-<td>delay1~12</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x767A;&#x706B;&#x3092;&#x9045;&#x3089;&#x305B;&#x308B;&#x3002;&#x672B;&#x5C3E;&#x306E;&#x6570;&#x5B57;&#x306F; effectDuration &#x306B;&#x5BFE;&#x3059;&#x308B;&#x500D;&#x7387;&#x3002;&#x591A;&#x6BB5;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x969B;&#x306B;&#x4F7F;&#x7528;&#x3059;&#x308B;</td>
-</tr>
-<tr>
-<td>vertical</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x753B;&#x9762;&#x4E0A;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x5782;&#x76F4;&#x79FB;&#x52D5;</td>
-</tr>
-<tr>
-<td>vertical-up</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x753B;&#x9762;&#x4E0B;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x5782;&#x76F4;&#x79FB;&#x52D5;</td>
-</tr>
-<tr>
-<td>horizontal</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x753B;&#x9762;&#x53F3;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x6C34;&#x5E73;&#x79FB;&#x52D5;</td>
-</tr>
-<tr>
-<td>linear</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>easing &#x8A2D;&#x5B9A;&#x3002;&#x7DE9;&#x6025;&#x306E;&#x306A;&#x3044;&#x76F4;&#x7DDA;&#x7684;&#x306A;&#x5909;&#x5316;</td>
-</tr>
-<tr>
-<td>back</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>easing &#x8A2D;&#x5B9A;&#x3002;&#x4E00;&#x5EA6;&#x30AA;&#x30FC;&#x30D0;&#x30FC;&#x3057;&#x3066;&#x304B;&#x3089;&#x623B;&#x308B;&#x5909;&#x5316;</td>
-</tr>
-<tr>
-<td>bounce</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>easing &#x8A2D;&#x5B9A;&#x3002;&#x7D42;&#x70B9;&#x3092;&#x5883;&#x754C;&#x3068;&#x3057;&#x3066;&#x30D0;&#x30A6;&#x30F3;&#x30C9;&#x3059;&#x308B;&#x3088;&#x3046;&#x306A;&#x5909;&#x5316;</td>
-</tr>
-<tr>
-<td>elastic</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>easing &#x8A2D;&#x5B9A;&#x3002;&#x7D42;&#x70B9;&#x3067;&#x53CE;&#x675F;&#x3059;&#x308B;&#x30D0;&#x30CD;&#x306E;&#x3088;&#x3046;&#x306A;&#x5909;&#x5316;</td>
-</tr>
-<tr>
-<td>slowMo</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>easing &#x8A2D;&#x5B9A;&#x3002;&#x4E2D;&#x9593;&#x3067;&#x30B9;&#x30ED;&#x30FC;&#x30E2;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x306A;&#x308B;&#x5909;&#x5316;</td>
-</tr>
-<tr>
-<td>stepped</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>easing &#x8A2D;&#x5B9A;&#x3002;&#x4E2D;&#x9593;&#x3067;&#x4E00;&#x5EA6;&#x3060;&#x3051;&#x8868;&#x793A;&#x3057;&#x3001;&#x524D;&#x5F8C;&#x3092;&#x7701;&#x7565;&#x3059;&#x308B;&#x5909;&#x5316;</td>
-</tr>
-<tr>
-<td>scale-down</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x62E1;&#x5927;&#x3055;&#x308C;&#x305F;&#x72B6;&#x614B;&#x3067;&#x958B;&#x59CB;&#x3057;&#x3001;&#x65E2;&#x5B9A;&#x5024;&#x307E;&#x3067;&#x7E2E;&#x5C0F;</td>
-</tr>
-<tr>
-<td>scale-up</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x7E2E;&#x5C0F;&#x3055;&#x308C;&#x305F;&#x72B6;&#x614B;&#x3067;&#x958B;&#x59CB;&#x3057;&#x3001;&#x65E2;&#x5B9A;&#x5024;&#x307E;&#x3067;&#x62E1;&#x5927;</td>
-</tr>
-<tr>
-<td>rotate</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>Z &#x8EF8;&#x3067;&#x53CD;&#x6642;&#x8A08;&#x56DE;&#x308A;&#x306B;&#x4E00;&#x56DE;&#x8EE2;</td>
-</tr>
-<tr>
-<td>rotate2</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>Z &#x8EF8;&#x3067;&#x53CD;&#x6642;&#x8A08;&#x56DE;&#x308A;&#x306B; 2 &#x56DE;&#x8EE2;</td>
-</tr>
-<tr>
-<td>rotate-radius05~30</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>rotate &#x306E;&#x969B;&#x306E;&#x56DE;&#x8EE2;&#x534A;&#x5F84;&#x3092;&#x8A2D;&#x5B9A;&#x3059;&#x308B;&#xFF08;50px &#x523B;&#x307F;&#xFF09;</td>
-</tr>
-<tr>
-<td>rotateX</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>X &#x8EF8;&#x3067;&#x4E00;&#x56DE;&#x8EE2;</td>
-</tr>
-<tr>
-<td>rotateY</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>Y &#x8EF8;&#x3067;&#x4E00;&#x56DE;&#x8EE2;</td>
-</tr>
-<tr>
-<td>standup</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x753B;&#x9762;&#x5965;&#x5074;&#x306B;&#x5012;&#x308C;&#x305F;&#x72B6;&#x614B;&#x304B;&#x3089;&#x7ACB;&#x4E0A;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>hang-down</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x6C34;&#x5E73;&#x72B6;&#x614B;&#x304B;&#x3089;&#x5782;&#x308C;&#x4E0B;&#x304C;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>whirl-wind</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x98A8;&#x306B;&#x5DFB;&#x304B;&#x308C;&#x308B;&#x3088;&#x3046;&#x306B;&#x4E00;&#x56DE;&#x8EE2;&#x3002;&#x3053;&#x306E;&#x9805;&#x76EE;&#x306E;&#x307F; duration &#x306F; 1 &#x79D2;&#x3067;&#x56FA;&#x5B9A;&#x3002;rotate rotate-radius15 duration3 &#x306B;&#x76F8;&#x5F53;&#x3059;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>whirl-wind2</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x98A8;&#x306B;&#x5DFB;&#x304B;&#x308C;&#x308B;&#x3088;&#x3046;&#x306B; 2 &#x56DE;&#x8EE2;&#x3002;&#x3053;&#x306E;&#x9805;&#x76EE;&#x306E;&#x307F; duration &#x306F; 1 &#x79D2;&#x3067;&#x56FA;&#x5B9A;&#x3002;rotate2 rotate-radius15 duration3 &#x306B;&#x76F8;&#x5F53;&#x3059;&#x308B;&#x3002;</td>
-</tr>
-<tr>
-<td>item-fall</td>
-<td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x8981;&#x7D20;&#x306E;&#x9AD8;&#x3055;&#x5206;&#x3001;&#x4E0B;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;</td>
-</tr>
-<tr>
-<td>item-rise</td>
-<td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x8981;&#x7D20;&#x306E;&#x9AD8;&#x3055;&#x5206;&#x3001;&#x4E0A;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;</td>
-</tr>
-<tr>
-<td>item-left</td>
-<td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x8981;&#x7D20;&#x306E;&#x5E45;&#x5206;&#x3001;&#x5DE6;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;</td>
-</tr>
-<tr>
-<td>item-right</td>
-<td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#x8981;&#x7D20;&#x306E;&#x5E45;&#x5206;&#x3001;&#x53F3;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;</td>
-</tr>
-<tr>
-<td>marker</td>
-<td>&#x958B;&#x767A;</td>
-<td>&#x4ED8;&#x4E0E;&#x3057;&#x305F;&#x30A2;&#x30A4;&#x30C6;&#x30E0;&#x306E;&#x30DE;&#x30FC;&#x30AB;&#x30FC;&#x3092;&#x8868;&#x793A;&#xFF08;settings.markers: false &#x306E;&#x72B6;&#x6CC1;&#x3067;&#x4F7F;&#x7528;&#x3002;&#x7279;&#x5B9A;&#x8981;&#x7D20;&#x306E;&#x52D5;&#x4F5C;&#x78BA;&#x8A8D;&#x306B;&#x7528;&#x3044;&#x308B;&#xFF09;&#x3002;&#x30EA;&#x30EA;&#x30FC;&#x30B9;&#x6642;&#x306B;&#x306F;&#x524A;&#x9664;&#x3059;&#x308B;</td>
-</tr>
-<tr>
-<td>repeat</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#xFF08;<strong>&#x8A66;&#x9A13;&#x904B;&#x7528;</strong>&#xFF09;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x30A8;&#x30F3;&#x30C9;&#x30EC;&#x30B9;&#x3067;&#x7E70;&#x308A;&#x8FD4;&#x3059;</td>
-</tr>
-</tbody>
-</table>
-<h2 class="mume-header" id="-change-log-" ebook-toc-level-2 heading="change log">change log</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>utility</th>
+                  <th>&#x7528;&#x9014;</th>
+                  <th>&#x89E3;&#x8AAC;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>root-margin10~100</td>
+                  <td>&#x5171;&#x901A;</td>
+                  <td>
+                    &#x767A;&#x706B;&#x5730;&#x70B9;&#x3092;&#x500B;&#x5225;&#x306B;&#x8A2D;&#x5B9A;&#x3059;&#x308B;&#x3002;&#x672B;&#x5C3E;&#x306E;&#x6570;&#x5B57;&#x306F;&#x753B;&#x9762;&#x4E0A;&#x90E8;&#x304B;&#x3089;&#x306E;&#xFF05;&#xFF08;10%&#x523B;&#x307F;&#xFF09;&#x3002;root-margin100
+                    &#x306A;&#x3089;&#x30D6;&#x30E9;&#x30A6;&#x30B6;&#x9818;&#x57DF;&#x5185;&#x306B;&#x5165;&#x308B;&#x3068;&#x540C;&#x6642;&#x306B;&#x767A;&#x706B;&#x3059;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>alpha0~100</td>
+                  <td>&#x5171;&#x901A;</td>
+                  <td>
+                    &#x521D;&#x671F;&#x900F;&#x904E;&#x5EA6;&#x3002;0, 30, 50,
+                    70, 100 &#x306E; 4 &#x6BB5;&#x968E;&#x3002;alpha100
+                    &#x306A;&#x3089;&#x6700;&#x521D;&#x304B;&#x3089;&#x8868;&#x793A;&#x3055;&#x308C;&#x305F;&#x72B6;&#x614B;&#x304B;&#x3089;&#x59CB;&#x307E;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>duration2~12</td>
+                  <td>&#x5171;&#x901A;</td>
+                  <td>
+                    &#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x8981;&#x3059;&#x308B;&#x6642;&#x9593;&#x3092;&#x9577;&#x304F;&#x3059;&#x308B;&#x3002;&#x672B;&#x5C3E;&#x306E;&#x6570;&#x5B57;&#x306F;
+                    effectDuration
+                    &#x306B;&#x5BFE;&#x3059;&#x308B;&#x500D;&#x7387;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>shuffle</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x767A;&#x706B;&#x9806;&#x3092;&#x30E9;&#x30F3;&#x30C0;&#x30E0;&#x306B;&#x3059;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>center</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x4E2D;&#x592E;&#x306E;&#x6587;&#x5B57;&#x304B;&#x3089;&#x767A;&#x706B;&#x3057;&#x3001;&#x5DE6;&#x53F3;&#x306B;&#x6CE2;&#x53CA;&#x3059;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>end</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x6700;&#x5F8C;&#x306E;&#x6587;&#x5B57;&#x304B;&#x3089;&#x9006;&#x9806;&#x3067;&#x767A;&#x706B;&#x3059;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>edges</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x4E21;&#x7AEF;&#x304B;&#x3089;&#x767A;&#x706B;&#x3057;&#x4E2D;&#x592E;&#x306B;&#x6CE2;&#x53CA;&#x3059;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>amount</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x6642;&#x9593;&#x5185;&#x306B;&#x3059;&#x3079;&#x3066;&#x306E;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x767A;&#x706B;&#x3055;&#x305B;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>fall</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x4E0A;&#x304B;&#x3089;&#x4E0B;&#x306B; 100px
+                    &#x79FB;&#x52D5;&#x3059;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>rise</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x4E0B;&#x304B;&#x3089;&#x4E0A;&#x306B; 100px
+                    &#x79FB;&#x52D5;&#x3059;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>blur</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x521D;&#x671F;&#x72B6;&#x614B;&#x306B;&#x307C;&#x304B;&#x3057;&#x3092;&#x5165;&#x308C;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>typewriter</td>
+                  <td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;</td>
+                  <td>
+                    &#x30BF;&#x30A4;&#x30D7;&#x30E9;&#x30A4;&#x30BF;&#x30FC;&#x3067;&#x6587;&#x5B57;&#x3092;&#x6253;&#x3064;&#x3088;&#x3046;&#x306A;&#x30A8;&#x30D5;&#x30A7;&#x30AF;&#x30C8;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>delay1~12</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x767A;&#x706B;&#x3092;&#x9045;&#x3089;&#x305B;&#x308B;&#x3002;&#x672B;&#x5C3E;&#x306E;&#x6570;&#x5B57;&#x306F;
+                    effectDuration
+                    &#x306B;&#x5BFE;&#x3059;&#x308B;&#x500D;&#x7387;&#x3002;&#x591A;&#x6BB5;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x969B;&#x306B;&#x4F7F;&#x7528;&#x3059;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>vertical</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x753B;&#x9762;&#x4E0A;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x5782;&#x76F4;&#x79FB;&#x52D5;
+                  </td>
+                </tr>
+                <tr>
+                  <td>vertical-up</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x753B;&#x9762;&#x4E0B;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x5782;&#x76F4;&#x79FB;&#x52D5;
+                  </td>
+                </tr>
+                <tr>
+                  <td>horizontal</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x753B;&#x9762;&#x53F3;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x6C34;&#x5E73;&#x79FB;&#x52D5;
+                  </td>
+                </tr>
+                <tr>
+                  <td>linear</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    easing
+                    &#x8A2D;&#x5B9A;&#x3002;&#x7DE9;&#x6025;&#x306E;&#x306A;&#x3044;&#x76F4;&#x7DDA;&#x7684;&#x306A;&#x5909;&#x5316;
+                  </td>
+                </tr>
+                <tr>
+                  <td>back</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    easing
+                    &#x8A2D;&#x5B9A;&#x3002;&#x4E00;&#x5EA6;&#x30AA;&#x30FC;&#x30D0;&#x30FC;&#x3057;&#x3066;&#x304B;&#x3089;&#x623B;&#x308B;&#x5909;&#x5316;
+                  </td>
+                </tr>
+                <tr>
+                  <td>bounce</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    easing
+                    &#x8A2D;&#x5B9A;&#x3002;&#x7D42;&#x70B9;&#x3092;&#x5883;&#x754C;&#x3068;&#x3057;&#x3066;&#x30D0;&#x30A6;&#x30F3;&#x30C9;&#x3059;&#x308B;&#x3088;&#x3046;&#x306A;&#x5909;&#x5316;
+                  </td>
+                </tr>
+                <tr>
+                  <td>elastic</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    easing
+                    &#x8A2D;&#x5B9A;&#x3002;&#x7D42;&#x70B9;&#x3067;&#x53CE;&#x675F;&#x3059;&#x308B;&#x30D0;&#x30CD;&#x306E;&#x3088;&#x3046;&#x306A;&#x5909;&#x5316;
+                  </td>
+                </tr>
+                <tr>
+                  <td>slowMo</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    easing
+                    &#x8A2D;&#x5B9A;&#x3002;&#x4E2D;&#x9593;&#x3067;&#x30B9;&#x30ED;&#x30FC;&#x30E2;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x306A;&#x308B;&#x5909;&#x5316;
+                  </td>
+                </tr>
+                <tr>
+                  <td>stepped</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    easing
+                    &#x8A2D;&#x5B9A;&#x3002;&#x4E2D;&#x9593;&#x3067;&#x4E00;&#x5EA6;&#x3060;&#x3051;&#x8868;&#x793A;&#x3057;&#x3001;&#x524D;&#x5F8C;&#x3092;&#x7701;&#x7565;&#x3059;&#x308B;&#x5909;&#x5316;
+                  </td>
+                </tr>
+                <tr>
+                  <td>scale-down</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x62E1;&#x5927;&#x3055;&#x308C;&#x305F;&#x72B6;&#x614B;&#x3067;&#x958B;&#x59CB;&#x3057;&#x3001;&#x65E2;&#x5B9A;&#x5024;&#x307E;&#x3067;&#x7E2E;&#x5C0F;
+                  </td>
+                </tr>
+                <tr>
+                  <td>scale-up</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x7E2E;&#x5C0F;&#x3055;&#x308C;&#x305F;&#x72B6;&#x614B;&#x3067;&#x958B;&#x59CB;&#x3057;&#x3001;&#x65E2;&#x5B9A;&#x5024;&#x307E;&#x3067;&#x62E1;&#x5927;
+                  </td>
+                </tr>
+                <tr>
+                  <td>rotate</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    Z
+                    &#x8EF8;&#x3067;&#x53CD;&#x6642;&#x8A08;&#x56DE;&#x308A;&#x306B;&#x4E00;&#x56DE;&#x8EE2;
+                  </td>
+                </tr>
+                <tr>
+                  <td>rotate2</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    Z
+                    &#x8EF8;&#x3067;&#x53CD;&#x6642;&#x8A08;&#x56DE;&#x308A;&#x306B;
+                    2 &#x56DE;&#x8EE2;
+                  </td>
+                </tr>
+                <tr>
+                  <td>rotate-radius05~30</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    rotate
+                    &#x306E;&#x969B;&#x306E;&#x56DE;&#x8EE2;&#x534A;&#x5F84;&#x3092;&#x8A2D;&#x5B9A;&#x3059;&#x308B;&#xFF08;50px
+                    &#x523B;&#x307F;&#xFF09;
+                  </td>
+                </tr>
+                <tr>
+                  <td>rotateX</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>X &#x8EF8;&#x3067;&#x4E00;&#x56DE;&#x8EE2;</td>
+                </tr>
+                <tr>
+                  <td>rotateY</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>Y &#x8EF8;&#x3067;&#x4E00;&#x56DE;&#x8EE2;</td>
+                </tr>
+                <tr>
+                  <td>standup</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x753B;&#x9762;&#x5965;&#x5074;&#x306B;&#x5012;&#x308C;&#x305F;&#x72B6;&#x614B;&#x304B;&#x3089;&#x7ACB;&#x4E0A;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>hang-down</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x6C34;&#x5E73;&#x72B6;&#x614B;&#x304B;&#x3089;&#x5782;&#x308C;&#x4E0B;&#x304C;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>whirl-wind</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x98A8;&#x306B;&#x5DFB;&#x304B;&#x308C;&#x308B;&#x3088;&#x3046;&#x306B;&#x4E00;&#x56DE;&#x8EE2;&#x3002;&#x3053;&#x306E;&#x9805;&#x76EE;&#x306E;&#x307F;
+                    duration &#x306F; 1
+                    &#x79D2;&#x3067;&#x56FA;&#x5B9A;&#x3002;rotate
+                    rotate-radius15 duration3
+                    &#x306B;&#x76F8;&#x5F53;&#x3059;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>whirl-wind2</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#x98A8;&#x306B;&#x5DFB;&#x304B;&#x308C;&#x308B;&#x3088;&#x3046;&#x306B;
+                    2
+                    &#x56DE;&#x8EE2;&#x3002;&#x3053;&#x306E;&#x9805;&#x76EE;&#x306E;&#x307F;
+                    duration &#x306F; 1
+                    &#x79D2;&#x3067;&#x56FA;&#x5B9A;&#x3002;rotate2
+                    rotate-radius15 duration3
+                    &#x306B;&#x76F8;&#x5F53;&#x3059;&#x308B;&#x3002;
+                  </td>
+                </tr>
+                <tr>
+                  <td>item-fall</td>
+                  <td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+                  <td>
+                    &#x8981;&#x7D20;&#x306E;&#x9AD8;&#x3055;&#x5206;&#x3001;&#x4E0B;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>item-rise</td>
+                  <td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+                  <td>
+                    &#x8981;&#x7D20;&#x306E;&#x9AD8;&#x3055;&#x5206;&#x3001;&#x4E0A;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>item-left</td>
+                  <td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+                  <td>
+                    &#x8981;&#x7D20;&#x306E;&#x5E45;&#x5206;&#x3001;&#x5DE6;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>item-right</td>
+                  <td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+                  <td>
+                    &#x8981;&#x7D20;&#x306E;&#x5E45;&#x5206;&#x3001;&#x53F3;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>marker</td>
+                  <td>&#x958B;&#x767A;</td>
+                  <td>
+                    &#x4ED8;&#x4E0E;&#x3057;&#x305F;&#x30A2;&#x30A4;&#x30C6;&#x30E0;&#x306E;&#x30DE;&#x30FC;&#x30AB;&#x30FC;&#x3092;&#x8868;&#x793A;&#xFF08;settings.markers:
+                    false
+                    &#x306E;&#x72B6;&#x6CC1;&#x3067;&#x4F7F;&#x7528;&#x3002;&#x7279;&#x5B9A;&#x8981;&#x7D20;&#x306E;&#x52D5;&#x4F5C;&#x78BA;&#x8A8D;&#x306B;&#x7528;&#x3044;&#x308B;&#xFF09;&#x3002;&#x30EA;&#x30EA;&#x30FC;&#x30B9;&#x6642;&#x306B;&#x306F;&#x524A;&#x9664;&#x3059;&#x308B;
+                  </td>
+                </tr>
+                <tr>
+                  <td>repeat</td>
+                  <td>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;
+                  </td>
+                  <td>
+                    &#xFF08;<strong>&#x8A66;&#x9A13;&#x904B;&#x7528;</strong>&#xFF09;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x30A8;&#x30F3;&#x30C9;&#x30EC;&#x30B9;&#x3067;&#x7E70;&#x308A;&#x8FD4;&#x3059;
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <h2
+              class="mume-header"
+              id="-change-log-"
+              ebook-toc-level-2
+              heading="change log"
+            >
+              change log
+            </h2>
 
-<ul>
-<li>3.0.0 20230204
-<ul>
-<li><strong>&#x7834;&#x58CA;&#x7684;&#x5909;&#x66F4;</strong>
-<ul>
-<li>animation-target, thumbnail-target &#x5EC3;&#x6B62;
-<ul>
-<li>&#x4E0A;&#x8A18;&#x306E;&#x30E9;&#x30C3;&#x30D1;&#x30FC;&#x306F; JavaScript &#x306B;&#x3088;&#x308B;&#x81EA;&#x52D5;&#x751F;&#x6210;&#x306B;&#x5909;&#x66F4;</li>
-</ul>
-</li>
-<li>&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;<code>delay</code>, <code>t-amount</code>&#x5EC3;&#x6B62;</li>
-<li><code>anim.config.json</code>&#x304B;&#x3089; thumbnailAmountTime, thumbnailDelayTime &#x30D1;&#x30E9;&#x30E1;&#x30FC;&#x30BF;&#x30FC;&#x524A;&#x9664;</li>
-<li>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x540D;&#x79F0;&#x5909;&#x66F4;</li>
-<li>&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3001;&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x5B9F;&#x88C5;&#x3092;&#x7C21;&#x7565;&#x5316;</li>
-</ul>
-</li>
-<li>&#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x4FEE;&#x6B63;</li>
-</ul>
-</li>
-<li>2.5.0 20230203
-<ul>
-<li><code>blur</code>&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;</li>
-</ul>
-</li>
-<li>2.4.0 20230202
-<ul>
-<li>&#x30AF;&#x30E9;&#x30B9;&#x69CB;&#x6587;&#x306B;&#x3088;&#x308B;&#x30E2;&#x30B8;&#x30E5;&#x30FC;&#x30EB;&#x306E;&#x30AB;&#x30D7;&#x30BB;&#x30EB;&#x5316;</li>
-<li><code>vertical</code>, <code>vertical-up</code>, <code>hang-down</code>&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;&#x3002;</li>
-<li>&#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x306E;&#x4FEE;&#x6B63;</li>
-</ul>
-</li>
-<li>2.3.0 20230128
-<ul>
-<li><code>typewriter</code> &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x3001;<code>stepped</code> &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;</li>
-</ul>
-</li>
-<li>2.2.0 20230127
-<ul>
-<li><code>anim.config.json</code> &#x306B; <code>initialTransparency</code> &#x30D7;&#x30ED;&#x30D1;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;</li>
-<li>&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306B; alpha0 &#x8FFD;&#x52A0;</li>
-<li>&#x30D5;&#x30A1;&#x30A4;&#x30EB;&#x540D;&#x3001;&#x95A2;&#x6570;&#x540D;&#x5909;&#x66F4;</li>
-</ul>
-</li>
-<li>2.1.1 20230126
-<ul>
-<li>JSDoc &#x8FFD;&#x52A0;</li>
-<li>&#x8EFD;&#x5FAE;&#x306A;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;</li>
-</ul>
-</li>
-<li>2.1.0 20230124
-<ul>
-<li>&#x30DA;&#x30FC;&#x30B8;&#x9077;&#x79FB;&#x76F4;&#x5F8C;&#x306E;&#x30D1;&#x30D5;&#x30A9;&#x30FC;&#x30DE;&#x30F3;&#x30B9;&#x3092;&#x82E5;&#x5E72;&#x6539;&#x5584;</li>
-<li><code>standup</code> &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;</li>
-</ul>
-</li>
-<li>2.0.1 20230123
-<ul>
-<li>&#x8EFD;&#x5FAE;&#x306A;&#x30D0;&#x30B0;&#x4FEE;&#x6B63;</li>
-<li>&#x8EFD;&#x5FAE;&#x306A;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;</li>
-</ul>
-</li>
-<li>2.0.0 20230122
-<ul>
-<li><strong>&#x7834;&#x58CA;&#x7684;&#x5909;&#x66F4;</strong>
-<ul>
-<li>&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E; shuffle &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x5EC3;&#x6B62;</li>
-</ul>
-</li>
-<li><code>thumbnailAnimation.module.js</code> &#x306E;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;</li>
-<li>&#x30E2;&#x30B8;&#x30E5;&#x30FC;&#x30EB;&#x306E;&#x6574;&#x5099;</li>
-<li>&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B; t-amount &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;</li>
-<li>&#x95A2;&#x6570;&#x540D;&#x3001;&#x30D5;&#x30A1;&#x30A4;&#x30EB;&#x540D;&#x3001;&#x5909;&#x6570;&#x540D;&#x5909;&#x66F4;</li>
-</ul>
-</li>
-<li>1.1.2 20230121
-<ul>
-<li>&#x30DA;&#x30FC;&#x30B8;&#x9077;&#x79FB;&#x76F4;&#x5F8C;&#x3001;&#x30B9;&#x30AF;&#x30EA;&#x30D7;&#x30C8;&#x304C;&#x5B9F;&#x884C;&#x3055;&#x308C;&#x308B;&#x307E;&#x3067;&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x304C;&#x8868;&#x793A;&#x3055;&#x308C;&#x3066;&#x3057;&#x307E;&#x3046;&#x554F;&#x984C;&#x3092;&#x6539;&#x5584;</li>
-<li>&#x8EFD;&#x5FAE;&#x306A;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;</li>
-</ul>
-</li>
-<li>1.1.1 20230117
-<ul>
-<li>&#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x306E;&#x4FEE;&#x6B63;</li>
-<li>package update</li>
-</ul>
-</li>
-<li>1.1.0 20230115
-<ul>
-<li>postcss &#x306E;&#x8FFD;&#x52A0;&#xFF08;css-declaration-sorter, autoprefixer, cssnano&#xFF09;</li>
-<li>output &#x8A2D;&#x5B9A;&#x306E;&#x5909;&#x66F4;&#xFF08;vite&#xFF09;</li>
-<li><code>getProps.module.js</code> &#x306E;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;</li>
-<li>&#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x306E;&#x6821;&#x6B63;</li>
-</ul>
-</li>
-<li>1.0.0 20230114
-<ul>
-<li><strong>&#x7834;&#x58CA;&#x7684;&#x5909;&#x66F4;</strong>
-<ul>
-<li>thumbnail &#x306E;&#x30AF;&#x30E9;&#x30B9;&#x540D;&#x3092;&#x5909;&#x66F4;</li>
-<li>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30E9;&#x30C3;&#x30D1;&#x30FC;&#x306E; delay &#x30AA;&#x30D7;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x5EC3;&#x6B62;</li>
-</ul>
-</li>
-<li>&#x8A2D;&#x5B9A;&#x9805;&#x76EE;&#x306E;&#x8ABF;&#x6574;</li>
-<li><code>duration</code>, <code>delay</code> &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;&#x3002;</li>
-<li>&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306B; <code>rotate2</code>, <code>rotate-radius</code>, <code>whirl-wind</code>, <code>whirl-wind2</code>&#x3092;&#x8FFD;&#x52A0;</li>
-</ul>
-</li>
-<li>0.5.0 20230109
-<ul>
-<li>easing &#x306B; <code>linear</code>, <code>slowMo</code> &#x3092;&#x8FFD;&#x52A0;</li>
-<li>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x30C7;&#x30A3;&#x30EC;&#x30A4;&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;</li>
-<li>&#x30AB;&#x30D0;&#x30FC;&#x30B9;&#x30E9;&#x30A4;&#x30C9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x8FFD;&#x52A0;</li>
-</ul>
-</li>
-<li>0.4.0 20230108
-<ul>
-<li>&#x95A2;&#x6570;&#x3092;&#x30E2;&#x30B8;&#x30E5;&#x30FC;&#x30EB;&#x5316;</li>
-<li>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x5B9F;&#x88C5;</li>
-<li><code>autoAlpha</code>, <code>rootMargin</code> &#x3092;&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x5316;</li>
-<li>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x3068;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x3067;&#x4E00;&#x90E8;&#x521D;&#x671F;&#x8A2D;&#x5B9A;&#x3092;&#x632F;&#x308A;&#x5206;&#x3051;</li>
-</ul>
-</li>
-</ul>
-<h2 class="mume-header" id="-future-tasks-" ebook-toc-level-2 heading="future tasks">future tasks</h2>
+            <ul>
+              <li>
+                3.0.0 20230204
+                <ul>
+                  <li>
+                    <strong>&#x7834;&#x58CA;&#x7684;&#x5909;&#x66F4;</strong>
+                    <ul>
+                      <li>
+                        animation-target, thumbnail-target &#x5EC3;&#x6B62;
+                        <ul>
+                          <li>
+                            &#x4E0A;&#x8A18;&#x306E;&#x30E9;&#x30C3;&#x30D1;&#x30FC;&#x306F;
+                            JavaScript
+                            &#x306B;&#x3088;&#x308B;&#x81EA;&#x52D5;&#x751F;&#x6210;&#x306B;&#x5909;&#x66F4;
+                          </li>
+                        </ul>
+                      </li>
+                      <li>
+                        &#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;<code>delay</code>,
+                        <code>t-amount</code>&#x5EC3;&#x6B62;
+                      </li>
+                      <li>
+                        <code>anim.config.json</code>&#x304B;&#x3089;
+                        thumbnailAmountTime, thumbnailDelayTime
+                        &#x30D1;&#x30E9;&#x30E1;&#x30FC;&#x30BF;&#x30FC;&#x524A;&#x9664;
+                      </li>
+                      <li>
+                        &#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x540D;&#x79F0;&#x5909;&#x66F4;
+                      </li>
+                      <li>
+                        &#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3001;&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x5B9F;&#x88C5;&#x3092;&#x7C21;&#x7565;&#x5316;
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    &#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x4FEE;&#x6B63;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                2.5.0 20230203
+                <ul>
+                  <li>
+                    <code>blur</code
+                    >&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                2.4.0 20230202
+                <ul>
+                  <li>
+                    &#x30AF;&#x30E9;&#x30B9;&#x69CB;&#x6587;&#x306B;&#x3088;&#x308B;&#x30E2;&#x30B8;&#x30E5;&#x30FC;&#x30EB;&#x306E;&#x30AB;&#x30D7;&#x30BB;&#x30EB;&#x5316;
+                  </li>
+                  <li>
+                    <code>vertical</code>, <code>vertical-up</code>,
+                    <code>hang-down</code
+                    >&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;&#x3002;
+                  </li>
+                  <li>
+                    &#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x306E;&#x4FEE;&#x6B63;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                2.3.0 20230128
+                <ul>
+                  <li>
+                    <code>typewriter</code>
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x3001;<code
+                      >stepped</code
+                    >
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                2.2.0 20230127
+                <ul>
+                  <li>
+                    <code>anim.config.json</code> &#x306B;
+                    <code>initialTransparency</code>
+                    &#x30D7;&#x30ED;&#x30D1;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;
+                  </li>
+                  <li>
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306B;
+                    alpha0 &#x8FFD;&#x52A0;
+                  </li>
+                  <li>
+                    &#x30D5;&#x30A1;&#x30A4;&#x30EB;&#x540D;&#x3001;&#x95A2;&#x6570;&#x540D;&#x5909;&#x66F4;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                2.1.1 20230126
+                <ul>
+                  <li>JSDoc &#x8FFD;&#x52A0;</li>
+                  <li>
+                    &#x8EFD;&#x5FAE;&#x306A;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                2.1.0 20230124
+                <ul>
+                  <li>
+                    &#x30DA;&#x30FC;&#x30B8;&#x9077;&#x79FB;&#x76F4;&#x5F8C;&#x306E;&#x30D1;&#x30D5;&#x30A9;&#x30FC;&#x30DE;&#x30F3;&#x30B9;&#x3092;&#x82E5;&#x5E72;&#x6539;&#x5584;
+                  </li>
+                  <li>
+                    <code>standup</code>
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                2.0.1 20230123
+                <ul>
+                  <li>
+                    &#x8EFD;&#x5FAE;&#x306A;&#x30D0;&#x30B0;&#x4FEE;&#x6B63;
+                  </li>
+                  <li>
+                    &#x8EFD;&#x5FAE;&#x306A;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                2.0.0 20230122
+                <ul>
+                  <li>
+                    <strong>&#x7834;&#x58CA;&#x7684;&#x5909;&#x66F4;</strong>
+                    <ul>
+                      <li>
+                        &#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;
+                        shuffle
+                        &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x5EC3;&#x6B62;
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <code>thumbnailAnimation.module.js</code>
+                    &#x306E;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;
+                  </li>
+                  <li>
+                    &#x30E2;&#x30B8;&#x30E5;&#x30FC;&#x30EB;&#x306E;&#x6574;&#x5099;
+                  </li>
+                  <li>
+                    &#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;
+                    t-amount
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;
+                  </li>
+                  <li>
+                    &#x95A2;&#x6570;&#x540D;&#x3001;&#x30D5;&#x30A1;&#x30A4;&#x30EB;&#x540D;&#x3001;&#x5909;&#x6570;&#x540D;&#x5909;&#x66F4;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                1.1.2 20230121
+                <ul>
+                  <li>
+                    &#x30DA;&#x30FC;&#x30B8;&#x9077;&#x79FB;&#x76F4;&#x5F8C;&#x3001;&#x30B9;&#x30AF;&#x30EA;&#x30D7;&#x30C8;&#x304C;&#x5B9F;&#x884C;&#x3055;&#x308C;&#x308B;&#x307E;&#x3067;&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x304C;&#x8868;&#x793A;&#x3055;&#x308C;&#x3066;&#x3057;&#x307E;&#x3046;&#x554F;&#x984C;&#x3092;&#x6539;&#x5584;
+                  </li>
+                  <li>
+                    &#x8EFD;&#x5FAE;&#x306A;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                1.1.1 20230117
+                <ul>
+                  <li>
+                    &#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x306E;&#x4FEE;&#x6B63;
+                  </li>
+                  <li>package update</li>
+                </ul>
+              </li>
+              <li>
+                1.1.0 20230115
+                <ul>
+                  <li>
+                    postcss
+                    &#x306E;&#x8FFD;&#x52A0;&#xFF08;css-declaration-sorter,
+                    autoprefixer, cssnano&#xFF09;
+                  </li>
+                  <li>
+                    output
+                    &#x8A2D;&#x5B9A;&#x306E;&#x5909;&#x66F4;&#xFF08;vite&#xFF09;
+                  </li>
+                  <li>
+                    <code>getProps.module.js</code>
+                    &#x306E;&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;
+                  </li>
+                  <li>
+                    &#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x306E;&#x6821;&#x6B63;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                1.0.0 20230114
+                <ul>
+                  <li>
+                    <strong>&#x7834;&#x58CA;&#x7684;&#x5909;&#x66F4;</strong>
+                    <ul>
+                      <li>
+                        thumbnail
+                        &#x306E;&#x30AF;&#x30E9;&#x30B9;&#x540D;&#x3092;&#x5909;&#x66F4;
+                      </li>
+                      <li>
+                        &#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30E9;&#x30C3;&#x30D1;&#x30FC;&#x306E;
+                        delay
+                        &#x30AA;&#x30D7;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x5EC3;&#x6B62;
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    &#x8A2D;&#x5B9A;&#x9805;&#x76EE;&#x306E;&#x8ABF;&#x6574;
+                  </li>
+                  <li>
+                    <code>duration</code>,
+                    <code>delay</code>
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;&#x3002;
+                  </li>
+                  <li>
+                    &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306B;
+                    <code>rotate2</code>, <code>rotate-radius</code>,
+                    <code>whirl-wind</code>,
+                    <code>whirl-wind2</code>&#x3092;&#x8FFD;&#x52A0;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                0.5.0 20230109
+                <ul>
+                  <li>
+                    easing &#x306B; <code>linear</code>,
+                    <code>slowMo</code> &#x3092;&#x8FFD;&#x52A0;
+                  </li>
+                  <li>
+                    &#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x30C7;&#x30A3;&#x30EC;&#x30A4;&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;
+                  </li>
+                  <li>
+                    &#x30AB;&#x30D0;&#x30FC;&#x30B9;&#x30E9;&#x30A4;&#x30C9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x8FFD;&#x52A0;
+                  </li>
+                </ul>
+              </li>
+              <li>
+                0.4.0 20230108
+                <ul>
+                  <li>
+                    &#x95A2;&#x6570;&#x3092;&#x30E2;&#x30B8;&#x30E5;&#x30FC;&#x30EB;&#x5316;
+                  </li>
+                  <li>
+                    &#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x5B9F;&#x88C5;
+                  </li>
+                  <li>
+                    <code>autoAlpha</code>,
+                    <code>rootMargin</code>
+                    &#x3092;&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x5316;
+                  </li>
+                  <li>
+                    &#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x3068;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x3067;&#x4E00;&#x90E8;&#x521D;&#x671F;&#x8A2D;&#x5B9A;&#x3092;&#x632F;&#x308A;&#x5206;&#x3051;
+                  </li>
+                </ul>
+              </li>
+            </ul>
+            <h2
+              class="mume-header"
+              id="-future-tasks-"
+              ebook-toc-level-2
+              heading="future tasks"
+            >
+              future tasks
+            </h2>
 
-<ul>
-<li>&#x80A5;&#x5927;&#x5316;&#x3057;&#x305F; switch &#x6587;&#x306E;&#x5206;&#x5272;&amp;&#x4E26;&#x5217;&#x51E6;&#x7406;&#x5316;</li>
-<li>thumbnail &#x306B;&#x30AB;&#x30D0;&#x30FC;&#x30A2;&#x30AF;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x30D0;&#x30EA;&#x30A8;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x8FFD;&#x52A0;</li>
-<li>&#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;</li>
-<li>&#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x306E;&#x6574;&#x5099;</li>
-<li>&#x6E6F;&#x5A46;&#x5A46;&#x306B;&#x540D;&#x524D;&#x3092;&#x596A;&#x308F;&#x308C;&#x308B;&#x30A8;&#x30D5;&#x30A7;&#x30AF;&#x30C8;</li>
-</ul>
-</div></body></html>
+            <ul>
+              <li>
+                &#x80A5;&#x5927;&#x5316;&#x3057;&#x305F; switch
+                &#x6587;&#x306E;&#x5206;&#x5272;&amp;&#x4E26;&#x5217;&#x51E6;&#x7406;&#x5316;
+              </li>
+              <li>
+                thumbnail
+                &#x306B;&#x30AB;&#x30D0;&#x30FC;&#x30A2;&#x30AF;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x30D0;&#x30EA;&#x30A8;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x8FFD;&#x52A0;
+              </li>
+              <li>
+                &#x30EA;&#x30D5;&#x30A1;&#x30AF;&#x30BF;&#x30EA;&#x30F3;&#x30B0;
+              </li>
+              <li>
+                &#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x306E;&#x6574;&#x5099;
+              </li>
+              <li>
+                &#x6E6F;&#x5A46;&#x5A46;&#x306B;&#x540D;&#x524D;&#x3092;&#x596A;&#x308F;&#x308C;&#x308B;&#x30A8;&#x30D5;&#x30A7;&#x30AF;&#x30C8;
+              </li>
+            </ul>
+          </div>
+        </body>
+      </html>
     </div>
   </body>
 </html>

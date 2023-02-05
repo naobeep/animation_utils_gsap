@@ -31,57 +31,57 @@
 
 - ボックスアニメーション
 
-  - `.animation-item`のクラスを付与すると自動的に`.animation-target`でラップされる。
+  - `.box-animation`のクラスを付与すると自動的に`.animation-target`でラップされる。
 
   ```html
-  <div class="animation-item">
+  <div class="box-animation">
     <!-- コンテンツ -->
   </div>
 
   <!-- -- ↓↓↓ラッパーが自動生成される↓↓↓ -->
 
   <div class="animation-target">
-    <div class="animation-item">
+    <div class="box-animation">
       <!-- コンテンツ -->
     </div>
   </div>
   <!-- animation-targetが所定の位置に到達すると発火する -->
 
   <div class="animation-target flex">
-    <div class="animation-item item-rise elastic"></div>
+    <div class="box-animation item-rise elastic"></div>
   </div>
-  <!-- ユーティリティは.animation-item側に記述する -->
+  <!-- ユーティリティは.box-animation側に記述する -->
   ```
 
 - サムネイルアニメーション
 
-  - `.animation-thumbnail`のクラスを付与すると自動的に`.thumbnail-target`でラップされる
+  - `.thumbnail-animation`のクラスを付与すると自動的に`.thumbnail-target`でラップされる
 
   ```html
-  <div class="animation-thumbnail">
+  <div class="thumbnail-animation">
     <img src="xxx.jpg" alt="" />
   </div>
 
   <!-- ↓↓↓ラッパーが自動生成される↓↓↓ -->
 
   <div class="thumbnail-target">
-    <div class="animation-thumbnail">
+    <div class="thumbnail-animation">
       <img src="xxx.jpg" alt="" />
     </div>
   </div>
 
   <div>
-    <div class="animation-thumbnail">
+    <div class="thumbnail-animation">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="animation-thumbnail delay1">
+    <div class="thumbnail-animation delay1">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="animation-thumbnail delay2">
+    <div class="thumbnail-animation delay2">
       <img src="xxx.jpg" alt="" />
     </div>
   </div>
-  <!-- 時間差をつけたいときはanimation-thumbnailに個別にdelayユーティリティを付与する -->
+  <!-- 時間差をつけたいときはthumbnail-animationに個別にdelayユーティリティを付与する -->
   ```
 
 ## configuration

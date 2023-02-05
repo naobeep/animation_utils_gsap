@@ -2,7 +2,7 @@ import '/styles/box-animation.css';
 import { getProps } from './getProps.module';
 import { setProps } from './setProps.module';
 
-document.querySelectorAll('.animation-item').forEach(item => {
+document.querySelectorAll('.box-animation').forEach(item => {
   item.outerHTML = `<div class="animation-target">${item.outerHTML}</div>`;
 });
 /**
@@ -10,7 +10,7 @@ document.querySelectorAll('.animation-item').forEach(item => {
  */
 export const setBoxAnimation = () => {
   document.querySelectorAll('.animation-target').forEach(target => {
-    const items = target.querySelectorAll('.animation-item');
+    const items = target.querySelectorAll('.box-animation');
     items.forEach(item => {
       const props = getProps(item);
       setProps(item, target, props, false);
