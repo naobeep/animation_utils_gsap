@@ -164,7 +164,7 @@
     - `anim.config.json`から thumbnailAmountTime, thumbnailDelayTime パラメーター削除
     - オブジェクトアニメーションをボックスアニメーションに名称変更
     - ボックスアニメーション、サムネイルアニメーションの実装を簡略化
-  - ボックスアニメーションに`horizontal-right`ユーティリティ追加
+  m- ボックスアニメーションに`horizontal-right`ユーティリティ追加
   - ドキュメント修正
 - 2.5.0 20230203
   - `blur`ユーティリティ追加
