@@ -13,7 +13,7 @@ const {
 } = settings;
 
 /**
- * クラス名に対応するプロパティを収集し、オブジェクトとして返却します。
+ * クラス名に対応するプロパティを収集し、ボックスとして返却します。
  * @param {string} name クラス名です。
  * @returns { fromProps, toProps, staggerProps, triggerProps }
  */
@@ -188,16 +188,16 @@ export const collectProps = name => {
     case 'rise':
       fromProps.y = 100;
       break;
-    case 'item-left':
+    case 'box-left':
       fromProps.x = '100%';
       break;
-    case 'item-right':
+    case 'box-right':
       fromProps.x = '-100%';
       break;
-    case 'item-fall':
+    case 'box-fall':
       fromProps.y = '-100%';
       break;
-    case 'item-rise':
+    case 'box-rise':
       fromProps.y = '100%';
       break;
 

@@ -3,7 +3,7 @@ import { collectProps } from './collectProps.module';
 const { textDelayTime, rootMargin, initialTransparency } = settings;
 
 /**
- * 要素に付与されたクラスに対応するプロパティをマージしてオブジェクトとして返却します。
+ * 要素に付与されたクラスに対応するプロパティをマージしてボックスとして返却します。
  * @param {HTMLElement} item プロパティを取得したい要素です。
  * @returns { fromProps, toProps, staggerProps, triggerProps }
  */

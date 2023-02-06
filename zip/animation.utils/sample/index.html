@@ -15,6 +15,7 @@
     <div class="container">
       <header>
         <h1 class="text-animation fall back duration3">Animation Utils</h1>
+        <p style="text-align: end; padding-right: 30px; font-size: 1.5rem; margin-bottom: 30px;">version3.0.0</p>
         <p>
           スクロールに合わせてテキスト、ボックス、サムネイルをアニメーションさせるユーティリティです。<br />
           アニメーションさせたい要素にクラスを付与するだけでアニメーションを実装できます。<br />
@@ -44,7 +45,12 @@
       <section class="changelog">
         <h2>Version3</h2>
         <ul>
-          <li>wordpressへの実装が容易になりました。</li>
+          <li>wordpressへの実装が容易になりました。
+            <ul>
+              <li>ラッパーで囲む必要がなくなりました。要素にクラスを付与するだけでアニメーションさせられます。</li>
+              <li>WordPress上であれば、ブロックエディターの編集だけでアニメーションが実装できます。</li>
+            </ul>
+          </li>
         </ul>
         <div class="item">
           <h3>versionの破壊的な変更</h3>
@@ -58,7 +64,11 @@
                 </li>
                 <li>
                   <span class="file">animation-thumbnail</span> →
-                  <span class="file">.thumbnail-animation</span>
+                  <span class="file">thumbnail-animation</span>
+                </li>
+                <li>
+                  <span class="file">item-~</span> →
+                  <span class="file">box-~</span>
                 </li>
               </ul>
             </li>

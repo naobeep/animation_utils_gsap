@@ -303,7 +303,7 @@ pre[data-line] .line-highlight[data-end]:after {
 <span class="token comment">&lt;!-- animation-target&#x304C;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x5230;&#x9054;&#x3059;&#x308B;&#x3068;&#x767A;&#x706B;&#x3059;&#x308B; --&gt;</span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>animation-target flex<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>box-animation item-rise elastic<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">&quot;</span>box-animation box-rise elastic<span class="token punctuation">&quot;</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 <span class="token comment">&lt;!-- &#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x306F;.box-animation&#x5074;&#x306B;&#x8A18;&#x8FF0;&#x3059;&#x308B; --&gt;</span>
 </pre></li>
@@ -416,7 +416,7 @@ pre[data-line] .line-highlight[data-end]:after {
 <td></td>
 </tr>
 <tr>
-<td>itemMarkers</td>
+<td>boxMarkers</td>
 <td>&#x958B;&#x767A;&#x7528;&#x3002;true &#x306B;&#x3059;&#x308B;&#x3068;&#x3059;&#x3079;&#x3066;&#x306E;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x767A;&#x706B;&#x5730;&#x70B9;&#x306E;&#x30DE;&#x30FC;&#x30AB;&#x30FC;&#x304C;&#x753B;&#x9762;&#x4E0A;&#x306B;&#x8868;&#x793A;&#x3055;&#x308C;&#x308B;&#x3002;</td>
 <td>false</td>
 </tr>
@@ -505,127 +505,132 @@ pre[data-line] .line-highlight[data-end]:after {
 </tr>
 <tr>
 <td>delay1~12</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x767A;&#x706B;&#x3092;&#x9045;&#x3089;&#x305B;&#x308B;&#x3002;&#x672B;&#x5C3E;&#x306E;&#x6570;&#x5B57;&#x306F; effectDuration &#x306B;&#x5BFE;&#x3059;&#x308B;&#x500D;&#x7387;&#x3002;&#x591A;&#x6BB5;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x969B;&#x306B;&#x4F7F;&#x7528;&#x3059;&#x308B;</td>
 </tr>
 <tr>
 <td>vertical</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x753B;&#x9762;&#x4E0A;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x5782;&#x76F4;&#x79FB;&#x52D5;</td>
 </tr>
 <tr>
 <td>vertical-up</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x753B;&#x9762;&#x4E0B;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x5782;&#x76F4;&#x79FB;&#x52D5;</td>
 </tr>
 <tr>
 <td>horizontal</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x753B;&#x9762;&#x53F3;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x6C34;&#x5E73;&#x79FB;&#x52D5;</td>
 </tr>
 <tr>
+<td>horizontal-right</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
+<td>&#x753B;&#x9762;&#x5DE6;&#x7AEF;&#x304B;&#x3089;&#x898F;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x307E;&#x3067;&#x6C34;&#x5E73;&#x79FB;&#x52D5;</td>
+</tr>
+<tr>
 <td>linear</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>easing &#x8A2D;&#x5B9A;&#x3002;&#x7DE9;&#x6025;&#x306E;&#x306A;&#x3044;&#x76F4;&#x7DDA;&#x7684;&#x306A;&#x5909;&#x5316;</td>
 </tr>
 <tr>
 <td>back</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>easing &#x8A2D;&#x5B9A;&#x3002;&#x4E00;&#x5EA6;&#x30AA;&#x30FC;&#x30D0;&#x30FC;&#x3057;&#x3066;&#x304B;&#x3089;&#x623B;&#x308B;&#x5909;&#x5316;</td>
 </tr>
 <tr>
 <td>bounce</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>easing &#x8A2D;&#x5B9A;&#x3002;&#x7D42;&#x70B9;&#x3092;&#x5883;&#x754C;&#x3068;&#x3057;&#x3066;&#x30D0;&#x30A6;&#x30F3;&#x30C9;&#x3059;&#x308B;&#x3088;&#x3046;&#x306A;&#x5909;&#x5316;</td>
 </tr>
 <tr>
 <td>elastic</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>easing &#x8A2D;&#x5B9A;&#x3002;&#x7D42;&#x70B9;&#x3067;&#x53CE;&#x675F;&#x3059;&#x308B;&#x30D0;&#x30CD;&#x306E;&#x3088;&#x3046;&#x306A;&#x5909;&#x5316;</td>
 </tr>
 <tr>
 <td>slowMo</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>easing &#x8A2D;&#x5B9A;&#x3002;&#x4E2D;&#x9593;&#x3067;&#x30B9;&#x30ED;&#x30FC;&#x30E2;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x306A;&#x308B;&#x5909;&#x5316;</td>
 </tr>
 <tr>
 <td>stepped</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>easing &#x8A2D;&#x5B9A;&#x3002;&#x4E2D;&#x9593;&#x3067;&#x4E00;&#x5EA6;&#x3060;&#x3051;&#x8868;&#x793A;&#x3057;&#x3001;&#x524D;&#x5F8C;&#x3092;&#x7701;&#x7565;&#x3059;&#x308B;&#x5909;&#x5316;</td>
 </tr>
 <tr>
 <td>scale-down</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x62E1;&#x5927;&#x3055;&#x308C;&#x305F;&#x72B6;&#x614B;&#x3067;&#x958B;&#x59CB;&#x3057;&#x3001;&#x65E2;&#x5B9A;&#x5024;&#x307E;&#x3067;&#x7E2E;&#x5C0F;</td>
 </tr>
 <tr>
 <td>scale-up</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x7E2E;&#x5C0F;&#x3055;&#x308C;&#x305F;&#x72B6;&#x614B;&#x3067;&#x958B;&#x59CB;&#x3057;&#x3001;&#x65E2;&#x5B9A;&#x5024;&#x307E;&#x3067;&#x62E1;&#x5927;</td>
 </tr>
 <tr>
 <td>rotate</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>Z &#x8EF8;&#x3067;&#x53CD;&#x6642;&#x8A08;&#x56DE;&#x308A;&#x306B;&#x4E00;&#x56DE;&#x8EE2;</td>
 </tr>
 <tr>
 <td>rotate2</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>Z &#x8EF8;&#x3067;&#x53CD;&#x6642;&#x8A08;&#x56DE;&#x308A;&#x306B; 2 &#x56DE;&#x8EE2;</td>
 </tr>
 <tr>
 <td>rotate-radius05~30</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>rotate &#x306E;&#x969B;&#x306E;&#x56DE;&#x8EE2;&#x534A;&#x5F84;&#x3092;&#x8A2D;&#x5B9A;&#x3059;&#x308B;&#xFF08;50px &#x523B;&#x307F;&#xFF09;</td>
 </tr>
 <tr>
 <td>rotateX</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>X &#x8EF8;&#x3067;&#x4E00;&#x56DE;&#x8EE2;</td>
 </tr>
 <tr>
 <td>rotateY</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>Y &#x8EF8;&#x3067;&#x4E00;&#x56DE;&#x8EE2;</td>
 </tr>
 <tr>
 <td>standup</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x753B;&#x9762;&#x5965;&#x5074;&#x306B;&#x5012;&#x308C;&#x305F;&#x72B6;&#x614B;&#x304B;&#x3089;&#x7ACB;&#x4E0A;&#x308B;&#x3002;</td>
 </tr>
 <tr>
 <td>hang-down</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x6C34;&#x5E73;&#x72B6;&#x614B;&#x304B;&#x3089;&#x5782;&#x308C;&#x4E0B;&#x304C;&#x308B;&#x3002;</td>
 </tr>
 <tr>
 <td>whirl-wind</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x98A8;&#x306B;&#x5DFB;&#x304B;&#x308C;&#x308B;&#x3088;&#x3046;&#x306B;&#x4E00;&#x56DE;&#x8EE2;&#x3002;&#x3053;&#x306E;&#x9805;&#x76EE;&#x306E;&#x307F; duration &#x306F; 1 &#x79D2;&#x3067;&#x56FA;&#x5B9A;&#x3002;rotate rotate-radius15 duration3 &#x306B;&#x76F8;&#x5F53;&#x3059;&#x308B;&#x3002;</td>
 </tr>
 <tr>
 <td>whirl-wind2</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x98A8;&#x306B;&#x5DFB;&#x304B;&#x308C;&#x308B;&#x3088;&#x3046;&#x306B; 2 &#x56DE;&#x8EE2;&#x3002;&#x3053;&#x306E;&#x9805;&#x76EE;&#x306E;&#x307F; duration &#x306F; 1 &#x79D2;&#x3067;&#x56FA;&#x5B9A;&#x3002;rotate2 rotate-radius15 duration3 &#x306B;&#x76F8;&#x5F53;&#x3059;&#x308B;&#x3002;</td>
 </tr>
 <tr>
-<td>item-fall</td>
-<td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>box-fall</td>
+<td>&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x8981;&#x7D20;&#x306E;&#x9AD8;&#x3055;&#x5206;&#x3001;&#x4E0B;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;</td>
 </tr>
 <tr>
-<td>item-rise</td>
-<td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>box-rise</td>
+<td>&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x8981;&#x7D20;&#x306E;&#x9AD8;&#x3055;&#x5206;&#x3001;&#x4E0A;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;</td>
 </tr>
 <tr>
-<td>item-left</td>
-<td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>box-left</td>
+<td>&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x8981;&#x7D20;&#x306E;&#x5E45;&#x5206;&#x3001;&#x5DE6;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;</td>
 </tr>
 <tr>
-<td>item-right</td>
-<td>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
+<td>box-right</td>
+<td>&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
 <td>&#x8981;&#x7D20;&#x306E;&#x5E45;&#x5206;&#x3001;&#x53F3;&#x306B;&#x79FB;&#x52D5;&#x3057;&#x3066;&#x6240;&#x5B9A;&#x306E;&#x4F4D;&#x7F6E;&#x306B;&#x53CE;&#x307E;&#x308B;</td>
 </tr>
 <tr>
@@ -635,15 +640,15 @@ pre[data-line] .line-highlight[data-end]:after {
 </tr>
 <tr>
 <td>repeat</td>
-<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;</td>
-<td>&#xFF08;<strong>&#x8A66;&#x9A13;&#x904B;&#x7528;</strong>&#xFF09;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x30A8;&#x30F3;&#x30C9;&#x30EC;&#x30B9;&#x3067;&#x7E70;&#x308A;&#x8FD4;&#x3059;</td>
+<td>&#x30C6;&#x30AD;&#x30B9;&#x30C8;&#x30FB;&#x30DC;&#x30C3;&#x30AF;&#x30B9;</td>
+<td>&#xFF08;<strong>&#x5B9F;&#x9A13;&#x7684;&#x6A5F;&#x80FD;</strong>&#xFF09;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x30A8;&#x30F3;&#x30C9;&#x30EC;&#x30B9;&#x3067;&#x7E70;&#x308A;&#x8FD4;&#x3059;</td>
 </tr>
 </tbody>
 </table>
 <h2 class="mume-header" id="-change-log-" ebook-toc-level-2 heading="change log">change log</h2>
 
 <ul>
-<li>3.0.0 20230206
+<li>3.0.0 20230207
 <ul>
 <li><strong>&#x7834;&#x58CA;&#x7684;&#x5909;&#x66F4;</strong>
 <ul>
@@ -662,9 +667,9 @@ pre[data-line] .line-highlight[data-end]:after {
 <li><code>anim.config.json</code>&#x304B;&#x3089; thumbnailAmountTime, thumbnailDelayTime &#x30D1;&#x30E9;&#x30E1;&#x30FC;&#x30BF;&#x30FC;&#x524A;&#x9664;</li>
 <li>&#x30AA;&#x30D6;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3092;&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x540D;&#x79F0;&#x5909;&#x66F4;</li>
 <li>&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x3001;&#x30B5;&#x30E0;&#x30CD;&#x30A4;&#x30EB;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306E;&#x5B9F;&#x88C5;&#x3092;&#x7C21;&#x7565;&#x5316;</li>
+<li>&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;<code>horizontal-right</code>&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;</li>
 </ul>
 </li>
-<li>&#x30DC;&#x30C3;&#x30AF;&#x30B9;&#x30A2;&#x30CB;&#x30E1;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;<code>horizontal-right</code>&#x30E6;&#x30FC;&#x30C6;&#x30A3;&#x30EA;&#x30C6;&#x30A3;&#x8FFD;&#x52A0;</li>
 <li>&#x30C9;&#x30AD;&#x30E5;&#x30E1;&#x30F3;&#x30C8;&#x4FEE;&#x6B63;</li>
 </ul>
 </li>

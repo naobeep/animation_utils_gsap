@@ -13,7 +13,7 @@
   <body>
     <div class="container">
       <header>
-        <h1 class="box-animation item-fall elastic duration3">Box Animation</h1>
+        <h1 class="box-animation box-fall elastic duration3">Box Animation</h1>
         <p>ブロック要素にアニメーションを加えます。</p>
       </header>
       <nav class="global-nav">
@@ -34,6 +34,10 @@
               <li>
                 <span class="file">animation-item</span> →
                 <span class="file">box-animation</span>
+              </li>
+              <li>
+                <span class="file">item-~</span> →
+                <span class="file">box-~</span>
               </li>
             </ul>
           </li>
@@ -58,7 +62,7 @@
         <p>
           .box-animationを囲むラッパーを自動生成し、ラッパーが所定の位置までスクロールしたらアニメーションが発火します。
         </p>
-        <div class="box-animation box item-rise">
+        <div class="box-animation box box-rise">
           Lorem ipsum dolor sit amet.
         </div>
 
@@ -177,7 +181,7 @@
           <div class="flex">
             <div class="item-wrapper">
               <h3>default</h3>
-              <div class="box-animation box item-rise elastic">
+              <div class="box-animation box box-rise elastic">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -186,7 +190,7 @@
             </div>
             <div class="item-wrapper">
               <h3>duration2</h3>
-              <div class="box-animation box duration2 item-rise elastic">
+              <div class="box-animation box duration2 box-rise elastic">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -195,7 +199,7 @@
             </div>
             <div class="item-wrapper">
               <h3>duration4</h3>
-              <div class="box-animation box duration4 item-rise elastic">
+              <div class="box-animation box duration4 box-rise elastic">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -204,7 +208,7 @@
             </div>
             <div class="item-wrapper">
               <h3>duration12</h3>
-              <div class="box-animation box duration12 item-rise elastic">
+              <div class="box-animation box duration12 box-rise elastic">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -256,8 +260,7 @@
               >はtext-animationの発火点です。テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれてしまうことに注意してください。
             </li>
             <li>
-              item-fallやitem-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれます。<br />
-              そういうときはテキストにroot-marginを掛けることである程度ズレを吸収できることがあります。
+              box-fallやbox-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれることに注意してください。
             </li>
           </ul>
         </div>
@@ -289,8 +292,7 @@
               テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれることに注意してください。
             </li>
             <li>
-              item-fallやitem-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれます。<br />
-              そういうときはテキストにroot-marginを掛けることである程度ズレを吸収できることがあります。
+              box-fallやbox-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれることに注意してください。
             </li>
           </ul>
         </div>
@@ -309,10 +311,10 @@
           <li>
             追加項目<br />
             <ul>
-              <li>item-fall</li>
-              <li>item-left</li>
-              <li>item-right</li>
-              <li>item-rise</li>
+              <li>box-fall</li>
+              <li>box-left</li>
+              <li>box-right</li>
+              <li>box-rise</li>
               <li>vertical</li>
               <li>vertical-up</li>
               <li>horizontal</li>
@@ -331,8 +333,8 @@
         <div class="item">
           <div class="flex">
             <div class="item-wrapper">
-              <h3>item-fall</h3>
-              <div class="box-animation box item-fall">
+              <h3>box-fall</h3>
+              <div class="box-animation box box-fall">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -340,8 +342,8 @@
               </ul>
             </div>
             <div class="item-wrapper">
-              <h3>item-left</h3>
-              <div class="box-animation box item-left">
+              <h3>box-left</h3>
+              <div class="box-animation box box-left">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -349,8 +351,8 @@
               </ul>
             </div>
             <div class="item-wrapper">
-              <h3>item-right</h3>
-              <div class="box-animation box item-right">
+              <h3>box-right</h3>
+              <div class="box-animation box box-right">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -358,8 +360,8 @@
               </ul>
             </div>
             <div class="item-wrapper">
-              <h3>item-rise</h3>
-              <div class="box-animation box item-rise">
+              <h3>box-rise</h3>
+              <div class="box-animation box box-rise">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -440,7 +442,7 @@
         <div class="item">
           <h3>linear</h3>
           <div class="flex">
-            <div class="box-animation box item-fall linear">
+            <div class="box-animation box box-fall linear">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -451,7 +453,7 @@
         <div class="item">
           <h3>back</h3>
           <div class="flex">
-            <div class="box-animation box item-fall back">
+            <div class="box-animation box box-fall back">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -462,7 +464,7 @@
         <div class="item">
           <h3>bounce</h3>
           <div class="flex">
-            <div class="box-animation box item-fall bounce">
+            <div class="box-animation box box-fall bounce">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -473,7 +475,7 @@
         <div class="item">
           <h3>elastic</h3>
           <div class="flex">
-            <div class="box-animation box item-fall elastic">
+            <div class="box-animation box box-fall elastic">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -484,7 +486,7 @@
         <div class="item">
           <h3>slowMo</h3>
           <div class="flex">
-            <div class="box-animation box item-fall slowMo">
+            <div class="box-animation box box-fall slowMo">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -495,7 +497,7 @@
         <div class="item">
           <h3>stepped</h3>
           <div class="flex">
-            <div class="box-animation box item-fall stepped">
+            <div class="box-animation box box-fall stepped">
               Lorem ipsum dolor sit amet.
             </div>
           </div>

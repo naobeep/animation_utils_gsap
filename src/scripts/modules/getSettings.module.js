@@ -1,5 +1,5 @@
 /**
- * anim.config.jsonのjsonデータを取得し、オブジェクトに変換して返却します。
+ * anim.config.jsonのjsonデータを取得し、ボックスに変換して返却します。
  * @returns jsonSettings
  */
 const getSettingsJson = async () => {
@@ -28,7 +28,7 @@ const settingsJson = await getSettingsJson();
  * textDelayTime: number,
  * markers: boolean,
  * coverColor: string,
- * itemMarkers: boolean,
+ * boxMarkers: boolean,
  * }
  */
 const defaultSettings = {
@@ -43,7 +43,7 @@ const defaultSettings = {
   textDelayTime: 0.03,
   markers: false,
   coverColor: '#6785c1',
-  itemMarkers: false,
+  boxMarkers: false,
 };
 
 // 設定のマージ

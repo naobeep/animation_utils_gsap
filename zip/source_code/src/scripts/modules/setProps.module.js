@@ -8,7 +8,7 @@ gsap.config({
 
 import { settings } from './getSettings.module';
 
-const { effectDuration, markers, itemMarkers } = settings;
+const { effectDuration, markers, boxMarkers } = settings;
 
 /**
  * 指定したアイテムにアニメーションのプロパティを設定します。
@@ -41,7 +41,7 @@ const setProps = (animationItems, triggerTarget, props, isText = true) => {
       scrollTrigger: {
         trigger: triggerTarget,
         ...props.triggerProps,
-        markers: isText ? markers : itemMarkers,
+        markers: isText ? markers : boxMarkers,
       },
     }
   );
