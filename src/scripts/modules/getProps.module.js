@@ -22,7 +22,6 @@ const getProps = item => {
     toProps = { ...toProps, ...props.toProps };
     staggerProps = { ...staggerProps, ...props.staggerProps };
     triggerProps = { ...triggerProps, ...props.triggerProps };
-    return props;
   });
 
   return { fromProps, toProps, staggerProps, triggerProps };
