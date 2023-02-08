@@ -10,6 +10,8 @@ const {
   coverColor,
   effectDuration,
   textDelayTime,
+  thumbnailDelayTime,
+  thumbnailDuration,
 } = settings;
 
 /**
@@ -74,6 +76,9 @@ export const collectProps = name => {
       break;
 
     // duration
+    case 'duration05':
+      toProps.duration = effectDuration * 0.5;
+      break;
     case 'duration2':
       toProps.duration = effectDuration * 2;
       break;
@@ -125,6 +130,9 @@ export const collectProps = name => {
     // delay-style
     case 'amount':
       staggerProps.amount = textAmountTime;
+      break;
+    case 'delay05':
+      toProps.delay = effectDuration * 0.5;
       break;
     case 'delay1':
       toProps.delay = effectDuration;
@@ -312,12 +320,81 @@ export const collectProps = name => {
       fromProps.backgroundColor = coverColor;
       toProps.x = '100%';
       toProps.autoAlpha = 1;
-      toProps.duration = effectDuration;
+      toProps.duration = thumbnailDuration;
       toProps.ease = Power0.easeNone;
       break;
     case 'thumbnail-animation':
       fromProps.scale = scaleDownFrom;
       fromProps.autoAlpha = 1;
+      break;
+    case 'thumbnail-duration2':
+      toProps.duration = effectDuration * 2;
+      break;
+    case 'thumbnail-duration3':
+      toProps.duration = effectDuration * 3;
+      break;
+    case 'thumbnail-duration4':
+      toProps.duration = effectDuration * 4;
+      break;
+    case 'thumbnail-duration5':
+      toProps.duration = effectDuration * 5;
+      break;
+    case 'thumbnail-duration6':
+      toProps.duration = effectDuration * 6;
+      break;
+    case 'thumbnail-duration7':
+      toProps.duration = effectDuration * 7;
+      break;
+    case 'thumbnail-duration8':
+      toProps.duration = effectDuration * 8;
+      break;
+    case 'thumbnail-duration9':
+      toProps.duration = effectDuration * 9;
+      break;
+    case 'thumbnail-duration10':
+      toProps.duration = effectDuration * 10;
+      break;
+    case 'thumbnail-duration11':
+      toProps.duration = effectDuration * 11;
+      break;
+    case 'thumbnail-duration12':
+      toProps.duration = effectDuration * 12;
+      break;
+    case 'thumbnail-delay1':
+      toProps.delay = thumbnailDuration;
+      break;
+    case 'thumbnail-delay2':
+      toProps.delay = thumbnailDuration * 2;
+      break;
+    case 'thumbnail-delay3':
+      toProps.delay = thumbnailDuration * 3;
+      break;
+    case 'thumbnail-delay4':
+      toProps.delay = thumbnailDuration * 4;
+      break;
+    case 'thumbnail-delay5':
+      toProps.delay = thumbnailDuration * 5;
+      break;
+    case 'thumbnail-delay6':
+      toProps.delay = thumbnailDuration * 6;
+      break;
+    case 'thumbnail-delay7':
+      toProps.delay = thumbnailDuration * 7;
+      break;
+    case 'thumbnail-delay8':
+      toProps.delay = thumbnailDuration * 8;
+      break;
+    case 'thumbnail-delay9':
+      toProps.delay = thumbnailDuration * 9;
+      break;
+    case 'thumbnail-delay10':
+      toProps.delay = thumbnailDuration * 10;
+      break;
+    case 'thumbnail-delay11':
+      toProps.delay = thumbnailDuration * 11;
+      break;
+    case 'thumbnail-delay12':
+      toProps.delay = thumbnailDuration * 12;
       break;
 
     default:

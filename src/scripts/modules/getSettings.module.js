@@ -33,7 +33,7 @@ const settingsJson = await getSettingsJson();
  */
 const defaultSettings = {
   backConfig: 4,
-  effectDuration: 0.3,
+  effectDuration: 0.6,
   elasticConfig: [1, 0.2],
   initialTransparency: 0,
   rootMargin: 'top 80%',
@@ -44,6 +44,8 @@ const defaultSettings = {
   markers: false,
   coverColor: '#6785c1',
   boxMarkers: false,
+  thumbnailDelayTime: 0.2,
+  thumbnailDuration: 0.3,
 };
 
 // 設定のマージ
