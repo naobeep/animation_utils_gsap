@@ -3,7 +3,7 @@ body {
 }
 
 .container {
-  width: 900px;
+  /* width: 900px; */
   margin: 0 auto;
   background-color: #fff;
   padding: 20px;
@@ -32,7 +32,7 @@ h1.center {
 
 .item {
   margin-top: 100px;
-  padding-left: 5rem;
+  /* padding-left: 5rem; */
 }
 
 .item ul {
@@ -64,10 +64,6 @@ dl.nav {
   margin-bottom: 0.25rem;
 }
 
-.flex {
-  display: flex;
-}
-
 section ul {
   padding-left: 2rem;
 }
@@ -91,7 +87,7 @@ pre {
   padding: 10px;
   border-radius: 5px;
   margin: 10px 0;
-  width: 800px;
+  /* width: 800px; */
 }
 code {
   font-family: 'inconsolata-g', メイリオ, Meiryo, 'ヒラギノ角ゴ ProN W3',
@@ -135,29 +131,22 @@ nav.global-nav {
 }
 
 nav.global-nav ul {
-  display: flex;
-  justify-content: space-around;
   list-style: none;
 }
 nav.global-nav ul li {
-  width: 20%;
+  width: 100%;
   padding: 5px;
   text-align: center;
+  margin: 0;
 }
 
 nav.global-nav ul li a {
   color: #fff;
   text-decoration: none;
   text-transform: capitalize;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 nav.global-nav ul li.active,
 nav.global-nav ul li:hover {
-  /* color: #fff; */
   background-color: #6785c1;
 }
 
@@ -194,7 +183,7 @@ h2 a {
   font-size: 1.1rem;
 }
 
-.start-marker{
+.start-marker {
   color: rgb(4, 170, 4);
 }
 
@@ -207,4 +196,38 @@ span.comment {
 
 .download {
   margin: 60px 0 0;
+}
+
+@media only screen and (min-width: 900px) {
+  .container {
+    width: 900px;
+  }
+
+  .flex {
+    display: flex;
+  }
+
+  nav.global-nav ul {
+    display: flex;
+    justify-content: space-around;
+  }
+  nav.global-nav ul li {
+    width: 20%;
+    margin: 8px;
+  }
+
+  nav.global-nav ul li a {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+  pre {
+    width: 800px;
+  }
+
+  .item {
+    padding-left: 5rem;
+  }
 }
