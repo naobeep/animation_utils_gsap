@@ -2,14 +2,16 @@ import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
 import { settings } from './getSettings.module';
 const {
-  textAmountTime,
   backConfig,
-  elasticConfig,
-  slowMoConfig,
-  scaleDownFrom,
-  coverColor,
   effectDuration,
+  elasticConfig,
+  scaleDownFrom,
+  scrub,
+  slowMoConfig,
+  textAmountTime,
   textDelayTime,
+  coverColor,
+  moveDistance,
   thumbnailDelayTime,
   thumbnailDuration,
 } = settings;
@@ -73,6 +75,10 @@ export const collectProps = name => {
       break;
     case 'alpha0':
       fromProps.autoAlpha = 0;
+      break;
+    case 'fade':
+      fromProps.autoAlpha = 100;
+      toProps.autoAlpha = 0;
       break;
 
     // duration
@@ -191,10 +197,16 @@ export const collectProps = name => {
       fromProps.x = '-100vw';
       break;
     case 'fall':
-      fromProps.y = -100;
+      fromProps.y = -moveDistance;
       break;
     case 'rise':
-      fromProps.y = 100;
+      fromProps.y = moveDistance;
+      break;
+    case 'left':
+      fromProps.x = moveDistance;
+      break;
+    case 'right':
+      fromProps.x = -moveDistance;
       break;
     case 'box-left':
       fromProps.x = '100%';
@@ -207,6 +219,76 @@ export const collectProps = name => {
       break;
     case 'box-rise':
       fromProps.y = '100%';
+      break;
+    case 'leave-left':
+      fromProps.autoAlpha = 100;
+      toProps.x = -moveDistance;
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-right':
+      fromProps.autoAlpha = 100;
+      toProps.x = moveDistance;
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-fall':
+      fromProps.autoAlpha = 100;
+      toProps.y = moveDistance;
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-rise':
+      fromProps.autoAlpha = 100;
+      toProps.y = -moveDistance;
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-box-left':
+      fromProps.autoAlpha = 100;
+      toProps.x = '-100%';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-box-right':
+      fromProps.autoAlpha = 100;
+      toProps.x = '100%';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-box-fall':
+      fromProps.autoAlpha = 100;
+      toProps.y = '100%';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-box-rise':
+      fromProps.autoAlpha = 100;
+      toProps.y = '-100%';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-horizontal':
+      fromProps.autoAlpha = 100;
+      toProps.x = '100vw';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-horizontal-right':
+      fromProps.autoAlpha = 100;
+      toProps.x = '100vw';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-horizontal-left':
+      fromProps.autoAlpha = 100;
+      toProps.x = '-100vw';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-vertical':
+      fromProps.autoAlpha = 100;
+      toProps.y = '-100vh';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-vertical-up':
+      fromProps.autoAlpha = 100;
+      toProps.y = '-100vh';
+      triggerProps.scrub = scrub;
+      break;
+    case 'leave-vertical-down':
+      fromProps.autoAlpha = 100;
+      toProps.y = '100vh';
+      triggerProps.scrub = scrub;
       break;
 
     // easing
@@ -304,6 +386,13 @@ export const collectProps = name => {
       fromProps.filter = 'blur(4px)';
       toProps.filter = 'blur(0)';
       break;
+    case 'scrub':
+      triggerProps.scrub = scrub;
+      break;
+    case 'pin':
+      triggerProps.pin = true;
+      triggerProps.pinSpacing = false;
+      break;
 
     // development
     case 'marker':
@@ -361,37 +450,37 @@ export const collectProps = name => {
       toProps.duration = effectDuration * 12;
       break;
     case 'thumbnail-delay1':
-      toProps.delay = thumbnailDuration;
+      toProps.delay = thumbnailDelayTime;
       break;
     case 'thumbnail-delay2':
-      toProps.delay = thumbnailDuration * 2;
+      toProps.delay = thumbnailDelayTime * 2;
       break;
     case 'thumbnail-delay3':
-      toProps.delay = thumbnailDuration * 3;
+      toProps.delay = thumbnailDelayTime * 3;
       break;
     case 'thumbnail-delay4':
-      toProps.delay = thumbnailDuration * 4;
+      toProps.delay = thumbnailDelayTime * 4;
       break;
     case 'thumbnail-delay5':
-      toProps.delay = thumbnailDuration * 5;
+      toProps.delay = thumbnailDelayTime * 5;
       break;
     case 'thumbnail-delay6':
-      toProps.delay = thumbnailDuration * 6;
+      toProps.delay = thumbnailDelayTime * 6;
       break;
     case 'thumbnail-delay7':
-      toProps.delay = thumbnailDuration * 7;
+      toProps.delay = thumbnailDelayTime * 7;
       break;
     case 'thumbnail-delay8':
-      toProps.delay = thumbnailDuration * 8;
+      toProps.delay = thumbnailDelayTime * 8;
       break;
     case 'thumbnail-delay9':
-      toProps.delay = thumbnailDuration * 9;
+      toProps.delay = thumbnailDelayTime * 9;
       break;
     case 'thumbnail-delay10':
-      toProps.delay = thumbnailDuration * 10;
+      toProps.delay = thumbnailDelayTime * 10;
       break;
     case 'thumbnail-delay11':
-      toProps.delay = thumbnailDuration * 11;
+      toProps.delay = thumbnailDelayTime * 11;
       break;
     case 'thumbnail-delay12':
       toProps.delay = thumbnailDuration * 12;

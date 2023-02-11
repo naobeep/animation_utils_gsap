@@ -162,6 +162,7 @@
           <li>alpha70</li>
           <li>alpha50</li>
           <li>alpha30</li>
+          <li>fade</li>
         </ul>
         <a href="#">goto top</a>
       </section>
@@ -268,16 +269,16 @@
           <h3>3段アニメーション</h3>
           <div class="flex">
             <div class="content box-animation horizontal">
-              <div class="box-animation box delay2">
-                <p class="text-animation fall delay4">Lorem ipsum dolor</p>
+              <div class="box-animation box box-right delay1">
+                <p class="text-animation fall delay2">Lorem ipsum dolor</p>
               </div>
             </div>
           </div>
           <pre>
 <code>
   &lt;div class="content box-animation horizontal"&gt;
-    &lt;div class="box-animation delay1"&gt;
-      &lt;p class="text-animation delay2"&gt;Lorem ipsum dolor&lt;/p&gt;
+    &lt;div class="box-animation box-right delay1"&gt;
+      &lt;p class="text-animation fall delay2"&gt;Lorem ipsum dolor&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 </code>
@@ -319,6 +320,14 @@
               <li>vertical-up</li>
               <li>horizontal</li>
               <li>horizontal-right</li>
+              <li>leave-box-fall</li>
+              <li>leave-box-left</li>
+              <li>leave-box-right</li>
+              <li>leave-box-rise</li>
+              <li>leave-vertical</li>
+              <li>leave-vertical-up</li>
+              <li>leave-horizontal</li>
+              <li>leave-horizontal-left</li>
             </ul>
           </li>
         </ul>
@@ -417,6 +426,102 @@
             <li>1カラム占有など十分な横幅があるアイテムに向いています</li>
           </ul>
         </div>
+        <div class="item">
+          <h3>leave-box-left</h3>
+          <div class="box-animation box leave-box-left">
+            Lorem ipsum dolor sit amet.
+          </div>
+          <ul>
+            <li>ブラウザの左に向かって要素の幅分移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-box-right</h3>
+          <div class="box-animation box leave-box-right">
+            Lorem ipsum dolor sit amet.
+          </div>
+          <ul>
+            <li>ブラウザの右に向かって要素の幅分移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-box-rise</h3>
+          <div class="box-animation box leave-box-rise">
+            Lorem ipsum dolor sit amet.
+          </div>
+          <ul>
+            <li>ブラウザの上に向かって要素の高さ分移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-box-fall</h3>
+          <div class="box-animation box leave-box-fall">
+            Lorem ipsum dolor sit amet.
+          </div>
+          <ul>
+            <li>ブラウザの下に向かって要素の高さ分移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-horizontal</h3>
+          <div class="box-animation box leave-horizontal">
+            Lorem ipsum dolor sit amet.
+          </div>
+          <ul>
+            <li>ブラウザの右側欄外に移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-horizontal-left</h3>
+          <div class="box-animation box leave-horizontal-left">
+            Lorem ipsum dolor sit amet.
+          </div>
+          <ul>
+            <li>ブラウザの左側欄外に移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-vertical</h3>
+          <div class="box-animation box leave-vertical">
+            Lorem ipsum dolor sit amet.
+          </div>
+          <ul>
+            <li>ブラウザの上側欄外に移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-vertical-down</h3>
+          <div class="box-animation box leave-vertical-down">
+            Lorem ipsum dolor sit amet.
+          </div>
+          <ul>
+            <li>ブラウザの下側欄外に移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
         <a href="#">goto top</a>
       </section>
       <section id="easing">
@@ -433,7 +538,9 @@
         <div class="item">
           <h3>default</h3>
           <div class="flex">
-            <div class="box-animation box box-fall">Lorem ipsum dolor sit amet.</div>
+            <div class="box-animation box box-fall">
+              Lorem ipsum dolor sit amet.
+            </div>
           </div>
           <ul>
             <li>終点に向かって緩やかになる変化。通常のease-outと同じです。</li>
@@ -629,6 +736,30 @@
           <ul>
             <li>水平状態から垂れ下がります。</li>
             <li>ヒーロービューなどに向いています</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>scrub</h3>
+          <div class="flex">
+            <div class="box-animation box scrub">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>スクロール量と変化量を比例させます。このユーティリティに限り、変化が可逆的になります</li>
+            <li>leave-から始まるユーティリティにはデフォルトで設定されています。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>pin</h3>
+          <div class="flex">
+            <div class="box-animation box pin">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>発火した場所で要素を固定します。(position: fixed;)</li>
+            <li>一定以上スクロールすると固定は解除されます。スクロール量は固定された位置の表示上の高さに比例します。</li>
           </ul>
         </div>
       </section>

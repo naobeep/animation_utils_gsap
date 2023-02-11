@@ -72,6 +72,9 @@
               <dt>scaleDownFrom:</dt>
               <dd class="desc">scale-downを指定した際の初期拡大値です。</dd>
               <dd class="default">初期値： 5</dd>
+              <dt>scrub:</dt>
+              <dd class="desc">scrubを指定した際、一度のスクロールで対応するアニメーションに要する時間です。数字が大きいほど余韻が残り、falseにするとscrubが無効化されます。</dd>
+              <dd class="default">初期値： 0.3</dd>
               <dt>slowMoConfig:</dt>
               <dd class="desc">
                 easingにslowMoを指定した際の減速度と変化の大きさです。<br />
@@ -93,6 +96,11 @@
                 開発用。trueにするとすべてのアニメーション発火地点のマーカーが画面上に表示されます。
               </dd>
               <dd class="default">初期値： false</dd>
+              <dt>moveDistance:</dt>
+              <dd class="desc">
+                fall, rise, left, rightで移動する距離(単位 px)。
+              </dd>
+              <dd class="default">初期値： 100</dd>
               <dt>textAmountTime</dt>
               <dd class="desc">
                 amountが指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br />

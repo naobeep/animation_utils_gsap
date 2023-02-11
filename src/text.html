@@ -11,7 +11,9 @@
   <body>
     <div class="container">
       <header>
-        <h1 class="text-animation horizontal rotate back duration3">Text-Animation</h1>
+        <h1 class="text-animation horizontal rotate back duration3">
+          Text-Animation
+        </h1>
         <p>テキストを1文字ずつ分割してアニメーションさせます。</p>
       </header>
       <nav class="global-nav">
@@ -169,6 +171,7 @@
           <li>alpha50</li>
           <li>alpha30</li>
           <li>alpha0</li>
+          <li>fade</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -221,6 +224,13 @@
             Lorem ipsum dolor sit amet.
           </p>
           <p>完全に透過した状態からスタートします。</p>
+        </div>
+        <div class="item">
+          <h3>fade</h3>
+          <p class="text-animation large-text fade rotate">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <p>表示された状態から始まり、発火後透過します。</p>
         </div>
         <a href="#">goto top</a>
       </section>
@@ -323,6 +333,14 @@
           <li>vertical</li>
           <li>vertical-up</li>
           <li>horizontal</li>
+          <li>leave-left</li>
+          <li>leave-right</li>
+          <li>leave-rise</li>
+          <li>leave-fall</li>
+          <li>leave-horizontal</li>
+          <li>leave-left</li>
+          <li>leave-vertical</li>
+          <li>leave-vertical-down</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -337,7 +355,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>上から下に100px移動します。</li>
+            <li>上から下にmoveDistanceで指定した距離（初期値:100px）移動します。</li>
           </ul>
         </div>
         <div class="item">
@@ -346,7 +364,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>下から上に100px移動します。</li>
+            <li>下から上にmoveDistanceで指定した距離（初期値:100px）移動します。</li>
           </ul>
         </div>
         <div class="item">
@@ -374,6 +392,103 @@
           </p>
           <ul>
             <li>ブラウザの右端から左に向かって水平に移動します。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-left</h3>
+          <p class="text-animation large-text leave-left">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの左に向かってmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-right</h3>
+          <p class="text-animation large-text leave-right">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの右に向かってmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-rise</h3>
+          <p class="text-animation large-text leave-rise">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの上に向かってmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-fall</h3>
+          <p class="text-animation large-text leave-fall">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの下に向かってmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-horizontal</h3>
+          <p class="text-animation large-text leave-horizontal">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの右側欄外に移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-horizontal-left</h3>
+          <p class="text-animation large-text leave-horizontal-left">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの左側欄外に移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-vertical</h3>
+          <p class="text-animation large-text leave-vertical">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの表示サイズの高さ分、上に移動します。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>leave-vertical-down</h3>
+          <p class="text-animation large-text leave-vertical-down">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>ブラウザの表示サイズの高さ分、下に移動します。<br>
+              下方向に十分なスクロール領域があり、尚且つラッパーにoverflow: hidden;がかかっていないと、スクロールした先で追いつく虞れがあります。</li>
+            <li>
+              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
+            </li>
           </ul>
         </div>
         <a href="#">goto top</a>
@@ -563,6 +678,8 @@
           <li>whirl-wind</li>
           <li>whirl-wind2</li>
           <li>typewriter</li>
+          <li>scrub</li>
+          <li>pin</li>
         </ul>
         <div class="item">
           <h3>blur</h3>
@@ -635,9 +752,27 @@
             <li>打鍵間隔はtextDelayTimeの7倍固定です。</li>
           </ul>
         </div>
+        <div class="item">
+          <h3>scrub</h3>
+          <p class="text-animation large-text scrub">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>スクロール量と変化量を比例させます。このユーティリティに限り、変化が可逆的になります。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>pin</h3>
+          <p class="text-animation large-text pin">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>発火した場所で要素を固定します。(position: fixed;)</li>
+            <li>一定以上スクロールすると固定は解除されます。スクロール量は固定された位置の表示上の高さに比例します。</li>
+          </ul>
+        </div>
       </section>
       <a href="#">goto top</a>
-      <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
     <script src="./scripts/animation.utils.js" type="module"></script>
