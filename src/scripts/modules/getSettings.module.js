@@ -46,7 +46,7 @@ const defaultSettings = {
   textDelayTime: 0.03,
   markers: false,
   moveDistance: 100,
-  coverColor: '#6785c1',
+  coverColor: '#070f26',
   boxMarkers: false,
   thumbnailDelayTime: 0.2,
   thumbnailDuration: 0.3,
