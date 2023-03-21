@@ -17,7 +17,7 @@ const {
 } = settings;
 
 /**
- * クラス名に対応するプロパティを収集し、ボックスとして返却します。
+ * クラス名に対応するプロパティを収集し、オブジェクトとして返却します。
  * @param {string} name クラス名です。
  * @returns { fromProps, toProps, staggerProps, triggerProps }
  */

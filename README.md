@@ -175,6 +175,9 @@
 
 ## change log
 
+- 3.2.1 20230322
+  - リファクタリング
+  - package update
 - 3.2.0 20230211
   - `fall`, `rise`, `left`, `right`の移動距離を`anim.config.json`で変更できるように変更。
     - `anim.config.json`に moveDistance プロパティ追加
