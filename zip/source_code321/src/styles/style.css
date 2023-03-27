@@ -1,0 +1,247 @@
+body {
+  background-color: #070f26;
+}
+
+.container {
+  /* width: 900px; */
+  margin: 0 auto;
+  background-color: #fff;
+  padding: 20px;
+}
+
+h2 {
+  text-transform: capitalize;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: #070f26;
+}
+h1.center {
+  margin: 0 auto;
+}
+.dummy-box {
+  height: 1000px;
+}
+
+.large-text {
+  font-size: 2rem;
+  line-height: 2rem;
+}
+
+.item {
+  margin-top: 100px;
+  /* padding-left: 5rem; */
+}
+
+.item ul {
+  padding-left: 2rem;
+}
+
+dl.nav {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+}
+
+.nav dt {
+  margin-bottom: 5px;
+}
+
+/* .attention ul {
+  padding-left: 2rem;
+} */
+
+.settings dt {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 1rem 0 0.3rem;
+}
+
+.settings dd {
+  padding-left: 4rem;
+  line-height: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+section ul {
+  padding-left: 2rem;
+}
+
+.item-wrapper {
+  width: fit-content;
+  margin: 0 5px;
+  overflow: hidden;
+}
+
+.box {
+  width: 150px;
+  height: 150px;
+  background-color: #6785c1;
+  color: #fff;
+  padding: 10px;
+}
+
+pre {
+  background-color: #f4f4f4;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+  /* width: 800px; */
+}
+code {
+  font-family: 'inconsolata-g', メイリオ, Meiryo, 'ヒラギノ角ゴ ProN W3',
+    HiraKakuProN-W3, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
+    sans-serif;
+  font-size: 1.1rem;
+  word-wrap: break-word;
+}
+
+p {
+  margin: 0.5rem;
+  line-height: 1.5rem;
+}
+li {
+  margin: 0.5rem;
+  line-height: 1.5rem;
+}
+
+section {
+  margin: 200px 0;
+  overflow: hidden;
+}
+
+.settings dl {
+  margin-bottom: 100px;
+}
+
+.content {
+  width: 700px;
+  height: 200px;
+  background-color: #eee;
+  overflow: hidden;
+}
+
+nav.global-nav {
+  width: 100%;
+  background-color: #070f26;
+  position: sticky;
+  top: 0;
+  z-index: 500;
+}
+
+nav.global-nav ul {
+  list-style: none;
+}
+nav.global-nav ul li {
+  width: 100%;
+  padding: 5px;
+  text-align: center;
+  margin: 0;
+}
+
+nav.global-nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  text-transform: capitalize;
+}
+nav.global-nav ul li.active,
+nav.global-nav ul li:hover {
+  background-color: #6785c1;
+}
+
+header {
+  margin-bottom: 50px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.index {
+  margin-top: 50px;
+}
+
+.usage {
+  margin-top: 60px;
+}
+
+ol.install {
+  padding-left: 2rem;
+}
+
+h2 a {
+  text-decoration: none;
+  color: #070f26;
+}
+
+.row-wrapper {
+  margin-bottom: 10px;
+}
+
+.file {
+  background-color: #eee;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 1.1rem;
+}
+
+.start-marker {
+  color: rgb(4, 170, 4);
+}
+
+span.comment {
+  font-size: 0.9rem;
+  color: red;
+  display: inline-block;
+  margin: 0 1rem;
+}
+
+.download {
+  margin: 60px 0 0;
+}
+
+@media only screen and (min-width: 900px) {
+  .container {
+    width: 900px;
+  }
+
+  .flex {
+    display: flex;
+  }
+
+  nav.global-nav ul {
+    display: flex;
+    justify-content: space-around;
+  }
+  nav.global-nav ul li {
+    width: 20%;
+    margin: 8px;
+  }
+
+  nav.global-nav ul li a {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+  pre {
+    width: 800px;
+  }
+
+  .item {
+    padding-left: 5rem;
+  }
+}
+
+.concept {
+  text-align: center;
+  margin: 60px 0;
+}
+.concept p {
+  margin: 20px;
+  font-size: 2.5rem;
+  line-height: 4rem;
+}

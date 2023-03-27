@@ -1,0 +1,21 @@
+{
+  "backConfig": 4,
+  "effectDuration": 0.6,
+  "elasticConfig": [1, 0.2],
+  "initialTransparency": 0,
+  "rootMargin": "top 50%",
+  "scaleDownFrom": 5,
+  "scrub": 0.3,
+  "slowMoConfig": [0.7, 0.7],
+
+  "markers": true,
+  "textAmountTime": 2,
+  "textDelayTime": 0.03,
+
+  "boxMarkers": true,
+  "moveDistance": 100,
+
+  "coverColor": "#070f26",
+  "thumbnailDelayTime": 0.2,
+  "thumbnailDuration": 0.3
+}

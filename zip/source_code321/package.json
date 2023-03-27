@@ -1,0 +1,24 @@
+{
+  "name": "animation.utils",
+  "private": true,
+  "version": "3.2.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prebuild": "npx rimraf ./dist"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "css-declaration-sorter": "^6.4.0",
+    "cssnano": "^5.1.15",
+    "postcss": "^8.4.21",
+    "rimraf": "^4.4.1",
+    "terser": "^5.16.8",
+    "vite": "^4.2.1"
+  },
+  "dependencies": {
+    "gsap": "^3.11.5"
+  }
+}
