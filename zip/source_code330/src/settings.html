@@ -150,6 +150,23 @@
           </li>
         </ul>
       </section>
+      <section class="unique">
+        <h2>uniqueSettings</h2>
+        <p>ページによって個別に設定を変更したい場合は、該当するHTMLファイルに<span class="file">uniqueSettings</span
+                >というオブジェクトを作成し、プロパティを記入することで、そのページだけ変更できます。</p>
+                        <pre>
+<code>
+  &lt;script"&gt;
+    const uniqueSettings={
+      effectDuration: 0.6,  // このページだけアニメーションに要する時間を変更する
+      initialTransparency: 1  //  このページだけ初期透過度を変更する
+    }
+  &lt;/script"&gt;
+
+  &lt;!-- animation.utils.jsの読み込みよりも先に設定してください。 --&gt;
+</code>
+        </pre>
+      </section>
       <a href="#">goto top</a>
       <div class="dummy-box"></div>
     </div>

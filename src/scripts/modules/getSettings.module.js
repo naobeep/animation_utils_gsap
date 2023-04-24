@@ -13,6 +13,11 @@ const getSettingsJson = async () => {
   }
 };
 const settingsJson = await getSettingsJson();
+let userSettings
+
+if (typeof uniqueSettings !== 'undefined') {
+  userSettings={...settingsJson,...uniqueSettings}
+}
 
 /**
  * 設定の既定値です。anim.config.jsonが見当たらない場合、こちらの値が適用されます。
@@ -53,6 +58,6 @@ const defaultSettings = {
 };
 
 // 設定のマージ
-const settings = { ...defaultSettings, ...settingsJson };
+const settings = { ...defaultSettings, ...userSettings };
 
 export { settings };
