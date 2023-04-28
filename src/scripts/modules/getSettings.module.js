@@ -13,11 +13,11 @@ const getSettingsJson = async () => {
   }
 };
 const settingsJson = await getSettingsJson();
-let userSettings
 
-if (typeof uniqueSettings !== 'undefined') {
-  userSettings={...settingsJson,...uniqueSettings}
-}
+const userSettings =
+  typeof uniqueSettings !== 'undefined'
+    ? { ...settingsJson, ...uniqueSettings }
+    : settingsJson;
 
 /**
  * 設定の既定値です。anim.config.jsonが見当たらない場合、こちらの値が適用されます。
