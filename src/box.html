@@ -146,7 +146,7 @@
           footerなど最下部に配置している要素をアニメーションさせる際は、<br />要素が発火地点に到達できるか注意が必要
         </p>
         <ul>
-          <li>root-margin10~100 (10%刻み)</li>
+          <li>root-margin100~0 (1%刻み)</li>
         </ul>
         <a href="#">goto top</a>
       </section>
@@ -158,10 +158,7 @@
           >に同じ
         </p>
         <ul>
-          <li>alpha100</li>
-          <li>alpha70</li>
-          <li>alpha50</li>
-          <li>alpha30</li>
+          <li>alpha100~0（1%刻み）</li>
           <li>fade</li>
         </ul>
         <a href="#">goto top</a>
@@ -176,7 +173,8 @@
           bounceやelasticなどの複雑な動きや、ボックスなどの大きなものを動かすときは、durationを長めに取ると動きが映えます。
         </p>
         <ul>
-          <li>duration2~12</li>
+          <li>duration2~（整数倍）</li>
+          <li>duration05: 0.5倍</li>
         </ul>
         <div class="item">
           <div class="flex">
@@ -230,7 +228,8 @@
           アニメーションの所要時間分、発火を遅らせることで、ユーザーサイドからは多段アニメーションのような振る舞いになります。
         </p>
         <ul>
-          <li>delay1~12</li>
+          <li>delay1~（整数倍）</li>
+          <li>delay05: 0.5倍</li>
         </ul>
         <div class="item">
           <h3>アニメーションの多段発火</h3>
@@ -309,27 +308,22 @@
           <li>fall</li>
           <li>horizontal</li>
           <li>rise</li>
-          <li>
-            追加項目<br />
-            <ul>
-              <li>box-fall</li>
-              <li>box-left</li>
-              <li>box-right</li>
-              <li>box-rise</li>
-              <li>vertical</li>
-              <li>vertical-up</li>
-              <li>horizontal</li>
-              <li>horizontal-right</li>
-              <li>leave-box-fall</li>
-              <li>leave-box-left</li>
-              <li>leave-box-right</li>
-              <li>leave-box-rise</li>
-              <li>leave-vertical</li>
-              <li>leave-vertical-up</li>
-              <li>leave-horizontal</li>
-              <li>leave-horizontal-left</li>
-            </ul>
-          </li>
+          <li>box-fall</li>
+          <li>box-left</li>
+          <li>box-right</li>
+          <li>box-rise</li>
+          <li>vertical</li>
+          <li>vertical-up</li>
+          <li>horizontal</li>
+          <li>horizontal-right</li>
+          <li>leave-box-fall</li>
+          <li>leave-box-left</li>
+          <li>leave-box-right</li>
+          <li>leave-box-rise</li>
+          <li>leave-vertical</li>
+          <li>leave-vertical-up</li>
+          <li>leave-horizontal</li>
+          <li>leave-horizontal-left</li>
         </ul>
         <div class="item">
           <h3>default</h3>

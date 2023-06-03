@@ -13,7 +13,7 @@
   <body>
     <div class="container">
       <header>
-        <h1 class="thumbnail-animation duration3 center">
+        <h1 class="thumbnail-animation thumbnail-duration3 center">
           Thumbnail Animation
         </h1>
       </header>
@@ -136,20 +136,22 @@
             <li>右にスライドします。</li>
           </ul>
         </div>
-        <div class="item">
-          <h3>thumbnail-animation + text</h3>
-          <div class="thumbnail-target">
-            <div class="thumbnail-animation duration2">
-              <p class="large-text">
-                意図した挙動ではありませんが、<br />
-                こういう用法も可能です。
-              </p>
-            </div>
-          </div>
-          <ul>
-            <li>カバーが開くときにscaleがかかるのはimg要素だけです。</li>
-          </ul>
-        </div>
+
+        <a href="#">goto top</a>
+      </section>
+      <section id="root-margin">
+        <h2>root-margin</h2>
+        <p>発火地点</p>
+        <p>
+          詳細は<a href="./index.html#root-margin">text-animation#root-margin</a
+          >に同じ
+        </p>
+        <p>
+          基本的に高さの違うアイテムを同時に発火させることはできないが、root-marginの調整である程度吸収できる。
+        </p>
+        <ul>
+          <li>root-margin100~0 (1%刻み)</li>
+        </ul>
         <a href="#">goto top</a>
       </section>
       <section id="delay-option">
@@ -157,7 +159,7 @@
         <p>検討中</p>
         <p>同じ高さにあるthumbnail-animationは同時に発火します。</p>
         <ul>
-          <li>delay</li>
+          <li>thumbnail-delay1 ~ （整数倍）</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -183,7 +185,7 @@
           </ul>
         </div>
         <div class="item">
-          <h3>thumbnail-delay1~12</h3>
+          <h3>thumbnail-delay1 ~ （整数倍）</h3>
           <div class="flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
@@ -191,7 +193,7 @@
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="thumbnail-animation thumbnail-delay1">
+              <div class="thumbnail-animation thumbnail-delay1 root-margin50">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
@@ -203,89 +205,186 @@
           </div>
           <ul>
             <li>
-              個々のthumbnail-animationにそれぞれthumbnail-delayユーティリティを付与すれば時間差で発火させられます。
+              個々のthumbnail-animationにそれぞれthumbnail-delayユーティリティを付与すれば始動に時間差をつけることができます。
             </li>
           </ul>
         </div>
+      </section>
+      <section id="duration">
+        <h2>duration</h2>
+        <p>
+          アニメーションに要する時間<br />
+          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字はanim.config.jsonに記されたthumbnail-durationの数値に対する倍率になる
+        </p>
+        <ul>
+          <li>thumbnail-duration1~（整数倍）</li>
+        </ul>
         <div class="item">
-          <h3>grid</h3>
-          <div>
-            <div class="row-wrapper flex">
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
+          <h3>thumbnail-duration1 ~ （整数倍）</h3>
+          <div class="row-wrapper flex">
+            <div class="item-wrapper">
+              <div class="thumbnail-animation">
+                <img src="./images/001.jpg" alt="" />
               </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
+              <ul>
+                <li>標準</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <div class="thumbnail-animation thumbnail-duration2">
+                <img src="./images/001.jpg" alt="" />
               </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
+              <ul>
+                <li>2倍</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <div class="thumbnail-animation thumbnail-duration3">
+                <img src="./images/001.jpg" alt="" />
               </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
+              <ul>
+                <li>3倍</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <div class="thumbnail-animation thumbnail-duration4">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+              <ul>
+                <li>4倍</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="item">
+          <h3>default</h3>
+          <div class="flex">
+            <div class="item-wrapper">
+              <div class="thumbnail-animation">
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
-            <div class="row-wrapper flex">
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
-              </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
-              </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
-              </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
-              </div>
-            </div>
-            <div class="row-wrapper flex">
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
-              </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
-              </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
-              </div>
-              <div class="item-wrapper">
-                <div class="thumbnail-animation">
-                  <img src="./images/001.jpg" alt="" />
-                </div>
+            <div class="item-wrapper">
+              <div class="thumbnail-animation">
+                <img src="./images/003.jpg" alt="" />
               </div>
             </div>
           </div>
           <ul>
-            <li>
-              thumbnail-animationそれぞれに対してターゲットラッパーが生成されるので、とくに指定しなくとも同じ高さにあるアイテムは同時に発火します。
-            </li>
-            <li>高さの違うアイテムを同時に発火させることはできません。</li>
+            <li>サイズにかかわらずアニメーションに要する時間は一定なので、横幅が広いほどシャッターが動く速度は早くなります</li>
           </ul>
         </div>
+        <div class="item">
+          <h3>右の画像にthumbnail-duration3を指定</h3>
+          <div class="flex">
+            <div class="item-wrapper">
+              <div class="thumbnail-animation">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+            </div>
+            <div class="item-wrapper">
+              <div class="thumbnail-animation thumbnail-duration3">
+                <img src="./images/003.jpg" alt="" />
+              </div>
+            </div>
+          </div>
+          <ul>
+            <li>幅の広い画像に対してthumbnail-durationを書けることで、見た目の動きを近づけることができます</li>
+          </ul>
+        </div>
+                <div class="item">
+          <h3>thumbnail-animation + text</h3>
+          <div class="thumbnail-target">
+            <div class="thumbnail-animation thumbnail-duration2">
+              <p class="large-text">
+                意図した挙動ではありませんが、<br />
+                こういう用法も可能です。
+              </p>
+            </div>
+          </div>
+          <ul>
+            <li>テキストに対してカバーアクションを行う際はthumbnail-durationを眺めに取ると効果的です。</li>
+            <li>カバーが開くときにscaleがかかるのはimg要素だけです。</li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
       </section>
-      <a href="#">goto top</a>
+      <section id="easing">
+        <h2>easing</h2>
+        <p>動きのアクセント</p>
+        <ul>
+          <li>linear</li>
+          <li>back</li>
+          <li>bounce</li>
+          <li>elastic</li>
+          <li>slowMo</li>
+          <li>stepped</li>
+        </ul>
+        <div class="item">
+          <!-- <h3>grid</h3> -->
+          <div>
+            <div class="row-wrapper flex">
+              <div class="item-wrapper">
+                <h3>default(linear)</h3>
+                <div class="thumbnail-animation thumbnail-duration3">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <h3>back</h3>
+                <div class="thumbnail-animation thumbnail-duration3 back">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <h3>bounce</h3>
+                <div class="thumbnail-animation thumbnail-duration3 bounce">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <h3>elastic</h3>
+                <div class="thumbnail-animation thumbnail-duration3 elastic">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+            </div>
+            <div class="row-wrapper flex">
+              <div class="item-wrapper">
+                <h3>slowMo</h3>
+                <div class="thumbnail-animation thumbnail-duration3 slowMo">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <h3>stepped</h3>
+                <div class="thumbnail-animation thumbnail-duration3 stepped">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <!-- <div class="item-wrapper">
+                <div class="thumbnail-animation thumbnail-duration3">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div>
+              <div class="item-wrapper">
+                <div class="thumbnail-animation thumbnail-duration3">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+              </div> -->
+            </div>
+          </div>
+          <ul>
+            <li>
+              動きをわかりやすくするためにthumbnail-durationを3倍にしています
+            </li>
+            <li>
+              Thumbnail-AnimationにおいてはEasingはあまり有効ではありません。
+            </li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
+      </section>
       <div class="dummy-box"></div>
     </div>
     <script src="./scripts/animation.utils.js" type="module"></script>

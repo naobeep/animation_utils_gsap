@@ -114,7 +114,7 @@
       <section id="root-margin">
         <h2>root-margin</h2>
         <p>発火地点</p>
-        <p>root-margin10 ~ root-margin100（10%刻み）</p>
+        <p>root-margin0 ~ root-margin100（1%刻み）</p>
         <p>末尾の数字は画面上部からの距離（%）</p>
         <div class="item">
           <h3>default</h3>
@@ -132,7 +132,7 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>上から100%（＝画面領域に入ると同時）にきたら発火します。</li>
+            <li>上から100%にきたら（＝画面領域に入ると同時）発火します。</li>
           </ul>
         </div>
         <div class="item">
@@ -166,11 +166,7 @@
         <h2>auto-alpha</h2>
         <p>初期透明度</p>
         <ul>
-          <li>alpha100</li>
-          <li>alpha70</li>
-          <li>alpha50</li>
-          <li>alpha30</li>
-          <li>alpha0</li>
+          <li>alpha100 ~ 0（1%刻み）</li>
           <li>fade</li>
         </ul>
         <div class="item">
@@ -355,7 +351,9 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>上から下にmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              上から下にmoveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -364,7 +362,9 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>下から上にmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              下から上にmoveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -400,7 +400,9 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>ブラウザの左に向かってmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              ブラウザの左に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
@@ -412,7 +414,9 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>ブラウザの右に向かってmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              ブラウザの右に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
@@ -424,7 +428,9 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>ブラウザの上に向かってmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              ブラウザの上に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
@@ -436,7 +442,9 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>ブラウザの下に向かってmoveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              ブラウザの下に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
@@ -484,8 +492,11 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>ブラウザの表示サイズの高さ分、下に移動します。<br>
-              下方向に十分なスクロール領域があり、尚且つラッパーにoverflow: hidden;がかかっていないと、スクロールした先で追いつく虞れがあります。</li>
+            <li>
+              ブラウザの表示サイズの高さ分、下に移動します。<br />
+              下方向に十分なスクロール領域があり、尚且つラッパーにoverflow:
+              hidden;がかかっていないと、スクロールした先で追いつく虞れがあります。
+            </li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
@@ -641,13 +652,14 @@
           </ul>
         </div>
         <div class="item">
-          <h3>rotate-radius05~30</h3>
+          <h3>rotate-radius1~（10px刻み）</h3>
           <p class="text-animation large-text rotate rotate-radius15">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              rotateの回転軸を50～300pxずらし、回転半径を広げます。（50px刻み）
+              rotateの回転軸を末尾の数字 *
+              10pxずらし、回転半径を広げます。（10px刻み）
             </li>
           </ul>
         </div>
@@ -716,7 +728,7 @@
           <ul>
             <li>
               風に巻かれるように一回転します。<br />
-              (rotate rotate-radius15
+              （rotate rotate-radius15
               duration3とほぼ同等。微々たるものですがこちらのほうがパフォーマンスが向上します。）
             </li>
             <li>
@@ -758,7 +770,9 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>スクロール量と変化量を比例させます。このユーティリティに限り、変化が可逆的になります。</li>
+            <li>
+              スクロール量と変化量を比例させます。このユーティリティに限り、変化が可逆的になります。
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -768,7 +782,9 @@
           </p>
           <ul>
             <li>発火した場所で要素を固定します。(position: fixed;)</li>
-            <li>一定以上スクロールすると固定は解除されます。スクロール量は固定された位置の表示上の高さに比例します。</li>
+            <li>
+              一定以上スクロールすると固定は解除されます。スクロール量は固定された位置の表示上の高さに比例します。
+            </li>
           </ul>
         </div>
       </section>
