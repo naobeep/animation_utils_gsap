@@ -145,9 +145,11 @@ nav.global-nav ul li a {
   text-decoration: none;
   text-transform: capitalize;
 }
-nav.global-nav ul li.active,
-nav.global-nav ul li:hover {
+nav.global-nav ul li.active {
   background-color: #6785c1;
+}
+nav.global-nav ul li:hover {
+  background-color: #0072bc;
 }
 
 header {
