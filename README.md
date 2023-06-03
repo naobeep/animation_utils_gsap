@@ -177,6 +177,7 @@
 ## change log
 
 - 3.4.1 20230604
+  - package update
   - scrubEndプロパティ追加
   - 軽微なバグを修正
   - ドキュメント修正
