@@ -1,5 +1,5 @@
 /*!
- * animation.utils 3.4.0
+ * animation.utils 3.4.1
  * https://github.com/naobeep/animation_utils_gsap
  *
  * @author: naobeep
@@ -11,7 +11,9 @@ import { setThumbnailAnimation } from './modules/setThumbnailAnimation.module';
 
 export class AnimUtils {
   constructor() {
-    this._runAll();
+    this._text();
+    this._object();
+    this._thumbnail();
   }
   _text() {
     setTextAnimation();
@@ -21,11 +23,6 @@ export class AnimUtils {
   }
   _thumbnail() {
     setThumbnailAnimation();
-  }
-  _runAll() {
-    this._text();
-    this._object();
-    this._thumbnail();
   }
 }
 

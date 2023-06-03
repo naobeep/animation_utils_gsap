@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>animation utils|thumbnail</title>
-    <link rel="shortcut icon" href="/vite.svg" type="image/x-icon" />
+    <link rel="shortcut icon" href="./vite.svg" type="image/x-icon" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
-    <link rel="stylesheet" href="./styles/style.css" />
+    
+    <script type="module" crossorigin src="./assets/animation.utils.js"></script>
+    <link rel="stylesheet" href="./assets/animation.css">
+    <link rel="stylesheet" href="./assets/style.css">
   </head>
 
   <body>
@@ -80,7 +83,7 @@
           所定の位置までスクロールするとカバーがスライドし、画像が表示されます。
         </p>
         <div class="thumbnail-animation">
-          <img src="./images/001.jpg" alt="" />
+          <img src="./assets/001.jpg" alt="" />
         </div>
         <div class="flex"></div>
         <div class="usage">
@@ -129,7 +132,7 @@
           <h3>default</h3>
           <div class="item-wrapper">
             <div class="thumbnail-animation">
-              <img src="./images/001.jpg" alt="" />
+              <img src="./assets/001.jpg" alt="" />
             </div>
           </div>
           <ul>
@@ -166,17 +169,17 @@
           <div class="flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./images/002.jpg" alt="" />
+                <img src="./assets/002.jpg" alt="" />
               </div>
             </div>
           </div>
@@ -189,17 +192,17 @@
           <div class="flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-delay1 root-margin50">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-delay2">
-                <img src="./images/002.jpg" alt="" />
+                <img src="./assets/002.jpg" alt="" />
               </div>
             </div>
           </div>
@@ -224,7 +227,7 @@
           <div class="row-wrapper flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
               <ul>
                 <li>標準</li>
@@ -232,7 +235,7 @@
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-duration2">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
               <ul>
                 <li>2倍</li>
@@ -240,7 +243,7 @@
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-duration3">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
               <ul>
                 <li>3倍</li>
@@ -248,7 +251,7 @@
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-duration4">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
               <ul>
                 <li>4倍</li>
@@ -261,12 +264,12 @@
           <div class="flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./images/003.jpg" alt="" />
+                <img src="./assets/003.jpg" alt="" />
               </div>
             </div>
           </div>
@@ -279,12 +282,12 @@
           <div class="flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./images/001.jpg" alt="" />
+                <img src="./assets/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-duration3">
-                <img src="./images/003.jpg" alt="" />
+                <img src="./assets/003.jpg" alt="" />
               </div>
             </div>
           </div>
@@ -321,45 +324,55 @@
           <li>stepped</li>
         </ul>
         <div class="item">
-          <!-- <h3>grid</h3> -->
           <div>
             <div class="row-wrapper flex">
               <div class="item-wrapper">
                 <h3>default(linear)</h3>
                 <div class="thumbnail-animation thumbnail-duration3">
-                  <img src="./images/001.jpg" alt="" />
+                  <img src="./assets/001.jpg" alt="" />
                 </div>
               </div>
               <div class="item-wrapper">
                 <h3>back</h3>
                 <div class="thumbnail-animation thumbnail-duration3 back">
-                  <img src="./images/001.jpg" alt="" />
+                  <img src="./assets/001.jpg" alt="" />
                 </div>
               </div>
               <div class="item-wrapper">
                 <h3>bounce</h3>
                 <div class="thumbnail-animation thumbnail-duration3 bounce">
-                  <img src="./images/001.jpg" alt="" />
+                  <img src="./assets/001.jpg" alt="" />
                 </div>
               </div>
               <div class="item-wrapper">
                 <h3>elastic</h3>
                 <div class="thumbnail-animation thumbnail-duration3 elastic">
-                  <img src="./images/001.jpg" alt="" />
+                  <img src="./assets/001.jpg" alt="" />
                 </div>
               </div>
             </div>
+          </div>
+          <ul>
+            <li>
+              動きをわかりやすくするためにthumbnail-durationを3倍にしています
+            </li>
+          </ul>
+          <div>
+            <p>
+              Box-Animationと同様にSlowMoやsteppedも使えますが、Thumbnail-Animationにおいてはあまり効果的ではありません。
+            </p>
+            <div class="row-wrapper flex">
             <div class="row-wrapper flex">
               <div class="item-wrapper">
                 <h3>slowMo</h3>
                 <div class="thumbnail-animation thumbnail-duration3 slowMo">
-                  <img src="./images/001.jpg" alt="" />
+                  <img src="./assets/001.jpg" alt="" />
                 </div>
               </div>
               <div class="item-wrapper">
                 <h3>stepped</h3>
                 <div class="thumbnail-animation thumbnail-duration3 stepped">
-                  <img src="./images/001.jpg" alt="" />
+                  <img src="./assets/001.jpg" alt="" />
                 </div>
               </div>
               <!-- <div class="item-wrapper">
@@ -374,19 +387,11 @@
               </div> -->
             </div>
           </div>
-          <ul>
-            <li>
-              動きをわかりやすくするためにthumbnail-durationを3倍にしています
-            </li>
-            <li>
-              Thumbnail-AnimationにおいてはEasingはあまり有効ではありません。
-            </li>
-          </ul>
         </div>
         <a href="#">goto top</a>
       </section>
       <div class="dummy-box"></div>
     </div>
-    <script src="./scripts/animation.utils.js" type="module"></script>
+    
   </body>
 </html>

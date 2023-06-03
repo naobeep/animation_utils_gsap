@@ -6,6 +6,7 @@
   "rootMargin": "top 50%",
   "scaleDownFrom": 5,
   "scrub": 0.3,
+  "scrubEnd": "+=300",
   "slowMoConfig": [0.7, 0.7],
 
   "markers": true,

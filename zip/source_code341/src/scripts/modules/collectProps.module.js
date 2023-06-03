@@ -7,6 +7,7 @@ const {
   elasticConfig,
   scaleDownFrom,
   scrub,
+  scrubEnd,
   slowMoConfig,
   textAmountTime,
   textDelayTime,
@@ -28,26 +29,37 @@ export const collectProps = name => {
   const triggerProps = {};
 
   switch (true) {
+    // root-margin
     case /^root-margin.*$/.test(name):
       const margin = parseInt(name.replace('root-margin', ''));
       triggerProps.start = `top ${margin}%`;
       break;
+
+    // visibility
     case /^alpha.*$/.test(name):
       const alpha = parseInt(name.replace('alpha', '')) / 100;
       fromProps.autoAlpha = 1 * alpha;
       break;
+
+    // duration
     case /^duration.*$/.test(name):
       const durationTime = parseInt(name.replace('duration', ''));
       toProps.duration = effectDuration * durationTime;
       break;
+
+    // delay
     case /^delay.*$/.test(name):
       const delayTime = parseInt(name.replace('delay', ''));
       toProps.delay = effectDuration * delayTime;
       break;
+
+    // rotate-radius
     case /^rotate-radius.*$/.test(name):
       const radius = parseInt(name.replace('rotate-radius', '')) * 10;
       fromProps.transformOrigin = `${radius}px center`;
       break;
+
+    // leave
     case /^leave-.*$/.test(name):
       fromProps.autoAlpha = 100;
       triggerProps.scrub = scrub;
@@ -63,6 +75,18 @@ export const collectProps = name => {
           break;
         case 'rise':
           toProps.y = -moveDistance;
+          break;
+        case 'box-left':
+          toProps.x = '-100%';
+          break;
+        case 'box-right':
+          toProps.x = '100%';
+          break;
+        case 'box-fall':
+          toProps.y = '100%';
+          break;
+        case 'box-rise':
+          toProps.y = '-100%';
           break;
         case 'horizontal':
           toProps.x = '100vw';
@@ -107,11 +131,6 @@ export const collectProps = name => {
           toProps.autoAlpha = 0;
           break;
 
-        // duration
-        case 'duration05':
-          toProps.duration = effectDuration * 0.5;
-          break;
-
         // start-point
         case 'shuffle':
           staggerProps.from = 'random';
@@ -129,9 +148,6 @@ export const collectProps = name => {
         // delay-style
         case 'amount':
           staggerProps.amount = textAmountTime;
-          break;
-        case 'delay05':
-          toProps.delay = effectDuration * 0.5;
           break;
 
         // direction
@@ -260,6 +276,7 @@ export const collectProps = name => {
           break;
         case 'scrub':
           triggerProps.scrub = scrub;
+          triggerProps.end = scrubEnd;
           break;
         case 'pin':
           triggerProps.pin = true;
