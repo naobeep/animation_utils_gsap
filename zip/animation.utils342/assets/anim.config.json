@@ -3,17 +3,17 @@
   "effectDuration": 0.6,
   "elasticConfig": [1, 0.2],
   "initialTransparency": 0,
-  "rootMargin": "top 50%",
+  "rootMargin": "top 80%",
   "scaleDownFrom": 5,
   "scrub": 0.3,
   "scrubEnd": "+=300",
   "slowMoConfig": [0.7, 0.7],
 
-  "markers": true,
+  "markers": false,
   "textAmountTime": 2,
   "textDelayTime": 0.03,
 
-  "boxMarkers": true,
+  "boxMarkers": false,
   "moveDistance": 100,
 
   "coverColor": "#0072bc",
