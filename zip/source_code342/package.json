@@ -1,7 +1,7 @@
 {
   "name": "animation.utils",
   "private": true,
-  "version": "3.4.1",
+  "version": "3.4.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -19,6 +19,6 @@
     "vite": "^4.3.9"
   },
   "dependencies": {
-    "gsap": "^3.11.5"
+    "gsap": "^3.12.0"
   }
 }

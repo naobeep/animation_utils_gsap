@@ -2,14 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>animation utils</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
-
-    <script type="module" crossorigin src="./assets/animation.utils.js"></script>
-    <link rel="stylesheet" href="./assets/animation.css">
-    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="stylesheet" href="./styles/style.css" />
   </head>
   <body>
     <div class="container">
@@ -22,7 +19,7 @@
               font-size: 1.5rem;
             "
           >
-            version3.4.1
+            version3.4.2
           </p>
         </div>
       </header>
@@ -36,13 +33,15 @@
         </ul>
       </nav>
       <div class="concept">
-        <p class="text-animation rotate delay4">HTMLだけで</p>
-        <p class="text-animation delay6 vertical bounce duration3 shuffle">アニメーションを実装できる</p>
-        <p class="text-animation delay10 typewriter">ライブラリ</p>
+        <p class="text-animation rotate2 vertical bounce shuffle duration6 delay4">手軽で</p>
+        <p class="box-animation delay8 horizontal back duration3 root-margin70">多彩な</p>
+        <div class="thumbnail-animation delay10 root-margin70 center">
+          <p>アニメーションライブラリ</p>
+        </div>
       </div>
       <p>
         スクロールに合わせてテキスト、ボックス、サムネイルをアニメーションさせるユーティリティです。<br />
-        JavaScript、CSSに一切触ることなく、HTML上で要素にクラスを付与するだけでアニメーションを実装できます。<br />
+        JavaScript、CSSに一切触ることなく、HTML上で要素にクラスを付与するだけで多彩なアニメーションが実装できます。<br />
         アニメーションライブラリには<a href="https://greensock.com/gsap/"
           >GSAP</a
         >を使用しています。
@@ -102,6 +101,15 @@
             </li>
           </ul>
 
+          <h3 class="download">Download</h3>
+          <p>
+            <a href="animation.utils342.zip">animation.utils342.zip</a>
+            (ver3.4.2) 20230607
+          </p>
+          <p>
+            <a href="source_code342.zip">source_code</a>
+            (ver3.4.2) 20230607
+          </p>
         </div>
       </section>
       <section id="#install">
@@ -276,7 +284,7 @@
         </p>
         <div class="thumbnail-target flex">
           <div class="thumbnail-animation cover-slide">
-            <img src="./assets/001.jpg" alt="" />
+            <img src="./images/001.jpg" alt="" />
           </div>
         </div>
         <div class="usage">
@@ -314,17 +322,17 @@
           <div class="flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./assets/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-delay1">
-                <img src="./assets/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-delay2">
-                <img src="./assets/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
           </div>
@@ -359,6 +367,6 @@
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
-
+    <script src="./scripts/animation.utils.js" type="module"></script>
   </body>
 </html>

@@ -18,7 +18,7 @@ h1 {
   font-size: 3rem;
   color: #070f26;
 }
-h1.center {
+.center {
   margin: 0 auto;
 }
 .dummy-box {

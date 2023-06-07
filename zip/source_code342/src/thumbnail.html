@@ -271,7 +271,9 @@
             </div>
           </div>
           <ul>
-            <li>サイズにかかわらずアニメーションに要する時間は一定なので、横幅が広いほどシャッターが動く速度は早くなります</li>
+            <li>
+              サイズにかかわらずアニメーションに要する時間は一定なので、横幅が広いほどシャッターが動く速度は早くなります
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -289,10 +291,12 @@
             </div>
           </div>
           <ul>
-            <li>幅の広い画像に対してthumbnail-durationを書けることで、見た目の動きを近づけることができます</li>
+            <li>
+              幅の広い画像に対してthumbnail-durationを書けることで、見た目の動きを近づけることができます
+            </li>
           </ul>
         </div>
-                <div class="item">
+        <div class="item">
           <h3>thumbnail-animation + text</h3>
           <div class="thumbnail-target">
             <div class="thumbnail-animation thumbnail-duration2">
@@ -304,7 +308,9 @@
           </div>
           <ul>
             <li>カバーが開くときにscaleがかかるのはimg要素だけです。</li>
-            <li>テキストに対してカバーアクションを行う際はthumbnail-durationを長めに取ると効果的です。</li>
+            <li>
+              テキストに対してカバーアクションを行う際はthumbnail-durationを長めに取ると効果的です。
+            </li>
           </ul>
         </div>
         <a href="#">goto top</a>
@@ -359,7 +365,6 @@
               Box-Animationと同様にSlowMoやsteppedも使えますが、Thumbnail-Animationにおいてはあまり効果的ではありません。
             </p>
             <div class="row-wrapper flex">
-            <div class="row-wrapper flex">
               <div class="item-wrapper">
                 <h3>slowMo</h3>
                 <div class="thumbnail-animation thumbnail-duration3 slowMo">
@@ -386,6 +391,29 @@
           </div>
         </div>
         <a href="#">goto top</a>
+      </section>
+      <section id="special">
+        <h2>special</h2>
+        <p>特殊なエフェクト</p>
+        <ul>
+          <li>scrub</li>
+        </ul>
+        <div class="item">
+          <div>
+            <div class="row-wrapper flex">
+              <div class="item-wrapper">
+                <h3>scrub</h3>
+                <div class="thumbnail-animation thumbnail-duration3 scrub root-margin80">
+                  <img src="./images/001.jpg" alt="" />
+                </div>
+                <ul>
+                  <li>スクロール量と変化量を比例させます。このユーティリティに限り、変化が可逆的になります</li>
+                  <li>このユーティリティを使用する際は、画面内でアクションが完了するように発火地点を調整する必要があります</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
       <div class="dummy-box"></div>
     </div>

@@ -7,7 +7,7 @@
 ## install
 
 1. ルート直下に`anim.config.json`を格納
-2. HTML で`animation.css`,`animation.utils.js`を読み込む
+2. HTML で`animation.css`, `animation.utils.js`を読み込む
 
 ```html
 <link rel="stylesheet" href="./animation.css" />
@@ -176,7 +176,11 @@
 
 ## change log
 
+- 3.4.2 20230607
+  - package update
+  - ドキュメント修正
 - 3.4.1 20230604
+  - package update
   - scrubEndプロパティ追加
   - 軽微なバグを修正
   - ドキュメント修正
