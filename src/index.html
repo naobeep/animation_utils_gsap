@@ -27,7 +27,7 @@
           <li><a href="./settings.html">settings</a></li>
         </ul>
       </nav>
-      <div class="concept">
+      <div class="copy">
         <p
           class="text-animation rotate2 vertical bounce shuffle duration6 delay4"
         >
@@ -40,11 +40,13 @@
           <p>アニメーションライブラリ</p>
         </div>
       </div>
-      <p>
-        スクロールに合わせてテキスト、ボックス、サムネイルにアニメーションを加えるユーティリティです。<br />
-        JavaScript、CSSに一切触ることなく、HTML上で要素にクラスを付与するだけで多彩なアニメーションが実装できます。<br />
-        <a href="https://greensock.com/gsap/">GSAP</a>を使用しています。
-      </p>
+      <h3>コンセプト</h3>
+      <Ul>
+        <li>JavaScriptに一切触らずにアニメーションを実装できます</li>
+        <li>スクロールに連動してアニメーションが発火します</li>
+        <li>ユーティリティクラスの組み合わせで多彩なアニメーションが可能です</li>
+        <li><a href="https://greensock.com/gsap/">GSAP</a>を使用しています</li>
+      </Ul>
       <div class="index">
         <h3>index</h3>
         <ul>
@@ -228,7 +230,7 @@
           </pre>
           <ul>
             <li>
-              アニメーションさせたい要素にbox-animationを付与してください。
+              アニメーションさせたい要素に.box-animationを付与してください。
               <ul>
                 <li>自動的に.animation-targetでラップされます。</li>
               </ul>
@@ -261,17 +263,17 @@
         </div>
         <div class="item">
           <h3>sample</h3>
-          <div class="box-animation box horizontal elastic duration6"></div>
+          <div class="box-animation box horizontal bounce duration3"></div>
           <pre>
 <code>
-  &lt;div class="box-animation horizontal elastic duration6 "&gt;&lt;/div&gt;
+  &lt;div class="box-animation horizontal bounce duration3 "&gt;&lt;/div&gt;
 </code>
           </pre>
           <ul>
             <li>horizontal:画面右端から所定の位置まで水平に移動します。</li>
-            <li>elastic:終点で収束するバネのようなeasingを加えます。</li>
+            <li>bounce:終点を壁としてバウンドするeasingを加えます。</li>
             <li>
-              duration6:アニメーションに要する時間を基準の6倍に設定します。
+              duration3:アニメーションに要する時間を基準の3倍に設定します。
             </li>
           </ul>
         </div>
