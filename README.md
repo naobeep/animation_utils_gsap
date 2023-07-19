@@ -176,6 +176,8 @@
 
 ## change log
 
+- 3.4.3 20230720
+  - package update
 - 3.4.2 20230607
   - package update
   - ドキュメント修正
