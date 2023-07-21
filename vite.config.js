@@ -11,6 +11,8 @@ const filenameList = fs
   .map(file => ({ [file.slice(0, -5)]: resolve(__dirname, 'src', file) }))
   .reduce((acc, cur) => ({ ...acc, ...cur }), {});
 
+// console.log({ filenameList });
+
 export default defineConfig({
   root: 'src',
   build: {
@@ -31,6 +33,7 @@ export default defineConfig({
         drop_console: true,
       },
     },
+    manifest: true,
   },
   base: './',
   server: {
