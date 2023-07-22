@@ -11,8 +11,6 @@ const filenameList = fs
   .map(file => ({ [file.slice(0, -5)]: resolve(__dirname, 'src', file) }))
   .reduce((acc, cur) => ({ ...acc, ...cur }), {});
 
-// console.log({ filenameList });
-
 export default defineConfig({
   root: 'src',
   build: {
@@ -21,7 +19,15 @@ export default defineConfig({
       output: {
         entryFileNames: `assets/[name].js`,
         chunkFileNames: `assets/[name].js`,
-        assetFileNames: `assets/[name].[ext]`,
+        assetFileNames: ({ name }) => {
+          if (name.includes('_animation.utils')) {
+            return `assets/animation.utils.[ext]`;
+          }
+          if (name === 'settings.css') {
+            return 'assets/style.css';
+          }
+          return `assets/[name].[ext]`;
+        },
       },
     },
     cssCodeSplit: true,

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "prebuild": "npx rimraf ./dist"
+    "prebuild": "npx rimraf ./dist",
+    "postbuild": "npx rimraf ./dist/_animation.utils.html"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.14",
