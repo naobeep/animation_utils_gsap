@@ -17,9 +17,25 @@ export default defineConfig({
     rollupOptions: {
       input: filenameList,
       output: {
-        entryFileNames: `assets/[name].js`,
+        entryFileNames: ({ name }) => {
+          if (name.includes('_')) {
+            return `assets/${name.slice(1)}.js`;
+          }
+          // if (name === 'settings') {
+          //   console.log({ name });
+          // }
+          return `assets/[name].js`;
+        },
         chunkFileNames: `assets/[name].js`,
-        assetFileNames: `assets/[name].[ext]`,
+        assetFileNames: ({ name }) => {
+          if (name.includes('_')) {
+            return `assets/${name.slice(1)}`;
+          }
+          if (name === 'settings.css') {
+            return 'assets/style.css';
+          }
+          return `assets/[name].[ext]`;
+        },
       },
     },
     cssCodeSplit: true,

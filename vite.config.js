@@ -47,7 +47,6 @@ export default defineConfig({
         drop_console: true,
       },
     },
-    manifest: true,
   },
   base: './',
   server: {

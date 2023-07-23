@@ -7,10 +7,10 @@
 ## install
 
 1. ルート直下に`anim.config.json`を格納
-2. HTML で`animation.css`, `animation.utils.js`を読み込む
+2. HTML で`animation.utils.css`, `animation.utils.js`を読み込む
 
 ```html
-<link rel="stylesheet" href="./animation.css" />
+<link rel="stylesheet" href="./animation.utils.css" />
 <script type="module" src="./animation.utils.js"></script>
 <!-- top-level-awaitを使用しているので type="module"が必須になります -->
 ```
@@ -176,8 +176,9 @@
 
 ## change log
 
-- 3.4.3 20230720
+- 3.4.3 20230723
   - package update
+  - ビルドエラーを改善
 - 3.4.2 20230607
   - package update
   - ドキュメント修正
