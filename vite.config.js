@@ -18,16 +18,19 @@ export default defineConfig({
       input: filenameList,
       output: {
         entryFileNames: assetInfo => {
-          console.log({ assetInfo });
+          // console.log({ assetInfo });
           if (assetInfo.name.includes('_')) {
             return `assets/js/${assetInfo.name.slice(1)}.js`;
           }
+          // if (assetInfo.name === 'settings') {
+          //   assetInfo.isDynamicEntry = true;
+          // }
           return `assets/js/[name].js`;
         },
         chunkFileNames: `assets/js/[name].js`,
         assetFileNames: assetInfo => {
           let extType = assetInfo.name.split('.')[1];
-          if (/png|jpe?g|svg|gif/.test(extType)) {
+          if (/png|jpe?g|svg|gif|webp/.test(extType)) {
             extType = 'images';
           } else {
             extType = 'others';
@@ -36,7 +39,7 @@ export default defineConfig({
             return `assets/css/${assetInfo.name.slice(1)}`;
           }
           if (assetInfo.name === 'settings.css') {
-            return 'assets/css/style.css';
+            return 'assets/css/style.min.css';
           }
           return `assets/${extType}/[name].[ext]`;
         },
