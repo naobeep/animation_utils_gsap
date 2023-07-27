@@ -18,13 +18,13 @@ export default defineConfig({
       input: filenameList,
       output: {
         entryFileNames: assetInfo => {
-          // console.log({ assetInfo });
           if (assetInfo.name.includes('_')) {
             return `assets/js/${assetInfo.name.slice(1)}.js`;
           }
-          // if (assetInfo.name === 'settings') {
-          //   assetInfo.isDynamicEntry = true;
-          // }
+          if (assetInfo.name === 'settings') {
+            assetInfo.isDynamicEntry = true;
+            console.log({ assetInfo });
+          }
           return `assets/js/[name].js`;
         },
         chunkFileNames: `assets/js/[name].js`,

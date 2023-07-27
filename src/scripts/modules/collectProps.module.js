@@ -55,7 +55,7 @@ export const collectProps = name => {
 
     // rotate-radius
     case /^rotate-radius.*$/.test(name):
-      const radius = parseInt(name.replace('rotate-radius', '')) * 10;
+      const radius = parseInt(name.replace('rotate-radius', ''));
       fromProps.transformOrigin = `${radius}px center`;
       break;
 

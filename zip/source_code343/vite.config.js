@@ -17,24 +17,31 @@ export default defineConfig({
     rollupOptions: {
       input: filenameList,
       output: {
-        entryFileNames: ({ name }) => {
-          if (name.includes('_')) {
-            return `assets/${name.slice(1)}.js`;
+        entryFileNames: assetInfo => {
+          if (assetInfo.name.includes('_')) {
+            return `assets/js/${assetInfo.name.slice(1)}.js`;
           }
-          // if (name === 'settings') {
-          //   console.log({ name });
-          // }
-          return `assets/[name].js`;
+          if (assetInfo.name === 'settings') {
+            assetInfo.isDynamicEntry = true;
+            console.log({ assetInfo });
+          }
+          return `assets/js/[name].js`;
         },
-        chunkFileNames: `assets/[name].js`,
-        assetFileNames: ({ name }) => {
-          if (name.includes('_')) {
-            return `assets/${name.slice(1)}`;
+        chunkFileNames: `assets/js/[name].js`,
+        assetFileNames: assetInfo => {
+          let extType = assetInfo.name.split('.')[1];
+          if (/png|jpe?g|svg|gif|webp/.test(extType)) {
+            extType = 'images';
+          } else {
+            extType = 'others';
           }
-          if (name === 'settings.css') {
-            return 'assets/style.css';
+          if (assetInfo.name.includes('_')) {
+            return `assets/css/${assetInfo.name.slice(1)}`;
           }
-          return `assets/[name].[ext]`;
+          if (assetInfo.name === 'settings.css') {
+            return 'assets/css/style.min.css';
+          }
+          return `assets/${extType}/[name].[ext]`;
         },
       },
     },

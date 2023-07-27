@@ -7,10 +7,10 @@
 ## install
 
 1. ルート直下に`anim.config.json`を格納
-2. HTML で`animation.css`, `animation.utils.js`を読み込む
+2. HTML で`animation.utils.css`, `animation.utils.js`を読み込む
 
 ```html
-<link rel="stylesheet" href="./animation.css" />
+<link rel="stylesheet" href="./animation.utils.css" />
 <script type="module" src="./animation.utils.js"></script>
 <!-- top-level-awaitを使用しているので type="module"が必須になります -->
 ```
@@ -153,13 +153,13 @@
 | scale-up              | テキスト・ボックス | 縮小された状態で開始し、既定値まで拡大                                                                                       |
 | rotate                | テキスト・ボックス | Z 軸で反時計回りに一回転                                                                                                     |
 | rotate2               | テキスト・ボックス | Z 軸で反時計回りに 2 回転                                                                                                    |
-| rotate-radius1~    | テキスト・ボックス | rotate の際の回転半径を設定する（10px 刻み）                                                                                 |
+| rotate-radius1~    | テキスト・ボックス | rotate の際の回転半径を設定する（1px 刻み）                                                                                 |
 | rotateX               | テキスト・ボックス | X 軸で一回転                                                                                                                 |
 | rotateY               | テキスト・ボックス | Y 軸で一回転                                                                                                                 |
 | standup               | テキスト・ボックス | 画面奥側に倒れた状態から立上る。                                                                                             |
 | hang-down             | テキスト・ボックス | 水平状態から垂れ下がる。                                                                                                     |
-| whirl-wind            | テキスト・ボックス | 風に巻かれるように一回転。この項目のみ duration は 1 秒で固定。rotate rotate-radius15 duration3 に相当する。                 |
-| whirl-wind2           | テキスト・ボックス | 風に巻かれるように 2 回転。この項目のみ duration は 1 秒で固定。rotate2 rotate-radius15 duration3 に相当する。               |
+| whirl-wind            | テキスト・ボックス | 風に巻かれるように一回転。この項目のみ duration は 1 秒で固定。rotate rotate-radius150 duration3 に相当する。                 |
+| whirl-wind2           | テキスト・ボックス | 風に巻かれるように 2 回転。この項目のみ duration は 1 秒で固定。rotate2 rotate-radius150 duration3 に相当する。               |
 | scrub                 | テキスト・ボックス | スクロール量とアニメーションの変化量を比例させる。                                                                           |
 | pin                   | テキスト・ボックス | 発火地点で要素を固定する(position: fixed;)。                                                                                 |
 | box-fall              | ボックス           | 要素の高さ分、下に移動して所定の位置に収まる                                                                                 |
@@ -176,6 +176,11 @@
 
 ## change log
 
+- 3.4.3 20230728
+  - package update
+  - ビルドエラーを改善
+  - rotate-radiusユーティリティを1px刻みに変更
+  - サンプルのディレクトリ構造を若干変更
 - 3.4.2 20230607
   - package update
   - ドキュメント修正
