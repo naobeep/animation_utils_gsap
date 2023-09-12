@@ -17,21 +17,14 @@ export default defineConfig({
     rollupOptions: {
       input: filenameList,
       output: {
-        entryFileNames: assetInfo => {
-          if (assetInfo.name.includes('_')) {
-            return `assets/js/${assetInfo.name.slice(1)}.js`;
-          }
-          if (assetInfo.name === 'settings') {
-            assetInfo.isDynamicEntry = true;
-            console.log({ assetInfo });
-          }
-          return `assets/js/[name].js`;
-        },
-        chunkFileNames: `assets/js/[name].js`,
+        entryFileNames: `assets/[name].js`,
+        chunkFileNames: `assets/[name].js`,
         assetFileNames: assetInfo => {
           let extType = assetInfo.name.split('.')[1];
           if (/png|jpe?g|svg|gif|webp/.test(extType)) {
             extType = 'images';
+          } else if (/css/.test(extType)) {
+            extType = 'styles';
           } else {
             extType = 'others';
           }

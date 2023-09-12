@@ -7,10 +7,10 @@
 ## install
 
 1. ルート直下に`anim.config.json`を格納
-2. HTML で`animation.utils.css`, `animation.utils.js`を読み込む
+2. HTML で`animation.css`, `animation.utils.js`を読み込む
 
 ```html
-<link rel="stylesheet" href="./animation.utils.css" />
+<link rel="stylesheet" href="./animation.css" />
 <script type="module" src="./animation.utils.js"></script>
 <!-- top-level-awaitを使用しているので type="module"が必須になります -->
 ```
@@ -176,6 +176,9 @@
 
 ## change log
 
+- 3.4.4 20230913
+  - package update
+  - viteのアップデートに伴いvite.config.js修正
 - 3.4.3 20230728
   - package update
   - ビルドエラーを改善
@@ -183,6 +186,7 @@
   - サンプルのディレクトリ構造を若干変更
 - 3.4.2 20230607
   - package update
+  - viteのアップデートに伴いvite.config.js修正
   - ドキュメント修正
 - 3.4.1 20230604
   - package update

@@ -7,10 +7,9 @@
     <title>animation utils</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     
-    <script type="module" crossorigin src="./assets/js/animation.utils.js"></script>
-    <script type="module" crossorigin src="./assets/js/settings.js"></script>
-    <link rel="stylesheet" href="./assets/css/animation.utils.css">
-    <link rel="stylesheet" href="./assets/css/style.min.css">
+    <script type="module" crossorigin src="./assets/animation.utils.js"></script>
+    <link rel="stylesheet" href="./assets/styles/animation.css">
+    <link rel="stylesheet" href="./assets/styles/style.css">
   </head>
   <body>
     <div class="container">
@@ -19,7 +18,7 @@
           <h1 class="text-animation fall back rotateY duration3">
             Animation Utils
           </h1>
-          <p style="text-align: end; font-size: 1.5rem">version3.4.3</p>
+          <p style="text-align: end; font-size: 1.5rem">version3.4.4</p>
         </div>
       </header>
       <nav class="global-nav">
@@ -108,12 +107,12 @@
 
           <h3 class="download">Download</h3>
           <p>
-            <a href="/zip/animation.utils343.zip">animation.utils343.zip</a>
-            (ver3.4.3) 20230728
+            <a href="/zip/animation.utils344.zip">animation.utils344.zip</a>
+            (ver3.4.4) 20230913
           </p>
           <p>
-            <a href="/zip/source_code343.zip">source_code</a>
-            (ver3.4.3) 20230728
+            <a href="/zip/source_code344.zip">source_code</a>
+            (ver3.4.4) 20230913
           </p>
         </div>
       </section>
@@ -124,14 +123,14 @@
             ルート直下に<span class="file">anim.config.json</span>を格納する。
           </li>
           <li>
-            HTMLで<span class="file">animation.utils.css</span>,
+            HTMLで<span class="file">animation.css</span>,
             <span class="file">animation.utils.js</span>
             を読み込む。
           </li>
         </ol>
         <pre>
 <code>
-  &lt;link rel="stylesheet" href="./animation.utils.css"&gt;
+  &lt;link rel="stylesheet" href="./animation.css"&gt;
   &lt;script type="module" src="./animation.utils.js"&gt;&lt;/script&gt;
 
   &lt;!-- top-level-awaitを使用しているので type="module" 属性が必須となります --&gt;
@@ -185,13 +184,13 @@
         <div class="item">
           <h3>sample</h3>
           <p
-            class="text-animation large-text rotate rotate-radius15 duration3 back"
+            class="text-animation large-text rotate rotate-radius150 duration3 back"
           >
             Lorem ipsum dolor sit amet.
           </p>
           <pre>
 <code>
-  &lt;p class="text-animation large-text rotate rotate-radius15
+  &lt;p class="text-animation large-text rotate rotate-radius150
   duration3 back"&gt;
     Lorem ipsum dolor sit amet.
   &lt;/p&gt;
@@ -199,7 +198,7 @@
           </pre>
           <ul>
             <li>rotate: 反時計回りに一回転させます。</li>
-            <li>rotate-radius15: 回転半径150px</li>
+            <li>rotate-radius150: 回転半径150px</li>
             <li>duration3: アニメーションに要する時間を基準の3倍にします。</li>
             <li>back: easingにbackを指定します。</li>
           </ul>
