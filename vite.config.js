@@ -2,7 +2,6 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import fs from 'fs';
 
-global.navigator = undefined;
 process.env.BROWSER = 'chrome';
 
 const filenameList = fs

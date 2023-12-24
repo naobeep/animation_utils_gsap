@@ -176,6 +176,12 @@
 
 ## change log
 
+- 3.4.5 20231224
+  - package update
+  - viteのアップデートに伴いvite.config.js修正
+  - a11y
+    - テキストアニメーションで分割したテキストをスクリーンリーダーで読み込めるように修正
+  - リファクタリング
 - 3.4.4 20230913
   - package update
   - viteのアップデートに伴いvite.config.js修正
