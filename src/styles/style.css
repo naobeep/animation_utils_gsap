@@ -107,7 +107,7 @@ li {
 }
 
 section {
-  margin: 200px 0;
+  margin-top: 100px;
   overflow: hidden;
 }
 
@@ -198,10 +198,6 @@ span.comment {
   color: red;
   display: inline-block;
   margin: 0 1rem;
-}
-
-.download {
-  margin: 60px 0 0;
 }
 
 .copy {
