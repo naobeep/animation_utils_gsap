@@ -12,9 +12,9 @@ export class SplittingText {
   }
   _splittingTextHandler() {
     this.targets.forEach(el => {
+      this._addAriaLabel(el);
       const textArr = this._splitText(el.textContent);
       const accu = this._textReduce(textArr);
-      this._addAriaLabel(el);
       el.innerHTML = this._addAriaHidden(accu);
     });
   }
