@@ -7,9 +7,6 @@ export class SplittingText {
     this.targets = document.querySelectorAll(target);
     this._splittingTextHandler();
   }
-  _addAriaLabel(el) {
-    el.setAttribute('aria-label', el.innerText);
-  }
   _splittingTextHandler() {
     this.targets.forEach(el => {
       this._addAriaLabel(el);
@@ -17,6 +14,9 @@ export class SplittingText {
       const accu = this._textReduce(textArr);
       el.innerHTML = this._addAriaHidden(accu);
     });
+  }
+  _addAriaLabel(el) {
+    el.setAttribute('aria-label', el.innerText);
   }
   _splitText(textContent) {
     return textContent
