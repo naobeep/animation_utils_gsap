@@ -29,50 +29,6 @@
         </ul>
       </nav>
       <p>サムネイルにシャッターアニメーションを追加します。</p>
-      <section id="changelog">
-        <h2>version3の破壊的変更</h2>
-        <ul>
-          <li>
-            クラス名変更
-            <ul>
-              <li>
-                <span class="file">animation-thumbnail</span> →
-                <span class="file">thumbnail-animation</span>
-              </li>
-            </ul>
-          </li>
-          <li>
-            <span class="file">thumbnail-target</span>廃止
-            <ul>
-              <li>
-                上記ラッパーは<span class="file">thumbnail-animation</span
-                >それぞれに対して自動生成されるようになりました。
-              </li>
-            </ul>
-          </li>
-          <li>
-            <span class="file">delay</span>,
-            <span class="file">t-amount</span>ユーティリティ廃止
-            <ul>
-              <li>
-                <span class="file">anim.config.json</span>の
-                <ul>
-                  <li><span class="file">thumbnailDelayTime</span></li>
-                  <li><span class="file">thumbnailAmountTime</span></li>
-                </ul>
-                パラメーターも廃止となります。
-              </li>
-              <li>
-                <span class="file">delay</span>は<span class="file"
-                  >thumbnail-animation</span
-                >にそれぞれ個別に<span class="file">thumbnail-delay</span
-                >ユーティリティを加えることで代替できます。<br />
-                ※effectDurationの値が基準になります。
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </section>
       <section id="thumbnail-animation">
         <h2>thumbnail-animation</h2>
         <p>

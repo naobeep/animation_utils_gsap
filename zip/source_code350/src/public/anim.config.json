@@ -9,11 +9,11 @@
   "scrubEnd": "+=300",
   "slowMoConfig": [0.7, 0.7],
 
-  "markers": true,
+  "markers": false,
   "textAmountTime": 2,
   "textDelayTime": 0.03,
 
-  "boxMarkers": true,
+  "boxMarkers": false,
   "moveDistance": 100,
 
   "coverColor": "#0072bc",
