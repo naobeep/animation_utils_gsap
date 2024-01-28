@@ -6,13 +6,18 @@
 
 ## install
 
-1. ルート直下に`anim.config.json`を格納
-2. HTML で`animation.css`, `animation.utils.js`を読み込む
+1. 任意のJSファイルで`animation.utils.js`から`AnimationUtils`をインポートしてインスタンス
+2. `AnimationUtils`をインスタンスしたJSファイルをHTMLで読み込む
+
+```JavaScript
+//  index.js
+import { AnimationUtils } from "./path/animation.utils";
+new AnimationUtils()
+```
 
 ```html
-<link rel="stylesheet" href="./animation.css" />
-<script type="module" src="./animation.utils.js"></script>
-<!-- top-level-awaitを使用しているので type="module"が必須になります -->
+<script type="module" src="./path/index.js"></script>
+<!-- モジュールを使用しているので type="module"が必須になります -->
 ```
 
 ## usage
@@ -176,10 +181,12 @@
 
 ## change log
 
+- 3.6.0 20240129
+  - package update
+  - anim.config.json廃止
+    - 設定変更はインスタンスの際にプロパティを指定する方式に変更
 - 3.5.1 20240128
   - animation.cssをJSファイルに統合
-  - anim.config.json廃止
-    - 設定変更の際はインスタンスの際にプロパティを指定する方式に変更
 - 3.5.0 20231224
   - package update
   - viteのアップデートに伴いvite.config.js修正
