@@ -15,7 +15,7 @@
           <h1 class="text-animation fall back rotateY duration3">
             Animation Utils
           </h1>
-          <p style="text-align: end; font-size: 1.5rem">version3.5.0</p>
+          <p style="text-align: end; font-size: 1.5rem">version3.5.1</p>
         </div>
       </header>
       <nav class="global-nav">
@@ -41,12 +41,14 @@
         </div>
       </div>
       <h3>コンセプト</h3>
-      <Ul>
+      <ul>
         <li>JavaScriptに一切触らずにアニメーションを実装できます</li>
         <li>スクロールに連動してアニメーションが発火します</li>
-        <li>ユーティリティクラスの組み合わせで多彩なアニメーションが可能です</li>
+        <li>
+          ユーティリティクラスの組み合わせで多彩なアニメーションが可能です
+        </li>
         <li><a href="https://greensock.com/gsap/">GSAP</a>を使用しています</li>
-      </Ul>
+      </ul>
       <div class="index">
         <h3>index</h3>
         <ul>
@@ -76,14 +78,11 @@
             ルート直下に<span class="file">anim.config.json</span>を格納する。
           </li>
           <li>
-            HTMLで<span class="file">animation.css</span>,
-            <span class="file">animation.utils.js</span>
-            を読み込む。
+            HTMLで <span class="file">animation.utils.js</span> を読み込む。
           </li>
         </ol>
         <pre>
 <code>
-  &lt;link rel="stylesheet" href="./animation.css"&gt;
   &lt;script type="module" src="./animation.utils.js"&gt;&lt;/script&gt;
 
   &lt;!-- top-level-awaitを使用しているので type="module" 属性が必須となります --&gt;
@@ -326,9 +325,9 @@
     </div>
     <script>
       const uniqueSettings = {
-        markers:true,
-        boxMarkers:true
-      }
+        markers: true,
+        boxMarkers: true,
+      };
     </script>
     <script src="./scripts/animation.utils.js" type="module"></script>
   </body>

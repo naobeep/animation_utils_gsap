@@ -176,6 +176,8 @@
 
 ## change log
 
+- 3.5.1 20240128
+  - animation.cssをJSファイルに統合
 - 3.5.0 20231224
   - package update
   - viteのアップデートに伴いvite.config.js修正

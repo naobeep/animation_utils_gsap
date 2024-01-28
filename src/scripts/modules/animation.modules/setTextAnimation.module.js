@@ -1,4 +1,3 @@
-import '/styles/text-animation.css';
 import { SplittingText } from './splittingText.module';
 import { getProps } from './getProps.module';
 import { setProps } from './setProps.module';

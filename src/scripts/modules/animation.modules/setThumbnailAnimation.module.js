@@ -1,4 +1,3 @@
-import '/styles/thumbnail-animation.css';
 import { getProps } from './getProps.module';
 import { setProps } from './setProps.module';
 import { createCovers } from './createCovers.module';

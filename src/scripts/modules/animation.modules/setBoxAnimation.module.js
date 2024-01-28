@@ -1,4 +1,3 @@
-import '/styles/box-animation.css';
 import { getProps } from './getProps.module';
 import { setProps } from './setProps.module';
 
