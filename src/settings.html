@@ -27,23 +27,21 @@
         <h2>usage</h2>
         <ul>
           <li>
-            <span class="file">anim.config.json</span
-            >はルート直下に格納してください
-            <ul>
-              <li>
-                ルート直下に<span class="file">anim.config.json</span
-                >が見当たらない場合は<span class="file">animation.util.js</span
-                >に記載された初期値が適用されます。
-              </li>
-            </ul>
-          </li>
-          <li>
             一部の項目はテキストアニメーションとそれ以外で参照値が違います。
           </li>
         </ul>
+        <pre>
+<code>
+    new AnimationUtils({
+      // 設定を変更するプロパティを記述（デフォルト設定を使用する場合は省略可）
+      rootMargin: 'top 50%',
+      coverColor: 'red',
+      ...
+    })
+</code>
       </section>
       <section class="settings">
-        <h2>anim.config.json</h2>
+        <h2>property</h2>
         <ul>
           <li>
             共通
@@ -156,17 +154,17 @@
       <section class="unique">
         <h2>uniqueSettings</h2>
         <p>ページによって個別に設定を変更したい場合は、該当するHTMLファイルに<span class="file">uniqueSettings</span
-                >というオブジェクトを作成し、プロパティを記述することで、そのページのみ指定した設定が適用されます。</p>
+                >というオブジェクトを作成し、プロパティを記入することで、そのページだけ変更できます。</p>
                         <pre>
 <code>
   &lt;script"&gt;
     const uniqueSettings = {
-      effectDuration: 0.6,  // このページのみアニメーションに要する時間を変更する
-      initialTransparency: 1  //  このページのみ初期透過度を変更する
+      effectDuration: 0.6,  // このページだけアニメーションに要する時間を変更する
+      initialTransparency: 1  //  このページだけ初期透過度を変更する
     }
   &lt;/script"&gt;
 
-  &lt;!-- animation.utils.jsの読み込みよりも先に設定してください。 --&gt;
+  &lt;!-- AnimationUtilインスタンスの生成よりも先に設定してください。 --&gt;
 </code>
         </pre>
       </section>

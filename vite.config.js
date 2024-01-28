@@ -16,8 +16,8 @@ export default defineConfig({
     rollupOptions: {
       input: filenameList,
       output: {
-        entryFileNames: `assets/[name].js`,
-        chunkFileNames: `assets/[name].js`,
+        entryFileNames: `assets/scripts/[name].js`,
+        chunkFileNames: `assets/scripts/[name].js`,
         assetFileNames: assetInfo => {
           let extType = assetInfo.name.split('.')[1];
           if (/png|jpe?g|svg|gif|webp/.test(extType)) {

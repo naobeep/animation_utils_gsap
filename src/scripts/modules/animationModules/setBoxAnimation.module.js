@@ -7,12 +7,12 @@ document.querySelectorAll('.box-animation').forEach(item => {
 /**
  * ブロック要素のアニメーションを実行します。
  */
-export const setBoxAnimation = () => {
+export const setBoxAnimation = settings => {
   document.querySelectorAll('.animation-target').forEach(target => {
     const items = target.querySelectorAll('.box-animation');
     items.forEach(item => {
-      const props = getProps(item);
-      setProps(item, target, props, false);
+      const props = getProps(item, settings);
+      setProps(item, target, props, settings, false);
     });
   });
 };

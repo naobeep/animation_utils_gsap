@@ -1,26 +1,5 @@
 /**
- * anim.config.jsonのjsonデータを取得し、ボックスに変換して返却します。
- * @returns jsonSettings
- */
-const getSettingsJson = async () => {
-  try {
-    const jsonSettings = await fetch('/anim.config.json').then(res =>
-      res.json()
-    );
-    return jsonSettings;
-  } catch {
-    console.log('anim.config.jsonをルート直下に格納してください');
-  }
-};
-const settingsJson = await getSettingsJson();
-
-const userSettings =
-  typeof uniqueSettings !== 'undefined'
-    ? { ...settingsJson, ...uniqueSettings }
-    : settingsJson;
-
-/**
- * 設定の既定値です。anim.config.jsonが見当たらない場合、こちらの値が適用されます。
+ * 設定の既定値です。
  * @type {
  * backConfig: number,
  * effectDuration: number,
@@ -57,7 +36,12 @@ const defaultSettings = {
   thumbnailDuration: 0.3,
 };
 
-// 設定のマージ
-const settings = { ...defaultSettings, ...userSettings };
-
-export { settings };
+export const getSettings = props => {
+  const userSettings =
+    typeof uniqueSettings !== 'undefined'
+      ? { ...props, ...uniqueSettings }
+      : props;
+  // 設定のマージ
+  const settings = { ...defaultSettings, ...userSettings };
+  return settings;
+};

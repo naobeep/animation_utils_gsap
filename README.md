@@ -178,6 +178,8 @@
 
 - 3.5.1 20240128
   - animation.cssをJSファイルに統合
+  - anim.config.json廃止
+    - 設定変更の際はインスタンスの際にプロパティを指定する方式に変更
 - 3.5.0 20231224
   - package update
   - viteのアップデートに伴いvite.config.js修正

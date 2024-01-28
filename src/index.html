@@ -15,7 +15,7 @@
           <h1 class="text-animation fall back rotateY duration3">
             Animation Utils
           </h1>
-          <p style="text-align: end; font-size: 1.5rem">version3.5.1</p>
+          <p style="text-align: end; font-size: 1.5rem">version3.6.0</p>
         </div>
       </header>
       <nav class="global-nav">
@@ -62,12 +62,12 @@
         <h2 class="download">Download</h2>
         <ul>
           <li>
-            <a href="/zip/animation.utils350.zip">animation.utils350.zip</a>
-            (ver3.5.0) 20231224
+            <a href="/zip/animation.utils360.zip">animation.utils350.zip</a>
+            (ver3.6.0) 20240129
           </li>
           <li>
-            <a href="/zip/source_code350.zip">source_code</a>
-            (ver3.5.0) 20231224
+            <a href="/zip/source_code360.zip">source_code</a>
+            (ver3.6.0) 20240129
           </li>
         </ul>
       </section>
@@ -75,27 +75,35 @@
         <h2>install</h2>
         <ol class="install">
           <li>
-            ルート直下に<span class="file">anim.config.json</span>を格納する。
+            <span class="file">animation.utils.js</span>
+            を任意の場所に格納する。
           </li>
           <li>
-            HTMLで <span class="file">animation.utils.js</span> を読み込む。
+            任意のJSファイルで<span class="file">animation.utils.js</span
+            >から<span class="file">AnimationUtils</span>をインポートし
+            インスタンスする。
+            <pre>
+    <code>
+//  index.js
+
+import { AnimationUtils } from "./path/animation.utils";
+new AnimationUtils()
+    </code>
+            </pre>
+          </li>
+          <li>
+            HTMLで
+            <span class="file">AnimationUtils</span>
+            をインスタンスしたJSファイルをモジュールとして読み込む。
+            <pre>
+    <code>
+&lt;script type="module" src="./path/index.js"&gt;&lt;/script&gt;
+
+&lt;!-- importを使用しているので type="module" 属性が必須となります --&gt;
+    </code>
+            </pre>
           </li>
         </ol>
-        <pre>
-<code>
-  &lt;script type="module" src="./animation.utils.js"&gt;&lt;/script&gt;
-
-  &lt;!-- top-level-awaitを使用しているので type="module" 属性が必須となります --&gt;
-</code>
-        </pre>
-        <ul>
-          <li>
-            <span class="file">animation.utils.js</span>を読み込む際は、<span
-              class="file"
-              >type="module"</span
-            >属性が必須となります。
-          </li>
-        </ul>
       </section>
       <section id="text-animation">
         <h2><a href="./text.html">text-animation</a></h2>
@@ -330,5 +338,6 @@
       };
     </script>
     <script src="./scripts/animation.utils.js" type="module"></script>
+    <script src="./scripts//main.js" type="module"></script>
   </body>
 </html>

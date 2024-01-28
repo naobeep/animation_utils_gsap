@@ -6,10 +6,6 @@ gsap.config({
   nullTargetWarn: false,
 });
 
-import { settings } from './getSettings.module';
-
-const { effectDuration, markers, boxMarkers } = settings;
-
 /**
  * 指定したアイテムにアニメーションのプロパティを設定します。
  * @param {nodeList} animationItems アニメーションを付与する対象をノードリストで指定します。
@@ -17,7 +13,15 @@ const { effectDuration, markers, boxMarkers } = settings;
  * @param {{fromProps: GSAPTweenVars, toProps: GSAPTweenVars, staggerProps: GSAPStaggerVars, triggerProps: GSAPTweenTarget}} props GSAPに使用するプロパティです。
  * @param {boolean} isText animationItemsがテキストか否か。
  */
-const setProps = (animationItems, triggerTarget, props, isText = true) => {
+export const setProps = (
+  animationItems,
+  triggerTarget,
+  props,
+  settings,
+  isText = true
+) => {
+  const { effectDuration, markers, boxMarkers } = settings;
+
   gsap.fromTo(
     animationItems,
     {
@@ -46,5 +50,3 @@ const setProps = (animationItems, triggerTarget, props, isText = true) => {
     }
   );
 };
-
-export { setProps };

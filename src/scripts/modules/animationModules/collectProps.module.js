@@ -1,32 +1,31 @@
 import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
-import { settings } from './getSettings.module';
-const {
-  backConfig,
-  effectDuration,
-  elasticConfig,
-  scaleDownFrom,
-  scrub,
-  scrubEnd,
-  slowMoConfig,
-  textAmountTime,
-  textDelayTime,
-  coverColor,
-  moveDistance,
-  thumbnailDelayTime,
-  thumbnailDuration,
-} = settings;
 
 /**
  * クラス名に対応するプロパティを収集し、オブジェクトとして返却します。
  * @param {string} name クラス名です。
  * @returns { fromProps, toProps, staggerProps, triggerProps }
  */
-export const collectProps = name => {
+export const collectProps = (name, settings) => {
   const fromProps = {};
   const toProps = {};
   const staggerProps = {};
   const triggerProps = {};
+  const {
+    backConfig,
+    effectDuration,
+    elasticConfig,
+    scaleDownFrom,
+    scrub,
+    scrubEnd,
+    slowMoConfig,
+    textAmountTime,
+    textDelayTime,
+    coverColor,
+    moveDistance,
+    thumbnailDelayTime,
+    thumbnailDuration,
+  } = settings;
 
   switch (true) {
     // root-margin
