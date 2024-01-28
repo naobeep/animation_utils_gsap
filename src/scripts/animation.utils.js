@@ -5,9 +5,9 @@
  * @author: naobeep
 */
 
-import { setTextAnimation } from './modules/setTextAnimation.module';
-import { setBoxAnimation } from './modules/setBoxAnimation.module';
-import { setThumbnailAnimation } from './modules/setThumbnailAnimation.module';
+import { setTextAnimation } from './modules/animation.modules/setTextAnimation.module';
+import { setBoxAnimation } from './modules/animation.modules/setBoxAnimation.module';
+import { setThumbnailAnimation } from './modules/animation.modules/setThumbnailAnimation.module';
 
 export class AnimationUtils {
   constructor() {
