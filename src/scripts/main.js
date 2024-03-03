@@ -1,2 +1,2 @@
-import { AnimationUtils } from "./animation.utils";
-new AnimationUtils()
+import { AnimationUtils } from './animation.utils';
+new AnimationUtils();
