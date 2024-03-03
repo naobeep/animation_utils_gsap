@@ -9,10 +9,10 @@ import { setTextAnimation } from './modules/animationModules/setTextAnimation.mo
 import { setBoxAnimation } from './modules/animationModules/setBoxAnimation.module';
 import { setThumbnailAnimation } from './modules/animationModules/setThumbnailAnimation.module';
 import { getSettings } from './modules/animationModules/getSettings.module';
-// import { setStyle } from './modules/initialize/setStyle.module';
-import '../styles/animationUtilsStyle.css'
+import { setStyle } from './modules/initialize/setStyle.module';
+// import '../styles/animationUtilsStyle.css'
 import * as pace from 'pace-js';
-import 'pace-js/themes/blue/pace-theme-material.css';
+// import 'pace-js/themes/blue/pace-theme-material.css';
 pace.start();
 
 export class AnimationUtils {
@@ -22,7 +22,7 @@ export class AnimationUtils {
   }
   _init() {
     console.log(this.userSettings);
-    // setStyle();
+    setStyle();
     this._observe();
   }
   _applyAnimations() {
