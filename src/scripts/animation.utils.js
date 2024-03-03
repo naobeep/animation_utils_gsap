@@ -10,10 +10,9 @@ import { setBoxAnimation } from './modules/animationModules/setBoxAnimation.modu
 import { setThumbnailAnimation } from './modules/animationModules/setThumbnailAnimation.module';
 import { getSettings } from './modules/animationModules/getSettings.module';
 import { setStyle } from './modules/initialize/setStyle.module';
-import  * as pace from "pace-js";
-import 'pace-js/themes/blue/pace-theme-loading-bar.css'
-console.log(pace);
-pace.start()
+import * as pace from 'pace-js';
+import 'pace-js/themes/blue/pace-theme-material.css';
+pace.start();
 
 export class AnimationUtils {
   constructor(userSettings) {
@@ -34,7 +33,7 @@ export class AnimationUtils {
   }
   async _done(ms) {
     await this._delay(ms);
-    this._applyAnimations()
+    this._applyAnimations();
   }
   _observe() {
     const body = document.body;

@@ -181,6 +181,8 @@ new AnimationUtils()
 
 ## change log
 
+- 3.7.0 20240304
+  - ローディングエフェクト追加
 - 3.6.0 20240129
   - package update
   - anim.config.json廃止
