@@ -1,0 +1,79 @@
+.pace {
+  -webkit-pointer-events: none;
+  pointer-events: none;
+
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -ms-box-sizing: border-box;
+  -o-box-sizing: border-box;
+  box-sizing: border-box;
+
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  border-radius: 10px;
+
+  -webkit-background-clip: padding-box;
+  -moz-background-clip: padding;
+  background-clip: padding-box;
+
+  z-index: 2000;
+  position: fixed;
+  margin: auto;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 200px;
+  height: 50px;
+}
+
+.pace .pace-progress {
+  transform: none !important;
+  text-align: center;
+  font-weight: 100;
+  font-size: 3em;
+  font-family: 'Helvetica Neue', 'Yu Gothic', 'Meiryo', sans-serif;
+  color: #fff;
+}
+
+.pace .pace-progress:after {
+  content: attr(data-progress-text);
+  display: block;
+}
+
+/* .pace-progress-inner {
+  border: 1px solid #0072bc;
+  background-color: #0072bc;
+  width: 100px;
+  height: 100px;
+  border-radius: 20px;
+  margin: 0 auto;
+
+  animation: loading 3s infinite ease-in-out;
+} */
+
+.pace.pace-inactive {
+  display: none;
+}
+
+/* @keyframes loading {
+  0% {
+    transform: scale(1,1);
+  }
+  25% {
+    transform: scale(1.2,0.8);
+  }
+  50% {
+    transform: scale(1,1);
+  }
+  75% {
+    transform: scale(1.2,0.8);
+  }
+  100% {
+    transform: scale(1,1);
+  }
+} */
