@@ -1,11 +1,3 @@
-.pace-running .container {
-  opacity: 0;
-}
-.pace-done .container {
-  transition: opacity 1s;
-  opacity: 1;
-}
-
 body {
   background-color: #070f26;
 }
