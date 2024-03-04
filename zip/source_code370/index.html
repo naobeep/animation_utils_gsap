@@ -2,13 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./assets/images/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>animation utils</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
-
-    <script type="module" crossorigin src="./assets/scripts/main.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/styles/style.css">
+    <link rel="stylesheet" href="./styles/style.css" />
   </head>
   <body>
     <div class="container">
@@ -17,7 +15,7 @@
           <h1 class="text-animation fall back rotateY duration3">
             Animation Utils
           </h1>
-          <p style="text-align: end; font-size: 1.5rem">version3.6.0</p>
+          <p style="text-align: end; font-size: 1.5rem">version3.7.0</p>
         </div>
       </header>
       <nav class="global-nav">
@@ -31,25 +29,25 @@
       </nav>
       <div class="copy">
         <p
-          class="text-animation rotate2 vertical bounce shuffle duration6 delay4"
+          class="text-animation rotate2 vertical bounce shuffle duration6 delay2"
         >
           手軽で
         </p>
-        <p class="box-animation delay8 horizontal back duration3 root-margin70">
+        <p class="box-animation delay6 horizontal back duration3 root-margin70">
           多彩な
         </p>
-        <div class="thumbnail-animation delay10 root-margin70 center">
+        <div class="thumbnail-animation delay8 root-margin70 center">
           <p>アニメーションライブラリ</p>
         </div>
       </div>
       <h3>コンセプト</h3>
       <ul>
-        <li>JavaScriptに一切触らずにアニメーションを実装する</li>
+        <li>HTMLの編集だけで要素をアニメーションさせる</li>
         <li>スクロールに連動してアニメーションを発火させる</li>
         <li>
           ユーティリティクラスの組み合わせで多彩なアニメーションを可能にする
         </li>
-        <li><a href="https://greensock.com/gsap/">GSAP</a>を使用しています</li>
+        <li><a href="https://greensock.com/gsap/">GSAP</a>使用</li>
       </ul>
       <div class="index">
         <h3>index</h3>
@@ -237,7 +235,7 @@ new AnimationUtils()
         </p>
         <div class="thumbnail-target flex">
           <div class="thumbnail-animation cover-slide">
-            <img src="./assets/images/001.jpg" alt="" />
+            <img src="./images/001.jpg" alt="" />
           </div>
         </div>
         <div class="usage">
@@ -275,17 +273,17 @@ new AnimationUtils()
           <div class="flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./assets/images/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-delay1">
-                <img src="./assets/images/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-delay2">
-                <img src="./assets/images/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
           </div>
@@ -326,7 +324,7 @@ new AnimationUtils()
         boxMarkers: true,
       };
     </script>
-
-
+    <script src="./scripts/animation.utils.js" type="module"></script>
+    <script src="./scripts//main.js" type="module"></script>
   </body>
 </html>

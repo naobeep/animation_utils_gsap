@@ -1,0 +1,26 @@
+import { getProps } from './getProps.module';
+import { setProps } from './setProps.module';
+import { createCovers } from './createCovers.module';
+
+const thumbnails = document.querySelectorAll('.thumbnail-animation');
+createCovers(thumbnails);
+thumbnails.forEach(thumbnail => {
+  thumbnail.outerHTML = `<div class="thumbnail-target">${thumbnail.outerHTML}</div>`;
+});
+
+/**
+ * サムネイルにシャッターアニメーションを追加します。
+ */
+export const setThumbnailAnimation = settings => {
+  document.querySelectorAll('.thumbnail-target').forEach(target => {
+    target.style.opacity = 1;
+    const thumbnail = target.querySelector('.thumbnail-animation');
+    const cover = target.querySelector('.cover');
+    const image = target.querySelector('.thumbnail-animation img');
+    const thumbnailProps = getProps(thumbnail, settings);
+    const coverProps = getProps(cover, settings);
+    coverProps.toProps.delay = thumbnailProps.toProps.delay;
+    setProps(cover, target, coverProps, settings, false);
+    setProps(image, target, thumbnailProps, settings, false);
+  });
+};
