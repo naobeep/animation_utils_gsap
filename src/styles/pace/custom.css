@@ -45,35 +45,38 @@
   display: block;
 }
 
-/* .pace-progress-inner {
-  border: 1px solid #0072bc;
+.pace-progress-inner {
   background-color: #0072bc;
-  width: 100px;
-  height: 100px;
-  border-radius: 20px;
+  width: 10px;
+  height: 10px;
   margin: 0 auto;
+  transform-origin: center 500%;
+  translate: 0 -500%;
 
-  animation: loading 3s infinite ease-in-out;
-} */
+  animation: loading 3s infinite linear;
+}
 
 .pace.pace-inactive {
   display: none;
 }
 
-/* @keyframes loading {
+@keyframes loading {
   0% {
-    transform: scale(1,1);
-  }
-  25% {
-    transform: scale(1.2,0.8);
+    scale: 0;
+    background-color: #0072bc;
+    border-radius: 0%;
   }
   50% {
-    transform: scale(1,1);
-  }
-  75% {
-    transform: scale(1.2,0.8);
+    scale: 5;
+    translate: 0 -100px;
+    background-color: #fff;
+    rotate: 180deg;
+    border-radius: 100%;
   }
   100% {
-    transform: scale(1,1);
+    scale: 0;
+    background-color: #0072bc;
+    rotate: 360deg;
+    border-radius: 0%;
   }
-} */
+}
