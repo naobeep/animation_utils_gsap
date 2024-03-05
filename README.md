@@ -184,6 +184,7 @@ new AnimationUtils()
 - 3.7.0 20240305
   - ローディングエフェクト追加
   - README修正
+  - package update
 - 3.6.0 20240129
   - package update
   - anim.config.json廃止

@@ -1,7 +1,7 @@
 {
   "name": "animation.utils",
   "private": true,
-  "version": "3.6.0",
+  "version": "3.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,7 @@
     "postcss": "^8.4.35",
     "rimraf": "^5.0.5",
     "terser": "^5.28.1",
-    "vite": "^5.1.4"
+    "vite": "^5.1.5"
   },
   "dependencies": {
     "gsap": "^3.12.5",
