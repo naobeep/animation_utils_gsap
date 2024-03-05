@@ -100,7 +100,7 @@ export const setStyle = () => {
   height: 10px;
   margin: 0 auto;
   transform-origin: center 500%;
-  translate: 0 -500%;
+  translate: 0 -750%;
 
   animation: loading 3s infinite linear;
 }
