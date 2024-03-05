@@ -53,7 +53,7 @@
   transform-origin: center 500%;
   translate: 0 -500%;
 
-  animation: loading 3s infinite linear;
+  animation: loading 1.5s infinite linear;
 }
 
 .pace.pace-inactive {
