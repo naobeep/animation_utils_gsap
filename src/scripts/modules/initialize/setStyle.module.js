@@ -128,8 +128,7 @@ export const setStyle = () => {
     rotate: 360deg;
     border-radius: 0%;
   }
-}
-      `;
+}`;
   style.innerHTML = styleText;
   head.append(style);
 };
