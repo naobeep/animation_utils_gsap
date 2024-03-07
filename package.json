@@ -13,10 +13,10 @@
   "devDependencies": {
     "autoprefixer": "^10.4.18",
     "css-declaration-sorter": "^7.1.1",
-    "cssnano": "^6.0.5",
+    "cssnano": "^6.1.0",
     "postcss": "^8.4.35",
     "rimraf": "^5.0.5",
-    "terser": "^5.28.1",
+    "terser": "^5.29.1",
     "vite": "^5.1.5"
   },
   "dependencies": {
