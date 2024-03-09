@@ -58,6 +58,20 @@ export const collectProps = (name, settings) => {
       fromProps.transformOrigin = `${radius}px center`;
       break;
 
+    // rotate
+    case /^rotateX.*$/.test(name):
+      const rotateX = parseInt(name.replace('rotateX', ''));
+      fromProps.rotationX = rotateX;
+      break;
+    case /^rotateY.*$/.test(name):
+      const rotateY = parseInt(name.replace('rotateY', ''));
+      fromProps.rotationY = rotateY;
+      break;
+    case /^rotate.*$/.test(name):
+      const rotate = parseInt(name.replace('rotate', ''));
+      fromProps.rotation = rotate;
+      break;
+
     // leave
     case /^leave-.*$/.test(name):
       fromProps.autoAlpha = 100;
@@ -226,20 +240,6 @@ export const collectProps = (name, settings) => {
           break;
         case 'scale-up':
           fromProps.scale = 0;
-          break;
-
-        // rotate
-        case 'rotate':
-          fromProps.rotation = 360;
-          break;
-        case 'rotate2':
-          fromProps.rotation = 720;
-          break;
-        case 'rotateX':
-          fromProps.rotationX = 360;
-          break;
-        case 'rotateY':
-          fromProps.rotationY = 360;
           break;
 
         // special
