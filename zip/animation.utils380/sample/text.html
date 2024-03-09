@@ -634,28 +634,28 @@
           </ul>
         </div>
         <div class="item">
-          <h3>rotate</h3>
-          <p class="text-animation large-text rotate">
+          <h3>rotate1~（1度刻み）</h3>
+          <p class="text-animation large-text rotate360">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>反時計回りに一回転します。</li>
+            <li>指定した角度から始まり正常な位置まで回転します。（360=反時計回りに一回転）</li>
           </ul>
         </div>
         <div class="item">
-          <h3>rotate2</h3>
-          <p class="text-animation large-text rotate2">
+          <h3>rotate-1~（1度刻み）</h3>
+          <p class="text-animation large-text rotate-360">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              反時計回りに2回転します。下記rotate-radiusと組み合わせると効果的です
+              -（マイナス）の値を指定すると時計回りに回転します。（-360=時計回りに一回転）
             </li>
           </ul>
         </div>
         <div class="item">
           <h3>rotate-radius1~（1px刻み）</h3>
-          <p class="text-animation large-text rotate rotate-radius150">
+          <p class="text-animation large-text rotate360 rotate-radius150">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -665,8 +665,8 @@
           </ul>
         </div>
         <div class="item">
-          <h3>rotateX</h3>
-          <p class="text-animation large-text rotateX">
+          <h3>rotateX1~（1度刻み）</h3>
+          <p class="text-animation large-text rotateX360">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -674,8 +674,8 @@
           </ul>
         </div>
         <div class="item">
-          <h3>rotateY</h3>
-          <p class="text-animation large-text rotateY">
+          <h3>rotateY1~（1度刻み）</h3>
+          <p class="text-animation large-text rotateY360">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -729,7 +729,7 @@
           <ul>
             <li>
               風に巻かれるように一回転します。<br />
-              （rotate rotate-radius150
+              （rotate360 rotate-radius150
               duration3とほぼ同等。微々たるものですがこちらのほうがパフォーマンスが向上します。）
             </li>
             <li>
@@ -746,7 +746,7 @@
           <ul>
             <li>
               風に巻かれるように2回転します。<br />
-              （rotate2 rotate-radius150
+              （rotate720 rotate-radius150
               duration3とほぼ同等。微々たるものですがこちらのほうがパフォーマンスが向上します。）
             </li>
             <li>

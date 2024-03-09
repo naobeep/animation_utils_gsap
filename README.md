@@ -182,7 +182,7 @@ new AnimationUtils()
 ## change log
 
 - 3.8.0 20240310
-  - rotateユーティリティを角度指定に変更
+  - **破壊的変更**rotate, rotateX, rotateYユーティリティを角度指定に変更
 - 3.7.1 20240306
   - 微修正
 - 3.7.0 20240305
