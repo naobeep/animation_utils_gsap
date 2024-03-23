@@ -68,7 +68,10 @@ export const collectProps = (name, settings) => {
       fromProps.rotationY = rotateY;
       break;
     case /^rotate.*$/.test(name):
-      const rotate = parseInt(name.replace('rotate', ''));
+      const rotate =
+        name.replace('rotate', '') === ''
+          ? 360
+          : parseInt(name.replace('rotate', ''));
       fromProps.rotation = rotate;
       break;
 

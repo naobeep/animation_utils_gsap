@@ -42,6 +42,5 @@ export const getSettings = props => {
       ? { ...props, ...uniqueSettings }
       : props;
   // 設定のマージ
-  const settings = { ...defaultSettings, ...userSettings };
-  return settings;
+  return { ...defaultSettings, ...userSettings };
 };

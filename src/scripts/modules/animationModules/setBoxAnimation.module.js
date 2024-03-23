@@ -12,7 +12,14 @@ export const setBoxAnimation = settings => {
     const items = target.querySelectorAll('.box-animation');
     items.forEach(item => {
       const props = getProps(item, settings);
-      setProps(item, target, props, settings, false);
+      const arg = {
+        animationItems: item,
+        triggerTarget: target,
+        props,
+        settings,
+        isText: true,
+      };
+      setProps(arg);
     });
   });
 };
