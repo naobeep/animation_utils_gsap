@@ -326,6 +326,8 @@
         <ul>
           <li>fall</li>
           <li>rise</li>
+          <li>left</li>
+          <li>right</li>
           <li>vertical</li>
           <li>vertical-up</li>
           <li>horizontal</li>
@@ -346,25 +348,51 @@
           </ul>
         </div>
         <div class="item">
-          <h3>fall</h3>
+          <h3>fall1~(1px単位)</h3>
           <p class="text-animation large-text fall">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              上から下にmoveDistanceで指定した距離（初期値:100px）移動します。
+              上から下に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
             </li>
+            <li>-（マイナス）の値を指定した場合はriseと同じ動きになります。</li>
           </ul>
         </div>
         <div class="item">
-          <h3>rise</h3>
+          <h3>rise1~(1px単位)</h3>
           <p class="text-animation large-text rise">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              下から上にmoveDistanceで指定した距離（初期値:100px）移動します。
+              下から上に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
             </li>
+            <li>-（マイナス）の値を指定した場合はfallと同じ動きになります。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>left1~(1px単位)</h3>
+          <p class="text-animation large-text left">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>
+              右から左に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
+            <li>-（マイナス）の値を指定した場合はrightと同じ動きになります。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>right1~(1px単位)</h3>
+          <p class="text-animation large-text right">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>
+              左から右に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
+            <li>-（マイナス）の値を指定した場合はleftと同じ動きになります。</li>
           </ul>
         </div>
         <div class="item">

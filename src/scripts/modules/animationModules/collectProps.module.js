@@ -75,6 +75,36 @@ export const collectProps = (name, settings) => {
       fromProps.rotation = rotate;
       break;
 
+    // direction
+    case /^fall.*$/.test(name):
+      const fall =
+        name.replace('fall', '') === ''
+          ? -moveDistance
+          : -parseInt(name.replace('fall', ''));
+      fromProps.y = fall;
+      break;
+    case /^rise.*$/.test(name):
+      const rise =
+        name.replace('rise', '') === ''
+          ? moveDistance
+          : parseInt(name.replace('rise', ''));
+      fromProps.y = rise;
+      break;
+    case /^left.*$/.test(name):
+      const left =
+        name.replace('left', '') === ''
+          ? moveDistance
+          : parseInt(name.replace('left', ''));
+      fromProps.x = left;
+      break;
+    case /^right.*$/.test(name):
+      const right =
+        name.replace('right', '') === ''
+          ? -moveDistance
+          : -parseInt(name.replace('right', ''));
+      fromProps.x = right;
+      break;
+
     // leave
     case /^leave-.*$/.test(name):
       fromProps.autoAlpha = 100;
@@ -184,18 +214,6 @@ export const collectProps = (name, settings) => {
           break;
         case 'horizontal-right':
           fromProps.x = '-100vw';
-          break;
-        case 'fall':
-          fromProps.y = -moveDistance;
-          break;
-        case 'rise':
-          fromProps.y = moveDistance;
-          break;
-        case 'left':
-          fromProps.x = moveDistance;
-          break;
-        case 'right':
-          fromProps.x = -moveDistance;
           break;
         case 'box-left':
           fromProps.x = '100%';
