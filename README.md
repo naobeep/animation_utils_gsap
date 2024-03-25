@@ -181,9 +181,10 @@ new AnimationUtils()
 
 ## change log
 
-- 3.9.0 20240325
+- 3.9.0 20240326
   - **破壊的変更**fall, rise, left, rightユーティリティをpx指定に変更
   - 関数setPropsの引数をオブジェクトに変更
+  - リファクタリング
 - 3.8.0 20240310
   - **破壊的変更**rotate, rotateX, rotateYユーティリティを角度指定に変更
 - 3.7.1 20240306
