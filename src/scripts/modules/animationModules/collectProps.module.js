@@ -1,6 +1,9 @@
 import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
 
+const ONE_ROTATION = 360;
+const _getIntNumber = (name, str) => parseInt(name.replace(str, ''));
+
 /**
  * クラス名に対応するプロパティを収集し、オブジェクトとして返却します。
  * @param {string} name クラス名です。
@@ -29,84 +32,80 @@ export const collectProps = (name, settings) => {
 
   switch (true) {
     // root-margin
-    case /^root-margin.*$/.test(name):
-      const margin = parseInt(name.replace('root-margin', ''));
+    case /^root-margin.*$/.test(name): {
+      const margin = _getIntNumber(name, 'root-margin');
       triggerProps.start = `top ${margin}%`;
       break;
-
+    }
     // visibility
-    case /^alpha.*$/.test(name):
-      const alpha = parseInt(name.replace('alpha', '')) / 100;
+    case /^alpha.*$/.test(name): {
+      const alpha = _getIntNumber(name, 'alpha') / 100;
       fromProps.autoAlpha = 1 * alpha;
       break;
+    }
 
     // duration
-    case /^duration.*$/.test(name):
-      const durationTime = parseInt(name.replace('duration', ''));
+    case /^duration.*$/.test(name): {
+      const durationTime = _getIntNumber(name, 'duration');
       toProps.duration = effectDuration * durationTime;
       break;
+    }
 
     // delay
-    case /^delay.*$/.test(name):
-      const delayTime = parseInt(name.replace('delay', ''));
+    case /^delay.*$/.test(name): {
+      const delayTime = _getIntNumber(name, 'delay');
       toProps.delay = effectDuration * delayTime;
       break;
+    }
 
     // rotate-radius
-    case /^rotate-radius.*$/.test(name):
-      const radius = parseInt(name.replace('rotate-radius', ''));
+    case /^rotate-radius.*$/.test(name): {
+      const radius = _getIntNumber(name, 'rotate-radius');
       fromProps.transformOrigin = `${radius}px center`;
       break;
+    }
 
     // rotate
-    case /^rotateX.*$/.test(name):
-      const rotateX = parseInt(name.replace('rotateX', ''));
+    case /^rotateX.*$/.test(name): {
+      const rotateX = _getIntNumber(name, 'rotateX') || ONE_ROTATION;
       fromProps.rotationX = rotateX;
       break;
-    case /^rotateY.*$/.test(name):
-      const rotateY = parseInt(name.replace('rotateY', ''));
+    }
+    case /^rotateY.*$/.test(name): {
+      const rotateY = _getIntNumber(name, 'rotateY') || ONE_ROTATION;
       fromProps.rotationY = rotateY;
       break;
-    case /^rotate.*$/.test(name):
-      const rotate =
-        name.replace('rotate', '') === ''
-          ? 360
-          : parseInt(name.replace('rotate', ''));
+    }
+    case /^rotate.*$/.test(name): {
+      const rotate = _getIntNumber(name, 'rotate') || ONE_ROTATION;
       fromProps.rotation = rotate;
       break;
+    }
 
     // direction
-    case /^fall.*$/.test(name):
-      const fall =
-        name.replace('fall', '') === ''
-          ? -moveDistance
-          : -parseInt(name.replace('fall', ''));
+    case /^fall.*$/.test(name): {
+      const fall = -_getIntNumber(name, 'fall') || -moveDistance;
       fromProps.y = fall;
       break;
-    case /^rise.*$/.test(name):
-      const rise =
-        name.replace('rise', '') === ''
-          ? moveDistance
-          : parseInt(name.replace('rise', ''));
+    }
+    case /^rise.*$/.test(name): {
+      const rise = _getIntNumber(name, 'rise') || moveDistance;
       fromProps.y = rise;
       break;
-    case /^left.*$/.test(name):
-      const left =
-        name.replace('left', '') === ''
-          ? moveDistance
-          : parseInt(name.replace('left', ''));
+    }
+    case /^left.*$/.test(name): {
+      const left = _getIntNumber(name, 'left') || moveDistance;
       fromProps.x = left;
       break;
-    case /^right.*$/.test(name):
-      const right =
-        name.replace('right', '') === ''
-          ? -moveDistance
-          : -parseInt(name.replace('right', ''));
+    }
+    case /^right.*$/.test(name): {
+      const right = -_getIntNumber(name, 'right') || -moveDistance;
       fromProps.x = right;
       break;
+    }
 
     // leave
-    case /^leave-.*$/.test(name):
+    case /^leave-.*$/.test(name): {
       fromProps.autoAlpha = 100;
       triggerProps.scrub = scrub;
       switch (name.replace('leave-', '')) {
@@ -157,19 +156,21 @@ export const collectProps = (name, settings) => {
           break;
       }
       break;
+    }
 
-    case /^thumbnail-duration.*$/.test(name):
-      const thumbnailDurationTime = parseInt(
-        name.replace('thumbnail-duration', '')
-      );
+    case /^thumbnail-duration.*$/.test(name): {
+      const thumbnailDurationTime =
+        _getIntNumber(name, 'thumbnail-duration') || 1;
       toProps.duration = thumbnailDuration * thumbnailDurationTime;
       break;
-    case /^thumbnail-delay.*$/.test(name):
-      const thumbnailDelay = parseInt(name.replace('thumbnail-delay', ''));
+    }
+    case /^thumbnail-delay.*$/.test(name): {
+      const thumbnailDelay = _getIntNumber(name, 'thumbnail-delay') || 1;
       toProps.delay = thumbnailDelayTime * thumbnailDelay;
       break;
+    }
 
-    case /.*/.test(name):
+    case /.*/.test(name): {
       switch (name) {
         // visibility
         case 'fade':
@@ -331,6 +332,7 @@ export const collectProps = (name, settings) => {
           break;
       }
       break;
+    }
 
     default:
       break;
