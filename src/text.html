@@ -40,7 +40,7 @@
   &lt;p class="text-animation"&gt;動かしたい文字列&lt;/p&gt;
   &lt;!-- テキストが入っていればタグは何でも良い --&gt;
 
-  &lt;p class="text-animation fall back"&gt;動かしたい文字列&lt;/p&gt;
+  &lt;p class="text-animation move-y back"&gt;動かしたい文字列&lt;/p&gt;
   &lt;!-- ユーティリティはtext-animationに続けて記述します --&gt;
 </code>
           </pre>
@@ -326,19 +326,17 @@
         <h2>direction</h2>
         <p>動く方向</p>
         <ul>
-          <li>fall</li>
-          <li>rise</li>
-          <li>left</li>
-          <li>right</li>
+          <li>move-y</li>
+          <li>move-x</li>
           <li>vertical</li>
           <li>vertical-up</li>
           <li>horizontal</li>
-          <li>leave-left</li>
+          <li>leave-move-x</li>
           <li>leave-right</li>
           <li>leave-rise</li>
-          <li>leave-fall</li>
+          <li>leave-move-y</li>
           <li>leave-horizontal</li>
-          <li>leave-left</li>
+          <li>leave-move-x</li>
           <li>leave-vertical</li>
           <li>leave-vertical-down</li>
         </ul>
@@ -350,32 +348,20 @@
           </ul>
         </div>
         <div class="item">
-          <h3>fall1~(1px単位)</h3>
-          <p class="text-animation large-text fall">
+          <h3>move-y1~(1px単位)</h3>
+          <p class="text-animation large-text move-y">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
               上から下に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
             </li>
-            <li>-（マイナス）の値を指定した場合はriseと同じ動きになります。</li>
+            <li>-（マイナス）の値を指定した場合は下から上に動きます。</li>
           </ul>
         </div>
         <div class="item">
-          <h3>rise1~(1px単位)</h3>
-          <p class="text-animation large-text rise">
-            Lorem ipsum dolor sit amet.
-          </p>
-          <ul>
-            <li>
-              下から上に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
-            </li>
-            <li>-（マイナス）の値を指定した場合はfallと同じ動きになります。</li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>left1~(1px単位)</h3>
-          <p class="text-animation large-text left">
+          <h3>move-x1~(1px単位)</h3>
+          <p class="text-animation large-text move-x">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -383,20 +369,8 @@
               右から左に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
             </li>
             <li>
-              -（マイナス）の値を指定した場合はrightと同じ動きになります。
+              -（マイナス）の値を指定した場合は左から右に動きます。
             </li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>right1~(1px単位)</h3>
-          <p class="text-animation large-text right">
-            Lorem ipsum dolor sit amet.
-          </p>
-          <ul>
-            <li>
-              左から右に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
-            </li>
-            <li>-（マイナス）の値を指定した場合はleftと同じ動きになります。</li>
           </ul>
         </div>
         <div class="item">
@@ -427,8 +401,8 @@
           </ul>
         </div>
         <div class="item">
-          <h3>leave-left</h3>
-          <p class="text-animation large-text leave-left">
+          <h3>leave-fall</h3>
+          <p class="text-animation large-text leave-fall">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -469,8 +443,8 @@
           </ul>
         </div>
         <div class="item">
-          <h3>leave-fall</h3>
-          <p class="text-animation large-text leave-fall">
+          <h3>leave-left</h3>
+          <p class="text-animation large-text leave-left">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -495,8 +469,8 @@
           </ul>
         </div>
         <div class="item">
-          <h3>leave-horizontal-left</h3>
-          <p class="text-animation large-text leave-horizontal-left">
+          <h3>leave-horizontal-move-x</h3>
+          <p class="text-animation large-text leave-horizontal-move-x">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -549,7 +523,7 @@
         </ul>
         <div class="item">
           <h3>default</h3>
-          <p class="text-animation large-text fall">
+          <p class="text-animation large-text move-y">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -558,7 +532,7 @@
         </div>
         <div class="item">
           <h3>linear</h3>
-          <p class="text-animation large-text fall linear">
+          <p class="text-animation large-text move-y linear">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -567,7 +541,7 @@
         </div>
         <div class="item">
           <h3>back</h3>
-          <p class="text-animation large-text fall back">
+          <p class="text-animation large-text move-y back">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -576,7 +550,7 @@
         </div>
         <div class="item">
           <h3>bounce</h3>
-          <p class="text-animation large-text fall bounce">
+          <p class="text-animation large-text move-y bounce">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -585,7 +559,7 @@
         </div>
         <div class="item">
           <h3>elastic</h3>
-          <p class="text-animation large-text fall elastic">
+          <p class="text-animation large-text move-y elastic">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -594,7 +568,7 @@
         </div>
         <div class="item">
           <h3>stepped</h3>
-          <p class="text-animation large-text fall stepped">
+          <p class="text-animation large-text move-y stepped">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -605,7 +579,7 @@
         </div>
         <div class="item">
           <h3>slowMo</h3>
-          <p class="text-animation large-text fall slowMo">
+          <p class="text-animation large-text move-y slowMo">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>

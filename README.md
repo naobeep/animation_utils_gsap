@@ -129,10 +129,8 @@ new AnimationUtils()
 | end                   | テキスト           | 最後の文字から逆順で発火する                                                                                                 |
 | edges                 | テキスト           | 両端から発火し中央に波及する                                                                                                 |
 | amount                | テキスト           | 時間内にすべてのアニメーションを発火させる                                                                                   |
-| fall                  | テキスト           | 上から下に moveDistance で指定した距離(初期値：100px) 移動する。                                                             |
-| rise                  | テキスト           | 下から上に moveDistance で指定した距離(初期値：100px) 移動する。                                                             |
-| left                  | テキスト           | 左から右に moveDistance で指定した距離(初期値：100px) 移動する。                                                             |
-| right                 | テキスト           | 右から左に moveDistance で指定した距離(初期値：100px) 移動する。                                                             |
+| move-y                | テキスト           | 上から下に moveDistance で指定した距離(初期値：100px) 移動する。                                                             |
+| move-x                | テキスト           | 左から右に moveDistance で指定した距離(初期値：100px) 移動する。                                                             |
 | leave-fall            | テキスト           | 上から下に moveDistance で指定した距離(初期値：100px) 移動して初期位置からずれる。自動で scrub がかかる。                    |
 | leave-rise            | テキスト           | 下から上に moveDistance で指定した距離(初期値：100px) 移動して初期位置からずれる。自動で scrub がかかる。                    |
 | leave-left            | テキスト           | 左から右に moveDistance で指定した距離(初期値：100px) 移動して初期位置からずれる。自動で scrub がかかる。                    |
@@ -167,10 +165,8 @@ new AnimationUtils()
 | whirl-wind2           | テキスト・ボックス | 風に巻かれるように 2 回転。この項目のみ duration は 1 秒で固定。rotate2 rotate-radius150 duration3 に相当する。               |
 | scrub                 | テキスト・ボックス | スクロール量とアニメーションの変化量を比例させる。                                                                           |
 | pin                   | テキスト・ボックス | 発火地点で要素を固定する(position: fixed;)。                                                                                 |
-| box-fall              | ボックス           | 要素の高さ分、下に移動して所定の位置に収まる                                                                                 |
-| box-rise              | ボックス           | 要素の高さ分、上に移動して所定の位置に収まる                                                                                 |
-| box-left              | ボックス           | 要素の幅分、左に移動して所定の位置に収まる                                                                                   |
-| box-right             | ボックス           | 要素の幅分、右に移動して所定の位置に収まる                                                                                   |
+| box-move-y            | ボックス           | 要素の高さ分、下に移動して所定の位置に収まる                                                                                 |
+| box-move-x            | ボックス           | 要素の幅分、左に移動して所定の位置に収まる                                                                                   |
 | leave-box-fall        | ボックス           | 要素の高さ分、下に移動して初期位置からずれる。自動で scrub がかかる。                                                        |
 | leave-box-rise        | ボックス           | 要素の高さ分、下に移動して初期位置からずれる。自動で scrub がかかる。                                                        |
 | leave-box-left        | ボックス           | 要素の幅分、左に移動して初期位置からずれる。自動で scrub がかかる。                                                          |
@@ -181,8 +177,13 @@ new AnimationUtils()
 
 ## change log
 
-- 3.9.0 20240326
-  - **破壊的変更**fall, rise, left, rightユーティリティをpx指定に変更
+- 3.9.0 20240327
+  - **破壊的変更**fall, riseユーティリティをmove-yユーティリティに統合
+  - **破壊的変更**left, rightユーティリティをmove-xユーティリティに統合
+  - **破壊的変更**box-fall, box-riseユーティリティをbox-move-yユーティリティに統合
+  - **破壊的変更**box-left, box-rightユーティリティをbox-move-xユーティリティに統合
+  - move-y, move-xユーティリティをpx指定に変更
+  - box-move-y, box-move-xユーティリティを整数倍指定に変更
   - 関数setPropsの引数をオブジェクトに変更
   - リファクタリング
 - 3.8.0 20240310

@@ -83,27 +83,26 @@ export const collectProps = (name, settings) => {
     }
 
     // direction
-    case /^fall.*$/.test(name): {
-      const fall = -_getInt(name, 'fall') || -moveDistance;
-      fromProps.y = fall;
+    case /^move-y.*$/.test(name): {
+      const moveY = -_getInt(name, 'move-y') || -moveDistance;
+      fromProps.y = moveY;
       break;
     }
-    case /^rise.*$/.test(name): {
-      const rise = _getInt(name, 'rise') || moveDistance;
-      fromProps.y = rise;
+    case /^move-x.*$/.test(name): {
+      const moveX = _getInt(name, 'move-x') || moveDistance;
+      fromProps.x = moveX;
       break;
     }
-    case /^left.*$/.test(name): {
-      const left = _getInt(name, 'left') || moveDistance;
-      fromProps.x = left;
+    case /^box-move-y.*$/.test(name): {
+      const boxMoveY = -_getInt(name, 'box-move-y') || -1;
+      fromProps.y = boxMoveY * 100 + '%';
       break;
     }
-    case /^right.*$/.test(name): {
-      const right = -_getInt(name, 'right') || -moveDistance;
-      fromProps.x = right;
+    case /^box-move-x.*$/.test(name): {
+      const boxMoveX = _getInt(name, 'box-move-x') || 1;
+      fromProps.x = boxMoveX * 100 + '%';
       break;
     }
-    
 
     // leave
     case /^leave-.*$/.test(name): {
@@ -215,18 +214,6 @@ export const collectProps = (name, settings) => {
           break;
         case 'horizontal-right':
           fromProps.x = '-100vw';
-          break;
-        case 'box-left':
-          fromProps.x = '100%';
-          break;
-        case 'box-right':
-          fromProps.x = '-100%';
-          break;
-        case 'box-fall':
-          fromProps.y = '-100%';
-          break;
-        case 'box-rise':
-          fromProps.y = '100%';
           break;
 
         // easing

@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>animation utils|object</title>
-    <link rel="shortcut icon" href="/assets/images/vite.svg" type="image/x-icon" />
+    <link
+      rel="shortcut icon"
+      href="/assets/images/vite.svg"
+      type="image/x-icon"
+    />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
   </head>
@@ -13,7 +17,9 @@
   <body>
     <div class="container">
       <header>
-        <h1 class="box-animation box-fall elastic duration6">Box Animation</h1>
+        <h1 class="box-animation box-move-y elastic duration6">
+          Box Animation
+        </h1>
       </header>
       <nav class="global-nav">
         <ul>
@@ -226,7 +232,7 @@
               >はtext-animationの発火点です。テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれてしまうことに注意してください。
             </li>
             <li>
-              box-fallやbox-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれることに注意してください。
+              box-move-yやbox-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれることに注意してください。
             </li>
           </ul>
         </div>
@@ -235,7 +241,7 @@
           <div class="flex">
             <div class="content box-animation horizontal">
               <div class="box-animation box box-right delay1">
-                <p class="text-animation fall delay2">Lorem ipsum dolor</p>
+                <p class="text-animation move-y delay2">Lorem ipsum dolor</p>
               </div>
             </div>
           </div>
@@ -243,7 +249,7 @@
 <code>
   &lt;div class="content box-animation horizontal"&gt;
     &lt;div class="box-animation box-right delay1"&gt;
-      &lt;p class="text-animation fall delay2"&gt;Lorem ipsum dolor&lt;/p&gt;
+      &lt;p class="text-animation move-y delay2"&gt;Lorem ipsum dolor&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 </code>
@@ -258,7 +264,7 @@
               テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれることに注意してください。
             </li>
             <li>
-              box-fallやbox-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれることに注意してください。
+              box-move-yやbox-riseなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれることに注意してください。
             </li>
           </ul>
         </div>
@@ -271,13 +277,10 @@
           テキストアニメーションの同項目に、縦、横の移動量を要素の高さ、幅に合わせたものを追加しています。
         </p>
         <ul>
-          <li>fall</li>
-          <li>horizontal</li>
-          <li>rise</li>
-          <li>box-fall</li>
-          <li>box-left</li>
-          <li>box-right</li>
-          <li>box-rise</li>
+          <li>move-y</li>
+          <li>move-x</li>
+          <li>box-move-y</li>
+          <li>box-move-x</li>
           <li>vertical</li>
           <li>vertical-up</li>
           <li>horizontal</li>
@@ -301,40 +304,44 @@
         </div>
         <div class="item">
           <div class="flex">
-            <div class="item-wrapper">
-              <h3>box-fall</h3>
-              <div class="box-animation box box-fall">
+            <div class="item-wrapper" style="width: 50%">
+              <h3>box-move-y1~(整数倍)</h3>
+              <div class="box-animation box box-move-y">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
                 <li>上から下に要素の高さ分移動します。</li>
+                <li>数値を省略すると要素の高さ分移動します</li>
               </ul>
             </div>
-            <div class="item-wrapper">
-              <h3>box-left</h3>
-              <div class="box-animation box box-left">
+            <div class="item-wrapper" style="width: 50%">
+              <h3>box-move-y-1~(整数倍)</h3>
+              <div class="box-animation box box-move-y-1">
+                Lorem ipsum dolor sit amet.
+              </div>
+              <ul>
+                <li>マイナスの値を指定すると下から上に移動します。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="flex">
+            <div class="item-wrapper" style="width: 50%">
+              <h3>box-move-x1~(整数倍)</h3>
+              <div class="box-animation box box-move-x">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
                 <li>右から左に要素の幅分移動します。</li>
+                <li>数値を省略すると要素の幅分移動します</li>
               </ul>
             </div>
-            <div class="item-wrapper">
-              <h3>box-right</h3>
-              <div class="box-animation box box-right">
+            <div class="item-wrapper" style="width: 50%">
+              <h3>box-move-x-1~(整数倍)</h3>
+              <div class="box-animation box box-move-x-1">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
-                <li>左から右に要素の幅分移動します。</li>
-              </ul>
-            </div>
-            <div class="item-wrapper">
-              <h3>box-rise</h3>
-              <div class="box-animation box box-rise">
-                Lorem ipsum dolor sit amet.
-              </div>
-              <ul>
-                <li>下から上に要素の高さ分移動します。</li>
+                <li>マイナスの値を指定すると左から右に移動します。</li>
               </ul>
             </div>
           </div>
@@ -498,7 +505,7 @@
         <div class="item">
           <h3>default</h3>
           <div class="flex">
-            <div class="box-animation box box-fall">
+            <div class="box-animation box box-move-y">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -509,7 +516,7 @@
         <div class="item">
           <h3>linear</h3>
           <div class="flex">
-            <div class="box-animation box box-fall linear">
+            <div class="box-animation box box-move-y linear">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -520,7 +527,7 @@
         <div class="item">
           <h3>back</h3>
           <div class="flex">
-            <div class="box-animation box box-fall back">
+            <div class="box-animation box box-move-y back">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -531,7 +538,7 @@
         <div class="item">
           <h3>bounce</h3>
           <div class="flex">
-            <div class="box-animation box box-fall bounce">
+            <div class="box-animation box box-move-y bounce">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -542,7 +549,7 @@
         <div class="item">
           <h3>elastic</h3>
           <div class="flex">
-            <div class="box-animation box box-fall elastic">
+            <div class="box-animation box box-move-y elastic">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -553,7 +560,7 @@
         <div class="item">
           <h3>slowMo</h3>
           <div class="flex">
-            <div class="box-animation box box-fall slowMo">
+            <div class="box-animation box box-move-y slowMo">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -564,7 +571,7 @@
         <div class="item">
           <h3>stepped</h3>
           <div class="flex">
-            <div class="box-animation box box-fall stepped">
+            <div class="box-animation box box-move-y stepped">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -706,20 +713,24 @@
             </div>
           </div>
           <ul>
-            <li>スクロール量と変化量を比例させます。このユーティリティに限り、変化が可逆的になります</li>
-            <li>leave-から始まるユーティリティにはデフォルトで設定されています。</li>
+            <li>
+              スクロール量と変化量を比例させます。このユーティリティに限り、変化が可逆的になります
+            </li>
+            <li>
+              leave-から始まるユーティリティにはデフォルトで設定されています。
+            </li>
           </ul>
         </div>
         <div class="item">
           <h3>pin</h3>
           <div class="flex">
-            <div class="box-animation box pin">
-              Lorem ipsum dolor sit amet.
-            </div>
+            <div class="box-animation box pin">Lorem ipsum dolor sit amet.</div>
           </div>
           <ul>
             <li>発火した場所で要素を固定します。(position: fixed;)</li>
-            <li>一定以上スクロールすると固定は解除されます。スクロール量は固定された位置の表示上の高さに比例します。</li>
+            <li>
+              一定以上スクロールすると固定は解除されます。スクロール量は固定された位置の表示上の高さに比例します。
+            </li>
           </ul>
         </div>
       </section>
@@ -729,9 +740,9 @@
     </div>
     <script>
       const uniqueSettings = {
-        markers:true,
-        boxMarkers:true
-      }
+        markers: true,
+        boxMarkers: true,
+      };
     </script>
     <script src="./scripts//main.js" type="module"></script>
   </body>
