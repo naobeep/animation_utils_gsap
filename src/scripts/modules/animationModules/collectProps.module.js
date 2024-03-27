@@ -3,6 +3,7 @@ import { SlowMo } from 'gsap/EasePack';
 
 const ONE_ROTATION = 360;
 const _getInt = (name, str) => parseInt(name.replace(str, ''));
+const _getFloat = (name, str) => parseFloat(name.replace(str, ''));
 
 /**
  * クラス名に対応するプロパティを収集し、オブジェクトとして返却します。
@@ -46,14 +47,14 @@ export const collectProps = (name, settings) => {
 
     // duration
     case /^duration.*$/.test(name): {
-      const durationTime = _getInt(name, 'duration');
+      const durationTime = _getFloat(name, 'duration');
       toProps.duration = effectDuration * durationTime;
       break;
     }
 
     // delay
     case /^delay.*$/.test(name): {
-      const delayTime = _getInt(name, 'delay');
+      const delayTime = _getFloat(name, 'delay');
       toProps.delay = effectDuration * delayTime;
       break;
     }
@@ -94,12 +95,12 @@ export const collectProps = (name, settings) => {
       break;
     }
     case /^box-move-y.*$/.test(name): {
-      const boxMoveY = -_getInt(name, 'box-move-y') || -1;
+      const boxMoveY = -_getFloat(name, 'box-move-y') || -1;
       fromProps.y = boxMoveY * 100 + '%';
       break;
     }
     case /^box-move-x.*$/.test(name): {
-      const boxMoveX = _getInt(name, 'box-move-x') || 1;
+      const boxMoveX = _getFloat(name, 'box-move-x') || 1;
       fromProps.x = boxMoveX * 100 + '%';
       break;
     }
@@ -158,13 +159,21 @@ export const collectProps = (name, settings) => {
       break;
     }
 
+    // scale
+    case /^scale.*$/.test(name): {
+      const scale = _getFloat(name, 'scale') || scaleDownFrom;
+      fromProps.scale = scale;
+      break;
+    }
+
+    // thumbnail
     case /^thumbnail-duration.*$/.test(name): {
-      const thumbnailDurationTime = _getInt(name, 'thumbnail-duration') || 1;
+      const thumbnailDurationTime = _getFloat(name, 'thumbnail-duration') || 1;
       toProps.duration = thumbnailDuration * thumbnailDurationTime;
       break;
     }
     case /^thumbnail-delay.*$/.test(name): {
-      const thumbnailDelay = _getInt(name, 'thumbnail-delay') || 1;
+      const thumbnailDelay = _getFloat(name, 'thumbnail-delay') || 1;
       toProps.delay = thumbnailDelayTime * thumbnailDelay;
       break;
     }
@@ -241,14 +250,6 @@ export const collectProps = (name, settings) => {
             slowMoConfig[1],
             false
           );
-          break;
-
-        // scale
-        case 'scale-down':
-          fromProps.scale = scaleDownFrom;
-          break;
-        case 'scale-up':
-          fromProps.scale = 0;
           break;
 
         // special

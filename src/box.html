@@ -310,7 +310,7 @@
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
-                <li>上から下に要素の高さ分移動します。</li>
+                <li>上から下に末尾で指定した要素の高さの倍率分移動します。</li>
                 <li>数値を省略すると要素の高さ分移動します</li>
               </ul>
             </div>
@@ -326,17 +326,17 @@
           </div>
           <div class="flex">
             <div class="item-wrapper" style="width: 50%">
-              <h3>box-move-x1~(整数倍)</h3>
+              <h3>box-move-x0.1~(倍率)</h3>
               <div class="box-animation box box-move-x">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
-                <li>右から左に要素の幅分移動します。</li>
+                <li>右から左に末尾で指定した要素の幅の倍率分移動します。</li>
                 <li>数値を省略すると要素の幅分移動します</li>
               </ul>
             </div>
             <div class="item-wrapper" style="width: 50%">
-              <h3>box-move-x-1~(整数倍)</h3>
+              <h3>box-move-x-0.1~(倍率)</h3>
               <div class="box-animation box box-move-x-1">
                 Lorem ipsum dolor sit amet.
               </div>
@@ -585,8 +585,7 @@
         <h2>scale</h2>
         <p>大きさの変動</p>
         <ul>
-          <li>scale-down</li>
-          <li>scale-up</li>
+          <li>scale</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -599,26 +598,27 @@
         </div>
         <div class="item">
           <div>
-            <h3>scale-down</h3>
+            <h3>scale0.1~（倍率）</h3>
             <div class="flex">
-              <div class="box-animation box scale-down">
+              <div class="box-animation box scale0.4">
                 Lorem ipsum dolor sit amet.
               </div>
             </div>
           </div>
           <ul>
-            <li>拡大されたアイテムが規定値まで縮小します。</li>
+            <li>末尾で指定した数値の倍率分拡大・縮小して始まり。規定値に戻ります。</li>
+            <li>数値を省略した場合はscaleDownFromに指定した値（初期値：5）が適用されます。</li>
           </ul>
         </div>
         <div class="item">
-          <h3>scale-up</h3>
+          <h3>scale-0.1~（倍率）</h3>
           <div class="flex">
-            <div class="box-animation box scale-up">
+            <div class="box-animation box scale-1">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
           <ul>
-            <li>縮小されたアイテムが規定値まで拡大します。</li>
+            <li>マイナスの値を指定すると指定した数値の倍率から始まり、一度0まで縮小してから規定値に戻ります。</li>
           </ul>
         </div>
         <a href="#">goto top</a>
