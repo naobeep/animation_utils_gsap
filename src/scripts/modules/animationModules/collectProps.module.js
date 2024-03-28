@@ -109,49 +109,44 @@ export const collectProps = (name, settings) => {
     case /^leave-.*$/.test(name): {
       fromProps.autoAlpha = 100;
       triggerProps.scrub = scrub;
-      switch (name.replace('leave-', '')) {
-        case 'left':
-          toProps.x = -moveDistance;
+      const suffix = name.replace('leave-', '');
+      switch (true) {
+        case /^y.*$/.test(suffix): {
+          const moveY = -_getInt(suffix, 'y') || -moveDistance;
+          toProps.y = moveY;
           break;
-        case 'right':
-          toProps.x = moveDistance;
+        }
+        case /^x.*$/.test(suffix): {
+          const moveX = _getInt(suffix, 'x') || moveDistance;
+          toProps.x = moveX;
           break;
-        case 'fall':
-          toProps.y = moveDistance;
+        }
+        case /^box-y.*$/.test(suffix): {
+          const boxMoveY = -_getFloat(suffix, 'box-y') || -1;
+          toProps.y = boxMoveY * 100 + '%';
           break;
-        case 'rise':
-          toProps.y = -moveDistance;
+        }
+        case /^box-x.*$/.test(suffix): {
+          const boxMoveX = _getFloat(suffix, 'box-x') || 1;
+          toProps.x = boxMoveX * 100 + '%';
           break;
-        case 'box-left':
-          toProps.x = '-100%';
-          break;
-        case 'box-right':
-          toProps.x = '100%';
-          break;
-        case 'box-fall':
-          toProps.y = '100%';
-          break;
-        case 'box-rise':
-          toProps.y = '-100%';
-          break;
-        case 'horizontal':
-          toProps.x = '100vw';
-          break;
-        case 'horizontal-right':
-          toProps.x = '100vw';
-          break;
-        case 'horizontal-left':
+        }
+        case /^horizontal-left.*$/.test(suffix): {
           toProps.x = '-100vw';
           break;
-        case 'vertical':
-          toProps.y = '-100vh';
+        }
+        case /^horizontal.*$/.test(suffix): {
+          toProps.x = '100vw';
           break;
-        case 'vertical-up':
-          toProps.y = '-100vh';
-          break;
-        case 'vertical-down':
+        }
+        case /^vertical-down.*$/.test(suffix): {
           toProps.y = '100vh';
           break;
+        }
+        case /^vertical.*$/.test(suffix): {
+          toProps.y = '-100vh';
+          break;
+        }
 
         default:
           break;

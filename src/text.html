@@ -331,12 +331,11 @@
           <li>vertical</li>
           <li>vertical-up</li>
           <li>horizontal</li>
-          <li>leave-move-x</li>
-          <li>leave-right</li>
-          <li>leave-rise</li>
-          <li>leave-move-y</li>
+          <li>leave-y</li>
+          <li>leave-x</li>
+          <li>leave-box-y</li>
+          <li>leave-box-x</li>
           <li>leave-horizontal</li>
-          <li>leave-move-x</li>
           <li>leave-vertical</li>
           <li>leave-vertical-down</li>
         </ul>
@@ -399,56 +398,32 @@
           </ul>
         </div>
         <div class="item">
-          <h3>leave-fall</h3>
-          <p class="text-animation large-text leave-fall">
+          <h3>leave-y1~(px)</h3>
+          <p class="text-animation large-text leave-y">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              ブラウザの左に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
+              ブラウザの上に向かって末尾で指定した値（px）移動します。
             </li>
+            <li>数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>-（マイナス）の値を指定した場合は下に動きます。</li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
           </ul>
         </div>
         <div class="item">
-          <h3>leave-right</h3>
-          <p class="text-animation large-text leave-right">
+          <h3>leave-x</h3>
+          <p class="text-animation large-text leave-x">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              ブラウザの右に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
+              ブラウザの右に向かって末尾で指定した値（px）移動します。
             </li>
-            <li>
-              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
-            </li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>leave-rise</h3>
-          <p class="text-animation large-text leave-rise">
-            Lorem ipsum dolor sit amet.
-          </p>
-          <ul>
-            <li>
-              ブラウザの上に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
-            </li>
-            <li>
-              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
-            </li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>leave-left</h3>
-          <p class="text-animation large-text leave-left">
-            Lorem ipsum dolor sit amet.
-          </p>
-          <ul>
-            <li>
-              ブラウザの下に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
-            </li>
+            <li>数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>-（マイナス）の値を指定した場合は左に動きます。</li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
@@ -467,8 +442,8 @@
           </ul>
         </div>
         <div class="item">
-          <h3>leave-horizontal-move-x</h3>
-          <p class="text-animation large-text leave-horizontal-move-x">
+          <h3>leave-horizontal-left</h3>
+          <p class="text-animation large-text leave-horizontal-left">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>

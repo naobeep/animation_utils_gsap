@@ -172,7 +172,7 @@ new AnimationUtils()
 | leave-box-left        | ボックス           | 要素の幅分、左に移動して初期位置からずれる。自動で scrub がかかる。                                                          |
 | leave-box-right       | ボックス           | 要素の幅分、右に移動して初期位置からずれる。自動で scrub がかかる。                                                          |
 | marker                | 開発               | 付与したアイテムのマーカーを表示（settings.markers: false の状況で使用。特定要素の動作確認に用いる）。リリース時には削除する |
-| thumbnail-delay1~   | サムネイル         | サムネイルのカバーアニメーション発火を遅らせる。末尾の数値は既定値に対する倍率。                                                                             |
+| thumbnail-delay1~   | サムネイル         | サムネイルのカバーアニメーション発火を遅らせる。末尾の数値は既定値に対する倍率。                                                   |
 | repeat                | テキスト・ボックス | （**実験的機能**）アニメーションをエンドレスで繰り返す                                                                       |
 
 ## change log
@@ -182,9 +182,15 @@ new AnimationUtils()
   - **破壊的変更**left, rightユーティリティをmove-xユーティリティに統合
   - **破壊的変更**box-fall, box-riseユーティリティをbox-move-yユーティリティに統合
   - **破壊的変更**box-left, box-rightユーティリティをbox-move-xユーティリティに統合
+  - **破壊的変更**leave-fall, leave-riseユーティリティをleave-yユーティリティに統合
+  - **破壊的変更**leave-left, leave-rightユーティリティをleave-xユーティリティに統合
+  - **破壊的変更**leave-box-fall, leave-box-riseユーティリティをleave-box-yユーティリティに統合
+  - **破壊的変更**leave-box-left, leave-box-rightユーティリティをleave-box-xユーティリティに統合
   - **破壊的変更**scale-down, scale-upユーティリティをscaleユーティリティに統合
   - move-y, move-xユーティリティをpx指定に変更
   - box-move-y, box-move-xユーティリティを倍率指定に変更
+  - leave-y, leave-xユーティリティをpx指定に変更
+  - leave-box-y, leave-box-xユーティリティを倍率指定に変更
   - scaleユーティリティを倍率指定に変更
   - duration, delay, thumbnail-duration, thumbnail-delayにおいて小数点が使えるように変更
   - 関数setPropsの引数をオブジェクトに変更
