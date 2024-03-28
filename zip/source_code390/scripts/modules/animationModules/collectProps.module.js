@@ -1,6 +1,10 @@
 import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
 
+const ONE_ROTATION = 360;
+const _getInt = (name, str) => parseInt(name.replace(str, ''));
+const _getFloat = (name, str) => parseFloat(name.replace(str, ''));
+
 /**
  * クラス名に対応するプロパティを収集し、オブジェクトとして返却します。
  * @param {string} name クラス名です。
@@ -29,114 +33,147 @@ export const collectProps = (name, settings) => {
 
   switch (true) {
     // root-margin
-    case /^root-margin.*$/.test(name):
-      const margin = parseInt(name.replace('root-margin', ''));
+    case /^root-margin.*$/.test(name): {
+      const margin = _getInt(name, 'root-margin');
       triggerProps.start = `top ${margin}%`;
       break;
-
+    }
     // visibility
-    case /^alpha.*$/.test(name):
-      const alpha = parseInt(name.replace('alpha', '')) / 100;
+    case /^alpha.*$/.test(name): {
+      const alpha = _getInt(name, 'alpha') / 100;
       fromProps.autoAlpha = 1 * alpha;
       break;
+    }
 
     // duration
-    case /^duration.*$/.test(name):
-      const durationTime = parseInt(name.replace('duration', ''));
+    case /^duration.*$/.test(name): {
+      const durationTime = _getFloat(name, 'duration');
       toProps.duration = effectDuration * durationTime;
       break;
+    }
 
     // delay
-    case /^delay.*$/.test(name):
-      const delayTime = parseInt(name.replace('delay', ''));
+    case /^delay.*$/.test(name): {
+      const delayTime = _getFloat(name, 'delay');
       toProps.delay = effectDuration * delayTime;
       break;
+    }
 
     // rotate-radius
-    case /^rotate-radius.*$/.test(name):
-      const radius = parseInt(name.replace('rotate-radius', ''));
+    case /^rotate-radius.*$/.test(name): {
+      const radius = _getInt(name, 'rotate-radius');
       fromProps.transformOrigin = `${radius}px center`;
       break;
+    }
 
     // rotate
-    case /^rotateX.*$/.test(name):
-      const rotateX = parseInt(name.replace('rotateX', ''));
+    case /^rotateX.*$/.test(name): {
+      const rotateX = _getInt(name, 'rotateX') || ONE_ROTATION;
       fromProps.rotationX = rotateX;
       break;
-    case /^rotateY.*$/.test(name):
-      const rotateY = parseInt(name.replace('rotateY', ''));
+    }
+    case /^rotateY.*$/.test(name): {
+      const rotateY = _getInt(name, 'rotateY') || ONE_ROTATION;
       fromProps.rotationY = rotateY;
       break;
-    case /^rotate.*$/.test(name):
-      const rotate = parseInt(name.replace('rotate', ''));
+    }
+    case /^rotate.*$/.test(name): {
+      const rotate = _getInt(name, 'rotate') || ONE_ROTATION;
       fromProps.rotation = rotate;
       break;
+    }
+
+    // direction
+    case /^move-y.*$/.test(name): {
+      const moveY = -_getInt(name, 'move-y') || -moveDistance;
+      fromProps.y = moveY;
+      break;
+    }
+    case /^move-x.*$/.test(name): {
+      const moveX = _getInt(name, 'move-x') || moveDistance;
+      fromProps.x = moveX;
+      break;
+    }
+    case /^box-move-y.*$/.test(name): {
+      const boxMoveY = -_getFloat(name, 'box-move-y') || -1;
+      fromProps.y = boxMoveY * 100 + '%';
+      break;
+    }
+    case /^box-move-x.*$/.test(name): {
+      const boxMoveX = _getFloat(name, 'box-move-x') || 1;
+      fromProps.x = boxMoveX * 100 + '%';
+      break;
+    }
 
     // leave
-    case /^leave-.*$/.test(name):
+    case /^leave-.*$/.test(name): {
       fromProps.autoAlpha = 100;
       triggerProps.scrub = scrub;
-      switch (name.replace('leave-', '')) {
-        case 'left':
-          toProps.x = -moveDistance;
+      const suffix = name.replace('leave-', '');
+      switch (true) {
+        case /^y.*$/.test(suffix): {
+          const moveY = -_getInt(suffix, 'y') || -moveDistance;
+          toProps.y = moveY;
           break;
-        case 'right':
-          toProps.x = moveDistance;
+        }
+        case /^x.*$/.test(suffix): {
+          const moveX = _getInt(suffix, 'x') || moveDistance;
+          toProps.x = moveX;
           break;
-        case 'fall':
-          toProps.y = moveDistance;
+        }
+        case /^box-y.*$/.test(suffix): {
+          const boxMoveY = -_getFloat(suffix, 'box-y') || -1;
+          toProps.y = boxMoveY * 100 + '%';
           break;
-        case 'rise':
-          toProps.y = -moveDistance;
+        }
+        case /^box-x.*$/.test(suffix): {
+          const boxMoveX = _getFloat(suffix, 'box-x') || 1;
+          toProps.x = boxMoveX * 100 + '%';
           break;
-        case 'box-left':
-          toProps.x = '-100%';
-          break;
-        case 'box-right':
-          toProps.x = '100%';
-          break;
-        case 'box-fall':
-          toProps.y = '100%';
-          break;
-        case 'box-rise':
-          toProps.y = '-100%';
-          break;
-        case 'horizontal':
-          toProps.x = '100vw';
-          break;
-        case 'horizontal-right':
-          toProps.x = '100vw';
-          break;
-        case 'horizontal-left':
+        }
+        case /^horizontal-left.*$/.test(suffix): {
           toProps.x = '-100vw';
           break;
-        case 'vertical':
-          toProps.y = '-100vh';
+        }
+        case /^horizontal.*$/.test(suffix): {
+          toProps.x = '100vw';
           break;
-        case 'vertical-up':
-          toProps.y = '-100vh';
-          break;
-        case 'vertical-down':
+        }
+        case /^vertical-down.*$/.test(suffix): {
           toProps.y = '100vh';
           break;
+        }
+        case /^vertical.*$/.test(suffix): {
+          toProps.y = '-100vh';
+          break;
+        }
 
         default:
           break;
       }
       break;
+    }
 
-    case /^thumbnail-duration.*$/.test(name):
-      const thumbnailDurationTime = parseInt(
-        name.replace('thumbnail-duration', '')
-      );
+    // scale
+    case /^scale.*$/.test(name): {
+      const scale = _getFloat(name, 'scale') || scaleDownFrom;
+      fromProps.scale = scale;
+      break;
+    }
+
+    // thumbnail
+    case /^thumbnail-duration.*$/.test(name): {
+      const thumbnailDurationTime = _getFloat(name, 'thumbnail-duration') || 1;
       toProps.duration = thumbnailDuration * thumbnailDurationTime;
       break;
-    case /^thumbnail-delay.*$/.test(name):
-      const thumbnailDelay = parseInt(name.replace('thumbnail-delay', ''));
+    }
+    case /^thumbnail-delay.*$/.test(name): {
+      const thumbnailDelay = _getFloat(name, 'thumbnail-delay') || 1;
       toProps.delay = thumbnailDelayTime * thumbnailDelay;
       break;
+    }
 
-    case /.*/.test(name):
+    case /.*/.test(name): {
       switch (name) {
         // visibility
         case 'fade':
@@ -182,30 +219,6 @@ export const collectProps = (name, settings) => {
         case 'horizontal-right':
           fromProps.x = '-100vw';
           break;
-        case 'fall':
-          fromProps.y = -moveDistance;
-          break;
-        case 'rise':
-          fromProps.y = moveDistance;
-          break;
-        case 'left':
-          fromProps.x = moveDistance;
-          break;
-        case 'right':
-          fromProps.x = -moveDistance;
-          break;
-        case 'box-left':
-          fromProps.x = '100%';
-          break;
-        case 'box-right':
-          fromProps.x = '-100%';
-          break;
-        case 'box-fall':
-          fromProps.y = '-100%';
-          break;
-        case 'box-rise':
-          fromProps.y = '100%';
-          break;
 
         // easing
         case 'linear':
@@ -232,14 +245,6 @@ export const collectProps = (name, settings) => {
             slowMoConfig[1],
             false
           );
-          break;
-
-        // scale
-        case 'scale-down':
-          fromProps.scale = scaleDownFrom;
-          break;
-        case 'scale-up':
-          fromProps.scale = 0;
           break;
 
         // special
@@ -310,6 +315,7 @@ export const collectProps = (name, settings) => {
           break;
       }
       break;
+    }
 
     default:
       break;

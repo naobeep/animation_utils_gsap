@@ -11,6 +11,12 @@ export const setTextAnimation = async settings => {
     item.style.opacity = 1;
     const chars = item.querySelectorAll('.char');
     const props = getProps(item, settings);
-    setProps(chars, item, props, settings);
+    const arg = {
+      animationItems: chars,
+      triggerTarget: item,
+      props,
+      settings,
+    };
+    setProps(arg);
   });
 };

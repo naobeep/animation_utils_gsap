@@ -20,7 +20,21 @@ export const setThumbnailAnimation = settings => {
     const thumbnailProps = getProps(thumbnail, settings);
     const coverProps = getProps(cover, settings);
     coverProps.toProps.delay = thumbnailProps.toProps.delay;
-    setProps(cover, target, coverProps, settings, false);
-    setProps(image, target, thumbnailProps, settings, false);
+    const coverArg = {
+      animationItems: cover,
+      triggerTarget: target,
+      props: coverProps,
+      settings,
+      isText: false,
+    };
+    const imgArg = {
+      animationItems: image,
+      triggerTarget: target,
+      props: thumbnailProps,
+      settings,
+      isText: false,
+    };
+    setProps(coverArg);
+    setProps(imgArg);
   });
 };

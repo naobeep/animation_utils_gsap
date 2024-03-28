@@ -29,7 +29,9 @@
       <p>テキストを1文字ずつ分割してアニメーションさせます。</p>
       <section id="text-animation">
         <h2>text-animation</h2>
-        <p class="text-animation large-text delay3">Lorem ipsum dolor sit amet.</p>
+        <p class="text-animation large-text delay3">
+          Lorem ipsum dolor sit amet.
+        </p>
         <p>
           text-animationの付与されたタグが規定の位置までスクロールすると、アニメーションが発火します
         </p>
@@ -40,7 +42,7 @@
   &lt;p class="text-animation"&gt;動かしたい文字列&lt;/p&gt;
   &lt;!-- テキストが入っていればタグは何でも良い --&gt;
 
-  &lt;p class="text-animation fall back"&gt;動かしたい文字列&lt;/p&gt;
+  &lt;p class="text-animation move-y back"&gt;動かしたい文字列&lt;/p&gt;
   &lt;!-- ユーティリティはtext-animationに続けて記述します --&gt;
 </code>
           </pre>
@@ -326,17 +328,16 @@
         <h2>direction</h2>
         <p>動く方向</p>
         <ul>
-          <li>fall</li>
-          <li>rise</li>
+          <li>move-y</li>
+          <li>move-x</li>
           <li>vertical</li>
           <li>vertical-up</li>
           <li>horizontal</li>
-          <li>leave-left</li>
-          <li>leave-right</li>
-          <li>leave-rise</li>
-          <li>leave-fall</li>
+          <li>leave-y</li>
+          <li>leave-x</li>
+          <li>leave-box-y</li>
+          <li>leave-box-x</li>
           <li>leave-horizontal</li>
-          <li>leave-left</li>
           <li>leave-vertical</li>
           <li>leave-vertical-down</li>
         </ul>
@@ -348,25 +349,27 @@
           </ul>
         </div>
         <div class="item">
-          <h3>fall</h3>
-          <p class="text-animation large-text fall">
+          <h3>move-y1~(1px単位)</h3>
+          <p class="text-animation large-text move-y">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              上から下にmoveDistanceで指定した距離（初期値:100px）移動します。
+              上から下に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
             </li>
+            <li>-（マイナス）の値を指定した場合は下から上に動きます。</li>
           </ul>
         </div>
         <div class="item">
-          <h3>rise</h3>
-          <p class="text-animation large-text rise">
+          <h3>move-x1~(1px単位)</h3>
+          <p class="text-animation large-text move-x">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              下から上にmoveDistanceで指定した距離（初期値:100px）移動します。
+              右から左に末尾で指定したピクセル移動します。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
             </li>
+            <li>-（マイナス）の値を指定した場合は左から右に動きます。</li>
           </ul>
         </div>
         <div class="item">
@@ -397,56 +400,32 @@
           </ul>
         </div>
         <div class="item">
-          <h3>leave-left</h3>
-          <p class="text-animation large-text leave-left">
+          <h3>leave-y1~(px)</h3>
+          <p class="text-animation large-text leave-y">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              ブラウザの左に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
+              ブラウザの上に向かって末尾で指定した値（px）移動します。
             </li>
+            <li>数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>-（マイナス）の値を指定した場合は下に動きます。</li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
           </ul>
         </div>
         <div class="item">
-          <h3>leave-right</h3>
-          <p class="text-animation large-text leave-right">
+          <h3>leave-x</h3>
+          <p class="text-animation large-text leave-x">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
             <li>
-              ブラウザの右に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
+              ブラウザの右に向かって末尾で指定した値（px）移動します。
             </li>
-            <li>
-              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
-            </li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>leave-rise</h3>
-          <p class="text-animation large-text leave-rise">
-            Lorem ipsum dolor sit amet.
-          </p>
-          <ul>
-            <li>
-              ブラウザの上に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
-            </li>
-            <li>
-              デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
-            </li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>leave-fall</h3>
-          <p class="text-animation large-text leave-fall">
-            Lorem ipsum dolor sit amet.
-          </p>
-          <ul>
-            <li>
-              ブラウザの下に向かってmoveDistanceで指定した距離（初期値:100px）移動します。
-            </li>
+            <li>数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>-（マイナス）の値を指定した場合は左に動きます。</li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
@@ -519,7 +498,7 @@
         </ul>
         <div class="item">
           <h3>default</h3>
-          <p class="text-animation large-text fall">
+          <p class="text-animation large-text move-y">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -528,7 +507,7 @@
         </div>
         <div class="item">
           <h3>linear</h3>
-          <p class="text-animation large-text fall linear">
+          <p class="text-animation large-text move-y linear">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -537,7 +516,7 @@
         </div>
         <div class="item">
           <h3>back</h3>
-          <p class="text-animation large-text fall back">
+          <p class="text-animation large-text move-y back">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -546,7 +525,7 @@
         </div>
         <div class="item">
           <h3>bounce</h3>
-          <p class="text-animation large-text fall bounce">
+          <p class="text-animation large-text move-y bounce">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -555,7 +534,7 @@
         </div>
         <div class="item">
           <h3>elastic</h3>
-          <p class="text-animation large-text fall elastic">
+          <p class="text-animation large-text move-y elastic">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -564,7 +543,7 @@
         </div>
         <div class="item">
           <h3>stepped</h3>
-          <p class="text-animation large-text fall stepped">
+          <p class="text-animation large-text move-y stepped">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -575,7 +554,7 @@
         </div>
         <div class="item">
           <h3>slowMo</h3>
-          <p class="text-animation large-text fall slowMo">
+          <p class="text-animation large-text move-y slowMo">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
@@ -588,8 +567,7 @@
         <h2>scale</h2>
         <p>大きさの変動</p>
         <ul>
-          <li>scale-down</li>
-          <li>scale-up</li>
+          <li>scale</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -599,21 +577,28 @@
           </ul>
         </div>
         <div class="item">
-          <h3>scale-down</h3>
-          <p class="text-animation large-text scale-down">
+          <h3>scale0.1~（倍率）</h3>
+          <p class="text-animation large-text scale">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>拡大された文字が規定値まで縮小します。</li>
+            <li>
+              末尾で指定した数値の倍率分拡大・縮小して始まり。規定値に戻ります。
+            </li>
+            <li>
+              数値を省略した場合はscaleDownFromに指定した値（初期値：5）が適用されます。
+            </li>
           </ul>
         </div>
         <div class="item">
-          <h3>scale-up</h3>
-          <p class="text-animation large-text scale-up">
+          <h3>scale-0.1~（倍率）</h3>
+          <p class="text-animation large-text scale-5">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>縮小された文字が規定値まで拡大します。</li>
+            <li>
+              マイナスの値を指定すると指定した数値の倍率から始まり、一度0まで縮小してから規定値に戻ります。
+            </li>
           </ul>
         </div>
         <a href="#">goto top</a>
@@ -639,7 +624,10 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>指定した角度から始まり正常な位置まで回転します。（360=反時計回りに一回転）</li>
+            <li>
+              指定した角度から始まり正常な位置まで回転します。（360=反時計回りに一回転）
+            </li>
+            <li>数値の指定がない場合は反時計回りに一回転します</li>
           </ul>
         </div>
         <div class="item">
@@ -666,20 +654,24 @@
         </div>
         <div class="item">
           <h3>rotateX1~（1度刻み）</h3>
-          <p class="text-animation large-text rotateX360">
+          <p class="text-animation large-text rotateX">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>X軸を起点に回転します。</li>
+            <li>
+              指定した数値だけX軸が回転した状態から始まり元に戻ります。数値を省略すると一回転します。
+            </li>
           </ul>
         </div>
         <div class="item">
           <h3>rotateY1~（1度刻み）</h3>
-          <p class="text-animation large-text rotateY360">
+          <p class="text-animation large-text rotateY">
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
-            <li>Y軸を起点に回転します。</li>
+            <li>
+              指定した数値だけY軸が回転した状態から始まり元に戻ります。数値を省略すると一回転します。
+            </li>
           </ul>
         </div>
       </section>
