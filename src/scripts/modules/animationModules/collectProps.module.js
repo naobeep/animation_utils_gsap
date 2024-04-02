@@ -83,7 +83,7 @@ export const collectProps = (name, settings) => {
       break;
     }
 
-    // direction
+    // move
     case /^move-y.*$/.test(name): {
       const moveY = -_getInt(name, 'move-y') || -moveDistance;
       fromProps.y = moveY;
