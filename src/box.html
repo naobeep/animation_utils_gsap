@@ -310,7 +310,7 @@
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
-                <li>上から下に末尾で指定した要素の高さの倍率分移動します。</li>
+                <li>初期位置をy軸方向に指定した要素の高さの倍率分ずらし、発火すると元の位置に戻ります。</li>
                 <li>数値を省略すると要素の高さ分移動します</li>
               </ul>
             </div>
@@ -320,7 +320,7 @@
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
-                <li>マイナスの値を指定すると下から上に移動します。</li>
+                <li>マイナスの値を指定すると上から下に移動します。</li>
               </ul>
             </div>
           </div>
@@ -400,9 +400,9 @@
           </div>
           <ul>
             <li>
-              ブラウザの上に向かって要素の高さの指定した倍率分移動します。
+              ブラウザの下に向かって要素の高さの指定した倍率分移動します。
             </li>
-            <li>マイナスの値を指定すると下に向かって移動します。</li>
+            <li>マイナスの値を指定すると上に向かって移動します。</li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
             </li>
@@ -742,12 +742,6 @@
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
-    <script>
-      const uniqueSettings = {
-        markers: true,
-        boxMarkers: true,
-      };
-    </script>
     <script src="./scripts//main.js" type="module"></script>
   </body>
 </html>

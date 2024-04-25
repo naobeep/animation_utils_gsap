@@ -173,6 +173,8 @@ new AnimationUtils()
 
 ## change log
 
+- 3.9.1 20240412
+  - **破壊的変更**move-y, box-move-y, leave-y, leave-box-yユーティリティの移動方向を逆転。
 - 3.9.0 20240329
   - **破壊的変更**fall, riseユーティリティをmove-yユーティリティに統合
   - **破壊的変更**left, rightユーティリティをmove-xユーティリティに統合

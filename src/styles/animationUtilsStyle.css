@@ -28,6 +28,7 @@
 
 .thumbnail-animation img {
   opacity: 0;
+  vertical-align: top;
 }
 
 .cover {

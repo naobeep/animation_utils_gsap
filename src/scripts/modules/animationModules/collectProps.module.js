@@ -85,7 +85,7 @@ export const collectProps = (name, settings) => {
 
     // move
     case /^move-y.*$/.test(name): {
-      const moveY = -_getInt(name, 'move-y') || -moveDistance;
+      const moveY = _getInt(name, 'move-y') || moveDistance;
       fromProps.y = moveY;
       break;
     }
@@ -95,7 +95,7 @@ export const collectProps = (name, settings) => {
       break;
     }
     case /^box-move-y.*$/.test(name): {
-      const boxMoveY = -_getFloat(name, 'box-move-y') || -1;
+      const boxMoveY = _getFloat(name, 'box-move-y') || 1;
       fromProps.y = boxMoveY * 100 + '%';
       break;
     }
@@ -112,7 +112,7 @@ export const collectProps = (name, settings) => {
       const suffix = name.replace('leave-', '');
       switch (true) {
         case /^y.*$/.test(suffix): {
-          const moveY = -_getInt(suffix, 'y') || -moveDistance;
+          const moveY = _getInt(suffix, 'y') || moveDistance;
           toProps.y = moveY;
           break;
         }
@@ -122,7 +122,7 @@ export const collectProps = (name, settings) => {
           break;
         }
         case /^box-y.*$/.test(suffix): {
-          const boxMoveY = -_getFloat(suffix, 'box-y') || -1;
+          const boxMoveY = _getFloat(suffix, 'box-y') || 1;
           toProps.y = boxMoveY * 100 + '%';
           break;
         }
