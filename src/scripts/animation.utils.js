@@ -11,7 +11,7 @@ import { setThumbnailAnimation } from './modules/animationModules/setThumbnailAn
 import { getSettings } from './modules/animationModules/getSettings.module';
 import { setStyle } from './modules/initialize/setStyle.module';
 // import '../styles/animationUtilsStyle.css'
-import {start} from 'pace-js';
+import { start } from 'pace-js';
 // import '../styles/pace/custom.css';
 
 export class AnimationUtils {

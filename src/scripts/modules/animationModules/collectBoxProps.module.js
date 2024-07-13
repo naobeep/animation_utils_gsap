@@ -1,6 +1,3 @@
-import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
-import { SlowMo } from 'gsap/EasePack';
-
 const ONE_ROTATION = 360;
 const _getInt = (name, str) => parseInt(name.replace(str, ''));
 const _getFloat = (name, str) => parseFloat(name.replace(str, ''));
@@ -10,62 +7,22 @@ const _getFloat = (name, str) => parseFloat(name.replace(str, ''));
  * @param {string} name クラス名です。
  * @returns { fromProps, toProps, staggerProps, triggerProps }
  */
-export const collectProps = (name, settings) => {
+export const collectBoxProps = (name, settings) => {
   const fromProps = {};
   const toProps = {};
   const staggerProps = {};
   const triggerProps = {};
   const {
-    backConfig,
-    effectDuration,
-    elasticConfig,
-    scaleDownFrom,
-    scrub,
-    scrubEnd,
-    slowMoConfig,
-    textAmountTime,
-    textDelayTime,
-    coverColor,
     moveDistance,
-    thumbnailDelayTime,
-    thumbnailDuration,
   } = settings;
 
   switch (true) {
-    // root-margin
-    case /^root-margin.*$/.test(name): {
-      const margin = _getInt(name, 'root-margin');
-      triggerProps.start = `top ${margin}%`;
-      break;
-    }
-    // visibility
-    case /^alpha.*$/.test(name): {
-      const alpha = _getInt(name, 'alpha') / 100;
-      fromProps.autoAlpha = 1 * alpha;
-      break;
-    }
-
-    // duration
-    case /^duration.*$/.test(name): {
-      const durationTime = _getFloat(name, 'duration');
-      toProps.duration = effectDuration * durationTime;
-      break;
-    }
-
-    // delay
-    case /^delay.*$/.test(name): {
-      const delayTime = _getFloat(name, 'delay');
-      toProps.delay = effectDuration * delayTime;
-      break;
-    }
-
     // rotate-radius
     case /^rotate-radius.*$/.test(name): {
       const radius = _getInt(name, 'rotate-radius');
       fromProps.transformOrigin = `${radius}px center`;
       break;
     }
-
     // rotate
     case /^rotateX.*$/.test(name): {
       const rotateX = _getInt(name, 'rotateX') || ONE_ROTATION;
@@ -108,7 +65,7 @@ export const collectProps = (name, settings) => {
     // leave
     case /^leave-.*$/.test(name): {
       fromProps.autoAlpha = 100;
-      triggerProps.scrub = scrub;
+      triggerProps.scrub = settings.scrub;
       const suffix = name.replace('leave-', '');
       switch (true) {
         case /^y.*$/.test(suffix): {
@@ -156,50 +113,13 @@ export const collectProps = (name, settings) => {
 
     // scale
     case /^scale.*$/.test(name): {
-      const scale = _getFloat(name, 'scale') || scaleDownFrom;
+      const scale = _getFloat(name, 'scale') || settings.scaleDownFrom;
       fromProps.scale = scale;
-      break;
-    }
-
-    // thumbnail
-    case /^thumbnail-duration.*$/.test(name): {
-      const thumbnailDurationTime = _getFloat(name, 'thumbnail-duration') || 1;
-      toProps.duration = thumbnailDuration * thumbnailDurationTime;
-      break;
-    }
-    case /^thumbnail-delay.*$/.test(name): {
-      const thumbnailDelay = _getFloat(name, 'thumbnail-delay') || 1;
-      toProps.delay = thumbnailDelayTime * thumbnailDelay;
       break;
     }
 
     case /.*/.test(name): {
       switch (name) {
-        // visibility
-        case 'fade':
-          fromProps.autoAlpha = 100;
-          toProps.autoAlpha = 0;
-          break;
-
-        // start-point
-        case 'shuffle':
-          staggerProps.from = 'random';
-          break;
-        case 'center':
-          staggerProps.from = 'center';
-          break;
-        case 'end':
-          staggerProps.from = 'end';
-          break;
-        case 'edges':
-          staggerProps.from = 'edges';
-          break;
-
-        // delay-style
-        case 'amount':
-          staggerProps.amount = textAmountTime;
-          break;
-
         // direction
         case 'vertical':
           fromProps.y = '-100vh';
@@ -220,44 +140,7 @@ export const collectProps = (name, settings) => {
           fromProps.x = '-100vw';
           break;
 
-        // easing
-        case 'linear':
-          toProps.ease = Power0.easeNone;
-          break;
-        case 'back':
-          toProps.ease = Back.easeOut.config(backConfig);
-          break;
-        case 'bounce':
-          toProps.ease = Bounce.easeOut;
-          break;
-        case 'elastic':
-          toProps.ease = Elastic.easeOut.config(
-            elasticConfig[0],
-            elasticConfig[1]
-          );
-          break;
-        case 'stepped':
-          toProps.ease = SteppedEase.config(2);
-          break;
-        case 'slowMo':
-          toProps.ease = SlowMo.ease.config(
-            slowMoConfig[0],
-            slowMoConfig[1],
-            false
-          );
-          break;
-
         // special
-        case 'whirl-wind':
-          fromProps.transformOrigin = '150px center';
-          fromProps.rotation = 360;
-          toProps.duration = 1;
-          break;
-        case 'whirl-wind2':
-          fromProps.transformOrigin = '150px center';
-          fromProps.rotation = 720;
-          toProps.duration = 1;
-          break;
         case 'standup':
           fromProps.rotationX = 90;
           fromProps.transformOrigin = 'bottom';
@@ -268,47 +151,10 @@ export const collectProps = (name, settings) => {
           fromProps.transformOrigin = 'top';
           toProps.rotationX = 0;
           break;
-        case 'typewriter':
-          fromProps.scale = 5;
-          toProps.ease = SteppedEase.config(2);
-          staggerProps.each = textDelayTime * 7;
-          break;
         case 'blur':
           fromProps.autoAlpha = 100;
           fromProps.filter = 'blur(4px)';
           toProps.filter = 'blur(0)';
-          break;
-        case 'scrub':
-          triggerProps.scrub = scrub;
-          triggerProps.end = scrubEnd;
-          break;
-        case 'pin':
-          triggerProps.pin = true;
-          triggerProps.pinSpacing = false;
-          break;
-
-        // development
-        case 'marker':
-          triggerProps.markers = true;
-          break;
-
-        // repeat
-        case 'repeat':
-          toProps.repeat = -1;
-          break;
-
-        // thumbnail
-        case 'cover':
-          fromProps.autoAlpha = 1;
-          fromProps.backgroundColor = coverColor;
-          toProps.x = '100%';
-          toProps.autoAlpha = 1;
-          toProps.duration = thumbnailDuration;
-          toProps.ease = Power0.easeNone;
-          break;
-        case 'thumbnail-animation':
-          fromProps.scale = scaleDownFrom;
-          fromProps.autoAlpha = 1;
           break;
 
         default:

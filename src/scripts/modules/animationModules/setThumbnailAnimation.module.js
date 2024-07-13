@@ -1,4 +1,5 @@
 import { getProps } from './getProps.module';
+import { getThumbnailProps } from './getThumbnailProps.module';
 import { setProps } from './setProps.module';
 import { createCovers } from './createCovers.module';
 
@@ -18,8 +19,8 @@ export const setThumbnailAnimation = settings => {
     const cover = target.querySelector('.cover');
     const image = target.querySelector('.thumbnail-animation img');
     const thumbnailProps = getProps(thumbnail, settings);
-    const coverProps = getProps(cover, settings);
-    coverProps.toProps.delay = thumbnailProps.toProps.delay;
+    const coverProps = getThumbnailProps(cover, settings);
+    // coverProps.toProps.delay = thumbnailProps.toProps.delay;
     const coverArg = {
       animationItems: cover,
       triggerTarget: target,
