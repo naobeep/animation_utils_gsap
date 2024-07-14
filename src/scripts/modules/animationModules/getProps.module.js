@@ -1,7 +1,7 @@
-import { collectCommonProps } from './collectCommonProps.module';
-import { collectTextProps } from './collectTextProps.module';
-import { collectBoxProps } from './collectBoxProps.module';
-import { collectThumbnailProps } from './collectThumbnailProps.module';
+import { collectCommonProps } from './collectProps.modules/collectCommonProps.module';
+import { collectTextProps } from './collectProps.modules/collectTextProps.module';
+import { collectBoxProps } from './collectProps.modules/collectBoxProps.module';
+import { collectThumbnailProps } from './collectProps.modules/collectThumbnailProps.module';
 
 /**
  * 要素に付与されたクラスに対応するプロパティをマージしてオブジェクトとして返却します。
@@ -50,7 +50,7 @@ const mergeProps = (className, settings) => {
     staggerProps,
     triggerProps,
   };
-  return props
+  return props;
 };
 
 export const getProps = (item, settings) => {

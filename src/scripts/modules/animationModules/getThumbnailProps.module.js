@@ -1,4 +1,4 @@
-import { collectThumbnailProps } from './collectThumbnailProps.module';
+import { collectThumbnailProps } from './collectProps.modules/collectThumbnailProps.module';
 
 /**
  * 要素に付与されたクラスに対応するプロパティをマージしてオブジェクトとして返却します。
