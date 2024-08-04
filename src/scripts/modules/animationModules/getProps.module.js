@@ -14,7 +14,6 @@ const mergeProps = (className, settings) => {
   const textProps = collectTextProps(className, settings);
   const boxProps = collectBoxProps(className, settings);
   const thumbnailProps = collectThumbnailProps(className, settings);
-  console.log(textProps);
 
   const fromProps = {
     ...commonProps.fromProps,
