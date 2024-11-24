@@ -56,6 +56,13 @@ export const collectCommonProps = (name, settings) => {
       break;
     }
 
+    // textDelayTime
+    case /^textDelayTime.*$/.test(name): {
+      const textDelayTime = _getFloat(name, 'textDelayTime');
+      staggerProps.each = textDelayTime / 1000;
+      break;
+    }
+
     // thumbnail
     case /^thumbnail-duration.*$/.test(name): {
       const thumbnailDurationTime = _getFloat(name, 'thumbnail-duration') || 1;

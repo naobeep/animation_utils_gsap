@@ -173,6 +173,8 @@ new AnimationUtils()
 
 ## change log
 
+- 3.11.0 20241124
+  - textDelayTimeユーティリティを追加
 - 3.10.0 20240713
   - collectPropsをcommon, text, box, thumbnailに分割
 - 3.9.1 20240412
