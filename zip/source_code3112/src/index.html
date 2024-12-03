@@ -2,14 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./assets/images/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>animation utils</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
-
-    <script type="module" crossorigin src="./assets/scripts/animation.utils.js"></script>
-    <script type="module" crossorigin src="./assets/scripts/main.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/styles/style.css">
+    <link rel="stylesheet" href="./styles/style.css" />
   </head>
   <body>
     <div class="container">
@@ -18,7 +15,7 @@
           <h1 class="text-animation move-y-100 back rotateY360 duration3">
             Animation Utils
           </h1>
-          <p style="text-align: end; font-size: 1.5rem">version3.11.0</p>
+          <p style="text-align: end; font-size: 1.5rem">version3.11.2</p>
         </div>
       </header>
       <nav class="global-nav">
@@ -64,6 +61,19 @@
           <li><a href="#thumbnail-animation">thumbnail-animation</a></li>
         </ul>
       </div>
+      <section class="download">
+        <h2 class="download">Download</h2>
+        <ul>
+          <li>
+            <a href="/zip/animation.utils3112.zip">animation.utils3112.zip</a>
+            (ver3.11.2) 20241204
+          </li>
+          <li>
+            <a href="/zip/source_code3112.zip">source_code</a>
+            (ver3.11.2) 20241204
+          </li>
+        </ul>
+      </section>
       <section id="#install">
         <h2>install</h2>
         <ol class="install">
@@ -241,7 +251,7 @@ new AnimationUtils()
         </p>
         <div class="thumbnail-target flex">
           <div class="thumbnail-animation cover-slide">
-            <img src="./assets/images/001.jpg" alt="" />
+            <img src="./images/001.jpg" alt="" />
           </div>
         </div>
         <div class="usage">
@@ -279,17 +289,17 @@ new AnimationUtils()
           <div class="flex">
             <div class="item-wrapper">
               <div class="thumbnail-animation">
-                <img src="./assets/images/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-delay1">
-                <img src="./assets/images/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
               <div class="thumbnail-animation thumbnail-delay2">
-                <img src="./assets/images/001.jpg" alt="" />
+                <img src="./images/001.jpg" alt="" />
               </div>
             </div>
           </div>
@@ -324,6 +334,6 @@ new AnimationUtils()
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
-
+    <script src="./scripts//main.js" type="module"></script>
   </body>
 </html>

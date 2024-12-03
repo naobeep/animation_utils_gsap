@@ -56,24 +56,24 @@ export const collectCommonProps = (name, settings) => {
       break;
     }
 
-    // textDelayTime
-    case /^textDelayTime.*$/.test(name): {
-      const textDelayTime = _getFloat(name, 'textDelayTime');
-      staggerProps.each = textDelayTime / 1000;
-      break;
-    }
+    // // textDelayTime
+    // case /^textDelayTime.*$/.test(name): {
+    //   const textDelayTime = _getFloat(name, 'textDelayTime');
+    //   staggerProps.each = textDelayTime / 1000;
+    //   break;
+    // }
 
-    // thumbnail
-    case /^thumbnail-duration.*$/.test(name): {
-      const thumbnailDurationTime = _getFloat(name, 'thumbnail-duration') || 1;
-      toProps.duration = thumbnailDuration * thumbnailDurationTime;
-      break;
-    }
-    case /^thumbnail-delay.*$/.test(name): {
-      const thumbnailDelay = _getFloat(name, 'thumbnail-delay') || 1;
-      toProps.delay = thumbnailDelayTime * thumbnailDelay;
-      break;
-    }
+    // // thumbnail
+    // case /^thumbnail-duration.*$/.test(name): {
+    //   const thumbnailDurationTime = _getFloat(name, 'thumbnail-duration') || 1;
+    //   toProps.duration = thumbnailDuration * thumbnailDurationTime;
+    //   break;
+    // }
+    // case /^thumbnail-delay.*$/.test(name): {
+    //   const thumbnailDelay = _getFloat(name, 'thumbnail-delay') || 1;
+    //   toProps.delay = thumbnailDelayTime * thumbnailDelay;
+    //   break;
+    // }
 
     case /.*/.test(name): {
       switch (name) {

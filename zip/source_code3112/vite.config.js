@@ -45,6 +45,10 @@ export default defineConfig({
       compress: {
         drop_console: true,
       },
+      mangle: {
+        keep_fnames: true,
+        reserved: [`AnimationUtils`],
+      },
     },
   },
   base: './',

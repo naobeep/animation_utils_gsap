@@ -12,6 +12,13 @@ export const collectTextProps = (name, settings) => {
   const triggerProps = {};
 
   switch (name) {
+    // textDelayTime
+    case /^textDelayTime.*$/.test(name): {
+      const textDelayTime = _getFloat(name, 'textDelayTime');
+      staggerProps.each = textDelayTime / 1000;
+      break;
+    }
+
     // start-point
     case 'shuffle':
       staggerProps.from = 'random';
@@ -42,7 +49,11 @@ export const collectTextProps = (name, settings) => {
       fromProps.rotation = 720;
       toProps.duration = 1;
       break;
-    case 'standup':
+    // case 'standup':
+    //   fromProps.rotationX = 90;
+    //   fromProps.transformOrigin = 'bottom';
+    //   toProps.rotationX = 0;
+    //   break;
     case 'typewriter':
       fromProps.scale = 5;
       toProps.ease = SteppedEase.config(2);

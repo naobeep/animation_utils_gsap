@@ -173,6 +173,10 @@ new AnimationUtils()
 
 ## change log
 
+- 3.11.2 20241204
+  - モジュールの整理統合
+  - ビルドの際に`AnimationUtilsの`Class名が維持されるように修正
+  - package update
 - 3.11.0 20241124
   - textDelayTimeユーティリティを追加
 - 3.10.0 20240713
