@@ -7,6 +7,7 @@
     <title>animation utils|text</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
+    <script src="./public/assets/toggle.js" type="module"></script>
   </head>
   <body>
     <div class="container">
@@ -15,6 +16,11 @@
           Text-Animation
         </h1>
       </header>
+      <span id="nav_toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
       <nav class="global-nav">
         <ul>
           <li><a href="./index.html">top</a></li>
@@ -324,7 +330,9 @@
       </section>
       <section id="move">
         <h2>move</h2>
-        <p>要素の移動<br>初期位置を移動させておき、定位置に戻るという動きになります。（leave-*を除く）</p>
+        <p>
+          要素の移動<br />初期位置を移動させておき、定位置に戻るという動きになります。（leave-*を除く）
+        </p>
         <ul>
           <li>move-y</li>
           <li>move-x</li>
@@ -355,7 +363,9 @@
             <li>
               初期位置をy軸方向に指定した数値だけずらし、発火すると元の位置に戻ります。数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
             </li>
-            <li>-（マイナス）の値を指定した場合は初期位置が上方向に移動したものになります。</li>
+            <li>
+              -（マイナス）の値を指定した場合は初期位置が上方向に移動したものになります。
+            </li>
           </ul>
         </div>
         <div class="item">
@@ -406,7 +416,9 @@
             <li>
               ブラウザのy軸方向に向かって末尾で指定した値（px）移動します。
             </li>
-            <li>数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。</li>
+            <li>
+              数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
+            </li>
             <li>-（マイナス）の値を指定した場合は上に動きます。</li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
@@ -419,10 +431,10 @@
             Lorem ipsum dolor sit amet.
           </p>
           <ul>
+            <li>ブラウザの右に向かって末尾で指定した値（px）移動します。</li>
             <li>
-              ブラウザの右に向かって末尾で指定した値（px）移動します。
+              数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。
             </li>
-            <li>数値を省略した場合moveDistanceで指定した距離（初期値:100px）移動します。</li>
             <li>-（マイナス）の値を指定した場合は左に動きます。</li>
             <li>
               デフォルトでscrubがONになっており、スクロールに合わせて元に戻ります。
