@@ -1,14 +1,15 @@
 {
   "name": "animation.utils",
   "private": true,
-  "version": "3.11.0",
+  "version": "4.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --config vite.app.config.js",
+    "build": "npm run build:lib && npm run build:app",
+    "build:lib": "vite build --config vite.lib.config.js",
+    "build:app": "vite build --config vite.app.config.js",
     "preview": "vite preview",
-    "prebuild": "npx rimraf ./dist",
-    "postbuild": "npx rimraf ./dist/_animation.utils.html"
+    "postbuild": "npx rimraf ./dist/app/_animation.utils.html"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.20",
@@ -16,8 +17,9 @@
     "cssnano": "^7.0.6",
     "postcss": "^8.4.49",
     "rimraf": "^6.0.1",
-    "terser": "^5.36.0",
-    "vite": "^6.0.2"
+    "rollup-plugin-terser": "^7.0.2",
+    "terser": "^5.37.0",
+    "vite": "^6.0.6"
   },
   "dependencies": {
     "gsap": "^3.12.5",
