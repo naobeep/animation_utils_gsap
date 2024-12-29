@@ -18,7 +18,7 @@
           <li><a href="./index.html">top</a></li>
           <li><a href="./text.html">text-animation</a></li>
           <li><a href="./box.html">box-animation</a></li>
-          <li><a href="./thumbnail.html">thumbnail-animation</a></li>
+          <li><a href="./wipe.html">wipe-animation</a></li>
           <li class="active"><a href="./settings.html">settings</a></li>
         </ul>
       </nav>
@@ -51,7 +51,7 @@
                 easingにbackを指定した際の揺り戻しの大きさです。
               </dd>
               <dd class="default">初期値： 4</dd>
-              <dt>effectDuration:</dt>
+              <dt>duration:</dt>
               <dd class="desc">
                 アニメーションの始動から終了までにかかる時間(単位：秒) <br />
                 delayユーティリティ、durationユーティリティはこの値が基準となります。
@@ -159,7 +159,7 @@
 <code>
   &lt;script"&gt;
     const uniqueSettings = {
-      effectDuration: 0.6,  // このページだけアニメーションに要する時間を変更する
+      duration: 0.6,  // このページだけアニメーションに要する時間を変更する
       initialTransparency: 1  //  このページだけ初期透過度を変更する
     }
   &lt;/script"&gt;

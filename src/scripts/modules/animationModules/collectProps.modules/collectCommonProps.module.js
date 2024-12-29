@@ -1,7 +1,7 @@
 import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
 import { SlowMo } from 'gsap/EasePack';
 
-const ONE_ROTATION = 360;
+// const ONE_ROTATION = 360;
 const _getInt = (name, str) => parseInt(name.replace(str, ''));
 const _getFloat = (name, str) => parseFloat(name.replace(str, ''));
 
@@ -17,22 +17,22 @@ export const collectCommonProps = (name, settings) => {
   const triggerProps = {};
   const {
     backConfig,
-    effectDuration,
+    duration,
     elasticConfig,
     scrub,
     scrubEnd,
     slowMoConfig,
-    textAmountTime,
-    textDelayTime,
-    thumbnailDelayTime,
-    thumbnailDuration,
+    // textAmountTime,
+    // textDelayTime,
+    // thumbnailDelayTime,
+    // thumbnailDuration,
   } = settings;
 
   switch (true) {
     // root-margin
     case /^root-margin.*$/.test(name): {
       const margin = _getInt(name, 'root-margin');
-      triggerProps.start = `top ${margin}%`;
+      triggerProps.start = margin;
       break;
     }
     // visibility
@@ -45,14 +45,14 @@ export const collectCommonProps = (name, settings) => {
     // duration
     case /^duration.*$/.test(name): {
       const durationTime = _getFloat(name, 'duration');
-      toProps.duration = effectDuration * durationTime;
+      toProps.duration = duration * durationTime;
       break;
     }
 
     // delay
     case /^delay.*$/.test(name): {
       const delayTime = _getFloat(name, 'delay');
-      toProps.delay = effectDuration * delayTime;
+      toProps.delay = duration * delayTime;
       break;
     }
 

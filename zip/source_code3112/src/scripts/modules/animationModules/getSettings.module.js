@@ -2,7 +2,7 @@
  * 設定の既定値です。
  * @type {
  * backConfig: number,
- * effectDuration: number,
+ * duration: number,
  * elasticConfig: [number, number],
  * initialTransparency: number,
  * rootMargin: string,
@@ -19,7 +19,7 @@
  */
 const defaultSettings = {
   backConfig: 4,
-  effectDuration: 0.6,
+  duration: 0.6,
   elasticConfig: [1, 0.2],
   initialTransparency: 0,
   rootMargin: 'top 80%',

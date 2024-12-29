@@ -20,7 +20,7 @@ export const setProps = ({
   settings,
   isText = true,
 }) => {
-  const { effectDuration, markers, boxMarkers } = settings;
+  const { duration, markers, boxMarkers } = settings;
 
   gsap.fromTo(
     animationItems,
@@ -37,7 +37,7 @@ export const setProps = ({
       rotation: 0,
       rotationX: 0,
       rotationY: 0,
-      duration: effectDuration,
+      duration: duration,
       ...props.toProps,
       stagger: {
         ...props.staggerProps,

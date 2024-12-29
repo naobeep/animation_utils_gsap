@@ -17,7 +17,7 @@ export const collectThumbnailProps = (name, settings) => {
   const triggerProps = {};
   const {
     backConfig,
-    effectDuration,
+    duration,
     elasticConfig,
     scaleDownFrom,
     scrub,
@@ -48,14 +48,14 @@ export const collectThumbnailProps = (name, settings) => {
     // duration
     case /^duration.*$/.test(name): {
       const durationTime = _getFloat(name, 'duration');
-      toProps.duration = effectDuration * durationTime;
+      toProps.duration = duration * durationTime;
       break;
     }
 
     // delay
     case /^delay.*$/.test(name): {
       const delayTime = _getFloat(name, 'delay');
-      toProps.delay = effectDuration * delayTime;
+      toProps.delay = duration * delayTime;
       break;
     }
 

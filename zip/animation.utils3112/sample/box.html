@@ -10,7 +10,8 @@
       href="./assets/images/vite.svg"
       type="image/x-icon"
     />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+
     <script type="module" crossorigin src="./assets/scripts/animation.utils.js"></script>
     <script type="module" crossorigin src="./assets/scripts/main.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/styles/style.css">
@@ -27,7 +28,7 @@
         <ul>
           <li><a href="./index.html">top</a></li>
           <li><a href="./text.html">text-animation</a></li>
-          <li class="active"><a href="./box.html">box-animation</a></li>
+          <li <a href="./wipe.html">wipe-animation</a>/a></li>
           <li><a href="./thumbnail.html">thumbnail-animation</a></li>
           <li><a href="./settings.html">settings</a></li>
         </ul>
@@ -143,7 +144,7 @@
         <h2>duration</h2>
         <p>
           アニメーションに要する時間<br />
-          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字はanim.config.jsonに記されたeffectDurationの数値に対する倍率になる
+          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字はanim.config.jsonに記されたdurationの数値に対する倍率になる
         </p>
         <p>
           bounceやelasticなどの複雑な動きや、ボックスなどの大きなものを動かすときは、durationを長めに取ると動きが映えます。
@@ -197,7 +198,7 @@
         <h2>delay</h2>
         <p>始動の遅延</p>
         <p>
-          アニメーションの発火を遅延させる。末尾の数字はeffectDuration（アニメーションの始動から完了までに要する時間）に対する倍率です。
+          アニメーションの発火を遅延させる。末尾の数字はduration（アニメーションの始動から完了までに要する時間）に対する倍率です。
         </p>
         <p>
           アニメーションの所要時間分、発火を遅らせることで、ユーザーサイドからは多段アニメーションのような振る舞いになります。
@@ -743,6 +744,7 @@
       <a href="#">goto top</a>
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>
-    </div>
+    </div>
+
   </body>
 </html>

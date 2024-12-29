@@ -26,7 +26,7 @@
           <li><a href="./index.html">top</a></li>
           <li><a href="./text.html">text-animation</a></li>
           <li class="active"><a href="./box.html">box-animation</a></li>
-          <li><a href="./thumbnail.html">thumbnail-animation</a></li>
+          <li><a href="./wipe.html">wipe-animation</a></li>
           <li><a href="./settings.html">settings</a></li>
         </ul>
       </nav>
@@ -141,7 +141,7 @@
         <h2>duration</h2>
         <p>
           アニメーションに要する時間<br />
-          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字はanim.config.jsonに記されたeffectDurationの数値に対する倍率になる
+          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字はanim.config.jsonに記されたdurationの数値に対する倍率になる
         </p>
         <p>
           bounceやelasticなどの複雑な動きや、ボックスなどの大きなものを動かすときは、durationを長めに取ると動きが映えます。
@@ -195,7 +195,7 @@
         <h2>delay</h2>
         <p>始動の遅延</p>
         <p>
-          アニメーションの発火を遅延させる。末尾の数字はeffectDuration（アニメーションの始動から完了までに要する時間）に対する倍率です。
+          アニメーションの発火を遅延させる。末尾の数字はduration（アニメーションの始動から完了までに要する時間）に対する倍率です。
         </p>
         <p>
           アニメーションの所要時間分、発火を遅らせることで、ユーザーサイドからは多段アニメーションのような振る舞いになります。
@@ -310,7 +310,9 @@
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
-                <li>初期位置をy軸方向に指定した要素の高さの倍率分ずらし、発火すると元の位置に戻ります。</li>
+                <li>
+                  初期位置をy軸方向に指定した要素の高さの倍率分ずらし、発火すると元の位置に戻ります。
+                </li>
                 <li>数値を省略すると要素の高さ分移動します</li>
               </ul>
             </div>

@@ -7,7 +7,8 @@
 
 import { setTextAnimation } from './modules/animationModules/setTextAnimation.module';
 import { setBoxAnimation } from './modules/animationModules/setBoxAnimation.module';
-import { setThumbnailAnimation } from './modules/animationModules/setThumbnailAnimation.module';
+// import { setThumbnailAnimation } from './modules/animationModules/setThumbnailAnimation.module';
+import { Wipes } from './modules/wipes/wipes';
 import { getSettings } from './modules/animationModules/getSettings.module';
 import { setStyle } from './modules/initialize/setStyle.module';
 // import '../styles/animationUtilsStyle.css'
@@ -27,7 +28,8 @@ export class AnimationUtils {
   _applyAnimations() {
     setTextAnimation(this.userSettings);
     setBoxAnimation(this.userSettings);
-    setThumbnailAnimation(this.userSettings);
+    // setThumbnailAnimation(this.userSettings);
+    new Wipes(this.userSettings);
   }
   _delay(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));

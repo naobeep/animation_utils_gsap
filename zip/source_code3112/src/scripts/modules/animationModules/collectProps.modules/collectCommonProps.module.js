@@ -17,7 +17,7 @@ export const collectCommonProps = (name, settings) => {
   const triggerProps = {};
   const {
     backConfig,
-    effectDuration,
+    duration,
     elasticConfig,
     scrub,
     scrubEnd,
@@ -45,14 +45,14 @@ export const collectCommonProps = (name, settings) => {
     // duration
     case /^duration.*$/.test(name): {
       const durationTime = _getFloat(name, 'duration');
-      toProps.duration = effectDuration * durationTime;
+      toProps.duration = duration * durationTime;
       break;
     }
 
     // delay
     case /^delay.*$/.test(name): {
       const delayTime = _getFloat(name, 'delay');
-      toProps.delay = effectDuration * delayTime;
+      toProps.delay = duration * delayTime;
       break;
     }
 
