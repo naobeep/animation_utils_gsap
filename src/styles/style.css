@@ -7,7 +7,7 @@ body {
   margin: 0 auto;
   background-color: #fff;
   padding: 20px;
-  overflow: hidden;
+  /* overflow: hidden; */
   width: 100%;
   position: relative;
 }
@@ -85,6 +85,11 @@ section ul {
   padding: 10px;
 }
 
+.circle {
+  border-radius: 50%;
+  height: 150px;
+}
+
 pre {
   background-color: #f4f4f4;
   padding: 10px;
@@ -94,7 +99,7 @@ pre {
 }
 code {
   font-family: 'inconsolata-g', メイリオ, Meiryo, 'ヒラギノ角ゴ ProN W3',
-    HiraKakuProN-W3, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
+    KakuProN-W3Hira, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
     sans-serif;
   font-size: 1.1rem;
   word-wrap: break-word;
@@ -284,7 +289,16 @@ span.comment {
     display: flex;
   }
 
-  #nav_toggle{
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+
+    ul {
+      padding: 0;
+    }
+  }
+
+  #nav_toggle {
     display: none;
   }
 
@@ -313,6 +327,6 @@ span.comment {
   }
 
   .item {
-    padding-left: 5rem;
+    padding-left: 3rem;
   }
 }

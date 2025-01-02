@@ -8,36 +8,36 @@ export class Wipes {
     this.animationTypeParser = new AnimationTypeParser(this.config);
     this.animationSequence = new AnimationSequence(this.config);
     this.wipes = document.querySelectorAll('.wipe');
-    this._initializedStyles();
+    // this._initializedStyles();
     this._initializedElements(this.wipes);
     this.init();
   }
 
-  _initializedStyles() {
-    const head = document.querySelector('head');
-    const style = document.createElement('style');
-    const styleProps = `
-.cover {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-}
+//   _initializedStyles() {
+//     const head = document.querySelector('head');
+//     const style = document.createElement('style');
+//     const styleProps = `
+// .cover {
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   bottom: 0;
+//   right: 0;
+// }
 
-.wipe-item {
-  opacity: 0;
-}
+// .wipe-item {
+//   opacity: 0;
+// }
 
-.wipe {
-  position: relative;
-  overflow: hidden;
-  // width: fit-content;
-}
-    `;
-    style.innerHTML = styleProps;
-    head.append(style);
-  }
+// .wipe {
+//   position: relative;
+//   overflow: hidden;
+//   // width: fit-content;
+// }
+//     `;
+//     style.innerHTML = styleProps;
+//     head.append(style);
+//   }
 
   _initializedElements(wipes) {
     wipes.forEach(target => {

@@ -16,7 +16,7 @@
           <h1 class="text-animation move-y-100 back rotateY360 duration3">
             Animation Utils
           </h1>
-          <p style="text-align: end; font-size: 1.5rem">version3.11.2</p>
+          <p style="text-align: end; font-size: 1.5rem">version4.0.0</p>
         </div>
       </header>
       <span id="nav_toggle">
@@ -65,19 +65,19 @@
           <li><a href="#install">install</a></li>
           <li><a href="#text-animation">text-animation</a></li>
           <li><a href="#box-animation">box-animation</a></li>
-          <li><a href="#thumbnail-animation">thumbnail-animation</a></li>
+          <li><a href="#wipe-asnimation">wip-animation</a></li>
         </ul>
       </div>
       <section class="download">
         <h2 class="download">Download</h2>
         <ul>
           <li>
-            <a href="/zip/animation.utils3112.zip">animation.utils3112.zip</a>
-            (ver3.11.2) 20241204
+            <a href="/zip/animation.utils400.zip">animation.utils400.zip</a>
+            (ver4.0.0) 20250105
           </li>
           <li>
-            <a href="/zip/source_code3112.zip">source_code</a>
-            (ver3.11.2) 20241204
+            <a href="/zip/source_code400.zip">source_code</a>
+            (ver4.0.0) 20250105
           </li>
         </ul>
       </section>
@@ -251,13 +251,13 @@ new AnimationUtils()
           </ul>
         </div>
       </section>
-      <section id="thumbnail-animation">
+      <section id="wipe">
         <h2><a href="./wipe.html">wipe-animation</a></h2>
         <p>
-          .thumbnail-animationが規定の位置までスクロールするとカバーが開き、画像が表示されます。
+          .wipeが規定の位置までスクロールするとカバーが開き、画像が表示されます。
         </p>
         <div class="thumbnail-target flex">
-          <div class="thumbnail-animation cover-slide">
+          <div class="wipe cover-slide">
             <img src="./images/001.jpg" alt="" />
           </div>
         </div>
@@ -265,25 +265,26 @@ new AnimationUtils()
           <h3>usage</h3>
           <pre>
 <code>
-  &lt;div class="thumbnail-animation"&gt;
+  &lt;div class="wipe"&gt;
     &lt;img src="xxx.jpg" alt="xxx"&gt;
   &lt;/div&gt;
 
-  &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
+  &lt;!-- ↓↓↓ラッパーとカバーが自動生成される↓↓↓ --&gt;
 
-  &lt;div class="thumbnail-target"&gt;
-    &lt;div class="thumbnail-animation"&gt;
+  &lt;div class="wipe"&gt;
+    &lt;div class="wipe-item"&gt;
       &lt;img src="xxx.jpg" alt="xxx"&gt;
     &lt;/div&gt;
+    &lt;div class="cover"&gt;&lt;/div&gt;
   &lt;/div&gt;
 </code>
           </pre>
           <ul>
             <li>
-              シャッターアクションを加えたい画像をラッパーで囲み、thumbnail-animationを付与してください。
+              シャッターアクションを加えたい画像をラッパーで囲み、wipeを付与してください。
             </li>
             <li>
-              カバーのサイズはthumbnail-animationと同じになります
+              カバーのサイズはwipeと同じになります
               <ul>
                 <li>画像のサイズではないことに注意してください。</li>
               </ul>
@@ -295,17 +296,17 @@ new AnimationUtils()
           <h3>sample</h3>
           <div class="flex">
             <div class="item-wrapper">
-              <div class="thumbnail-animation">
+              <div class="wipe">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="thumbnail-animation thumbnail-delay1">
+              <div class="wipe delay.5">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="thumbnail-animation thumbnail-delay2">
+              <div class="wipe delay1">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
@@ -314,17 +315,17 @@ new AnimationUtils()
 <code>
   &lt;div class="flex"&gt;
     &lt;div class="item-wrapper"&gt;
-      &lt;div class="thumbnail-animation"&gt;
+      &lt;div class="wipe"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="item-wrapper"&gt;
-      &lt;div class="thumbnail-animation thumbnail-delay1"&gt;
+      &lt;div class="wipe delay.5"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="item-wrapper"&gt;
-      &lt;div class="thumbnail-animation thumbnail-delay2"&gt;
+      &lt;div class="wipe delay1"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -333,7 +334,7 @@ new AnimationUtils()
 </code>
           </pre>
           <ul>
-            <li>thumbnail-delay: アニメーションの発火を遅延させます。</li>
+            <li>delay: アニメーションの発火を遅延させます。</li>
           </ul>
         </div>
       </section>
