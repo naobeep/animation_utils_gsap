@@ -58,35 +58,36 @@ new AnimationUtils()
   <!-- ユーティリティは.box-animation側に記述する -->
   ```
 
-- サムネイルアニメーション
+- ワイプアニメーション
 
-  - `.thumbnail-animation`のクラスを付与すると自動的に`.thumbnail-target`でラップされる
+  - `.wipe`のクラスを付与すると自動的にアイテムが`.wipe-item`でラップされる
 
   ```html
-  <div class="thumbnail-animation">
+  <div class="wipe">
     <img src="xxx.jpg" alt="" />
   </div>
 
   <!-- ↓↓↓ラッパーが自動生成される↓↓↓ -->
 
-  <div class="thumbnail-target">
-    <div class="thumbnail-animation">
+  <div class="wipe">
+    <div class="wipe-item">
       <img src="xxx.jpg" alt="" />
     </div>
+    <div class="cover"></div>
   </div>
 
   <div>
-    <div class="thumbnail-animation">
+    <div class="wipe">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="thumbnail-animation delay1">
+    <div class="wipe delay1">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="thumbnail-animation delay2">
+    <div class="wipe delay2">
       <img src="xxx.jpg" alt="" />
     </div>
   </div>
-  <!-- 時間差をつけたいときはthumbnail-animationに個別にdelayユーティリティを付与する -->
+  <!-- 時間差をつけたいときはwipeに個別にdelayユーティリティを付与する -->
   ```
 
 ## configuration
@@ -112,10 +113,11 @@ new AnimationUtils()
 | textDelayTime                  | 通常時、次の文字が動き出すまでのラグ(単位：秒)                                                                                                                                                                                            | 0.03       |
 | **オブジェクトアニメーショ**ン |                                                                                                                                                                                                                                           |            |
 | boxMarkers                     | 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。                                                                                                                                                       | false      |
-| **サムネイルアニメーション**      | | |
-| coverColor                     | サムネイルにかけるカバーの色                                                                                                                                                                                                              | "#0072bc"  |
-| thumbnailDelayTime             | サムネイルのカバーアニメーションを遅延させる際の基準値                                                                                                                                                                                    | 0.2        |
-| thumbnailDuration              | サムネイルのカバーアニメーションに要する時間                                                                                                                                                                                              | 0.3        |
+| **ワイプアニメーション**      | | |
+| coverColor                     | ワイプにかけるカバーの色                | "#eaeaea"  |
+| lines             | ワイプのstripeユーティリティ使用時のデフォルトの本数                | 5        |
+| angle             | ワイプで通常時、stripeの際にカバーが走る角度                       | 0        |
+| divisions              | ワイプのwindmillユーティリティ使用時のデフォルトの羽の数       | 1        |
 
 ## utils
 
@@ -168,11 +170,22 @@ new AnimationUtils()
 | leave-box-y           | ボックス           | 要素の高さ分、下に移動して初期位置からずれる。自動で scrub がかかる。                                                        |
 | leave-box-x           | ボックス           | 要素の幅分、左に移動して初期位置からずれる。自動で scrub がかかる。                                                          |
 | marker                | 開発               | 付与したアイテムのマーカーを表示（settings.markers: false の状況で使用。特定要素の動作確認に用いる）。リリース時には削除する |
-| thumbnail-delay1~   | サムネイル         | サムネイルのカバーアニメーション発火を遅らせる。末尾の数値は既定値に対する倍率。                                                   |
+| stripe   | ワイプ         | ワイプの際にカバーを末尾の数字で指定した本数に分割して動作させる。数値がない場合は初期値(=5)が適用される          |
+| [number]deg   | ワイプ         | ワイプの際にカバーが走る角度を変更する。windmillでは無効る                                                   |
+| windmill   | ワイプ         | ワイプの際に円を描くようにカバーが展開する。末尾に周知を入れるとと羽の数を変更できる                                                   |
 | repeat                | テキスト・ボックス | （**実験的機能**）アニメーションをエンドレスで繰り返す                                                                       |
 
 ## change log
 
+- 4.0.0 20250105
+  - **破壊的変更**`vite.config.js`を`vite.app.config.js`と`vite.lib.config.js`に分割
+    - `vite.app.config.js`：vercel展開用コンフィグ
+    - `vite.lib.config.js`：ライブラリ抽出用コンフィグ
+  - **破壊的変更**`thumbnail-animation`を廃止
+  - `wipe`を追加
+    - `stripe`ユーティリティを追加
+    - `deg`ユーティリティを追加
+    - `windmill`ユーティリティを追加
 - 3.11.2 20241204
   - モジュールの整理統合
   - ビルドの際に`AnimationUtilsの`Class名が維持されるように修正
@@ -267,8 +280,8 @@ new AnimationUtils()
   - **破壊的変更**
     - クラス名変更
       - animation-item → box-animation
-      - animation-thumbnail → thumbnail-animation
-    - animation-target, thumbnail-target 廃止
+      - animation-thumbnail → wipe
+    - animation-target, wipe-item 廃止
       - 上記のラッパーは JavaScript による自動生成に変更
     - サムネイルアニメーションの`delay`, `t-amount`廃止
     - `anim.config.json`から thumbnailAmountTime, thumbnailDelayTime プロパティ削除

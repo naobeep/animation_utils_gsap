@@ -8,7 +8,7 @@
     "build": "npm run build:lib && npm run build:app",
     "build:lib": "vite build --config vite.lib.config.js",
     "build:app": "vite build --config vite.app.config.js",
-    "preview": "vite preview",
+    "preview": "vite preview --config vite.app.config.js",
     "postbuild": "npx rimraf ./dist/app/_animation.utils.html"
   },
   "devDependencies": {

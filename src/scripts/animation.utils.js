@@ -1,5 +1,5 @@
 /*!
- * animation.utils 3.8.0
+ * animation.utils 4.0.0
  * https://github.com/naobeep/animation_utils_gsap
  *
  * @author: naobeep

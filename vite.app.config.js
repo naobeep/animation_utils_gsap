@@ -38,7 +38,8 @@ export default defineConfig({
       },
     },
     cssCodeSplit: true,
-    outDir: '../dist',
+    outDir: '../dist/app',
+    emptyOutDir: true,
     target: 'esnext',
     minify: 'terser',
     terserOptions: {
