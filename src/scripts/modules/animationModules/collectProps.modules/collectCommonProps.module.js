@@ -32,7 +32,7 @@ export const collectCommonProps = (name, settings) => {
     // root-margin
     case /^root-margin.*$/.test(name): {
       const margin = _getInt(name, 'root-margin');
-      triggerProps.start = margin;
+      triggerProps.start = `top ${margin}%`;
       break;
     }
     // visibility

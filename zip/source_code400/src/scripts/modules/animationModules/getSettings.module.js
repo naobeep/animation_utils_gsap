@@ -15,6 +15,11 @@
  * moveDistance: number,
  * coverColor: string,
  * boxMarkers: boolean,
+ * angle: number,
+ * lines: number,
+ * division: number,
+ * initialScale: number,
+ * delay: number,
  * }
  */
 const defaultSettings = {
@@ -22,24 +27,21 @@ const defaultSettings = {
   duration: 0.6,
   elasticConfig: [1, 0.2],
   initialTransparency: 0,
-  // rootMargin: 'top 80%',
+  rootMargin: 80, //  発火位置（％）。ターゲットが画面の上から80％の位置まで来たら発火する
   scaleDownFrom: 5,
-  scrub: true,
+  scrub: 0.3,
+  scrubEnd: 300,
   slowMoConfig: [0.7, 0.7],
   textAmountTime: 2,
   textDelayTime: 0.03,
   markers: false,
   moveDistance: 100,
-  // coverColor: '#0072bc',
-  boxMarkers: false,
-  // thumbnailDelayTime: 0.2,
-  // thumbnailDuration: 0.3,
   coverColor: '#eaeaea', //  カバーの色
+  boxMarkers: false,
   angle: 0, //  デフォルト, stripeの際の角度
   lines: 5, //  stripeを指定した際のデフォルトのライン本数
   division: 1, //  windmillを指定した際のデフォルトの羽の数
   initialScale: 1.2, //  アイテムの初期倍率。1.2倍のサイズで出現し等倍に縮小する
-  rootMargin: 80, //  発火位置（％）。ターゲットが画面の上から80％の位置まで来たら発火する
   delay: 0, //  遅延
 };
 

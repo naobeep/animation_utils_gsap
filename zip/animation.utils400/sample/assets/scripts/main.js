@@ -1,1 +1,1 @@
-import{A as AnimationUtils}from"./animation.utils.js";new AnimationUtils;
+import{A as i}from"./animation.utils.js";new i;

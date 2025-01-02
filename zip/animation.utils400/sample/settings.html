@@ -41,7 +41,7 @@
 <code>
     new AnimationUtils({
       // 設定を変更するプロパティを記述（デフォルト設定を使用する場合は省略可）
-      rootMargin: 'top 50%',
+      rootMargin: 50,
       coverColor: 'red',
       ...
     })
@@ -73,6 +73,13 @@
               <dt>initialTransparency:</dt>
               <dd class="desc">デフォルトの透過度です。</dd>
               <dd class="default">初期値： 0</dd>
+              <dt>moveDistance:</dt>
+              <dd class="desc">
+                move-x,
+                move-yで数値を指定しなかった際に適用されるデフォルトの移動量(単位
+                px)。
+              </dd>
+              <dd class="default">初期値： 100</dd>
               <dt>rootMargin:</dt>
               <dd class="desc">画面の上から何%の位置で発火するか(単位：%)</dd>
               <dd class="default">初期値： 80</dd>
@@ -110,11 +117,6 @@
                 開発用。trueにするとすべてのアニメーション発火地点のマーカーが画面上に表示されます。
               </dd>
               <dd class="default">初期値： false</dd>
-              <!-- <dt>moveDistance:</dt>
-              <dd class="desc">
-                fall, rise, left, rightで移動する距離(単位 px)。
-              </dd>
-              <dd class="default">初期値： 100</dd> -->
               <dt>textAmountTime</dt>
               <dd class="desc">
                 amountが指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br />
@@ -141,10 +143,11 @@
           <li>
             ワイプアニメーション関連
             <dl>
+              <dt>angle:</dt>
+              <dd class="desc">カバーが走る角度。windmillでは無効</dd>
+              <dd class="default">初期値： 0</dd>
               <dt>coverColor:</dt>
-              <dd class="desc">
-                サムネイルのカバーアニメーションで初期表示されるカバーの色です。
-              </dd>
+              <dd class="desc">カバーの色</dd>
               <dd class="default">
                 初期値：
                 <span
@@ -156,14 +159,9 @@
                   >#eaeaea</span
                 >
               </dd>
-              <dt>angle:</dt>
-              <dd class="desc">ワイプでカバーが走る角度。windmillでは無効</dd>
+              <dt>delay:</dt>
+              <dd class="desc">デフォルトの遅延時間。(単位：秒)</dd>
               <dd class="default">初期値： 0</dd>
-              <dt>lines:</dt>
-              <dd class="desc">
-                stripeユーティリティを使用した際のデフォルトストライプの本数。
-              </dd>
-              <dd class="default">初期値： 5</dd>
               <dt>divisions:</dt>
               <dd class="desc">
                 windmillユーティリティを使用した際のデフォルトの羽の数。
@@ -174,9 +172,11 @@
                 アイテムの初期サイズ。このサイズからアクションを開始し等倍に縮小する
               </dd>
               <dd class="default">初期値： 1.2</dd>
-              <dt>delay:</dt>
-              <dd class="desc">デフォルトの遅延時間。(単位：秒)</dd>
-              <dd class="default">初期値： 0</dd>
+              <dt>lines:</dt>
+              <dd class="desc">
+                stripeユーティリティを使用した際のデフォルトのストライプ本数。
+              </dd>
+              <dd class="default">初期値： 5</dd>
             </dl>
           </li>
         </ul>
