@@ -186,6 +186,7 @@ new AnimationUtils()
     - `stripe`ユーティリティを追加
     - `deg`ユーティリティを追加
     - `windmill`ユーティリティを追加
+  - ローディング画面のスタイルを修正
   - package update
 - 3.11.2 20241204
   - モジュールの整理統合
