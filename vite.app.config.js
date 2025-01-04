@@ -28,10 +28,10 @@ export default defineConfig({
             extType = 'others';
           }
           if (assetInfo.name.includes('_')) {
-            return `assets/css/${assetInfo.name.slice(1)}`;
+            return `assets/styles/${assetInfo.name.slice(1)}`;
           }
-          if (assetInfo.name === 'settings.css') {
-            return 'assets/css/style.min.css';
+          if (assetInfo.name === 'toggle.css') {
+            return 'assets/styles/style.min.css';
           }
           return `assets/${extType}/[name].[ext]`;
         },
