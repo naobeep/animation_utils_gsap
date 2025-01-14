@@ -13,31 +13,31 @@ export class Wipes {
     this.init();
   }
 
-//   _initializedStyles() {
-//     const head = document.querySelector('head');
-//     const style = document.createElement('style');
-//     const styleProps = `
-// .cover {
-//   position: absolute;
-//   top: 0;
-//   left: 0;
-//   bottom: 0;
-//   right: 0;
-// }
+  //   _initializedStyles() {
+  //     const head = document.querySelector('head');
+  //     const style = document.createElement('style');
+  //     const styleProps = `
+  // .cover {
+  //   position: absolute;
+  //   top: 0;
+  //   left: 0;
+  //   bottom: 0;
+  //   right: 0;
+  // }
 
-// .wipe-item {
-//   opacity: 0;
-// }
+  // .wipe-item {
+  //   opacity: 0;
+  // }
 
-// .wipe {
-//   position: relative;
-//   overflow: hidden;
-//   // width: fit-content;
-// }
-//     `;
-//     style.innerHTML = styleProps;
-//     head.append(style);
-//   }
+  // .wipe {
+  //   position: relative;
+  //   overflow: hidden;
+  //   // width: fit-content;
+  // }
+  //     `;
+  //     style.innerHTML = styleProps;
+  //     head.append(style);
+  //   }
 
   _initializedElements(wipes) {
     wipes.forEach(target => {
@@ -46,6 +46,7 @@ export class Wipes {
       <div class="wipe-item">${defaultItem}</div>
       <div class="cover"></div>
       `;
+      target.innerHTML = '';
       target.innerHTML = wipeChildNodes;
     });
   }
