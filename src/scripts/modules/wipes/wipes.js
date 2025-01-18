@@ -46,7 +46,6 @@ export class Wipes {
       <div class="wipe-item">${defaultItem}</div>
       <div class="cover"></div>
       `;
-      target.innerHTML = '';
       target.innerHTML = wipeChildNodes;
     });
   }
