@@ -1,5 +1,5 @@
 /*!
- * animation.utils 4.0.0
+ * animation.utils 4.0.1
  * https://github.com/naobeep/animation_utils_gsap
  *
  * @author: naobeep
@@ -34,15 +34,16 @@ export class AnimationUtils {
   _delay(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
-  async _done(ms) {
+  async _done(ms, observer) {
     await this._delay(ms);
     this._applyAnimations();
+    observer.disconnect();
   }
   _observe() {
     const body = document.body;
     const observer = new MutationObserver(records => {
       const targetClass = records[0].target.classList[0];
-      targetClass === 'pace-done' && this._done(100);
+      targetClass === 'pace-done' && this._done(10, observer);
     });
     observer.observe(body, {
       attributes: true,

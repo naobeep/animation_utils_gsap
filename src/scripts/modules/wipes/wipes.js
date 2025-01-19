@@ -1,3 +1,10 @@
+/*!
+ * wipes 1.0.0
+ * https://github.com/naobeep/animation_utils_gsap
+ *
+ * @author: naobeep
+ */
+
 import { WipeConfigManager } from './modules/config';
 import { AnimationTypeParser } from './modules/animationType/animationTypeParser';
 import { AnimationSequence } from './modules/animationFactory/animationSequence';
@@ -59,7 +66,7 @@ export class Wipes {
   }
 
   init() {
-    this.wipes.forEach((wipe, i) => {
+    this.wipes.forEach(wipe => {
       const cover = wipe.querySelector('.cover');
       const item = wipe.querySelector('.wipe-item');
       const classList = Array.from(wipe.classList);

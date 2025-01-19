@@ -177,6 +177,9 @@ new AnimationUtils()
 
 ## change log
 
+- 4.0.1 20250119
+  - MutationObserverの挙動を修正
+    - アニメーションの実装を行ったら監視を終了
 - 4.0.0 20250105
   - **破壊的変更**`vite.config.js`を`vite.app.config.js`と`vite.lib.config.js`に分割
     - `vite.app.config.js`：vercel展開用コンフィグ
@@ -186,6 +189,7 @@ new AnimationUtils()
     - `stripe`ユーティリティを追加
     - `deg`ユーティリティを追加
     - `windmill`ユーティリティを追加
+  - ローディング画面のスタイルを修正
   - package update
 - 3.11.2 20241204
   - モジュールの整理統合
