@@ -177,6 +177,8 @@ new AnimationUtils()
 
 ## change log
 
+- 4.0.2 20250123
+  - MutationObserverの挙動を微修正
 - 4.0.1 20250119
   - MutationObserverの挙動を修正
     - アニメーションの実装を行ったら監視を終了

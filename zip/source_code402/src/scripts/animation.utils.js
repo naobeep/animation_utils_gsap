@@ -1,5 +1,5 @@
 /*!
- * animation.utils 4.0.1
+ * animation.utils 4.0.2
  * https://github.com/naobeep/animation_utils_gsap
  *
  * @author: naobeep
@@ -42,8 +42,8 @@ export class AnimationUtils {
   _observe() {
     const body = document.body;
     const observer = new MutationObserver(records => {
-      const targetClass = records[0].target.classList[0];
-      targetClass === 'pace-done' && this._done(10, observer);
+      const targetClass = records[0].target.classList;
+      targetClass.contains('pace-done') && this._done(10, observer);
     });
     observer.observe(body, {
       attributes: true,
