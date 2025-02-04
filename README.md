@@ -177,6 +177,8 @@ new AnimationUtils()
 
 ## change log
 
+- 4.0.3 20250205
+  - wipeを付与した要素にあてられたtext-alignが無効になる不具合を修正
 - 4.0.2 20250123
   - MutationObserverの挙動を微修正
 - 4.0.1 20250119

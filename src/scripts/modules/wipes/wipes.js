@@ -50,8 +50,10 @@ export class Wipes {
     wipes.forEach(target => {
       const defaultItem = target.innerHTML;
       const wipeChildNodes = `
-      <div class="wipe-item">${defaultItem}</div>
-      <div class="cover"></div>
+      <div class="wipe-wrapper">
+        <div class="wipe-item">${defaultItem}</div>
+        <div class="cover"></div>
+      </div>
       `;
       target.innerHTML = wipeChildNodes;
     });
