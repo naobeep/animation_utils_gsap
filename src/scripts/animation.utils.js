@@ -1,5 +1,5 @@
 /*!
- * animation.utils 4.1.0
+ * animation.utils 4.2.0
  * https://github.com/naobeep/animation_utils_gsap
  *
  * @author: naobeep
@@ -22,28 +22,41 @@ export class AnimationUtils {
   }
   _init() {
     setStyle();
-    start();
     this._observe();
+    // // start();
+    // this._noLoading();
+    this._shouldUseLoading(this.userSettings);
   }
-  _applyAnimations() {
-    setTextAnimation(this.userSettings);
-    setBoxAnimation(this.userSettings);
-    // setThumbnailAnimation(this.userSettings);
-    new Wipes(this.userSettings);
+  _shouldUseLoading(props) {
+    if (props.useLoading) {
+      start();
+    } else {
+      this._noLoading();
+    }
+  }
+  _noLoading() {
+    document.body.classList.add('pace-done');
+  }
+  _applyAnimations(props) {
+    setTextAnimation(props);
+    setBoxAnimation(props);
+    // setThumbnailAnimation(props);
+    new Wipes(props);
   }
   _delay(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
-  async _done(ms, observer) {
+  async _done(ms, observer, props) {
     await this._delay(ms);
-    this._applyAnimations();
+    this._applyAnimations(props);
     observer.disconnect();
   }
   _observe() {
     const body = document.body;
     const observer = new MutationObserver(records => {
       const targetClass = records[0].target.classList;
-      targetClass.contains('pace-done') && this._done(10, observer);
+      targetClass.contains('pace-done') &&
+        this._done(10, observer, this.userSettings);
     });
     observer.observe(body, {
       attributes: true,

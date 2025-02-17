@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>animation utils|settings</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <script src="./public/assets/scripts/toggle.js" type="module"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Settings</h1>
+      </header>
+      <span id="nav_toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <nav class="global-nav">
+        <ul>
+          <li><a href="./index.html">top</a></li>
+          <li><a href="./text.html">text-animation</a></li>
+          <li><a href="./box.html">box-animation</a></li>
+          <li><a href="./wipe.html">wipe-animation</a></li>
+          <li class="active"><a href="./settings.html">settings</a></li>
+        </ul>
+      </nav>
+      <p>初期設定のカスタマイズ。</p>
+      <section class="usage">
+        <h2>usage</h2>
+        <ul>
+          <li>
+            一部の項目はテキストアニメーションとそれ以外で参照値が違います。
+          </li>
+        </ul>
+        <pre>
+<code>
+    new AnimationUtils({
+      // 設定を変更するプロパティを記述（デフォルト設定を使用する場合は省略可）
+      rootMargin: 50,
+      coverColor: 'red',
+      ...
+    })
+</code>
+        </pre>
+      </section>
+      <section class="settings">
+        <h2>property</h2>
+        <ul>
+          <li>
+            共通
+            <dl>
+              <dt>useLoading:</dt>
+              <dd class="desc">
+                遷移時にローディング画面を表示するかどうか。trueにするとローディング画面が表示されます。
+              </dd>
+              <dd class="default">初期値： true</dd>
+              <dt>backConfig:</dt>
+              <dd class="desc">
+                easingにbackを指定した際の揺り戻しの大きさです。
+              </dd>
+              <dd class="default">初期値： 4</dd>
+              <dt>duration:</dt>
+              <dd class="desc">
+                アニメーションの始動から終了までにかかる時間(単位：秒) <br />
+                delayユーティリティ、durationユーティリティはこの値が基準となります。
+              </dd>
+              <dd class="default">初期値： 0.6</dd>
+              <dt>elasticConfig:</dt>
+              <dd class="desc">
+                easingにelasticを指定した際の振幅と周波数です。
+              </dd>
+              <dd class="default">初期値： [1, 0.2]</dd>
+              <dt>initialTransparency:</dt>
+              <dd class="desc">デフォルトの透過度です。</dd>
+              <dd class="default">初期値： 0</dd>
+              <dt>moveDistance:</dt>
+              <dd class="desc">
+                move-x,
+                move-yで数値を指定しなかった際に適用されるデフォルトの移動量(単位
+                px)。
+              </dd>
+              <dd class="default">初期値： 100</dd>
+              <dt>rootMargin:</dt>
+              <dd class="desc">画面の上から何%の位置で発火するか(単位：%)</dd>
+              <dd class="default">初期値： 80</dd>
+              <dt>scaleDownFrom:</dt>
+              <dd class="desc">scale-downを指定した際の初期拡大値です。</dd>
+              <dd class="default">初期値： 5</dd>
+              <dt>scrub:</dt>
+              <dd class="desc">
+                scrubを指定した際、一度のスクロールで対応するアニメーションに要する時間です。数字が大きいほど余韻が残り、falseにするとscrubが無効化されます。
+              </dd>
+              <dd class="default">初期値： 0.3</dd>
+              <dt>scrubEnd:</dt>
+              <dd class="desc">
+                scrubを指定した際、アニメーションが終了するまでに要するスクロール量(単位：px)
+              </dd>
+              <dd class="default">初期値： 300</dd>
+              <dt>slowMoConfig:</dt>
+              <dd class="desc">
+                easingにslowMoを指定した際の減速度と変化の大きさです。<br />
+                <ul>
+                  <li>第1引数：大きいほど減速度が急角度になります。1で直角</li>
+                  <li>
+                    第2引数：大きいほど減速時の動きが緩やかになります。1で水平、1より大きいと戻りが発生します。
+                  </li>
+                </ul>
+              </dd>
+              <dd class="default">初期値： [0.7, 0.7]</dd>
+            </dl>
+          </li>
+          <li>
+            テキストアニメーション関連
+            <dl>
+              <dt>markers:</dt>
+              <dd class="desc">
+                開発用。trueにするとすべてのアニメーション発火地点のマーカーが画面上に表示されます。
+              </dd>
+              <dd class="default">初期値： false</dd>
+              <dt>textAmountTime</dt>
+              <dd class="desc">
+                amountが指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br />
+                個々の文字同士のラグはamount÷文字数になります。
+              </dd>
+              <dd class="default">初期値： 2</dd>
+              <dt>textDelayTime:</dt>
+              <dd class="desc">
+                通常時、次の文字が動き出すまでのラグ(単位：秒)
+              </dd>
+              <dd class="default">初期値： 0.03</dd>
+            </dl>
+          </li>
+          <li>
+            ボックスアニメーション関連
+            <dl>
+              <dt>boxMarkers:</dt>
+              <dd class="desc">
+                開発用。trueにするとボックスアニメーション発火地点のマーカーが画面上に表示されます。
+              </dd>
+              <dd class="default">初期値： false</dd>
+            </dl>
+          </li>
+          <li>
+            ワイプアニメーション関連
+            <dl>
+              <dt>coverColor:</dt>
+              <dd class="desc">カバーの色</dd>
+              <dd class="default">
+                初期値：
+                <span
+                  style="
+                    background-color: #eaeaea;
+                    color: #000;
+                    padding: 0px 4px 0px 2px;
+                  "
+                  >#eaeaea</span
+                >
+              </dd>
+              <dt>delay:</dt>
+              <dd class="desc">デフォルトの遅延時間。(単位：秒)</dd>
+              <dd class="default">初期値： 0</dd>
+              <dt>angle:</dt>
+              <dd class="desc">カバーが走る角度。windmillでは無効</dd>
+              <dd class="default">初期値： 0</dd>
+              <dt>initialScale:</dt>
+              <dd class="desc">
+                アイテムの初期サイズ。このサイズからアクションを開始し等倍に縮小する
+              </dd>
+              <dd class="default">初期値： 1.2</dd>
+              <dt>lines:</dt>
+              <dd class="desc">
+                stripeユーティリティを使用した際のデフォルトのストライプ本数。
+              </dd>
+              <dd class="default">初期値： 5</dd>
+              <dt>divisions:</dt>
+              <dd class="desc">
+                windmillユーティリティを使用した際のデフォルトの羽の数。
+              </dd>
+              <dd class="default">初期値： 1</dd>
+              <dt>rings:</dt>
+              <dd class="desc">
+                rippleユーティリティを使用した際のデフォルトの輪の数。
+              </dd>
+              <dd class="default">初期値： 1</dd>
+            </dl>
+          </li>
+        </ul>
+      </section>
+      <section class="unique">
+        <h2>uniqueSettings</h2>
+        <p>
+          ページによって個別に設定を変更したい場合は、該当するHTMLファイルに<span
+            class="file"
+            >uniqueSettings</span
+          >というオブジェクトを作成し、プロパティを記入することで、そのページだけ変更できます。
+        </p>
+        <pre>
+<code>
+  &lt;script&gt;
+    const uniqueSettings = {
+      duration: 0.3,  // このページだけアニメーションに要する時間を0.3秒にする
+      initialTransparency: 1  //  このページだけ初期透過度を1（最初から表示）にする
+    }
+  &lt;/script&gt;
+
+  &lt;!-- AnimationUtilインスタンスの生成よりも先に設定してください。 --&gt;
+</code>
+        </pre>
+      </section>
+      <a href="#">goto top</a>
+      <div class="dummy-box"></div>
+    </div>
+  </body>
+</html>

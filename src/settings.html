@@ -7,7 +7,7 @@
     <title>animation utils|settings</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
-    <script src="./public/assets/toggle.js" type="module"></script>
+    <script src="./public/assets/scripts/toggle.js" type="module"></script>
   </head>
   <body>
     <div class="container">
@@ -53,6 +53,11 @@
           <li>
             共通
             <dl>
+              <dt>useLoading:</dt>
+              <dd class="desc">
+                遷移時にローディング画面を表示するかどうか。trueにするとローディング画面が表示されます。
+              </dd>
+              <dd class="default">初期値： true</dd>
               <dt>backConfig:</dt>
               <dd class="desc">
                 easingにbackを指定した際の揺り戻しの大きさです。
@@ -180,7 +185,7 @@
               <dd class="desc">
                 rippleユーティリティを使用した際のデフォルトの輪の数。
               </dd>
-              <dd class="default">初期値： 5</dd>
+              <dd class="default">初期値： 1</dd>
             </dl>
           </li>
         </ul>

@@ -6,6 +6,16 @@
   opacity: 1;
 }
 
+body {
+  opacity: 0;
+}
+
+.pace-done,
+.pace-running {
+  transition: opacity 1s;
+  opacity: 1;
+}
+
 .text-animation {
   opacity: 0;
 }
@@ -19,19 +29,19 @@
   opacity: 0;
 }
 
-.thumbnail-animation {
+/* .thumbnail-animation {
   position: relative;
   overflow: hidden;
   opacity: 1;
   width: fit-content;
-}
+} */
 
-.thumbnail-animation img {
+/* .thumbnail-animation img {
   opacity: 0;
   vertical-align: top;
-}
+} */
 
-.cover {
+/* .cover {
   position: absolute;
   top: 0;
   left: 0;
@@ -42,4 +52,4 @@
 
 .thumbnail-target {
   opacity: 0;
-}
+} */

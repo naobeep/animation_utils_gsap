@@ -178,6 +178,10 @@ new AnimationUtils()
 
 ## change log
 
+- 4.2.0 20250217
+  - ローディングのオンオフを切り替え可能に
+  - スタイル修正
+  - `defaultSettings`に`useLoading`と`rings`を追加
 - 4.1.0 20250217
   - wipeに`ripple`ユーティリティを追加
   - Settings等の説明テキストを修正
