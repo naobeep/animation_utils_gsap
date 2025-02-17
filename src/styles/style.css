@@ -87,6 +87,8 @@ section ul {
 
 .circle {
   border-radius: 50%;
+  overflow: hidden;
+  width: fit-content;
   height: 150px !important;
 }
 

@@ -87,11 +87,25 @@ export class AnimationSequence {
   }
 
   addHideAnimation(timeline, cover, type, props, duration) {
-    timeline.to(cover, {
-      background: `${type}(${props.hide} transparent 100%, transparent 100%)`,
-      duration: duration / 2,
-      ease: 'linear',
-    });
+    if (type === 'radial-gradient' && props.hideFrom && props.hideTo) {
+      // Ripple specific animation
+      timeline.to(cover, {
+        background: `${type}(${props.hideFrom})`,
+        duration: 0,
+      });
+      timeline.to(cover, {
+        background: `${type}(${props.hideTo})`,
+        duration: duration / 2,
+        ease: 'linear',
+      });
+    } else {
+      // Original animation for stripe and windmill
+      timeline.to(cover, {
+        background: `${type}(${props.hide} transparent 100%, transparent 100%)`,
+        duration: duration / 2,
+        ease: 'linear',
+      });
+    }
     return this;
   }
 

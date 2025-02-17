@@ -1,7 +1,7 @@
-import { ClassListParser } from "./classListParser";
-import { AnimationParameters } from "./animationParameters";
-import { AnimationType } from "./animationTypeConfig";
-import { AnimationTypeRegistry } from "./animationTypeRegistry";
+import { ClassListParser } from './classListParser';
+import { AnimationParameters } from './animationParameters';
+import { AnimationType } from './animationTypeConfig';
+import { AnimationTypeRegistry } from './animationTypeRegistry';
 
 // animationTypeParser.js
 export class AnimationTypeParser {
@@ -15,7 +15,13 @@ export class AnimationTypeParser {
     const parameters = new AnimationParameters(parser, this.config);
     const commonParams = parameters.extract();
 
-    const animationType = this.registry.findMatchingType(classList, commonParams);
-    return animationType?.getConfig() ?? AnimationType.default(commonParams).getConfig();
+    const animationType = this.registry.findMatchingType(
+      classList,
+      commonParams
+    );
+    return (
+      animationType?.getConfig() ??
+      AnimationType.default(commonParams).getConfig()
+    );
   }
 }

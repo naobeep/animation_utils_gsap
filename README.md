@@ -172,11 +172,16 @@ new AnimationUtils()
 | marker | 開発 | 付与したアイテムのマーカーを表示（settings.markers: false の状況で使用。特定要素の動作確認に用いる）。リリース時には削除する |
 | stripe | ワイプ | ワイプの際にカバーを末尾の数字で指定した本数に分割して動作させる。数値がない場合は初期値(=5)が適用される |
 | [number]deg | ワイプ | ワイプの際にカバーが走る角度を変更する。windmillでは無効|
-| windmill | ワイプ | ワイプの際に円を描くようにカバーが展開する。末尾に周知を入れるとと羽の数を変更できる |
+| windmill | ワイプ | ワイプの際に扇が広がるようにカバーが展開する。末尾に周知を入れるとと円を分割する扇の数を変更できる |
+| ripple | ワイプ | ワイプの際に波紋が広がるようにカバーが展開する。末尾に周知を入れるとと輪の数を変更できる |
 | repeat | テキスト・ボックス | （**実験的機能**）アニメーションをエンドレスで繰り返す |
 
 ## change log
 
+- 4.1.0 20250217
+  - wipeに`ripple`ユーティリティを追加
+  - Settings等の説明テキストを修正
+  - package update
 - 4.0.3 20250205
   - wipeを付与した要素にあてられたtext-alignが無効になる不具合を修正
 - 4.0.2 20250123
@@ -200,7 +205,7 @@ new AnimationUtils()
   - ビルドの際に`AnimationUtilsの`Class名が維持されるように修正
   - package update
 - 3.11.0 20241124
-  - textDelayTimeユーティリティを追加
+  - `textDelayTime`ユーティリティを追加
 - 3.10.0 20240713
   - collectPropsをcommon, text, box, thumbnailに分割
 - 3.9.1 20240412

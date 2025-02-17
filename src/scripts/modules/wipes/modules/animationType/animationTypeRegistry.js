@@ -19,6 +19,12 @@ export class AnimationTypeRegistry {
         defaultConfig: this.config.division,
         creator: (num, params) => AnimationType.windmill(num, params),
       },
+      ripple: {
+        prefix: 'ripple',
+        defaultConfig: this.config.rings,
+        creator: (num, params) =>
+          AnimationType.ripple({ ...params, rings: num }),
+      },
     };
   }
 

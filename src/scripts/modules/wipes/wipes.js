@@ -1,6 +1,6 @@
 /*!
- * wipes 1.0.0
- * https://github.com/naobeep/animation_utils_gsap
+ * Wipes 1.1.0
+ * https://github.com/naobeep/Wipes
  *
  * @author: naobeep
  */
@@ -20,31 +20,37 @@ export class Wipes {
     this.init();
   }
 
-  //   _initializedStyles() {
-  //     const head = document.querySelector('head');
-  //     const style = document.createElement('style');
-  //     const styleProps = `
-  // .cover {
-  //   position: absolute;
-  //   top: 0;
-  //   left: 0;
-  //   bottom: 0;
-  //   right: 0;
-  // }
+//   _initializedStyles() {
+//     const head = document.querySelector('head');
+//     const style = document.createElement('style');
+//     const styleProps = `
+// .cover {
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   bottom: 0;
+//   right: 0;
+// }
 
-  // .wipe-item {
-  //   opacity: 0;
-  // }
+// .wipe-item {
+//   opacity: 0;
+// }
 
-  // .wipe {
-  //   position: relative;
-  //   overflow: hidden;
-  //   // width: fit-content;
-  // }
-  //     `;
-  //     style.innerHTML = styleProps;
-  //     head.append(style);
-  //   }
+// // .wipe {
+// //   }
+
+//   .wipe-wrapper {
+//     position: relative;
+//     overflow: hidden;
+//     width: fit-content;
+//     height: fit-content;
+//     display: inline-block;
+// }
+
+//     `;
+//     style.innerHTML = styleProps;
+//     head.append(style);
+//   }
 
   _initializedElements(wipes) {
     wipes.forEach(target => {
@@ -68,7 +74,7 @@ export class Wipes {
   }
 
   init() {
-    this.wipes.forEach(wipe => {
+    this.wipes.forEach((wipe, i) => {
       const cover = wipe.querySelector('.cover');
       const item = wipe.querySelector('.wipe-item');
       const classList = Array.from(wipe.classList);
