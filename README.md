@@ -178,6 +178,11 @@ new AnimationUtils()
 
 ## change log
 
+- 4.2.1 20250310
+  - 一部環境でローディング時にfooterが表示される不具合を修正
+  - WordPress用プラグインのDownloadリンクを追加
+  - package update
+  - リファクタリング
 - 4.2.0 20250217
   - ローディングのオンオフを切り替え可能に
   - スタイル修正

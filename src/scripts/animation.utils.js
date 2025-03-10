@@ -1,5 +1,5 @@
 /*!
- * animation.utils 4.2.0
+ * animation.utils 4.2.1
  * https://github.com/naobeep/animation_utils_gsap
  *
  * @author: naobeep
@@ -7,59 +7,187 @@
 
 import { setTextAnimation } from './modules/animationModules/setTextAnimation.module';
 import { setBoxAnimation } from './modules/animationModules/setBoxAnimation.module';
-// import { setThumbnailAnimation } from './modules/animationModules/setThumbnailAnimation.module';
 import { Wipes } from './modules/wipes/wipes';
 import { getSettings } from './modules/animationModules/getSettings.module';
 import { setStyle } from './modules/initialize/setStyle.module';
-// import '../styles/animationUtilsStyle.css'
 import { start } from 'pace-js';
-// import '../styles/pace/custom.css';
 
+/**
+ * AnimationUtils - A class for managing animations and loading state
+ * @class
+ */
 export class AnimationUtils {
-  constructor(userSettings) {
-    this.userSettings = getSettings(userSettings);
-    this._init();
+  /**
+   * Creates an instance of AnimationUtils
+   * @param {Object} userSettings - User configuration settings
+   */
+  constructor(userSettings = {}) {
+    /** @private */
+    this.settings = getSettings(userSettings);
+
+    /** @private */
+    this.initialized = false;
+
+    /** @private */
+    this.observer = null;
+
+    this.initialize();
   }
-  _init() {
-    setStyle();
-    this._observe();
-    // // start();
-    // this._noLoading();
-    this._shouldUseLoading(this.userSettings);
-  }
-  _shouldUseLoading(props) {
-    if (props.useLoading) {
-      start();
-    } else {
-      this._noLoading();
+
+  /**
+   * Initializes the animation utilities
+   * @returns {AnimationUtils} - Instance for chaining
+   * @public
+   */
+  initialize() {
+    if (this.initialized) return this;
+
+    try {
+      setStyle();
+      this.initializeLoading();
+      this.setupLoadingObserver();
+
+      this.initialized = true;
+    } catch (error) {
+      console.error('Animation initialization failed:', error);
     }
+
+    return this;
   }
-  _noLoading() {
+
+  /**
+   * Handles the initial loading state based on settings
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  initializeLoading() {
+    return this.settings.useLoading ? this.startLoading() : this.skipLoading();
+  }
+
+  /**
+   * Starts the loading animation
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  startLoading() {
+    try {
+      start();
+    } catch (error) {
+      console.warn('Loading animation failed to start:', error);
+      this.skipLoading();
+    }
+    return this;
+  }
+
+  /**
+   * Skips the loading animation by marking it as complete
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  skipLoading() {
     document.body.classList.add('pace-done');
+    return this;
   }
-  _applyAnimations(props) {
-    setTextAnimation(props);
-    setBoxAnimation(props);
-    // setThumbnailAnimation(props);
-    new Wipes(props);
+
+  /**
+   * Applies all animations defined in the settings
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  applyAnimations() {
+    try {
+      setTextAnimation(this.settings);
+      setBoxAnimation(this.settings);
+      new Wipes(this.settings);
+    } catch (error) {
+      console.error('Failed to apply animations:', error);
+    }
+    return this;
   }
-  _delay(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+
+  /**
+   * Creates a promise that resolves after a specified delay
+   * @param {number} delayMs - Delay in milliseconds
+   * @returns {Promise<void>} - Promise that resolves after the delay
+   * @private
+   */
+  delay(delayMs) {
+    return new Promise(resolve => setTimeout(resolve, delayMs));
   }
-  async _done(ms, observer, props) {
-    await this._delay(ms);
-    this._applyAnimations(props);
-    observer.disconnect();
+
+  /**
+   * Completes the initialization process after loading is done
+   * @param {number} [delayMs=10] - Delay before applying animations
+   * @returns {Promise<AnimationUtils>} - Promise resolving to this instance
+   * @private
+   */
+  async finalizeInitialization(delayMs = 10) {
+    try {
+      await this.delay(delayMs);
+      this.applyAnimations();
+      this.cleanupObserver();
+    } catch (error) {
+      console.error('Finalization failed:', error);
+    }
+    return this;
   }
-  _observe() {
-    const body = document.body;
-    const observer = new MutationObserver(records => {
-      const targetClass = records[0].target.classList;
-      targetClass.contains('pace-done') &&
-        this._done(10, observer, this.userSettings);
+
+  /**
+   * Cleans up the mutation observer
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  cleanupObserver() {
+    if (this.observer) {
+      this.observer.disconnect();
+      this.observer = null;
+    }
+    return this;
+  }
+
+  /**
+   * Sets up an observer to watch for loading completion
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  setupLoadingObserver() {
+    // Cleanup any existing observer first
+    this.cleanupObserver();
+
+    this.observer = new MutationObserver(mutations => {
+      const loadingCompleted = mutations.some(mutation =>
+        mutation.target.classList.contains('pace-done')
+      );
+
+      if (loadingCompleted) {
+        this.finalizeInitialization();
+      }
     });
-    observer.observe(body, {
+
+    this.observer.observe(document.body, {
       attributes: true,
+      attributeFilter: ['class'],
     });
+
+    return this;
+  }
+
+  /**
+   * Manually triggers animations (useful for testing or direct invocation)
+   * @returns {AnimationUtils} - Instance for chaining
+   * @public
+   */
+  triggerAnimations() {
+    this.cleanupObserver();
+    return this.applyAnimations();
+  }
+
+  /**
+   * Destroys the instance, cleaning up resources
+   * @public
+   */
+  destroy() {
+    this.cleanupObserver();
+    this.initialized = false;
   }
 }
