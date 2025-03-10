@@ -332,3 +332,7 @@ span.comment {
     padding-left: 3rem;
   }
 }
+
+.red {
+  color: red;
+}
