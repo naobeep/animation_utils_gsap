@@ -62,7 +62,7 @@ export class SplittingText {
    * @return {Element} 処理された要素
    */
   processSimple(element) {
-    const characters = this.splitTextIntoCharacters(element.textContent, false);
+    const characters = this.splitTextIntoCharacters(element.textContent);
     const wrappedCharacters = this.wrapCharactersWithSpan(characters);
     element.innerHTML = this.wrapWithAriaHidden(wrappedCharacters);
     return element;
@@ -128,7 +128,7 @@ export class SplittingText {
 
         // 実際のテキスト内容があれば処理
         if (trimmedText) {
-          const characters = this.splitTextIntoCharacters(trimmedText, true);
+          const characters = this.splitTextIntoCharacters(trimmedText);
           const fragment = document.createDocumentFragment();
 
           characters.forEach(char => {
@@ -213,21 +213,14 @@ export class SplittingText {
   /**
    * テキストを前処理して文字の配列に分割します。
    * @param {string} text 分割対象のテキスト
-   * @param {boolean} preserveInnerSpaces 単語間のスペースを保持するかどうか
    * @return {string[]} 分割された文字の配列
    */
-  splitTextIntoCharacters(text, preserveInnerSpaces = false) {
+  splitTextIntoCharacters(text) {
     // 改行と連続スペースの処理
     let processedText = text
-      .replace(/\r?\n/g, '') // 改行を削除
-      .replace(/ {2,}/g, ' ') // 連続する空白を1つに
+      .replace(/\r?\n/g, ' ') // 改行を空白に置換
+      .replace(/\s+/g, ' ') // 連続する空白を1つに
       .trim(); // 前後の空白を削除
-
-    // if (!preserveInnerSpaces) {
-    //   processedText = processedText
-    //     .replace(/ {2,}/g, ' ') // 連続する空白を1つに
-    //     .trim(); // 前後の空白を削除
-    // }
 
     return processedText.split(''); // 1文字ずつ分割
   }
