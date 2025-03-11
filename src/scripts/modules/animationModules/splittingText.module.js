@@ -1,6 +1,6 @@
 /**
  * テキストを1文字ずつspanで囲むユーティリティクラス
- * HTML構造やクラス、スペースを保持する機能を追加
+ * HTML構造やスペースを保持する機能を追加
  */
 export class SplittingText {
   /**
@@ -134,16 +134,6 @@ export class SplittingText {
           characters.forEach(char => {
             const span = document.createElement('span');
             span.classList.add(this.options.charClass);
-
-            // 親がspanでクラスを持っている場合、そのクラスを追加
-            if (node.nodeName === 'SPAN' && node.classList.length > 0) {
-              Array.from(node.classList).forEach(className => {
-                // 既にcharクラスがある場合は追加しない
-                if (className !== this.options.charClass) {
-                  span.classList.add(className);
-                }
-              });
-            }
 
             // 空白文字はnbspに置換
             span.innerHTML = char === ' ' ? '&nbsp;' : char;
