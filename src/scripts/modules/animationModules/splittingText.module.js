@@ -218,13 +218,16 @@ export class SplittingText {
    */
   splitTextIntoCharacters(text, preserveInnerSpaces = false) {
     // 改行と連続スペースの処理
-    let processedText = text.replace(/\r?\n/g, ''); // 改行を削除
+    let processedText = text
+      .replace(/\r?\n/g, '') // 改行を削除
+      .replace(/ {2,}/g, ' ') // 連続する空白を1つに
+      .trim(); // 前後の空白を削除
 
-    if (!preserveInnerSpaces) {
-      processedText = processedText
-        .replace(/ {2,}/g, ' ') // 連続する空白を1つに
-        .trim(); // 前後の空白を削除
-    }
+    // if (!preserveInnerSpaces) {
+    //   processedText = processedText
+    //     .replace(/ {2,}/g, ' ') // 連続する空白を1つに
+    //     .trim(); // 前後の空白を削除
+    // }
 
     return processedText.split(''); // 1文字ずつ分割
   }
