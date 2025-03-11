@@ -96,9 +96,9 @@ export class AnimationUtils {
    */
   applyAnimations() {
     try {
-      setTextAnimation(this.settings);
-      setBoxAnimation(this.settings);
       new Wipes(this.settings);
+      setBoxAnimation(this.settings);
+      setTextAnimation(this.settings);
     } catch (error) {
       console.error('Failed to apply animations:', error);
     }

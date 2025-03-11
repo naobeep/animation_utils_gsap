@@ -7,11 +7,13 @@ gsap.config({
 });
 
 /**
- * 指定したアイテムにアニメーションのプロパティを設定します。
- * @param {nodeList} animationItems アニメーションを付与する対象をノードリストで指定します。
- * @param {HTMLElement} triggerTarget アニメーション発火のトリガーとなる要素です。
- * @param {{fromProps: GSAPTweenVars, toProps: GSAPTweenVars, staggerProps: GSAPStaggerVars, triggerProps: GSAPTweenTarget}} props GSAPに使用するプロパティです。
- * @param {boolean} isText animationItemsがテキストか否か。
+ * GSAPアニメーションにプロパティを設定する
+ * @param {Object} config アニメーション設定オブジェクト
+ * @param {NodeList|HTMLElement} config.animationItems アニメーション対象要素
+ * @param {HTMLElement} config.triggerTarget スクロールトリガー要素
+ * @param {Object} config.props アニメーションプロパティ
+ * @param {Object} config.settings 全体設定
+ * @param {boolean} [config.isText=true] テキストアニメーションか否か
  */
 export const setProps = ({
   animationItems,
@@ -22,26 +24,28 @@ export const setProps = ({
 }) => {
   const { duration, markers, boxMarkers } = settings;
 
+  // 基本的なターゲットプロパティ
+  const baseToProps = {
+    autoAlpha: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    skewX: 0,
+    skewY: 0,
+    rotation: 0,
+    rotationX: 0,
+    rotationY: 0,
+    duration: duration,
+  };
+
+  // GSAPアニメーションを設定
   gsap.fromTo(
     animationItems,
+    { ...props.fromProps },
     {
-      ...props.fromProps,
-    },
-    {
-      autoAlpha: 1,
-      x: 0,
-      y: 0,
-      scale: 1,
-      skewX: 0,
-      skewY: 0,
-      rotation: 0,
-      rotationX: 0,
-      rotationY: 0,
-      duration: duration,
+      ...baseToProps,
       ...props.toProps,
-      stagger: {
-        ...props.staggerProps,
-      },
+      stagger: { ...props.staggerProps },
       scrollTrigger: {
         trigger: triggerTarget,
         ...props.triggerProps,

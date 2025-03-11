@@ -178,8 +178,9 @@ new AnimationUtils()
 
 ## change log
 
-- 4.2.2 20250311
-  - `.text-animation`において、内部のテキストが`span`で区切られていた場合、該当する部分のテキストに`span`に付与されていたクラスを保持するように変更
+- 4.3.0 20250311
+  - `text-animation`において、子要素を保持したまますべてのテキストにアニメーションを加えるように変更
+  - `wipe`配下でも`text-animation`、`box-animation`が機能するように修正
   - リファクタリング
 - 4.2.1 20250310
   - 一部環境でローディング時にfooterが表示される不具合を修正
@@ -191,7 +192,7 @@ new AnimationUtils()
   - スタイル修正
   - `defaultSettings`に`useLoading`と`rings`を追加
 - 4.1.0 20250217
-  - wipeに`ripple`ユーティリティを追加
+  - `wipe`に`ripple`ユーティリティを追加
   - Settings等の説明テキストを修正
   - package update
 - 4.0.3 20250205

@@ -2,33 +2,34 @@
  * setTextAnimation.module.js
  * テキストアニメーションを実行します。
  */
-import { SplittingText } from './splittingText.module';
+// import { SplittingText } from './splittingText.module';
+import { SplittingText } from './splittingTextModules/splittingText.js';
 import { getProps } from './getProps.module';
 import { setProps } from './setProps.module';
 
 /**
- * テキストアニメーションを実行します。
- * @param {Object} settings アニメーションの設定
- * @param {string} selector アニメーション対象要素のセレクタ（デフォルト: '.text-animation'）
- * @return {Promise<Object>} アニメーション情報を含むオブジェクト
+ * テキストアニメーションを設定する
+ * @param {Object} settings アニメーション設定
+ * @param {string} [selector='.text-animation'] ターゲットセレクタ
+ * @returns {Promise<Object>} アニメーション情報
  */
 export const setTextAnimation = async (
   settings = {},
   selector = '.text-animation'
 ) => {
-  // テキストを分割
+  // テキスト分割処理
   const textSplitter = new SplittingText(selector);
   const elements = textSplitter.elements;
 
-  // アニメーション情報を格納するオブジェクト
+  // 結果格納用オブジェクト
   const animationInfo = {
     elements: [],
     charElements: new Map(),
   };
 
-  // 各要素に対してアニメーション設定を適用
+  // 各要素にアニメーションを適用
   elements.forEach(element => {
-    // 表示状態にする
+    // 表示を有効化
     element.style.opacity = 1;
 
     // 文字要素を取得
@@ -36,10 +37,8 @@ export const setTextAnimation = async (
       `.${textSplitter.options.charClass}`
     );
 
-    // アニメーションプロパティを取得
+    // プロパティを取得してアニメーションを設定
     const props = getProps(element, settings);
-
-    // アニメーション設定を適用
     setProps({
       animationItems: chars,
       triggerTarget: element,
@@ -47,7 +46,7 @@ export const setTextAnimation = async (
       settings,
     });
 
-    // アニメーション情報を記録
+    // 結果を記録
     animationInfo.elements.push(element);
     animationInfo.charElements.set(element, Array.from(chars));
   });
