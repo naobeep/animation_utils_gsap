@@ -1,20 +1,60 @@
-import { collectCommonProps } from './collectProps.modules/collectCommonProps.module';
-import { collectTextProps } from './collectProps.modules/collectTextProps.module';
-import { collectBoxProps } from './collectProps.modules/collectBoxProps.module';
+// getProps.js
+import { collectCommonProps } from './collectProps.modules/collectCommonProps';
+import { collectTextProps } from './collectProps.modules/collectTextProps';
+import { collectBoxProps } from './collectProps.modules/collectBoxProps';
 
 /**
- * クラス名からプロパティを収集してマージする
+ * 要素から収集したクラス名に基づいて、アニメーションプロパティを取得します
+ * @param {HTMLElement} element アニメーション対象の要素
+ * @param {Object} settings 設定オブジェクト
+ * @returns {Object} マージされたアニメーションプロパティ
+ */
+export const getProps = (element, settings = {}) => {
+  const {
+    textDelayTime = 0.05,
+    rootMargin = 10,
+    initialTransparency = 0,
+  } = settings;
+
+  // デフォルトのプロパティ設定
+  const defaultProps = {
+    fromProps: { autoAlpha: initialTransparency },
+    toProps: {},
+    staggerProps: { each: textDelayTime },
+    triggerProps: { start: `top ${rootMargin}%` },
+  };
+
+  // 全てのクラス名からプロパティを取得してマージ
+  return Array.from(element.classList).reduce((accumulator, className) => {
+    // 各クラス名からプロパティを収集
+    const { fromProps, toProps, staggerProps, triggerProps } = mergeClassProps(
+      className,
+      settings
+    );
+
+    // マージして返却
+    return {
+      fromProps: { ...accumulator.fromProps, ...fromProps },
+      toProps: { ...accumulator.toProps, ...toProps },
+      staggerProps: { ...accumulator.staggerProps, ...staggerProps },
+      triggerProps: { ...accumulator.triggerProps, ...triggerProps },
+    };
+  }, defaultProps);
+};
+
+/**
+ * 指定されたクラス名のプロパティを収集してマージします
  * @param {string} className クラス名
  * @param {Object} settings 設定オブジェクト
- * @returns {Object} マージされたプロパティオブジェクト
+ * @returns {Object} マージされたプロパティ
  */
 const mergeClassProps = (className, settings) => {
-  // 各タイプのプロパティを収集
+  // 各カテゴリからプロパティを収集
   const commonProps = collectCommonProps(className, settings);
   const textProps = collectTextProps(className, settings);
   const boxProps = collectBoxProps(className, settings);
 
-  // 各タイプのプロパティごとにマージ
+  // 各プロパティタイプごとにマージ
   return {
     fromProps: {
       ...commonProps.fromProps,
@@ -37,34 +77,4 @@ const mergeClassProps = (className, settings) => {
       ...boxProps.triggerProps,
     },
   };
-};
-
-/**
- * プロパティ収集のコア処理を担う関数
- * @param {HTMLElement} element プロパティを取得する要素
- * @param {Object} settings 設定オブジェクト
- * @returns {Object} アニメーションプロパティ
- */
-export const getProps = (element, settings) => {
-  const { textDelayTime, rootMargin, initialTransparency } = settings;
-
-  // デフォルトのプロパティ設定
-  const defaultProps = {
-    fromProps: { autoAlpha: initialTransparency },
-    staggerProps: { each: textDelayTime },
-    triggerProps: { start: `top ${rootMargin}%` },
-  };
-
-  // クラス名からプロパティを収集してマージ
-  return Array.from(element.classList).reduce((accumulator, className) => {
-    const classProps = mergeClassProps(className, settings);
-
-    // 各プロパティタイプをマージ
-    return {
-      fromProps: { ...accumulator.fromProps, ...classProps.fromProps },
-      toProps: { ...accumulator.toProps, ...classProps.toProps },
-      staggerProps: { ...accumulator.staggerProps, ...classProps.staggerProps },
-      triggerProps: { ...accumulator.triggerProps, ...classProps.triggerProps },
-    };
-  }, defaultProps);
 };
