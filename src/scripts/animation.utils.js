@@ -9,7 +9,7 @@ import { setTextAnimation } from './modules/animationModules/setTextAnimation.mo
 import { setBoxAnimation } from './modules/animationModules/setBoxAnimation.module';
 import { Wipes } from './modules/wipes/wipes';
 import { getSettings } from './modules/animationModules/getSettings.module';
-import { setStyle } from './modules/initialize/setStyle.module';
+import { setStyle } from './modules/initialize/index';
 import { start } from 'pace-js';
 
 /**
