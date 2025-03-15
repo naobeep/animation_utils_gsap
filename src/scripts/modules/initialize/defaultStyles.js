@@ -23,7 +23,7 @@ export const defaultStyles = {
     },
   },
 
-  animations: {
+  animationTypes: {
     boxAnimation: { opacity: 0 },
     char: { display: 'inline-block', opacity: 0 },
     textAnimation: { opacity: 0 },

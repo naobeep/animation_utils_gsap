@@ -10,7 +10,7 @@ import { objectToCss } from '../utils/cssUtils';
  */
 export const generateStyleText = options => {
   // アニメーション関連のCSSを生成
-  const animationCSS = generateAnimationsCSS(options.animations);
+  const keyframeAnimationCss = generateAnimationsCSS(options.animations);
 
   // 各スタイルブロックをCSSに変換
   const styles = options.styles;
@@ -19,13 +19,13 @@ export const generateStyleText = options => {
   const commonCss = generateCommonStyles(styles.common);
 
   // アニメーションスタイル
-  const animationCss = generateAnimationStyles(styles.animations);
+  const animationTypeCss = generateAnimationStyles(styles.animationTypes);
 
   // Paceローダースタイル
   const paceCss = generatePaceStyles(styles.pace, options);
 
   // 全てのCSSを結合
-  return `${commonCss}${animationCss}${paceCss}${animationCSS.loadingKeyframes}`;
+  return `${commonCss}${animationTypeCss}${paceCss}${keyframeAnimationCss.loadingKeyframes}`;
 };
 
 /**

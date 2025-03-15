@@ -6,6 +6,7 @@ import { mergeOptions } from './utils/cssUtils';
 export const setStyle = (userOptions = {}) => {
   // ユーザーオプションをデフォルト設定とマージ
   const options = mergeOptions(defaultOptions, userOptions);
+  console.log(options);
 
   // スタイルテキストを生成
   const styleText = generateStyleText(options);
