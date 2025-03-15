@@ -1,0 +1,87 @@
+// デフォルトのスタイル設定を定義
+export const defaultStyles = {
+  common: {
+    cover: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+    },
+    wipeWrapper: {
+      position: 'relative',
+      display: 'inline-block',
+      overflow: 'hidden',
+      width: 'fit-content',
+      height: 'fit-content',
+    },
+    wipeWrapperLists: {
+      paddingLeft: '20px',
+    },
+    wipeWrapperNonLists: {
+      paddingLeft: 0,
+    },
+  },
+
+  animations: {
+    boxAnimation: { opacity: 0 },
+    char: { display: 'inline-block', opacity: 0 },
+    textAnimation: { opacity: 0 },
+    wipeItem: { opacity: 0 },
+  },
+
+  pace: {
+    base: {
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      zIndex: 2000,
+      margin: 'auto',
+      width: '200px',
+      height: '50px',
+      pointerEvents: 'none',
+      userSelect: 'none',
+      boxSizing: 'border-box',
+      borderRadius: '10px',
+      backgroundClip: 'padding-box',
+    },
+    inactive: {
+      display: 'none',
+    },
+    progress: {
+      transform: 'none!important',
+      textAlign: 'center',
+      fontWeight: 100,
+      fontSize: '3em',
+      fontFamily: "'Helvetica Neue','Yu Gothic',Meiryo,sans-serif",
+    },
+    progressAfter: {
+      content: 'attr(data-progress-text)',
+      display: 'block',
+    },
+    progressInner: {
+      width: '10px',
+      height: '10px',
+      margin: '0 auto',
+      transformOrigin: 'center 500%',
+      translate: '0 -500%',
+    },
+    running: {
+      transition: 'opacity 1s',
+      opacity: 1,
+    },
+    runningContainer: {
+      opacity: 0,
+    },
+    done: {
+      transition: 'opacity 1s',
+      opacity: 1,
+    },
+    doneContainer: {
+      transition: 'opacity 1s',
+      opacity: 1,
+    },
+  },
+};

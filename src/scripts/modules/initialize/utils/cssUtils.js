@@ -39,3 +39,93 @@ export const mergeOptions = (target, source) => {
 const isObject = value => {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 };
+
+/**
+ * JavaScriptオブジェクトをCSSスタイル文字列に変換
+ * @param {Object} styleObj - スタイルオブジェクト
+ * @return {string} CSSスタイル文字列
+ */
+export const objectToCss = styleObj => {
+  if (!styleObj) return '';
+
+  return Object.entries(styleObj)
+    .map(([key, value]) => {
+      // CSSプロパティ名をkebab-caseに変換
+      const cssKey = kebabCase(key);
+
+      // 値の処理
+      let cssValue = value;
+
+      // 数値の場合、単位がなければpxを追加
+      if (typeof value === 'number' && !isUnitlessProperty(cssKey)) {
+        cssValue = `${value}px`;
+      }
+
+      // 特殊な値の処理 (例：content属性の引用符など)
+      if (
+        cssKey === 'content' &&
+        value !== 'none' &&
+        !value.startsWith('"') &&
+        !value.startsWith("'") &&
+        !value.startsWith('attr')
+      ) {
+        cssValue = `"${value}"`;
+      }
+
+      return `${cssKey}:${cssValue}`;
+    })
+    .join(';');
+};
+
+/**
+ * 単位が不要なCSSプロパティかどうか判定
+ * @param {string} property - CSSプロパティ名
+ * @return {boolean} 単位が不要ならtrue
+ */
+const isUnitlessProperty = property => {
+  const unitlessProperties = [
+    'animation-iteration-count',
+    'border-image-outset',
+    'border-image-slice',
+    'border-image-width',
+    'box-flex',
+    'box-flex-group',
+    'box-ordinal-group',
+    'column-count',
+    'columns',
+    'flex',
+    'flex-grow',
+    'flex-positive',
+    'flex-shrink',
+    'flex-negative',
+    'flex-order',
+    'grid-row',
+    'grid-column',
+    'font-weight',
+    'line-clamp',
+    'line-height',
+    'opacity',
+    'order',
+    'orphans',
+    'tab-size',
+    'widows',
+    'z-index',
+    'zoom',
+    'fill-opacity',
+    'flood-opacity',
+    'stop-opacity',
+    'stroke-dasharray',
+    'stroke-dashoffset',
+    'stroke-miterlimit',
+    'stroke-opacity',
+    'stroke-width',
+  ];
+
+  return (
+    unitlessProperties.includes(property) ||
+    property.includes('opacity') ||
+    property.includes('flex') ||
+    property === 'scale' ||
+    property === 'z-index'
+  );
+};

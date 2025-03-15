@@ -15,14 +15,4 @@ export const setStyle = (userOptions = {}) => {
   const style = document.createElement('style');
   style.innerHTML = styleText;
   head.append(style);
-
-  return {
-    updateOptions: newOptions => {
-      // オプションを更新して再適用する機能
-      const updatedOptions = mergeOptions(options, newOptions);
-      style.innerHTML = generateStyleText(updatedOptions);
-      return updatedOptions;
-    },
-    getOptions: () => ({ ...options }), // 現在のオプションを取得
-  };
 };

@@ -1,6 +1,7 @@
 // スタイルテキスト生成関数
 import { generateKeyframes } from './keyframeGenerator';
 import { generateAnimationCSS } from '../utils/animations';
+import { objectToCss } from '../utils/cssUtils';
 
 /**
  * スタイルテキストを生成
@@ -11,9 +12,114 @@ export const generateStyleText = options => {
   // アニメーション関連のCSSを生成
   const animationCSS = generateAnimationsCSS(options.animations);
 
-  // 基本的なスタイルをテンプレートリテラルで定義
+  // 各スタイルブロックをCSSに変換
+  const styles = options.styles;
+
+  // 共通スタイル
+  const commonCss = generateCommonStyles(styles.common);
+
+  // アニメーションスタイル
+  const animationCss = generateAnimationStyles(styles.animations);
+
+  // Paceローダースタイル
+  const paceCss = generatePaceStyles(styles.pace, options);
+
+  // 全てのCSSを結合
+  return `${commonCss}${animationCss}${paceCss}${animationCSS.loadingKeyframes}`;
+};
+
+/**
+ * 共通スタイルの生成
+ * @param {Object} commonStyles - 共通スタイル設定
+ * @return {string} 生成されたCSS
+ */
+const generateCommonStyles = commonStyles => {
+  const { cover, wipeWrapper, wipeWrapperLists, wipeWrapperNonLists } =
+    commonStyles;
+
   return `
-.cover,.pace{top:0;left:0;right:0;bottom:0}.char,.wipe-wrapper{display:inline-block}.box-animation,.char,.pace-running .container,.pace-running footer,.pace-running header,.pace-running main,.text-animation,.wipe-item,body{opacity:0}.pace-done,.pace-done .container,.pace-running{transition:opacity 1s;opacity:1}.pace-running{background-color:${options.backgroundColor}}.pace{position:fixed;z-index:2000;margin:auto;width:200px;height:50px;pointer-events:none;user-select:none;box-sizing:border-box;border-radius:10px;background-clip:padding-box}.pace.pace-inactive{display:none}.pace .pace-progress{transform:none!important;text-align:center;font-weight:100;font-size:3em;font-family:'Helvetica Neue','Yu Gothic',Meiryo,sans-serif;color:${options.progressColor}}.pace .pace-progress:after{content:attr(data-progress-text);display:block}.pace-progress-inner{background-color:${options.progressBarColor};width:10px;height:10px;margin:0 auto;transform-origin:center 500%;translate:0 -500%;${animationCSS.loadingAnimation}}${animationCSS.loadingKeyframes}.cover{position:absolute}.wipe-wrapper{position:relative;overflow:hidden;width:fit-content;height:fit-content}.wipe-wrapper ol,.wipe-wrapper ul{padding-left:20px}.wipe-wrapper>:not(ul):not(ol){padding-left:0}
+.cover{${objectToCss(cover)}}
+.wipe-wrapper{${objectToCss(wipeWrapper)}}
+.wipe-wrapper ol,.wipe-wrapper ul{${objectToCss(wipeWrapperLists)}}
+.wipe-wrapper>:not(ul):not(ol){${objectToCss(wipeWrapperNonLists)}}
+`;
+};
+
+/**
+ * アニメーションスタイルの生成
+ * @param {Object} animStyles - アニメーションスタイル設定
+ * @return {string} 生成されたCSS
+ */
+const generateAnimationStyles = animStyles => {
+  const { boxAnimation, char, textAnimation, wipeItem } = animStyles;
+
+  return `
+.box-animation,.char,.pace-running .container,.pace-running footer,.pace-running header,.pace-running main,.text-animation,.wipe-item,body{${objectToCss(
+    { opacity: 0 }
+  )}}
+.char{${objectToCss(char)}}
+.box-animation{${objectToCss(boxAnimation)}}
+.text-animation{${objectToCss(textAnimation)}}
+.wipe-item{${objectToCss(wipeItem)}}
+`;
+};
+
+/**
+ * Paceローダーのスタイル生成
+ * @param {Object} paceStyles - Paceスタイル設定
+ * @param {Object} options - 全体オプション
+ * @return {string} 生成されたCSS
+ */
+const generatePaceStyles = (paceStyles, options) => {
+  const {
+    base,
+    inactive,
+    progress,
+    progressAfter,
+    progressInner,
+    running,
+    runningContainer,
+    done,
+    doneContainer,
+  } = paceStyles;
+
+  // 動的なスタイル値を設定
+  const paceProgressStyle = {
+    ...progress,
+    color: options.progressColor,
+  };
+
+  const paceProgressInnerStyle = {
+    ...progressInner,
+    backgroundColor: options.progressBarColor,
+  };
+
+  const paceRunningStyle = {
+    ...running,
+    backgroundColor: options.backgroundColor,
+  };
+
+  // loadingアニメーションのCSSを取得
+  const loadingAnimation = generateAnimationCSS(
+    'loading',
+    options.animations.loading
+  );
+  paceProgressInnerStyle.animation = loadingAnimation
+    .split('animation:')[1]
+    .trim();
+
+  return `
+.pace{${objectToCss(base)}}
+.pace.pace-inactive{${objectToCss(inactive)}}
+.pace .pace-progress{${objectToCss(paceProgressStyle)}}
+.pace .pace-progress:after{${objectToCss(progressAfter)}}
+.pace-progress-inner{${objectToCss(paceProgressInnerStyle)}}
+.pace-running{${objectToCss(paceRunningStyle)}}
+.pace-running .container,.pace-running footer,.pace-running header,.pace-running main{${objectToCss(
+    runningContainer
+  )}}
+.pace-done{${objectToCss(done)}}
+.pace-done .container{${objectToCss(doneContainer)}}
 `;
 };
 

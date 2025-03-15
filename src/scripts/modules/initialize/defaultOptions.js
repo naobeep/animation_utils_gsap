@@ -1,8 +1,14 @@
 // デフォルト設定を定義
+import { defaultStyles } from './defaultStyles';
+
 export const defaultOptions = {
   backgroundColor: '#070f26',
   progressColor: '#fff',
   progressBarColor: '#0072bc',
+
+  // スタイル設定を取り込む
+  styles: defaultStyles,
+
   animations: {
     loading: {
       duration: 1.5,
