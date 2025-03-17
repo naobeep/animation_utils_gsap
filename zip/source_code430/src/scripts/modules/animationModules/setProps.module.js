@@ -1,0 +1,56 @@
+import { gsap } from 'gsap';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.config({
+  nullTargetWarn: false,
+});
+
+/**
+ * GSAPアニメーションにプロパティを設定する
+ * @param {Object} config アニメーション設定オブジェクト
+ * @param {NodeList|HTMLElement} config.animationItems アニメーション対象要素
+ * @param {HTMLElement} config.triggerTarget スクロールトリガー要素
+ * @param {Object} config.props アニメーションプロパティ
+ * @param {Object} config.settings 全体設定
+ * @param {boolean} [config.isText=true] テキストアニメーションか否か
+ */
+export const setProps = ({
+  animationItems,
+  triggerTarget,
+  props,
+  settings,
+  isText = true,
+}) => {
+  const { duration, markers, boxMarkers } = settings;
+
+  // 基本的なターゲットプロパティ
+  const baseToProps = {
+    autoAlpha: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    skewX: 0,
+    skewY: 0,
+    rotation: 0,
+    rotationX: 0,
+    rotationY: 0,
+    duration: duration,
+  };
+
+  // GSAPアニメーションを設定
+  gsap.fromTo(
+    animationItems,
+    { ...props.fromProps },
+    {
+      ...baseToProps,
+      ...props.toProps,
+      stagger: { ...props.staggerProps },
+      scrollTrigger: {
+        trigger: triggerTarget,
+        ...props.triggerProps,
+        markers: isText ? markers : boxMarkers,
+      },
+    }
+  );
+};
