@@ -43,9 +43,9 @@ export class AnimationUtils {
     if (this.initialized) return this;
 
     try {
-      setStyle();
-      this.initializeLoading();
+      setStyle(this.settings.styles);
       this.setupLoadingObserver();
+      this.initializeLoading();
 
       this.initialized = true;
     } catch (error) {
@@ -85,6 +85,7 @@ export class AnimationUtils {
    * @private
    */
   skipLoading() {
+    console.log('Skipping loading animation');
     document.body.classList.add('pace-done');
     return this;
   }

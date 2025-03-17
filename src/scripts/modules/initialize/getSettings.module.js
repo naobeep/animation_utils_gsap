@@ -25,7 +25,7 @@
  * }
  */
 const defaultSettings = {
-  useLoading: true,
+  useLoading: false,
   backConfig: 4,
   duration: 0.6,
   elasticConfig: [1, 0.2],
