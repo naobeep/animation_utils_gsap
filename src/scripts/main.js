@@ -1,3 +1,3 @@
 import { AnimationUtils } from './animation.utils';
 
-new AnimationUtils();
+new AnimationUtils({ useLoading: true });
