@@ -19,7 +19,7 @@
     "rimraf": "^6.0.1",
     "rollup-plugin-terser": "^7.0.2",
     "terser": "^5.39.0",
-    "vite": "^6.3.5"
+    "vite": "^6.4.3"
   },
   "dependencies": {
     "gsap": "^3.13.0",
