@@ -18,6 +18,8 @@ const GENERATED_CLASS_NAMES = {
   wipeWrapper: 'wipe-wrapper',
   wipeItem: 'wipe-item',
   cover: 'cover',
+  // ローディング後のフェードインが終わったら body に付ける
+  loaded: 'loaded',
 };
 
 /** 4.x までの自動生成クラス名(legacyClassNames 用) */

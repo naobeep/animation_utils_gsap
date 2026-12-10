@@ -161,6 +161,29 @@ describe('AnimationUtils', () => {
     expect(cover.style.display).toBe('none');
   });
 
+  it('ローディング完了後、フェードインの時間が過ぎたら body に loaded クラスを付ける', async () => {
+    document.body.innerHTML =
+      '<div class="pace"></div><main style="transition: opacity 0.1s 50ms, color 20ms">m</main>';
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+    expect(document.body.classList.contains('au-loaded')).toBe(false);
+    await vi.waitFor(() =>
+      expect(document.body.classList.contains('au-loaded')).toBe(true)
+    );
+  });
+
+  it('フェードインの途中で destroy() しても loaded クラスを付ける', async () => {
+    document.body.innerHTML = '<main style="transition: opacity 10s">m</main>';
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    await vi.waitFor(() => expect(instance.loadedTimer).not.toBeNull());
+
+    instance.destroy();
+    expect(document.body.classList.contains('au-loaded')).toBe(true);
+  });
+
   it('legacyClassNames では接頭辞なしのユーティリティを解釈し、旧クラス名も付ける', async () => {
     document.body.innerHTML =
       '<div class="box-animation move-y" id="box">box</div>';

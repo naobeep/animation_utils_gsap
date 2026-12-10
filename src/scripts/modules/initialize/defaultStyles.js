@@ -97,9 +97,10 @@ export const defaultStyles = {
       transition: 'opacity 1s',
       opacity: 1,
     },
+    // ローディング後、body 直下の要素をフェードインさせる
+    // (フェードが終わると外れるので、要素自身の transition を上書きし続けない)
     doneContainer: {
       transition: 'opacity 1s',
-      opacity: 1,
     },
   },
 };
