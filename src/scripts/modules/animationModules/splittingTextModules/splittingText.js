@@ -43,29 +43,4 @@ export class SplittingText {
 
     return processedElements;
   }
-
-  /**
-   * 各要素内の文字要素を取得します
-   * @return {Map} 要素ごとの文字要素のマップ
-   */
-  getCharElements() {
-    const charMap = new Map();
-
-    this.elements.forEach(element => {
-      const chars = element.querySelectorAll(`.${this.options.charClass}`);
-      charMap.set(element, Array.from(chars));
-    });
-
-    return charMap;
-  }
-
-  /**
-   * 静的ファクトリメソッド - より簡潔な使用方法を提供
-   * @param {string} selector テキストを分割する要素のセレクタ
-   * @param {object} options 設定オプション
-   * @return {SplittingText} SplittingTextのインスタンス
-   */
-  static create(selector, options) {
-    return new SplittingText(selector, options);
-  }
 }

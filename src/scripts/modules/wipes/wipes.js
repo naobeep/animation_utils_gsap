@@ -17,42 +17,9 @@ export class Wipes {
     this.animationTypeParser = new AnimationTypeParser(this.config);
     this.animationSequence = new AnimationSequence(this.config);
     this.wipes = document.querySelectorAll('.wipe');
-    // this._initializedStyles();
     this._initializedElements(this.wipes);
     this.init();
   }
-
-//   _initializedStyles() {
-//     const head = document.querySelector('head');
-//     const style = document.createElement('style');
-//     const styleProps = `
-// .cover {
-//   position: absolute;
-//   top: 0;
-//   left: 0;
-//   bottom: 0;
-//   right: 0;
-// }
-
-// .wipe-item {
-//   opacity: 0;
-// }
-
-// // .wipe {
-// //   }
-
-//   .wipe-wrapper {
-//     position: relative;
-//     overflow: hidden;
-//     width: fit-content;
-//     height: fit-content;
-//     display: inline-block;
-// }
-
-//     `;
-//     style.innerHTML = styleProps;
-//     head.append(style);
-//   }
 
   /**
    * .wipe の中身を .au-wipe-wrapper > .au-wipe-item に移し、.au-cover を追加する

@@ -19,12 +19,4 @@ export class ClassListParser {
   extractFloatNumberFromSuffix(item, suffix, defaultValue) {
     return item ? StringParser.getFloat(item, suffix) : defaultValue;
   }
-
-  extractIntNumberFromPrefix(item, prefix, defaultValue) {
-    return StringParser.extractInt(item, prefix) ?? defaultValue;
-  }
-
-  extractFloatNumberFromPrefix(item, prefix, defaultValue) {
-    return StringParser.extractFloat(item, prefix) ?? defaultValue;
-  }
 }
