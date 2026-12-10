@@ -1,5 +1,9 @@
 import { gsap } from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import {
+  prefersReducedMotion,
+  toReducedMotionProps,
+} from '../reducedMotion';
 gsap.registerPlugin(ScrollTrigger);
 
 gsap.config({
@@ -18,11 +22,16 @@ gsap.config({
 export const setProps = ({
   animationItems,
   triggerTarget,
-  props,
+  props: rawProps,
   settings,
   isText = true,
 }) => {
   const { duration, markers, boxMarkers } = settings;
+
+  // 動きを減らす設定の利用者にはフェードだけを適用する
+  const props = prefersReducedMotion()
+    ? toReducedMotionProps(rawProps)
+    : rawProps;
 
   // 基本的なターゲットプロパティ
   const baseToProps = {
