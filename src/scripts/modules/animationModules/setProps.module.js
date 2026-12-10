@@ -48,8 +48,9 @@ export const setProps = ({
       stagger: { ...props.staggerProps },
       scrollTrigger: {
         trigger: triggerTarget,
-        ...props.triggerProps,
+        // 全体設定を既定値とし、marker ユーティリティ(triggerProps.markers)で個別に上書きできるようにする
         markers: isText ? markers : boxMarkers,
+        ...props.triggerProps,
       },
     }
   );
