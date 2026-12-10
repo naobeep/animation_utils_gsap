@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>animation utils|control</title>
+    <link
+      rel="shortcut icon"
+      href="/assets/images/vite.svg"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <script src="./scripts/toggle.js" type="module"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1 class="text-animation au-move-y au-back">Control</h1>
+      </header>
+      <span id="nav_toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <nav class="global-nav">
+        <ul>
+          <li><a href="./index.html">top</a></li>
+          <li><a href="./text.html">text-animation</a></li>
+          <li><a href="./box.html">box-animation</a></li>
+          <li><a href="./wipe.html">wipe-animation</a></li>
+          <li class="active"><a href="./control.html">control</a></li>
+          <li><a href="./settings.html">settings</a></li>
+        </ul>
+      </nav>
+      <p>
+        要素ごとにアニメーションを一時停止・再開・再生し直し・破棄できます（5.2.0〜）。
+      </p>
+
+      <section class="usage">
+        <h2>usage</h2>
+        <p>
+          アニメーションはローディングが終わってから設定されるので、ready
+          を待ってから get() で要素ごとのコントローラーを取得します。
+        </p>
+        <pre>
+<code>
+  const au = new AnimationUtils();
+  await au.ready;
+
+  const hero = au.get('#hero'); // 要素かセレクタ。見つからなければ undefined
+  hero?.pause();
+</code>
+        </pre>
+        <dl class="nav control-api">
+          <dt>pause()</dt>
+          <dd>
+            その場で止める。play()
+            するまでスクロールしても動かない（発火前なら発火地点を通っても発火しない）
+          </dd>
+          <dt>play()</dt>
+          <dd>
+            止めたところから再開する。止めている間に発火地点を通り過ぎていれば、そこから再生する
+          </dd>
+          <dt>restart()</dt>
+          <dd>最初から再生し直す</dd>
+          <dt>destroy()</dt>
+          <dd>その要素のアニメーションを破棄し、アニメーションが終わった状態にする</dd>
+          <dt>paused</dt>
+          <dd>pause() で止めているか</dd>
+          <dt>playing</dt>
+          <dd>今まさに動いているか</dd>
+          <dt>progress</dt>
+          <dd>進み具合（0〜1）。repeat の場合は今の 1 回分</dd>
+        </dl>
+        <p>
+          このページの見本は、ボタンで操作できます。destroy()
+          したものはページを再読み込みすると元に戻ります。
+        </p>
+      </section>
+
+      <section id="repeat">
+        <h2>repeat を止める</h2>
+        <p>repeat で繰り返すアニメーションを pause() で止め、play() で続きから動かします。</p>
+        <div class="box-animation box au-repeat au-rotate au-duration3 au-linear" id="repeat-box">
+          repeat
+        </div>
+        <div class="controls" data-target="#repeat-box">
+          <button type="button" data-action="pause" disabled>pause()</button>
+          <button type="button" data-action="play" disabled>play()</button>
+          <button type="button" data-action="restart" disabled>restart()</button>
+          <output class="status"></output>
+        </div>
+      </section>
+
+      <section id="restart">
+        <h2>もう一度見せる</h2>
+        <p>一度再生し終わったアニメーションも、restart() で最初から再生し直せます。</p>
+        <p class="text-animation large-text au-move-y au-elastic au-duration2" id="restart-text">
+          Lorem ipsum dolor sit amet.
+        </p>
+        <div class="controls" data-target="#restart-text">
+          <button type="button" data-action="restart" disabled>restart()</button>
+          <output class="status"></output>
+        </div>
+      </section>
+
+      <section id="scrub">
+        <h2>scrub を止める</h2>
+        <p>
+          scrub（スクロール量に連動）のアニメーションは、pause()
+          でその姿のまま固定します。止めたままスクロールしても動きません。play()
+          で連動を戻すと、今のスクロール位置の姿に移ります。
+        </p>
+        <div class="box-animation box au-scrub au-move-x au-rotate" id="scrub-box">
+          scrub
+        </div>
+        <div class="controls" data-target="#scrub-box">
+          <button type="button" data-action="pause" disabled>pause()</button>
+          <button type="button" data-action="play" disabled>play()</button>
+          <output class="status"></output>
+        </div>
+      </section>
+
+      <section id="destroy">
+        <h2>破棄する</h2>
+        <p>
+          destroy() はその要素のアニメーションだけを破棄し、アニメーションが終わった状態にします。wipe
+          の場合はカバーが消えて画像が見えた状態になります。
+        </p>
+        <div class="controls" data-target="#destroy-wipe">
+          <button type="button" data-action="destroy" disabled>destroy()</button>
+          <output class="status"></output>
+        </div>
+        <p>destroy() してから下へスクロールすると、カバーが掛からずに表示されます。</p>
+        <div class="dummy-box"></div>
+        <div class="wipe au-stripe" id="destroy-wipe">
+          <img src="./images/001.jpg" alt="" />
+        </div>
+      </section>
+
+      <section id="before-trigger">
+        <h2>発火前に止める</h2>
+        <p>
+          まだ発火していない要素も pause()
+          で止めておけます。止めたまま下へスクロールして発火地点を通り過ぎても、発火しません。その後
+          play() すると、その場から再生が始まります。
+        </p>
+        <div class="controls" data-target="#before-trigger-box">
+          <button type="button" data-action="pause" disabled>pause()</button>
+          <output class="status"></output>
+        </div>
+        <div class="dummy-box"></div>
+        <div class="box-animation box au-box-move-y au-bounce au-duration2" id="before-trigger-box">
+          before trigger
+        </div>
+        <div class="controls" data-target="#before-trigger-box">
+          <button type="button" data-action="play" disabled>play()</button>
+          <button type="button" data-action="restart" disabled>restart()</button>
+          <output class="status"></output>
+        </div>
+      </section>
+
+      <a href="#">goto top</a>
+      <div class="dummy-box"></div>
+    </div>
+    <script src="./scripts/control.js" type="module"></script>
+  </body>
+</html>

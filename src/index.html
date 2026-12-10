@@ -30,6 +30,7 @@
           <li><a href="./text.html">text-animation</a></li>
           <li><a href="./box.html">box-animation</a></li>
           <li><a href="./wipe.html">wipe-animation</a></li>
+          <li><a href="./control.html">control</a></li>
           <li><a href="./settings.html">settings</a></li>
         </ul>
       </nav>
@@ -353,6 +354,23 @@ new AnimationUtils()
           <ul>
             <li>delay: アニメーションの発火を遅延させます。</li>
           </ul>
+        </div>
+      </section>
+      <section id="control">
+        <h2><a href="./control.html">control</a></h2>
+        <p>
+          要素ごとにアニメーションを一時停止・再開・再生し直し・破棄できます（5.2.0〜）。
+        </p>
+        <div class="usage">
+          <h3>usage</h3>
+          <pre>
+<code>
+  const au = new AnimationUtils();
+  await au.ready;
+
+  au.get('#hero')?.pause();
+</code>
+          </pre>
         </div>
       </section>
       <a href="#">goto top</a>
