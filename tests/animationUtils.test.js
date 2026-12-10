@@ -1,0 +1,161 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const html = `
+<div class="box-animation au-move-y" id="box"><button id="btn">b</button></div>
+<div class="wipe au-stripe"><p class="cover">user</p><img id="img" src="x.jpg"></div>
+<p class="text-animation au-shuffle" id="p">Hi <a id="link" href="#">link</a></p>
+`;
+
+let ScrollTrigger;
+
+/**
+ * 各テストで新しい状態のモジュールを読み込む
+ * (ScrollTrigger もライブラリと同じインスタンスを参照するよう読み込み直す)
+ */
+const loadAnimationUtils = async () => {
+  vi.resetModules();
+  ({ ScrollTrigger } = await import('gsap/ScrollTrigger'));
+  return (await import('../src/scripts/animation.utils')).AnimationUtils;
+};
+
+describe('AnimationUtils', () => {
+  let instance;
+
+  beforeEach(() => {
+    document.head.innerHTML = '';
+    document.body.className = '';
+    document.body.innerHTML = html;
+    globalThis.__reducedMotion = false;
+  });
+
+  afterEach(() => {
+    instance?.destroy();
+    instance = null;
+    vi.restoreAllMocks();
+  });
+
+  it('import しただけでは DOM を書き換えない', async () => {
+    const before = document.body.innerHTML;
+    await loadAnimationUtils();
+    expect(document.body.innerHTML).toBe(before);
+  });
+
+  it('生成時にボックスをラップし、ローディング完了後にアニメーションを適用する', async () => {
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    expect(document.getElementById('box').parentElement.className).toBe(
+      'au-animation-target'
+    );
+
+    await vi.waitFor(() =>
+      expect(document.querySelectorAll('.au-char').length).toBeGreaterThan(0)
+    );
+    expect(document.querySelectorAll('.au-wipe-wrapper')).toHaveLength(1);
+    expect(ScrollTrigger.getAll().length).toBe(3);
+  });
+
+  it('要素を作り直さないので、イベントリスナーが残る', async () => {
+    const AnimationUtils = await loadAnimationUtils();
+    const clicked = [];
+    for (const id of ['btn', 'img', 'link']) {
+      document.getElementById(id).addEventListener('click', () => clicked.push(id));
+    }
+
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+    for (const id of ['btn', 'img', 'link']) document.getElementById(id).click();
+
+    expect(clicked).toEqual(['btn', 'img', 'link']);
+  });
+
+  it('wipe 内のユーザーの要素に .cover があっても取り違えない', async () => {
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+
+    const userCover = document.querySelector('p.cover');
+    expect(userCover.closest('.au-wipe-item')).not.toBeNull();
+    expect(userCover.getAttribute('style')).toBeNull();
+  });
+
+  it('アニメーションを二重に適用しない', async () => {
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+    const chars = document.querySelectorAll('.au-char').length;
+
+    instance.triggerAnimations();
+    document.body.classList.remove('pace-done');
+    document.body.classList.add('pace-done');
+    await new Promise(resolve => setTimeout(resolve, 30));
+
+    expect(document.querySelectorAll('.au-wipe-wrapper')).toHaveLength(1);
+    expect(document.querySelectorAll('.au-char')).toHaveLength(chars);
+  });
+
+  it('1種類の設定に失敗しても他の種類は設定し、失敗した要素は表示する', async () => {
+    const AnimationUtils = await loadAnimationUtils();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const original = Element.prototype.querySelector;
+    vi.spyOn(Element.prototype, 'querySelector').mockImplementation(function (
+      selector
+    ) {
+      if (selector.includes(':scope')) throw new Error('wipe の初期化に失敗');
+      return original.call(this, selector);
+    });
+
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+
+    const css = [...document.head.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('');
+    expect(css).toContain('.au-wipe-item{opacity:1!important');
+    expect(css).toContain('.au-cover{display:none!important}');
+    // ボックスとテキストは設定されている
+    expect(document.querySelectorAll('.au-char').length).toBeGreaterThan(0);
+    expect(ScrollTrigger.getAll().length).toBe(2);
+  });
+
+  it('destroy() で ScrollTrigger と GSAP のインラインスタイルを破棄する', async () => {
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+    const animated = () =>
+      [...document.querySelectorAll('.au-char, .box-animation')].filter(el =>
+        el.getAttribute('style')
+      ).length;
+    expect(ScrollTrigger.getAll().length).toBe(3);
+    expect(animated()).toBeGreaterThan(0);
+
+    instance.destroy();
+
+    expect(ScrollTrigger.getAll()).toHaveLength(0);
+    expect(animated()).toBe(0);
+  });
+
+  it('動きを減らす設定では wipe のカバーを出さない', async () => {
+    globalThis.__reducedMotion = true;
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+
+    const cover = document.querySelector('.au-cover');
+    expect(cover.style.display).toBe('none');
+  });
+
+  it('legacyClassNames では接頭辞なしのユーティリティを解釈し、旧クラス名も付ける', async () => {
+    document.body.innerHTML =
+      '<div class="box-animation move-y" id="box">box</div>';
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false, legacyClassNames: true });
+    instance.triggerAnimations();
+
+    const wrapper = document.getElementById('box').parentElement;
+    expect([...wrapper.classList]).toEqual([
+      'au-animation-target',
+      'animation-target',
+    ]);
+    expect(ScrollTrigger.getAll().length).toBe(1);
+  });
+});
