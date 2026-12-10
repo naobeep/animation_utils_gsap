@@ -17,6 +17,7 @@ import { start } from 'pace-js';
 import { gsap } from 'gsap';
 import { createClassNames } from './modules/classNames';
 import { AnimationController } from './modules/animationController';
+import { getTransitionMs } from './modules/transitionTime';
 
 /**
  * AnimationUtils - A class for managing animations and loading state
@@ -39,6 +40,12 @@ export class AnimationUtils {
 
     /** @private */
     this.animationsApplied = false;
+
+    /**
+     * ローディング後のフェードインが終わったら loaded クラスを付けるタイマー
+     * @private
+     */
+    this.loadedTimer = null;
 
     /**
      * 作成した GSAP のアニメーションと ScrollTrigger をまとめて管理する
@@ -94,6 +101,7 @@ export class AnimationUtils {
       // 生成した CSS で隠れたままにならないよう、すべて表示する
       this.revealElements(['wipe', 'box', 'text']);
       document.body.classList.add('pace-done');
+      this.markLoaded();
       this.resolveReady();
     }
 
@@ -272,6 +280,7 @@ export class AnimationUtils {
       if (loadingCompleted) {
         // 遅延の間に再度 class が変わっても多重に呼ばれないよう、検知した時点で監視を止める
         this.cleanupObserver();
+        this.scheduleLoaded();
         this.finalizeInitialization();
       }
     });
@@ -281,6 +290,37 @@ export class AnimationUtils {
       attributeFilter: ['class'],
     });
 
+    return this;
+  }
+
+  /**
+   * ローディング後のフェードインが終わる頃に loaded クラスを付ける
+   *
+   * フェードインの transition は body 直下の要素すべてに付くため、
+   * 終わったら外して要素自身の transition を上書きし続けないようにする。
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  scheduleLoaded() {
+    clearTimeout(this.loadedTimer);
+    const child = [...document.body.children].find(
+      element => !element.classList.contains('pace')
+    );
+    // 少し余裕を持たせて、フェードインが確実に終わってから外す
+    const ms = child ? getTransitionMs(child) + 50 : 0;
+    this.loadedTimer = setTimeout(() => this.markLoaded(), ms);
+    return this;
+  }
+
+  /**
+   * ローディング後のフェードインが終わったことを示す loaded クラスを body に付ける
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  markLoaded() {
+    clearTimeout(this.loadedTimer);
+    this.loadedTimer = null;
+    document.body.classList.add(createClassNames(this.settings).loaded);
     return this;
   }
 
@@ -304,6 +344,8 @@ export class AnimationUtils {
    */
   destroy() {
     this.cleanupObserver();
+    // フェードインの途中で破棄しても、transition が残り続けないようにする
+    if (this.loadedTimer) this.markLoaded();
     if (this.gsapContext) {
       this.gsapContext.revert();
       this.gsapContext = null;

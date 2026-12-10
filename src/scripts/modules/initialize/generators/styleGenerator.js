@@ -26,7 +26,7 @@ export const generateStyleText = (options, classNames) => {
   );
 
   // Paceローダースタイル
-  const paceCss = generatePaceStyles(styles.pace, options);
+  const paceCss = generatePaceStyles(styles.pace, options, classNames);
 
   // 全てのCSSを結合
   return `${commonCss}${animationTypeCss}${paceCss}${keyframeAnimationCss.loadingKeyframes}`;
@@ -70,7 +70,7 @@ const generateAnimationStyles = (animStyles, classNames) => {
   const names = classNames;
 
   return `
-.box-animation,.${names.char},.pace-running .container,.pace-running footer,.pace-running header,.pace-running main,.text-animation,.${names.wipeItem},body{${objectToCss(
+.box-animation,.${names.char},.pace-running>:not(.pace),.text-animation,.${names.wipeItem},body{${objectToCss(
     { opacity: 0 }
   )}}
 .${names.char}{${objectToCss(char)}}
@@ -84,9 +84,10 @@ const generateAnimationStyles = (animStyles, classNames) => {
  * Paceローダーのスタイル生成
  * @param {Object} paceStyles - Paceスタイル設定
  * @param {Object} options - 全体オプション
+ * @param {Object} classNames - 自動生成クラス名
  * @return {string} 生成されたCSS
  */
-const generatePaceStyles = (paceStyles, options) => {
+const generatePaceStyles = (paceStyles, options, classNames) => {
   const {
     base,
     inactive,
@@ -131,11 +132,9 @@ const generatePaceStyles = (paceStyles, options) => {
 .pace .pace-progress:after{${objectToCss(progressAfter)}}
 .pace-progress-inner{${objectToCss(paceProgressInnerStyle)}}
 .pace-running{${objectToCss(paceRunningStyle)}}
-.pace-running .container,.pace-running footer,.pace-running header,.pace-running main{${objectToCss(
-    runningContainer
-  )}}
+.pace-running>:not(.pace){${objectToCss(runningContainer)}}
 .pace-done{${objectToCss(done)}}
-.pace-done .container{${objectToCss(doneContainer)}}
+.pace-done:not(.${classNames.loaded})>:not(.pace){${objectToCss(doneContainer)}}
 `;
 };
 

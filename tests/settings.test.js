@@ -62,4 +62,19 @@ describe('ローディング画面のスタイル設定', () => {
     expect(css).toContain('.au-sr-text{');
     expect(css).not.toMatch(/(^|[,\s])\.char[{,]/);
   });
+
+  it('ローディング中はローダー以外の body 直下の要素をすべて隠す', () => {
+    const css = cssOf({});
+    expect(css).toContain('.pace-running>:not(.pace){opacity:0}');
+    expect(css).not.toContain('.pace-running .container');
+  });
+
+  it('フェードインの transition は loaded クラスが付くまでだけ効く', () => {
+    expect(cssOf({})).toContain(
+      '.pace-done:not(.au-loaded)>:not(.pace){transition:opacity 1s}'
+    );
+    expect(cssOf({ classPrefix: 'x-' })).toContain(
+      '.pace-done:not(.x-loaded)>:not(.pace){'
+    );
+  });
 });

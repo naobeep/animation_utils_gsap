@@ -308,6 +308,11 @@ new AnimationUtils({
 
 ## change log
 
+- 5.2.1 20261211
+  - ローディング中に `.container`、`header`、`main`、`footer` 以外の body 直下の要素がローディング画面の後ろに見える不具合を修正（ローダー以外の body 直下の要素をすべて隠す）
+  - ローディング後のフェードインを body 直下の要素すべてに適用（従来は `.container` のみ）
+  - フェードインが終わると body に `au-loaded` クラスを付け、フェードイン用の `transition` を外すように変更（要素に指定した `transition` を上書きし続けないため）
+  - 読み込み直後のチラ見えを防ぐ `<head>` の記述を install に追加
 - 5.2.0 20261211
   - 要素ごとの操作を追加（`get()` で取得したコントローラーの `pause()`、`play()`、`restart()`、`destroy()` と状態の取得）
   - アニメーションの設定が終わると解決する `ready` を追加
