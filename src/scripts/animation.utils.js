@@ -17,6 +17,7 @@ import {
   resolveStyleOptions,
 } from './modules/initialize/index';
 import { start } from 'pace-js';
+import { gsap } from 'gsap';
 import { createClassNames } from './modules/classNames';
 
 /**
@@ -40,6 +41,12 @@ export class AnimationUtils {
 
     /** @private */
     this.animationsApplied = false;
+
+    /**
+     * 作成した GSAP のアニメーションと ScrollTrigger をまとめて管理する
+     * @private
+     */
+    this.gsapContext = null;
 
     this.initialize();
   }
@@ -124,14 +131,17 @@ export class AnimationUtils {
       ['box', () => setBoxAnimation(this.settings)],
       ['text', () => setTextAnimation(this.settings)],
     ];
-    steps.forEach(([type, apply]) => {
-      try {
-        apply();
-      } catch (error) {
-        console.error(`Failed to apply ${type} animations:`, error);
-        // 生成した CSS で隠れたままにならないよう、失敗した種類の要素を表示する
-        this.revealElements([type]);
-      }
+    // destroy() でまとめて破棄できるよう、GSAP のコンテキスト内で作成する
+    this.gsapContext = gsap.context(() => {
+      steps.forEach(([type, apply]) => {
+        try {
+          apply();
+        } catch (error) {
+          console.error(`Failed to apply ${type} animations:`, error);
+          // 生成した CSS で隠れたままにならないよう、失敗した種類の要素を表示する
+          this.revealElements([type]);
+        }
+      });
     });
     return this;
   }
@@ -238,10 +248,18 @@ export class AnimationUtils {
 
   /**
    * Destroys the instance, cleaning up resources
+   *
+   * 作成した GSAP のアニメーションと ScrollTrigger を破棄し、GSAP が要素に付けた
+   * インラインスタイルを元に戻す。ラップや文字分割による DOM の変更は元に戻さない。
+   * DOM を二重に書き換えないよう、破棄したインスタンスでアニメーションを再適用することはできない。
    * @public
    */
   destroy() {
     this.cleanupObserver();
+    if (this.gsapContext) {
+      this.gsapContext.revert();
+      this.gsapContext = null;
+    }
     this.initialized = false;
   }
 }
