@@ -54,6 +54,26 @@ describe('AnimationUtils', () => {
     expect(ScrollTrigger.getAll().length).toBe(3);
   });
 
+  it('要素ごとのアニメーションを保持し、destroy() で手放す', async () => {
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+
+    const box = document.getElementById('box');
+    const wipe = document.querySelector('.wipe');
+    const text = document.getElementById('p');
+    expect([...instance.animations.keys()]).toEqual([wipe, box, text]);
+    // 各要素のアニメーションは、その要素の ScrollTrigger を持つ
+    expect(instance.animations.get(box).scrollTrigger.trigger).toBe(
+      box.parentElement
+    );
+    expect(instance.animations.get(wipe).scrollTrigger.trigger).toBe(wipe);
+    expect(instance.animations.get(text).scrollTrigger.trigger).toBe(text);
+
+    instance.destroy();
+    expect(instance.animations.size).toBe(0);
+  });
+
   it('要素を作り直さないので、イベントリスナーが残る', async () => {
     const AnimationUtils = await loadAnimationUtils();
     const clicked = [];

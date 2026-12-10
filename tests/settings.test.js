@@ -3,7 +3,6 @@ import {
   defaultSettings,
   getSettings,
 } from '../src/scripts/modules/initialize/getSettings.module';
-import { WipeConfigManager } from '../src/scripts/modules/wipes/modules/config';
 import { resolveStyleOptions } from '../src/scripts/modules/initialize/setStyle';
 import { defaultOptions } from '../src/scripts/modules/initialize/defaultOptions';
 import { mergeOptions } from '../src/scripts/modules/initialize/utils/cssUtils';
@@ -28,15 +27,6 @@ describe('getSettings', () => {
   it('ページ固有の設定(uniqueSettings)はインスタンス生成時の設定より優先される', () => {
     globalThis.uniqueSettings = { rootMargin: 30 };
     expect(getSettings({ rootMargin: 50 }).rootMargin).toBe(30);
-  });
-
-  it('wipe の既定値は全体の既定値から取り出す', () => {
-    expect(WipeConfigManager.getDefaultConfig()).toMatchObject({
-      coverColor: defaultSettings.coverColor,
-      duration: defaultSettings.duration,
-      division: defaultSettings.division,
-      classPrefix: 'au-',
-    });
   });
 });
 

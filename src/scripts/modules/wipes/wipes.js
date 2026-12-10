@@ -1,71 +1,57 @@
-/*!
- * Wipes 1.1.0
- * https://github.com/naobeep/Wipes
- *
- * @author: naobeep
+/**
+ * ワイプアニメーション
+ * .wipe の中身をラップしてカバーを付け、カバーが伸び縮みする間に中身を表示する。
+ * (旧 Wipes 1.1.0 https://github.com/naobeep/Wipes を組み込んだもの)
  */
-
-import { WipeConfigManager } from './modules/config';
-import { AnimationTypeParser } from './modules/animationType/animationTypeParser';
-import { AnimationSequence } from './modules/animationFactory/animationSequence';
 import { createClassNames } from '../classNames';
+import { parseWipeParams } from './wipeParams';
+import { createWipeTimeline } from './wipeTimeline';
 
-export class Wipes {
-  constructor(options = {}) {
-    this.config = WipeConfigManager.mergeWithDefaults(options);
-    this.classNames = createClassNames(this.config);
-    this.animationTypeParser = new AnimationTypeParser(this.config);
-    this.animationSequence = new AnimationSequence(this.config);
-    this.wipes = document.querySelectorAll('.wipe');
-    this._initializedElements(this.wipes);
-    this.init();
-  }
+/**
+ * .wipe の中身を .au-wipe-wrapper > .au-wipe-item に移し、.au-cover を追加する
+ * 要素を作り直さずに移動するので、イベントリスナーや要素への参照は保たれる。
+ * @param {NodeListOf<HTMLElement>} wipes
+ * @param {ReturnType<typeof createClassNames>} classNames
+ */
+const wrapWipeTargets = (wipes, { list }) => {
+  wipes.forEach(target => {
+    const wrapper = document.createElement('div');
+    wrapper.classList.add(...list('wipeWrapper'));
 
-  /**
-   * .wipe の中身を .au-wipe-wrapper > .au-wipe-item に移し、.au-cover を追加する
-   * 要素を作り直さずに移動するので、イベントリスナーや要素への参照は保たれる。
-   */
-  _initializedElements(wipes) {
-    const { list } = this.classNames;
+    const item = document.createElement('div');
+    item.classList.add(...list('wipeItem'));
+    item.append(...target.childNodes);
 
-    wipes.forEach(target => {
-      const wrapper = document.createElement('div');
-      wrapper.classList.add(...list('wipeWrapper'));
+    const cover = document.createElement('div');
+    cover.classList.add(...list('cover'));
 
-      const item = document.createElement('div');
-      item.classList.add(...list('wipeItem'));
-      item.append(...target.childNodes);
+    wrapper.append(item, cover);
+    target.append(wrapper);
+  });
+};
 
-      const cover = document.createElement('div');
-      cover.classList.add(...list('cover'));
+/**
+ * ワイプアニメーションを設定する
+ * @param {Object} settings アニメーション設定
+ * @returns {Array<{ element: HTMLElement, animation: gsap.core.Timeline }>}
+ *   .wipe の要素ごとのアニメーション
+ */
+export const setWipeAnimation = settings => {
+  const classNames = createClassNames(settings);
+  const { wipeWrapper, wipeItem, cover: coverClass } = classNames;
+  const wipes = document.querySelectorAll('.wipe');
 
-      wrapper.append(item, cover);
-      target.append(wrapper);
-    });
-  }
+  wrapWipeTargets(wipes, classNames);
 
-  _determineAnimationType(classList) {
-    return this.animationTypeParser.determineAnimationType(classList);
-  }
+  return [...wipes].map(wipe => {
+    // 中身に同名のクラスがあっても取り違えないよう、直下の構造で探す
+    const cover = wipe.querySelector(`:scope > .${wipeWrapper} > .${coverClass}`);
+    const item = wipe.querySelector(`:scope > .${wipeWrapper} > .${wipeItem}`);
+    const params = parseWipeParams(classNames.utilities(wipe.classList), settings);
 
-  _createAnimation(elements, props) {
-    return this.animationSequence.create(elements, props);
-  }
-
-  init() {
-    const { wipeWrapper, wipeItem, cover: coverClass } = this.classNames;
-
-    this.wipes.forEach(wipe => {
-      // 中身に同名のクラスがあっても取り違えないよう、直下の構造で探す
-      const cover = wipe.querySelector(`:scope > .${wipeWrapper} > .${coverClass}`);
-      const item = wipe.querySelector(`:scope > .${wipeWrapper} > .${wipeItem}`);
-      const classList = this.classNames.utilities(wipe.classList);
-      const props = this._determineAnimationType(classList);
-      const elements = { wipe, cover, item };
-
-      const animationCreator = this._createAnimation(elements, props);
-
-      animationCreator();
-    });
-  }
-}
+    return {
+      element: wipe,
+      animation: createWipeTimeline({ wipe, cover, item }, params, settings),
+    };
+  });
+};

@@ -1,0 +1,2224 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`wipe のタイムライン > 動きを減らす設定 1`] = `
+[
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe3",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe au-45deg",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-180deg",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-windmill",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-windmill4 au-90deg",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-ripple",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-ripple3",
+  },
+  {
+    "delay": 0.6,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 1.2,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-delay1 au-duration2",
+  },
+  {
+    "delay": 0.3,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-delay.5 au-duration",
+  },
+  {
+    "delay": 0,
+    "start": "top 50%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-root-margin50",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe2 au-windmill3",
+  },
+]
+`;
+
+exports[`wipe のタイムライン > 既定の設定 1`] = `
+[
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 20%, #eaeaea 20%, #eaeaea 20%, transparent 20%, transparent 40%, #eaeaea 40%, #eaeaea 40%, transparent 40%, transparent 60%, #eaeaea 60%, #eaeaea 60%, transparent 60%, transparent 80%, #eaeaea 80%, #eaeaea 80%, transparent 80%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 20%, transparent 20%, transparent 20%, #eaeaea 20%, #eaeaea 40%, transparent 40%, transparent 40%, #eaeaea 40%, #eaeaea 60%, transparent 60%, transparent 60%, #eaeaea 60%, #eaeaea 80%, transparent 80%, transparent 80%, #eaeaea 80%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 20%, #eaeaea 20%, #eaeaea 20%, transparent 20%, transparent 40%, #eaeaea 40%, #eaeaea 40%, transparent 40%, transparent 60%, #eaeaea 60%, #eaeaea 60%, transparent 60%, transparent 80%, #eaeaea 80%, #eaeaea 80%, transparent 80%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 33.333333333333336%, #eaeaea 33.333333333333336%, #eaeaea 33.333333333333336%, transparent 33.333333333333336%, transparent 66.66666666666667%, #eaeaea 66.66666666666667%, #eaeaea 66.66666666666667%, transparent 66.66666666666667%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 33.333333333333336%, transparent 33.333333333333336%, transparent 33.333333333333336%, #eaeaea 33.333333333333336%, #eaeaea 66.66666666666667%, transparent 66.66666666666667%, transparent 66.66666666666667%, #eaeaea 66.66666666666667%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 33.333333333333336%, #eaeaea 33.333333333333336%, #eaeaea 33.333333333333336%, transparent 33.333333333333336%, transparent 66.66666666666667%, #eaeaea 66.66666666666667%, #eaeaea 66.66666666666667%, transparent 66.66666666666667%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe3",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(135deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 20%, #eaeaea 20%, #eaeaea 20%, transparent 20%, transparent 40%, #eaeaea 40%, #eaeaea 40%, transparent 40%, transparent 60%, #eaeaea 60%, #eaeaea 60%, transparent 60%, transparent 80%, #eaeaea 80%, #eaeaea 80%, transparent 80%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(135deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 20%, transparent 20%, transparent 20%, #eaeaea 20%, #eaeaea 40%, transparent 40%, transparent 40%, #eaeaea 40%, #eaeaea 60%, transparent 60%, transparent 60%, #eaeaea 60%, #eaeaea 80%, transparent 80%, transparent 80%, #eaeaea 80%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(135deg, transparent 0%, transparent 20%, #eaeaea 20%, #eaeaea 20%, transparent 20%, transparent 40%, #eaeaea 40%, #eaeaea 40%, transparent 40%, transparent 60%, #eaeaea 60%, #eaeaea 60%, transparent 60%, transparent 80%, #eaeaea 80%, #eaeaea 80%, transparent 80%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe au-45deg",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(270deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(270deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(270deg, transparent 0%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-180deg",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient(transparent 0deg, transparent 0deg, #eaeaea 0deg, #eaeaea 0deg, transparent 0deg, transparent 360deg)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient(transparent 0deg, transparent 0deg, #eaeaea 0deg, #eaeaea 360deg, transparent 360deg, transparent 360deg)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient( transparent 0deg, transparent 360deg, #eaeaea 360deg, #eaeaea 360deg, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-windmill",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient(transparent 0deg, transparent 0deg, #eaeaea 0deg, #eaeaea 0deg, transparent 0deg, transparent 90deg, #eaeaea 90deg, #eaeaea 90deg, transparent 90deg, transparent 180deg, #eaeaea 180deg, #eaeaea 180deg, transparent 180deg, transparent 270deg, #eaeaea 270deg, #eaeaea 270deg, transparent 270deg, transparent 360deg)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient(transparent 0deg, transparent 0deg, #eaeaea 0deg, #eaeaea 90deg, transparent 90deg, transparent 90deg, #eaeaea 90deg, #eaeaea 180deg, transparent 180deg, transparent 180deg, #eaeaea 180deg, #eaeaea 270deg, transparent 270deg, transparent 270deg, #eaeaea 270deg, #eaeaea 360deg, transparent 360deg, transparent 360deg)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient( transparent 0deg, transparent 90deg, #eaeaea 90deg, #eaeaea 90deg, transparent 90deg, transparent 180deg, #eaeaea 180deg, #eaeaea 180deg, transparent 180deg, transparent 270deg, #eaeaea 270deg, #eaeaea 270deg, transparent 270deg, transparent 360deg, #eaeaea 360deg, #eaeaea 360deg, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-windmill4 au-90deg",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      #eaeaea 0%,
+      #eaeaea 0%,
+      transparent 0%,
+      transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      #eaeaea 0%,
+      #eaeaea 100%,
+      transparent 100%,
+      transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      transparent 0%,
+      transparent 0%,
+      #eaeaea 0%,
+      #eaeaea 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      transparent 0%,
+      transparent 100%,
+      #eaeaea 100%,
+      #eaeaea 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-ripple",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      #eaeaea 0%,
+      #eaeaea 0%,
+      transparent 0%,
+      transparent 33.333333333333336%,
+      #eaeaea 33.333333333333336%,
+      #eaeaea 33.333333333333336%,
+      transparent 33.333333333333336%,
+      transparent 66.66666666666667%,
+      #eaeaea 66.66666666666667%,
+      #eaeaea 66.66666666666667%,
+      transparent 66.66666666666667%,
+      transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      #eaeaea 0%,
+      #eaeaea 33.333333333333336%,
+      transparent 33.333333333333336%,
+      transparent 33.333333333333336%,
+      #eaeaea 33.333333333333336%,
+      #eaeaea 66.66666666666667%,
+      transparent 66.66666666666667%,
+      transparent 66.66666666666667%,
+      #eaeaea 66.66666666666667%,
+      #eaeaea 100%,
+      transparent 100%,
+      transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      transparent 0%,
+      transparent 0%,
+      #eaeaea 0%,
+      #eaeaea 33.333333333333336%,
+      transparent 33.333333333333336%,
+      transparent 33.333333333333336%,
+      #eaeaea 33.333333333333336%,
+      #eaeaea 66.66666666666667%,
+      transparent 66.66666666666667%,
+      transparent 66.66666666666667%,
+      #eaeaea 66.66666666666667%,
+      #eaeaea 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      transparent 0%,
+      transparent 33.333333333333336%,
+      #eaeaea 33.333333333333336%,
+      #eaeaea 33.333333333333336%,
+      transparent 33.333333333333336%,
+      transparent 66.66666666666667%,
+      #eaeaea 66.66666666666667%,
+      #eaeaea 66.66666666666667%,
+      transparent 66.66666666666667%,
+      transparent 100%,
+      #eaeaea 100%,
+      #eaeaea 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-ripple3",
+  },
+  {
+    "delay": 0.6,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.6,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.6,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.6,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.6,
+        "startTime": 0.6,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1.2,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-delay1 au-duration2",
+  },
+  {
+    "delay": 0.3,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-delay.5 au-duration",
+  },
+  {
+    "delay": 0,
+    "start": "top 50%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-root-margin50",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 0%, transparent 0%, transparent 50%, #eaeaea 50%, #eaeaea 50%, transparent 50%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 0%, #eaeaea 0%, #eaeaea 50%, transparent 50%, transparent 50%, #eaeaea 50%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(90deg, transparent 0%, transparent 50%, #eaeaea 50%, #eaeaea 50%, transparent 50%, transparent 100%, #eaeaea 100%, #eaeaea 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.3,
+        "startTime": 0.3,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe2 au-windmill3",
+  },
+]
+`;
+
+exports[`wipe のタイムライン > 設定を変えた場合 1`] = `
+[
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 25%, #123456 25%, #123456 25%, transparent 25%, transparent 50%, #123456 50%, #123456 50%, transparent 50%, transparent 75%, #123456 75%, #123456 75%, transparent 75%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 25%, transparent 25%, transparent 25%, #123456 25%, #123456 50%, transparent 50%, transparent 50%, #123456 50%, #123456 75%, transparent 75%, transparent 75%, #123456 75%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 25%, #123456 25%, #123456 25%, transparent 25%, transparent 50%, #123456 50%, #123456 50%, transparent 50%, transparent 75%, #123456 75%, #123456 75%, transparent 75%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 33.333333333333336%, #123456 33.333333333333336%, #123456 33.333333333333336%, transparent 33.333333333333336%, transparent 66.66666666666667%, #123456 66.66666666666667%, #123456 66.66666666666667%, transparent 66.66666666666667%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 33.333333333333336%, transparent 33.333333333333336%, transparent 33.333333333333336%, #123456 33.333333333333336%, #123456 66.66666666666667%, transparent 66.66666666666667%, transparent 66.66666666666667%, #123456 66.66666666666667%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 33.333333333333336%, #123456 33.333333333333336%, #123456 33.333333333333336%, transparent 33.333333333333336%, transparent 66.66666666666667%, #123456 66.66666666666667%, #123456 66.66666666666667%, transparent 66.66666666666667%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe3",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(135deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 25%, #123456 25%, #123456 25%, transparent 25%, transparent 50%, #123456 50%, #123456 50%, transparent 50%, transparent 75%, #123456 75%, #123456 75%, transparent 75%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(135deg, transparent 0%, transparent 0%, #123456 0%, #123456 25%, transparent 25%, transparent 25%, #123456 25%, #123456 50%, transparent 50%, transparent 50%, #123456 50%, #123456 75%, transparent 75%, transparent 75%, #123456 75%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(135deg, transparent 0%, transparent 25%, #123456 25%, #123456 25%, transparent 25%, transparent 50%, #123456 50%, #123456 50%, transparent 50%, transparent 75%, #123456 75%, #123456 75%, transparent 75%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe au-45deg",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(270deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(270deg, transparent 0%, transparent 0%, #123456 0%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(270deg, transparent 0%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-180deg",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient(transparent 0deg, transparent 0deg, #123456 0deg, #123456 0deg, transparent 0deg, transparent 180deg, #123456 180deg, #123456 180deg, transparent 180deg, transparent 360deg)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient(transparent 0deg, transparent 0deg, #123456 0deg, #123456 180deg, transparent 180deg, transparent 180deg, #123456 180deg, #123456 360deg, transparent 360deg, transparent 360deg)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient( transparent 0deg, transparent 180deg, #123456 180deg, #123456 180deg, transparent 180deg, transparent 360deg, #123456 360deg, #123456 360deg, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-windmill",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient(transparent 0deg, transparent 0deg, #123456 0deg, #123456 0deg, transparent 0deg, transparent 90deg, #123456 90deg, #123456 90deg, transparent 90deg, transparent 180deg, #123456 180deg, #123456 180deg, transparent 180deg, transparent 270deg, #123456 270deg, #123456 270deg, transparent 270deg, transparent 360deg)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient(transparent 0deg, transparent 0deg, #123456 0deg, #123456 90deg, transparent 90deg, transparent 90deg, #123456 90deg, #123456 180deg, transparent 180deg, transparent 180deg, #123456 180deg, #123456 270deg, transparent 270deg, transparent 270deg, #123456 270deg, #123456 360deg, transparent 360deg, transparent 360deg)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "conic-gradient( transparent 0deg, transparent 90deg, #123456 90deg, #123456 90deg, transparent 90deg, transparent 180deg, #123456 180deg, #123456 180deg, transparent 180deg, transparent 270deg, #123456 270deg, #123456 270deg, transparent 270deg, transparent 360deg, #123456 360deg, #123456 360deg, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-windmill4 au-90deg",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      #123456 0%,
+      #123456 0%,
+      transparent 0%,
+      transparent 50%,
+      #123456 50%,
+      #123456 50%,
+      transparent 50%,
+      transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      #123456 0%,
+      #123456 50%,
+      transparent 50%,
+      transparent 50%,
+      #123456 50%,
+      #123456 100%,
+      transparent 100%,
+      transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      transparent 0%,
+      transparent 0%,
+      #123456 0%,
+      #123456 50%,
+      transparent 50%,
+      transparent 50%,
+      #123456 50%,
+      #123456 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      transparent 0%,
+      transparent 50%,
+      #123456 50%,
+      #123456 50%,
+      transparent 50%,
+      transparent 100%,
+      #123456 100%,
+      #123456 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-ripple",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      #123456 0%,
+      #123456 0%,
+      transparent 0%,
+      transparent 33.333333333333336%,
+      #123456 33.333333333333336%,
+      #123456 33.333333333333336%,
+      transparent 33.333333333333336%,
+      transparent 66.66666666666667%,
+      #123456 66.66666666666667%,
+      #123456 66.66666666666667%,
+      transparent 66.66666666666667%,
+      transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      #123456 0%,
+      #123456 33.333333333333336%,
+      transparent 33.333333333333336%,
+      transparent 33.333333333333336%,
+      #123456 33.333333333333336%,
+      #123456 66.66666666666667%,
+      transparent 66.66666666666667%,
+      transparent 66.66666666666667%,
+      #123456 66.66666666666667%,
+      #123456 100%,
+      transparent 100%,
+      transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      transparent 0%,
+      transparent 0%,
+      #123456 0%,
+      #123456 33.333333333333336%,
+      transparent 33.333333333333336%,
+      transparent 33.333333333333336%,
+      #123456 33.333333333333336%,
+      #123456 66.66666666666667%,
+      transparent 66.66666666666667%,
+      transparent 66.66666666666667%,
+      #123456 66.66666666666667%,
+      #123456 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "radial-gradient(circle at center,
+      transparent 0%,
+      transparent 33.333333333333336%,
+      #123456 33.333333333333336%,
+      #123456 33.333333333333336%,
+      transparent 33.333333333333336%,
+      transparent 66.66666666666667%,
+      #123456 66.66666666666667%,
+      #123456 66.66666666666667%,
+      transparent 66.66666666666667%,
+      transparent 100%,
+      #123456 100%,
+      #123456 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-ripple3",
+  },
+  {
+    "delay": 1,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 1,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 1,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 1,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 1,
+        "startTime": 1,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 2,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-delay1 au-duration2",
+  },
+  {
+    "delay": 0.5,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-delay.5 au-duration",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 50%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-root-margin50",
+  },
+  {
+    "delay": 0.2,
+    "start": "top 60%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.5,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 0%, transparent 0%, transparent 50%, #123456 50%, #123456 50%, transparent 50%, transparent 100%)",
+          "ease": [Function],
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 0%, #123456 0%, #123456 50%, transparent 50%, transparent 50%, #123456 50%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-cover",
+        "vars": {
+          "background": "linear-gradient(120deg, transparent 0%, transparent 50%, #123456 50%, #123456 50%, transparent 50%, transparent 100%, #123456 100%, #123456 100%, transparent 100%, transparent 100%)",
+          "ease": "linear",
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 0.5,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0.5,
+        "startTime": 1,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-stripe2 au-windmill3",
+  },
+]
+`;

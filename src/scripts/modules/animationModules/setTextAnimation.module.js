@@ -11,7 +11,8 @@ import { createClassNames } from '../classNames';
  * テキストアニメーションを設定する
  * @param {Object} settings アニメーション設定
  * @param {string} [selector='.text-animation'] ターゲットセレクタ
- * @returns {Object} アニメーション情報
+ * @returns {Array<{ element: HTMLElement, animation: gsap.core.Tween }>}
+ *   .text-animation の要素ごとのアニメーション (1 文字ずつの動きは stagger で 1 つにまとまる)
  */
 export const setTextAnimation = (
   settings = {},
@@ -26,37 +27,22 @@ export const setTextAnimation = (
     srClass: classNames.srText,
     wordClass: classNames.word,
   });
-  const elements = textSplitter.elements;
-
-  // 結果格納用オブジェクト
-  const animationInfo = {
-    elements: [],
-    charElements: new Map(),
-  };
 
   // 各要素にアニメーションを適用
-  elements.forEach(element => {
+  return [...textSplitter.elements].map(element => {
     // 表示を有効化
     element.style.opacity = 1;
 
-    // 文字要素を取得
-    const chars = element.querySelectorAll(
-      `.${textSplitter.options.charClass}`
-    );
-
-    // プロパティを取得してアニメーションを設定
-    const props = getProps(element, settings);
-    setProps({
-      animationItems: chars,
-      triggerTarget: element,
-      props,
-      settings,
-    });
-
-    // 結果を記録
-    animationInfo.elements.push(element);
-    animationInfo.charElements.set(element, Array.from(chars));
+    return {
+      element,
+      animation: setProps({
+        animationItems: element.querySelectorAll(
+          `.${textSplitter.options.charClass}`
+        ),
+        triggerTarget: element,
+        props: getProps(element, settings),
+        settings,
+      }),
+    };
   });
-
-  return animationInfo;
 };

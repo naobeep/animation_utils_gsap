@@ -23,6 +23,17 @@ describe('getProps', () => {
     expect(props.fromProps).toEqual({ autoAlpha: 0 });
   });
 
+  it('数値の無い delay / duration は 1 倍として扱う (ワイプと同じ解釈)', () => {
+    const props = propsOf('au-delay au-duration');
+    expect(props.toProps.delay).toBeCloseTo(0.6);
+    expect(props.toProps.duration).toBeCloseTo(0.6);
+  });
+
+  it('読めない root-margin は無視して設定値を使う', () => {
+    expect(propsOf('au-root-margin').triggerProps.start).toBe('top 80%');
+    expect(propsOf('au-root-margin50').triggerProps.start).toBe('top 50%');
+  });
+
   it('scrubEnd の数値は発火地点からの相対値として渡す', () => {
     expect(propsOf('au-scrub').triggerProps.end).toBe('+=300');
     expect(propsOf('au-scrub', { scrubEnd: '+=100%' }).triggerProps.end).toBe(

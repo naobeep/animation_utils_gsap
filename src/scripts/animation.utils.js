@@ -7,7 +7,7 @@ import {
   setBoxAnimation,
   wrapBoxAnimationTargets,
 } from './modules/animationModules/setBoxAnimation.module';
-import { Wipes } from './modules/wipes/wipes';
+import { setWipeAnimation } from './modules/wipes/wipes';
 import { getSettings } from './modules/initialize/getSettings.module';
 import {
   setStyle,
@@ -44,6 +44,13 @@ export class AnimationUtils {
      * @private
      */
     this.gsapContext = null;
+
+    /**
+     * 要素ごとのアニメーション (要素 → GSAP の tween / timeline)
+     * @private
+     * @type {Map<HTMLElement, gsap.core.Animation>}
+     */
+    this.animations = new Map();
 
     this.initialize();
   }
@@ -122,16 +129,19 @@ export class AnimationUtils {
     this.animationsApplied = true;
 
     // 1種類が失敗しても他の種類は設定できるよう、種類ごとに処理する
+    // 各処理は、要素ごとのアニメーション ({ element, animation } の配列) を返す
     const steps = [
-      ['wipe', () => new Wipes(this.settings)],
-      ['box', () => setBoxAnimation(this.settings)],
-      ['text', () => setTextAnimation(this.settings)],
+      ['wipe', setWipeAnimation],
+      ['box', setBoxAnimation],
+      ['text', setTextAnimation],
     ];
     // destroy() でまとめて破棄できるよう、GSAP のコンテキスト内で作成する
     this.gsapContext = gsap.context(() => {
       steps.forEach(([type, apply]) => {
         try {
-          apply();
+          apply(this.settings).forEach(({ element, animation }) =>
+            this.animations.set(element, animation)
+          );
         } catch (error) {
           console.error(`Failed to apply ${type} animations:`, error);
           // 生成した CSS で隠れたままにならないよう、失敗した種類の要素を表示する
@@ -256,6 +266,7 @@ export class AnimationUtils {
       this.gsapContext.revert();
       this.gsapContext = null;
     }
+    this.animations.clear();
     this.initialized = false;
   }
 }
