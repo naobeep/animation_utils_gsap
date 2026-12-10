@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger.js';
 import { createGradient } from './gradients';
 import { prefersReducedMotion } from '../reducedMotion';
+import { REPLAY_TOGGLE_ACTIONS } from '../utilityParsers';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,6 +80,7 @@ export const createWipeTimeline = (elements, params, settings) => {
     scrollTrigger: {
       trigger: elements.wipe,
       start: `top ${params.rootMargin}%`,
+      ...(params.replay && { toggleActions: REPLAY_TOGGLE_ACTIONS }),
     },
   });
 

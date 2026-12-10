@@ -7,6 +7,7 @@ import {
   parseDurationMultiplier,
   parseInteger,
   parseRootMargin,
+  REPLAY_TOGGLE_ACTIONS,
 } from '../../utilityParsers';
 
 /**
@@ -107,6 +108,11 @@ export const collectCommonProps = (name, settings) => {
         break;
       case 'repeat':
         toProps.repeat = -1;
+        break;
+      // 発火地点より上に戻ったら最初の状態に戻し、もう一度入ったら再生し直す
+      // (scrub はスクロール量に連動するので効かない)
+      case 'replay':
+        triggerProps.toggleActions = REPLAY_TOGGLE_ACTIONS;
         break;
     }
   }
