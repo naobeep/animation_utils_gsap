@@ -1,5 +1,21 @@
 import { defineConfig } from 'vite';
-import { terser } from 'rollup-plugin-terser';
+import { minify } from 'terser';
+
+/**
+ * ライブラリモード(es)では Vite が空白を圧縮しないため、出力チャンクを terser で圧縮する
+ * (旧 rollup-plugin-terser の置き換え)
+ */
+const terserOutputPlugin = options => ({
+  name: 'terser-output',
+  async renderChunk(code, chunk, outputOptions) {
+    const result = await minify(code, {
+      ...options,
+      module: outputOptions.format === 'es',
+      sourceMap: !!outputOptions.sourcemap,
+    });
+    return { code: result.code, map: result.map };
+  },
+});
 
 export default defineConfig({
   root: 'src',
@@ -18,7 +34,7 @@ export default defineConfig({
         exports: 'named',
       },
       plugins: [
-        terser({
+        terserOutputPlugin({
           format: { beautify: false },
           compress: true,
           keep_classnames: /AnimationUtils/,
