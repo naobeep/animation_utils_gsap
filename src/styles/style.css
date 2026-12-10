@@ -125,6 +125,46 @@ section {
   margin-bottom: 100px;
 }
 
+/* control.html: 要素ごとの操作の見本 */
+.control-api {
+  grid-template-columns: 120px 1fr;
+  margin: 1rem 0.5rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0.5rem;
+}
+
+.controls button {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #0072bc;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #0072bc;
+  font-family: monospace;
+  cursor: pointer;
+}
+
+.controls button:hover:not(:disabled) {
+  background-color: #0072bc;
+  color: #fff;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.controls .status {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: #555;
+}
+
 .content {
   width: 700px;
   height: 200px;
