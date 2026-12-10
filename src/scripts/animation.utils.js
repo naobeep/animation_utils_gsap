@@ -12,7 +12,10 @@ import {
 } from './modules/animationModules/setBoxAnimation.module';
 import { Wipes } from './modules/wipes/wipes';
 import { getSettings } from './modules/initialize/getSettings.module';
-import { setStyle } from './modules/initialize/index';
+import {
+  setStyle,
+  resolveStyleOptions,
+} from './modules/initialize/index';
 import { start } from 'pace-js';
 
 /**
@@ -49,7 +52,7 @@ export class AnimationUtils {
     if (this.initialized) return this;
 
     try {
-      setStyle(this.settings.styles);
+      setStyle(resolveStyleOptions(this.settings));
       // レイアウトが変わりうるラップは、ページが表示される前に済ませておく
       wrapBoxAnimationTargets();
       this.setupLoadingObserver();

@@ -122,6 +122,26 @@ new AnimationUtils()
 | angle | 通常時、stripeの際にカバーが走る角度 | 0 |
 | division | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
 | rings | rippleユーティリティ使用時のデフォルトの輪の数 | 1 |
+| **ローディング画面**| | |
+| backgroundColor | ローディング画面の背景色 | "#070f26" |
+| progressColor | 進捗(%)の文字色 | "#fff" |
+| progressBarColor | ローディングアニメーションの図形の色 | "#0072bc" |
+| styles | 生成する CSS の上書き。`common` / `animationTypes` / `pace` ごとに、プロパティをキャメルケースで指定する。指定したプロパティだけが既定値に上書きされる。 | - |
+| animations | ローディングアニメーションの上書き。`loading` に `duration`(秒) / `timing` / `iterations` / `keyframes`(キーは %)を指定する。 | - |
+
+```JavaScript
+new AnimationUtils({
+  useLoading: true,
+  backgroundColor: '#000',
+  progressBarColor: 'tomato',
+  styles: {
+    pace: { progress: { fontSize: '2em' } },
+  },
+  animations: {
+    loading: { duration: 3 },
+  },
+});
+```
 
 ## utils
 
