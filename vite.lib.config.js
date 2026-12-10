@@ -10,12 +10,18 @@ const { version } = JSON.parse(
  * 出力の先頭に付けるヘッダーコメント
  * (エントリーファイル先頭のコメントは import 文と一緒にバンドル時に消えるため、ここで付ける)
  */
-const banner = `/*!
- * animation.utils ${version}
- * https://github.com/naobeep/animation_utils_gsap
- *
- * @author: naobeep
- */`;
+const createBanner = noGsap =>
+  [
+    '/*!',
+    ` * animation.utils ${version}${noGsap ? ' (GSAP not included)' : ''}`,
+    ' * https://github.com/naobeep/animation_utils_gsap',
+    ' *',
+    ...(noGsap
+      ? [' * Requires GSAP 3: gsap, gsap/ScrollTrigger.js, gsap/EasePack.js', ' *']
+      : []),
+    ' * @author: naobeep',
+    ' */',
+  ].join('\n');
 
 /**
  * ライブラリモード(es)では Vite が空白を圧縮しないため、出力チャンクを terser で圧縮する
@@ -33,37 +39,49 @@ const terserOutputPlugin = options => ({
   },
 });
 
-export default defineConfig({
-  root: 'src',
-  publicDir: false,
-  build: {
-    outDir: '../dist/lib',
-    emptyOutDir: true,
-    lib: {
-      entry: 'scripts/animation.utils.js',
-      name: 'AnimationUtils',
-      fileName: 'animation.utils',
-      formats: ['es'],
-    },
-    rollupOptions: {
-      output: {
-        exports: 'named',
-        banner,
+/**
+ * 2 通りのビルドを出力する
+ * - 既定: GSAP を組み込んだ animation.utils.js
+ * - --mode no-gsap: GSAP を外部依存にした animation.utils.no-gsap.js
+ *   (利用者が import map やバンドラーで gsap を用意する)
+ */
+export default defineConfig(({ mode }) => {
+  const noGsap = mode === 'no-gsap';
+
+  return {
+    root: 'src',
+    publicDir: false,
+    build: {
+      outDir: '../dist/lib',
+      // 2 回目のビルド (no-gsap) で 1 回目の出力を消さない
+      emptyOutDir: !noGsap,
+      lib: {
+        entry: 'scripts/animation.utils.js',
+        name: 'AnimationUtils',
+        fileName: noGsap ? 'animation.utils.no-gsap' : 'animation.utils',
+        formats: ['es'],
       },
-      plugins: [
-        terserOutputPlugin({
-          format: { beautify: false },
-          compress: true,
-          keep_classnames: /AnimationUtils/,
-        }),
-      ],
+      rollupOptions: {
+        external: noGsap ? [/^gsap(\/|$)/] : [],
+        output: {
+          exports: 'named',
+          banner: createBanner(noGsap),
+        },
+        plugins: [
+          terserOutputPlugin({
+            format: { beautify: false },
+            compress: true,
+            keep_classnames: /AnimationUtils/,
+          }),
+        ],
+      },
+      cssCodeSplit: true,
+      target: 'esnext',
+      minify: 'terser',
     },
-    cssCodeSplit: true,
-    target: 'esnext',
-    minify: 'terser',
-  },
-  base: './',
-  server: {
-    open: true,
-  },
+    base: './',
+    server: {
+      open: true,
+    },
+  };
 });

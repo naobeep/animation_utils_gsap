@@ -20,6 +20,34 @@ new AnimationUtils()
 <!-- モジュールを使用しているので type="module"が必須になります -->
 ```
 
+### GSAP を別に読み込む場合
+
+`animation.utils.js` には GSAP が組み込まれています。ページ内で GSAP を自分でも使う場合は、GSAP を含まない `animation.utils.no-gsap.js` を使うと、GSAP を二重に読み込まずに済みます。
+
+`animation.utils.no-gsap.js` は `gsap`、`gsap/ScrollTrigger.js`、`gsap/EasePack.js` を読み込みます。バンドラーを使わない場合は、import map で GSAP の読み込み先を指定してください。
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+      "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/"
+    }
+  }
+</script>
+<script type="module" src="./path/index.js"></script>
+```
+
+```JavaScript
+//  index.js
+import { gsap } from "gsap";
+import { AnimationUtils } from "./path/animation.utils.no-gsap.js";
+new AnimationUtils();
+// 自分のアニメーションにも同じ gsap が使える
+```
+
+Vite などのバンドラーを使う場合は、npm でインストールした `gsap`（3.x）がそのまま使われます。
+
 ## usage
 
 ユーティリティには接頭辞 `au-` を付けて記述します（例：`au-delay1`）。接頭辞は設定 `classPrefix` で変更できます。
@@ -232,6 +260,9 @@ new AnimationUtils({
 
 ## change log
 
+- 5.1.0 20261211
+  - GSAP を含まない `animation.utils.no-gsap.js` を追加（GSAP は import map やバンドラーで別に読み込む）
+  - 従来どおり GSAP を組み込んだ `animation.utils.js` も配布
 - 5.0.0 20261210
   - **破壊的変更** ユーティリティに接頭辞を付けて記述するように変更（例：`delay1` → `au-delay1`）
     - Tailwind CSS などの `delay-100` や `duration-300` がユーティリティとして誤って解釈されないようにするため

@@ -14,7 +14,7 @@ let ScrollTrigger;
  */
 const loadAnimationUtils = async () => {
   vi.resetModules();
-  ({ ScrollTrigger } = await import('gsap/ScrollTrigger'));
+  ({ ScrollTrigger } = await import('gsap/ScrollTrigger.js'));
   return (await import('../src/scripts/animation.utils')).AnimationUtils;
 };
 
