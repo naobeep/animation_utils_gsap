@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# 配布用zipの作業フォルダ (配布物は src/public/zip/)
+/zip
