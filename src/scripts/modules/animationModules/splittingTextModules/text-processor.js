@@ -46,6 +46,10 @@ export function processChildNodes(node, options) {
       processTextNode(childNode, fragment, options);
       childNode.replaceWith(fragment);
     } else if (childNode.nodeType === Node.ELEMENT_NODE) {
+      // 入れ子になった対象の要素は、その要素自身の処理に任せる
+      if (options.skipSelector && childNode.matches(options.skipSelector)) {
+        return;
+      }
       processChildNodes(childNode, options);
     }
   });

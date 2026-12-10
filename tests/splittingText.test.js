@@ -135,6 +135,26 @@ describe('SplittingText', () => {
     expect(document.querySelector('#t .sr-text').textContent).toBe('Hi');
   });
 
+  it('入れ子になった対象の要素の文字を二重に分割しない', () => {
+    document.body.innerHTML =
+      '<p class="t" id="outer">AB <span class="t" id="inner">CD</span> EF</p>';
+    new SplittingText('.t', options);
+
+    const outer = document.getElementById('outer');
+    const inner = document.getElementById('inner');
+    // 文字の span の中に、さらに分割した span や読み上げ用テキストが無い
+    expect(outer.querySelector('.au-char .au-char')).toBeNull();
+    expect(outer.querySelector('.au-sr-text .au-sr-text')).toBeNull();
+    expect(outer.querySelector('[aria-hidden] [aria-hidden]')).toBeNull();
+    // 内側の文字は内側の要素で 1 回だけ分割する
+    expect(inner.querySelectorAll('.au-char')).toHaveLength(2);
+    expect(inner.querySelector('.au-sr-text').textContent).toBe('CD');
+    // 読み上げ用テキストは元の文と同じ
+    const readable = outer.cloneNode(true);
+    readable.querySelectorAll('[aria-hidden]').forEach(el => el.remove());
+    expect(readable.textContent).toBe('AB CD EF');
+  });
+
   it('要素を作り直さないので、子要素のイベントリスナーが残る', () => {
     document.body.innerHTML = '<p id="t">Hi <a id="link" href="#">link</a></p>';
     const link = document.getElementById('link');

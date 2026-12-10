@@ -184,6 +184,32 @@ describe('AnimationUtils', () => {
     expect(document.body.classList.contains('au-loaded')).toBe(true);
   });
 
+  it('入れ子の .text-animation は、それぞれのユーティリティで別々に動かす', async () => {
+    document.body.innerHTML =
+      '<p class="text-animation" id="outer">AB <span class="text-animation au-delay2" id="inner">CD</span></p>';
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+
+    const outer = document.getElementById('outer');
+    const inner = document.getElementById('inner');
+    const animationOf = element =>
+      ScrollTrigger.getAll().find(trigger => trigger.trigger === element)
+        .animation;
+
+    expect(ScrollTrigger.getAll()).toHaveLength(2);
+    expect(animationOf(outer).targets().map(char => char.textContent)).toEqual([
+      'A',
+      'B',
+    ]);
+    expect(animationOf(inner).targets().map(char => char.textContent)).toEqual([
+      'C',
+      'D',
+    ]);
+    expect(animationOf(inner).delay()).toBeCloseTo(1.2);
+    expect(instance.get(inner).element).toBe(inner);
+  });
+
   it('テキストアニメーションの無いページでも警告を出さない', async () => {
     document.body.innerHTML = '<div class="box-animation">box</div>';
     const warn = vi.spyOn(console, 'warn');

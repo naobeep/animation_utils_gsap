@@ -80,6 +80,15 @@ Vite などのバンドラーを使う場合は、npm でインストールし�
   <!-- ユーティリティは text-animation に続けて記述する -->
   ```
 
+  - `.text-animation`の中に`.text-animation`を入れ子にすると、内側の要素は外側とは別に、内側のユーティリティでアニメーションする
+
+  ```html
+  <p class="text-animation">
+    Lorem ipsum <span class="text-animation au-delay2 au-scale">dolor</span> sit amet.
+  </p>
+  <!-- dolor だけが遅れて、拡大しながら表示される -->
+  ```
+
 - ボックスアニメーション
 
   - `.box-animation`のクラスを付与すると自動的に`.au-animation-target`でラップされる。
@@ -308,6 +317,8 @@ new AnimationUtils({
 
 ## change log
 
+- 5.2.5 20261211
+  - `.text-animation`を入れ子にすると、内側の文字が二重に分割され、読み上げ用テキストも重複する不具合を修正（内側の要素は内側のユーティリティで別々にアニメーションする）
 - 5.2.4 20261211
   - テキストアニメーションの無いページで、コンソールに `SplittingText: No elements found` の警告が出る不具合を修正
   - テキストアニメーションで、要素の間の空白だけのテキストが二重になる不具合を修正
