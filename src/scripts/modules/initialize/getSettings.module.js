@@ -64,6 +64,15 @@ const omitUndefined = (obj = {}) =>
     Object.entries(obj).filter(([, value]) => value !== undefined)
   );
 
+/**
+ * 既定値・インスタンス生成時の設定・ページ固有の設定をマージする
+ *
+ * ページ固有の設定(uniqueSettings)は、HTML の通常の script で
+ * `const uniqueSettings = { ... }` と宣言されたグローバル変数を参照する。
+ * そのページだけ設定を変えたい場合に使い、インスタンス生成時の設定より優先される。
+ * @param {Object} props インスタンス生成時の設定
+ * @returns {Object} マージした設定
+ */
 export const getSettings = props => {
   const userSettings =
     typeof uniqueSettings !== 'undefined'
