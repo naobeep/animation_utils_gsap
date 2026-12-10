@@ -40,30 +40,40 @@ export class AnimationParameters {
     );
   }
 
+  /**
+   * delay ユーティリティ(delayN)があれば duration の N 倍、なければ設定値(秒)をそのまま使う
+   */
   extractDelay() {
-    const delay = this.parser.extractPattern(
-      /delay/,
-      `${this.config.delay}delay`
-    );
-    const value = this.parser.extractFloatNumberFromSuffix(
-      delay,
-      'delay',
-      this.config.delay
-    );
-    return value * this.config.duration || this.config.delay;
+    const multiplier = this.extractMultiplier(/^delay/, 'delay');
+    return multiplier === null
+      ? this.config.delay
+      : multiplier * this.config.duration;
   }
 
+  /**
+   * duration ユーティリティ(durationN)があれば duration の N 倍、なければ設定値をそのまま使う
+   */
   extractDuration() {
-    const duration = this.parser.extractPattern(
-      /duration/,
-      `${this.config.duration}duration`
-    );
+    const multiplier = this.extractMultiplier(/^duration/, 'duration');
+    return multiplier === null
+      ? this.config.duration
+      : multiplier * this.config.duration;
+  }
+
+  /**
+   * クラス名の末尾の倍率を取り出す。数値が無いクラス(例: duration)は 1 倍とする
+   * @param {RegExp} pattern 対象クラスの判定
+   * @param {string} prefix 接頭辞
+   * @returns {number|null} 倍率。該当クラスが無い、または数値として読めない場合は null
+   */
+  extractMultiplier(pattern, prefix) {
+    const className = this.parser.extractPattern(pattern, null);
+    if (className === null) return null;
     const value = this.parser.extractFloatNumberFromSuffix(
-      duration,
-      'duration',
-      this.config.duration
+      className,
+      prefix,
+      null
     );
-    const adjustedValue = value === this.config.duration ? 1 : value;
-    return adjustedValue * this.config.duration || this.config.duration;
+    return Number.isNaN(value) ? null : value;
   }
 }
