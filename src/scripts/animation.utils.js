@@ -31,6 +31,9 @@ export class AnimationUtils {
     /** @private */
     this.observer = null;
 
+    /** @private */
+    this.animationsApplied = false;
+
     this.initialize();
   }
 
@@ -96,6 +99,10 @@ export class AnimationUtils {
    * @private
    */
   applyAnimations() {
+    // DOM の書き換え(ラップ・文字分割)を伴うため、二重に適用しない
+    if (this.animationsApplied) return this;
+    this.animationsApplied = true;
+
     try {
       new Wipes(this.settings);
       setBoxAnimation(this.settings);
@@ -161,6 +168,8 @@ export class AnimationUtils {
       );
 
       if (loadingCompleted) {
+        // 遅延の間に再度 class が変わっても多重に呼ばれないよう、検知した時点で監視を止める
+        this.cleanupObserver();
         this.finalizeInitialization();
       }
     });
