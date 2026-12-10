@@ -1,11 +1,11 @@
 // collectCommonProps.js
 import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
 import { SlowMo } from 'gsap/EasePack.js';
-import { utils } from './utils';
 import { CONSTANTS } from './constants';
 import {
   parseDelayMultiplier,
   parseDurationMultiplier,
+  parseInteger,
   parseRootMargin,
 } from '../../utilityParsers';
 
@@ -29,10 +29,10 @@ export const collectCommonProps = (name, settings) => {
     const margin = parseRootMargin(name);
     if (margin !== null) triggerProps.start = `top ${margin}%`;
   }
-  // 透明度関連
+  // 透明度関連 (数値の無いものは無視して設定値を使う)
   else if (/^alpha.*$/.test(name)) {
-    const alpha = utils.getInt(name, 'alpha') / 100;
-    fromProps.autoAlpha = alpha;
+    const alpha = parseInteger(name, 'alpha');
+    if (alpha !== null) fromProps.autoAlpha = alpha / 100;
   }
   // アニメーション時間関連 (解析はワイプと共通。数値なしは 1 倍)
   else if (/^duration.*$/.test(name)) {

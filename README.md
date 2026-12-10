@@ -292,7 +292,7 @@ new AnimationUtils({
 | standup | テキスト・ボックス | 画面奥側に倒れた状態から立上る。 |
 | hang-down | テキスト・ボックス | 水平状態から垂れ下がる。 |
 | whirl-wind | テキスト・ボックス | 風に巻かれるように一回転。この項目のみ duration は 1 秒で固定。rotate rotate-radius150 duration3 に相当する。 |
-| whirl-wind2 | テキスト・ボックス | 風に巻かれるように 2 回転。この項目のみ duration は 1 秒で固定。rotate2 rotate-radius150 duration3 に相当する。 |
+| whirl-wind2 | テキスト・ボックス | 風に巻かれるように 2 回転。この項目のみ duration は 1 秒で固定。rotate720 rotate-radius150 duration3 に相当する。 |
 | scrub | テキスト・ボックス | スクロール量とアニメーションの変化量を比例させる。 |
 | pin | テキスト・ボックス | 発火地点で要素を固定する(position: fixed;)。 |
 | box-move-y | ボックス | 要素の高さ分、下に移動して所定の位置に収まる。 |
@@ -308,6 +308,10 @@ new AnimationUtils({
 
 ## change log
 
+- 5.2.2 20261211
+  - 数値の無い `alpha`、`rotate-radius`、`textDelayTime` ユーティリティで値が壊れる（`NaN` になる）不具合を修正（無視して設定値を使う）
+  - README の `whirl-wind2` の説明を修正（`rotate2` → `rotate720`）
+  - ユーティリティの解釈のテストを追加
 - 5.2.1 20261211
   - ローディング中に `.container`、`header`、`main`、`footer` 以外の body 直下の要素がローディング画面の後ろに見える不具合を修正（ローダー以外の body 直下の要素をすべて隠す）
   - ローディング後のフェードインを body 直下の要素すべてに適用（従来は `.container` のみ）

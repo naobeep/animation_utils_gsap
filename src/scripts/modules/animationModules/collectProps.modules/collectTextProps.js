@@ -17,9 +17,12 @@ export const collectTextProps = (name, settings) => {
   const { textAmountTime, textDelayTime } = settings;
 
   // テキスト遅延時間(クラスではミリ秒で指定する。設定の textDelayTime は秒)
+  // 数値の無いものは無視して設定値を使う
   if (/^textDelayTime.*$/.test(name)) {
     const customTextDelayTime = utils.getFloat(name, 'textDelayTime');
-    staggerProps.each = customTextDelayTime / 1000;
+    if (!Number.isNaN(customTextDelayTime)) {
+      staggerProps.each = customTextDelayTime / 1000;
+    }
   }
   // その他の設定
   else {
