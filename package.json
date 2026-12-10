@@ -1,12 +1,12 @@
 {
   "name": "animation.utils",
   "private": true,
-  "version": "5.0.0",
+  "version": "5.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.app.config.js",
     "build": "npm run build:lib && npm run build:app",
-    "build:lib": "vite build --config vite.lib.config.js",
+    "build:lib": "vite build --config vite.lib.config.js && vite build --config vite.lib.config.js --mode no-gsap",
     "build:app": "vite build --config vite.app.config.js",
     "preview": "vite preview --config vite.app.config.js",
     "test": "vitest run",

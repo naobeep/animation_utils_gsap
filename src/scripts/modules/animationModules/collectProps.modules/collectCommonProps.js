@@ -1,6 +1,6 @@
 // collectCommonProps.js
 import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
-import { SlowMo } from 'gsap/EasePack';
+import { SlowMo } from 'gsap/EasePack.js';
 import { utils } from './utils';
 import { CONSTANTS } from './constants';
 
