@@ -65,6 +65,9 @@ export class AnimationUtils {
       this.initialized = true;
     } catch (error) {
       console.error('Animation initialization failed:', error);
+      // 生成した CSS で隠れたままにならないよう、すべて表示する
+      this.revealElements(['wipe', 'box', 'text']);
+      document.body.classList.add('pace-done');
     }
 
     return this;
@@ -115,13 +118,42 @@ export class AnimationUtils {
     if (this.animationsApplied) return this;
     this.animationsApplied = true;
 
-    try {
-      new Wipes(this.settings);
-      setBoxAnimation(this.settings);
-      setTextAnimation(this.settings);
-    } catch (error) {
-      console.error('Failed to apply animations:', error);
-    }
+    // 1種類が失敗しても他の種類は設定できるよう、種類ごとに処理する
+    const steps = [
+      ['wipe', () => new Wipes(this.settings)],
+      ['box', () => setBoxAnimation(this.settings)],
+      ['text', () => setTextAnimation(this.settings)],
+    ];
+    steps.forEach(([type, apply]) => {
+      try {
+        apply();
+      } catch (error) {
+        console.error(`Failed to apply ${type} animations:`, error);
+        // 生成した CSS で隠れたままにならないよう、失敗した種類の要素を表示する
+        this.revealElements([type]);
+      }
+    });
+    return this;
+  }
+
+  /**
+   * アニメーションの設定に失敗した要素を、生成した CSS で隠れたままにしないよう強制的に表示する
+   * @param {Array<'wipe'|'box'|'text'>} types 表示する種類
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  revealElements(types) {
+    const names = createClassNames(this.settings);
+    const visible = 'opacity:1!important;visibility:visible!important';
+    const rules = {
+      wipe: `.${names.wipeItem}{${visible}}.${names.cover}{display:none!important}`,
+      box: `.box-animation{${visible}}`,
+      text: `.text-animation,.${names.char}{${visible}}`,
+    };
+
+    const style = document.createElement('style');
+    style.textContent = types.map(type => rules[type]).join('');
+    document.head.append(style);
     return this;
   }
 
