@@ -26,10 +26,24 @@ export function splitTextIntoCharacters(text) {
 export function wrapCharactersWithSpan(characters, charClass) {
   return characters
     .map(char => {
-      const content = char === ' ' ? '&nbsp;' : char;
+      const content = char === ' ' ? '&nbsp;' : escapeHtml(char);
       return `<span class="${charClass}">${content}</span>`;
     })
     .join('');
+}
+
+/**
+ * HTML の特殊文字をエスケープします
+ * @param {string} text 対象の文字列
+ * @return {string} エスケープ済みの文字列
+ */
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /**

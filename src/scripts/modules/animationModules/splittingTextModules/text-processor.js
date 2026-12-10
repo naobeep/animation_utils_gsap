@@ -110,7 +110,8 @@ function appendCharactersToContainer(text, container, charClass) {
   characters.forEach(char => {
     const span = document.createElement('span');
     span.classList.add(charClass);
-    span.innerHTML = char === ' ' ? '&nbsp;' : char;
+    // textContent 由来の文字はエスケープが解除されているため、innerHTML ではなく textContent で入れる
+    span.textContent = char === ' ' ? ' ' : char;
     fragment.appendChild(span);
   });
 
