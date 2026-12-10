@@ -18,6 +18,7 @@ gsap.config({
  * @param {Object} config.props アニメーションプロパティ
  * @param {Object} config.settings 全体設定
  * @param {boolean} [config.isText=true] テキストアニメーションか否か
+ * @returns {gsap.core.Tween} 作成したアニメーション
  */
 export const setProps = ({
   animationItems,
@@ -48,7 +49,7 @@ export const setProps = ({
   };
 
   // GSAPアニメーションを設定
-  gsap.fromTo(
+  return gsap.fromTo(
     animationItems,
     { ...props.fromProps },
     {

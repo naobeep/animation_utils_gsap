@@ -1,14 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { AnimationParameters } from '../src/scripts/modules/wipes/modules/animationType/animationParameters';
-import { ClassListParser } from '../src/scripts/modules/wipes/modules/animationType/classListParser';
+import { parseWipeParams } from '../src/scripts/modules/wipes/wipeParams';
+import { defaultSettings } from '../src/scripts/modules/initialize/getSettings.module';
 
-const extract = (classList, config = {}) => {
-  const merged = { duration: 0.6, delay: 0, rootMargin: 80, angle: 0, ...config };
-  return new AnimationParameters(
-    new ClassListParser(classList, merged),
-    merged
-  ).extract();
-};
+const extract = (utilities, settings = {}) =>
+  parseWipeParams(utilities, { ...defaultSettings, ...settings });
 
 describe('wipe のパラメータ', () => {
   it.each([
@@ -16,8 +11,8 @@ describe('wipe のパラメータ', () => {
     [['duration2'], 1.2],
     [['duration0.6'], 0.36], // 設定値と同じ数値でも倍率として扱う
     [['duration'], 0.6],
-  ])('duration: %j → %d 秒', (classList, expected) => {
-    expect(extract(classList).duration).toBeCloseTo(expected);
+  ])('duration: %j → %d 秒', (utilities, expected) => {
+    expect(extract(utilities).duration).toBeCloseTo(expected);
   });
 
   it.each([
@@ -26,8 +21,8 @@ describe('wipe のパラメータ', () => {
     [['delay.5'], {}, 0.3],
     [[], { delay: 0.5 }, 0.5], // クラスが無ければ設定値(秒)をそのまま使う
     [['delay2'], { delay: 0.5 }, 1.2],
-  ])('delay: %j %j → %d 秒', (classList, config, expected) => {
-    expect(extract(classList, config).delay).toBeCloseTo(expected);
+  ])('delay: %j %j → %d 秒', (utilities, settings, expected) => {
+    expect(extract(utilities, settings).delay).toBeCloseTo(expected);
   });
 
   it('root-margin と角度を読む', () => {
@@ -35,5 +30,23 @@ describe('wipe のパラメータ', () => {
       rootMargin: 50,
       angle: 135,
     });
+  });
+
+  it('角度が 90 度足して 180 度になる場合は -180 度にする', () => {
+    expect(extract(['90deg']).angle).toBe(-180);
+  });
+
+  it.each([
+    [[], { type: 'stripe', lines: 1, step: 100 }],
+    [['stripe'], { type: 'stripe', lines: 5, step: 20 }],
+    [['stripe4'], { type: 'stripe', lines: 4, step: 25 }],
+    [['windmill'], { type: 'windmill', division: 1 }],
+    [['windmill3'], { type: 'windmill', division: 3 }],
+    [['ripple'], { type: 'ripple', rings: 1 }],
+    [['ripple2'], { type: 'ripple', rings: 2 }],
+    // 複数指定した場合は stripe → windmill → ripple の順で優先する
+    [['ripple2', 'windmill3'], { type: 'windmill', division: 3 }],
+  ])('種類: %j', (utilities, expected) => {
+    expect(extract(utilities)).toMatchObject(expected);
   });
 });

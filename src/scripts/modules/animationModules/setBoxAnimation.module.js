@@ -27,25 +27,24 @@ export const wrapBoxAnimationTargets = settings => {
 /**
  * ボックスアニメーションを設定する
  * @param {Object} settings アニメーション設定
+ * @returns {Array<{ element: HTMLElement, animation: gsap.core.Tween }>}
+ *   .box-animation の要素ごとのアニメーション
  */
 export const setBoxAnimation = settings => {
   wrapBoxAnimationTargets(settings);
 
   // 各アニメーションターゲットに対してアニメーションを設定
   const targetSelector = createClassNames(settings).selector('animationTarget');
-  document.querySelectorAll(targetSelector).forEach(target => {
-    const items = target.querySelectorAll('.box-animation');
-
-    items.forEach(item => {
-      const props = getProps(item, settings);
-
-      setProps({
+  return [...document.querySelectorAll(targetSelector)].flatMap(target =>
+    [...target.querySelectorAll('.box-animation')].map(item => ({
+      element: item,
+      animation: setProps({
         animationItems: item,
         triggerTarget: target,
-        props,
+        props: getProps(item, settings),
         settings,
         isText: false,
-      });
-    });
-  });
+      }),
+    }))
+  );
 };

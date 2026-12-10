@@ -3,6 +3,11 @@ import { Bounce, Back, Elastic, Power0, SteppedEase } from 'gsap';
 import { SlowMo } from 'gsap/EasePack.js';
 import { utils } from './utils';
 import { CONSTANTS } from './constants';
+import {
+  parseDelayMultiplier,
+  parseDurationMultiplier,
+  parseRootMargin,
+} from '../../utilityParsers';
 
 /**
  * 共通のアニメーションプロパティを収集します
@@ -19,25 +24,25 @@ export const collectCommonProps = (name, settings) => {
   const { backConfig, duration, elasticConfig, scrub, scrubEnd, slowMoConfig } =
     settings;
 
-  // ルートマージン関連
+  // ルートマージン関連 (解析はワイプと共通)
   if (/^root-margin.*$/.test(name)) {
-    const margin = utils.getInt(name, 'root-margin');
-    triggerProps.start = `top ${margin}%`;
+    const margin = parseRootMargin(name);
+    if (margin !== null) triggerProps.start = `top ${margin}%`;
   }
   // 透明度関連
   else if (/^alpha.*$/.test(name)) {
     const alpha = utils.getInt(name, 'alpha') / 100;
     fromProps.autoAlpha = alpha;
   }
-  // アニメーション時間関連
+  // アニメーション時間関連 (解析はワイプと共通。数値なしは 1 倍)
   else if (/^duration.*$/.test(name)) {
-    const durationTime = utils.getFloat(name, 'duration');
-    toProps.duration = duration * durationTime;
+    const multiplier = parseDurationMultiplier(name);
+    if (multiplier !== null) toProps.duration = duration * multiplier;
   }
-  // 遅延時間関連
+  // 遅延時間関連 (解析はワイプと共通。数値なしは 1 倍)
   else if (/^delay.*$/.test(name)) {
-    const delayTime = utils.getFloat(name, 'delay');
-    toProps.delay = duration * delayTime;
+    const multiplier = parseDelayMultiplier(name);
+    if (multiplier !== null) toProps.delay = duration * multiplier;
   }
   // その他の設定
   else {
