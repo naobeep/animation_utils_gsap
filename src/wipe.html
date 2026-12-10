@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>animation utils|thumbnail</title>
+    <title>animation utils|wipe</title>
     <link
       rel="shortcut icon"
       href="/assets/images/vite.svg"
@@ -12,13 +12,13 @@
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
-    <script src="./public/assets/scripts/toggle.js" type="module"></script>
+    <script src="./scripts/toggle.js" type="module"></script>
   </head>
 
   <body>
     <div class="container">
       <header>
-        <h1 class="wipe center">Wipe Animation</h1>
+        <h1 class="wipe au-center">Wipe Animation</h1>
       </header>
       <span id="nav_toggle">
         <span></span>
@@ -43,7 +43,7 @@
           wipeのクラスを付与すると自動でカバーが生成され、<br />
           所定の位置までスクロールするとカバーがスライドし、画像が表示されます。
         </p>
-        <div class="wipe delay1">
+        <div class="wipe au-delay1">
           <img src="./images/004.jpg" alt="" />
         </div>
         <div class="grid"></div>
@@ -57,16 +57,21 @@
   &lt;!-- ↓↓↓ラッパーとカバーが自動生成される↓↓↓ --&gt;
 
   &lt;div class="wipe"&gt;
-    &lt;div class="wipe-item"&gt;
-      &lt;img src="xxx.jpg" alt="xxx"&gt;
+    &lt;div class="au-wipe-wrapper"&gt;
+      &lt;div class="au-wipe-item"&gt;
+        &lt;img src="xxx.jpg" alt="xxx"&gt;
+      &lt;/div&gt;
+      &lt;div class="au-cover"&gt;&lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class="cover"&gt;&lt;/div&gt;
   &lt;/div&gt;
 </code>
           </pre>
           <ul>
             <li>
               ワイプアニメーションを行いたいアイテムにwipeを付与してください。
+            </li>
+            <li>
+              ユーティリティには接頭辞 au- を付けます（例：au-delay1）。このページの見出しや説明では接頭辞を省略して表記しています。
             </li>
             <li>
               カバーのサイズはwipeと同じになります。
@@ -121,7 +126,7 @@
           <div class="row-wrapper grid">
             <div class="item-wrapper">
               <h4>stripe</h4>
-              <div class="wipe stripe">
+              <div class="wipe au-stripe">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -130,7 +135,7 @@
             </div>
             <div class="item-wrapper">
               <h4>stripe10</h4>
-              <div class="wipe stripe10">
+              <div class="wipe au-stripe10">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -139,7 +144,7 @@
             </div>
             <div class="item-wrapper">
               <h4>stripe300</h4>
-              <div class="wipe stripe300">
+              <div class="wipe au-stripe300">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -150,7 +155,7 @@
             </div>
             <div class="item-wrapper">
               <h4>stripe1</h4>
-              <div class="wipe stripe1">
+              <div class="wipe au-stripe1">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -174,7 +179,7 @@
             </div>
             <div class="item-wrapper">
               <h4>45deg</h4>
-              <div class="wipe 45deg">
+              <div class="wipe au-45deg">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -183,7 +188,7 @@
             </div>
             <div class="item-wrapper">
               <h4>-135deg</h4>
-              <div class="wipe -135deg">
+              <div class="wipe au--135deg">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -192,7 +197,7 @@
             </div>
             <div class="item-wrapper">
               <h4>stripe 90deg</h4>
-              <div class="wipe stripe 90deg">
+              <div class="wipe au-stripe au-90deg">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -209,7 +214,7 @@
           <div class="row-wrapper grid">
             <div class="item-wrapper">
               <h4>windmill</h4>
-              <div class="wipe windmill">
+              <div class="wipe au-windmill">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -220,7 +225,7 @@
             </div>
             <div class="item-wrapper">
               <h4>windmill3</h4>
-              <div class="wipe windmill3">
+              <div class="wipe au-windmill3">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -229,7 +234,7 @@
             </div>
             <div class="item-wrapper">
               <h4>windmill</h4>
-              <div class="wipe windmill circle">
+              <div class="wipe au-windmill circle">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -238,7 +243,7 @@
             </div>
             <div class="item-wrapper">
               <h4>windmill3</h4>
-              <div class="wipe windmill3 circle">
+              <div class="wipe au-windmill3 circle">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -255,7 +260,7 @@
           <div class="row-wrapper grid">
             <div class="item-wrapper">
               <h4>ripple</h4>
-              <div class="wipe ripple">
+              <div class="wipe au-ripple">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -266,7 +271,7 @@
             </div>
             <div class="item-wrapper">
               <h4>ripple3</h4>
-              <div class="wipe ripple3">
+              <div class="wipe au-ripple3">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -275,7 +280,7 @@
             </div>
             <div class="item-wrapper">
               <h4>ripple</h4>
-              <div class="wipe ripple circle">
+              <div class="wipe au-ripple circle">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -284,7 +289,7 @@
             </div>
             <div class="item-wrapper">
               <h4>ripple3</h4>
-              <div class="wipe ripple3 circle">
+              <div class="wipe au-ripple3 circle">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -358,7 +363,7 @@
             </div>
             <div class="item-wrapper">
               <h4>delay.5</h4>
-              <div class="wipe delay.5">
+              <div class="wipe au-delay.5">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -367,7 +372,7 @@
             </div>
             <div class="item-wrapper">
               <h4>delay</h4>
-              <div class="wipe delay">
+              <div class="wipe au-delay">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -376,7 +381,7 @@
             </div>
             <div class="item-wrapper">
               <h4>delay-1</h4>
-              <div class="wipe delay-1">
+              <div class="wipe au-delay-1">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -395,7 +400,7 @@
         <h2>duration</h2>
         <p>
           アニメーションに要する時間<br />
-          アニメーションの時間をデフォルトから変更する際に使用する。末尾の数字はanim.config.jsonに記されたdurationの数値に対する倍率になる
+          アニメーションの時間をデフォルトから変更する際に使用する。末尾の数字は設定のdurationの値に対する倍率になる
         </p>
         <ul>
           <li>duration0.1~</li>
@@ -414,7 +419,7 @@
             </div>
             <div class="item-wrapper">
               <h4>duration3</h4>
-              <div class="wipe duration3">
+              <div class="wipe au-duration3">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -423,7 +428,7 @@
             </div>
             <div class="item-wrapper">
               <h4>duration.5</h4>
-              <div class="wipe duration.5">
+              <div class="wipe au-duration.5">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>
@@ -432,7 +437,7 @@
             </div>
             <div class="item-wrapper">
               <h4>duration</h4>
-              <div class="wipe duration">
+              <div class="wipe au-duration">
                 <img src="./images/001.jpg" alt="" />
               </div>
               <ul>

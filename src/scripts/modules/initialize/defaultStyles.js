@@ -21,6 +21,24 @@ export const defaultStyles = {
     wipeWrapperNonLists: {
       paddingLeft: 0,
     },
+    // テキストアニメーションで、途中で改行させない単語のまとまり
+    word: {
+      display: 'inline-block',
+      whiteSpace: 'nowrap',
+    },
+    // テキストアニメーションの読み上げ用テキスト(視覚的にのみ隠す)
+    screenReaderText: {
+      position: 'absolute',
+      width: '1px',
+      height: '1px',
+      padding: 0,
+      margin: '-1px',
+      overflow: 'hidden',
+      clip: 'rect(0,0,0,0)',
+      clipPath: 'inset(50%)',
+      whiteSpace: 'nowrap',
+      border: 0,
+    },
   },
 
   animationTypes: {

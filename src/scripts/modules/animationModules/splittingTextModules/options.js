@@ -10,6 +10,11 @@
 export function initializeOptions(options) {
   return {
     charClass: options.charClass || 'char',
+    // 文字要素に併せて付けるクラス(旧クラス名の互換用など)
+    additionalCharClasses: options.additionalCharClasses || [],
+    srClass: options.srClass || 'sr-text',
+    // 途中で改行させない単語のまとまりに付けるクラス
+    wordClass: options.wordClass || 'word',
     preserveStructure:
       options.preserveStructure !== undefined
         ? options.preserveStructure

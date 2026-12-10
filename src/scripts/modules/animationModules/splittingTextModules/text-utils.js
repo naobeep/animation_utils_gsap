@@ -14,29 +14,22 @@ export function splitTextIntoCharacters(text) {
     .replace(/\s+/g, ' ') // 連続する空白を1つに
     .trim(); // 前後の空白を削除
 
-  return processedText.split(''); // 1文字ずつ分割
+  return splitIntoGraphemes(processedText);
 }
 
 /**
- * 文字の配列を<span>タグで囲んだHTML文字列に変換します
- * @param {string[]} characters 分割された文字の配列
- * @param {string} charClass 適用するクラス名
- * @return {string} spanで囲まれたHTML文字列
+ * 見た目上の1文字(書記素)ごとに分割します
+ * 絵文字(👨‍👩‍👧 など)や結合文字(か + ゛ など)、サロゲートペア(𠮷 など)を分断しない。
+ * Intl.Segmenter が使えない環境では、少なくともサロゲートペアを保つ Array.from で分割する。
+ * @param {string} text 分割対象のテキスト
+ * @return {string[]} 分割された文字の配列
  */
-export function wrapCharactersWithSpan(characters, charClass) {
-  return characters
-    .map(char => {
-      const content = char === ' ' ? '&nbsp;' : char;
-      return `<span class="${charClass}">${content}</span>`;
-    })
-    .join('');
-}
-
-/**
- * HTML文字列をaria-hidden属性を持つspanで囲みます
- * @param {string} html spanで囲まれた文字列
- * @return {string} aria-hiddenで囲まれたHTML
- */
-export function wrapWithAriaHidden(html) {
-  return `<span aria-hidden="true">${html}</span>`;
+function splitIntoGraphemes(text) {
+  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    const segmenter = new Intl.Segmenter(undefined, {
+      granularity: 'grapheme',
+    });
+    return Array.from(segmenter.segment(text), ({ segment }) => segment);
+  }
+  return Array.from(text);
 }

@@ -8,15 +8,15 @@ import { utils } from './utils';
  * @param {Object} settings 設定オブジェクト
  * @returns {Object} 収集したプロパティ
  */
-export const collectTextProps = (name, settings = {}) => {
+export const collectTextProps = (name, settings) => {
   const fromProps = {};
   const toProps = {};
   const staggerProps = {};
   const triggerProps = {};
 
-  const { textAmountTime = 0.5, textDelayTime = 0.05 } = settings;
+  const { textAmountTime, textDelayTime } = settings;
 
-  // テキスト遅延時間
+  // テキスト遅延時間(クラスではミリ秒で指定する。設定の textDelayTime は秒)
   if (/^textDelayTime.*$/.test(name)) {
     const customTextDelayTime = utils.getFloat(name, 'textDelayTime');
     staggerProps.each = customTextDelayTime / 1000;
@@ -44,16 +44,6 @@ export const collectTextProps = (name, settings = {}) => {
         break;
 
       // 特殊効果
-      case 'whirl-wind':
-        fromProps.transformOrigin = '150px center';
-        fromProps.rotation = 360;
-        toProps.duration = 1;
-        break;
-      case 'whirl-wind2':
-        fromProps.transformOrigin = '150px center';
-        fromProps.rotation = 720;
-        toProps.duration = 1;
-        break;
       case 'typewriter':
         fromProps.scale = 5;
         toProps.ease = SteppedEase.config(2);

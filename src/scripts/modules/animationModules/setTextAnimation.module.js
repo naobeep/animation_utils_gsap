@@ -2,23 +2,30 @@
  * setTextAnimation.module.js
  * テキストアニメーションを実行します。
  */
-// import { SplittingText } from './splittingText.module';
 import { SplittingText } from './splittingTextModules/splittingText.js';
 import { getProps } from './getProps.module';
 import { setProps } from './setProps.module';
+import { createClassNames } from '../classNames';
 
 /**
  * テキストアニメーションを設定する
  * @param {Object} settings アニメーション設定
  * @param {string} [selector='.text-animation'] ターゲットセレクタ
- * @returns {Promise<Object>} アニメーション情報
+ * @returns {Object} アニメーション情報
  */
-export const setTextAnimation = async (
+export const setTextAnimation = (
   settings = {},
   selector = '.text-animation'
 ) => {
   // テキスト分割処理
-  const textSplitter = new SplittingText(selector);
+  const classNames = createClassNames(settings);
+  const [charClass, ...additionalCharClasses] = classNames.list('char');
+  const textSplitter = new SplittingText(selector, {
+    charClass,
+    additionalCharClasses,
+    srClass: classNames.srText,
+    wordClass: classNames.word,
+  });
   const elements = textSplitter.elements;
 
   // 結果格納用オブジェクト

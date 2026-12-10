@@ -22,6 +22,8 @@ new AnimationUtils()
 
 ## usage
 
+ユーティリティには接頭辞 `au-` を付けて記述します（例：`au-delay1`）。接頭辞は設定 `classPrefix` で変更できます。
+
 - テキストアニメーション
 
   - テキストアニメーションを行いたいタグに`.text-animation`のクラスを付与する
@@ -30,154 +32,230 @@ new AnimationUtils()
   <p class="text-animation">Lorem ipsum dolor sit amet.</p>
   <!-- テキストを含んでいればタグは何でも良い -->
 
-  <p class="text-animation fall scale-down">Lorem ipsum dolor sit amet.</p>
-  <!-- ユーティリティはtext-animation に続けて記述する-->
+  <p class="text-animation au-move-y au-scale">Lorem ipsum dolor sit amet.</p>
+  <!-- ユーティリティは text-animation に続けて記述する -->
   ```
 
 - ボックスアニメーション
 
-  - `.box-animation`のクラスを付与すると自動的に`.animation-target`でラップされる。
+  - `.box-animation`のクラスを付与すると自動的に`.au-animation-target`でラップされる。
 
   ```html
   <div class="box-animation">
- <!-- コンテンツ -->
+    <!-- コンテンツ -->
   </div>
 
-  <!-- -- ↓↓↓ラッパーが自動生成される↓↓↓ -->
+  <!-- ↓↓↓ラッパーが自動生成される↓↓↓ -->
 
-  <div class="animation-target">
- <div class="box-animation">
-<!-- コンテンツ -->
- </div>
+  <div class="au-animation-target">
+    <div class="box-animation">
+      <!-- コンテンツ -->
+    </div>
   </div>
-  <!-- animation-targetが所定の位置に到達すると発火する -->
+  <!-- au-animation-target が所定の位置に到達すると発火する -->
 
-  <div class="animation-target flex">
- <div class="box-animation box-rise elastic"></div>
+  <div class="au-animation-target flex">
+    <div class="box-animation au-box-move-y au-elastic"></div>
   </div>
-  <!-- ユーティリティは.box-animation側に記述する -->
+  <!-- ユーティリティは .box-animation 側に記述する -->
   ```
 
 - ワイプアニメーション
 
-  - `.wipe`のクラスを付与すると自動的にアイテムが`.wipe-item`でラップされる
+  - `.wipe`のクラスを付与すると自動的にアイテムが`.au-wipe-item`でラップされる
 
   ```html
   <div class="wipe">
     <img src="xxx.jpg" alt="" />
   </div>
 
-  <!-- ↓↓↓ラッパーが自動生成される↓↓↓ -->
+  <!-- ↓↓↓ラッパーとカバーが自動生成される↓↓↓ -->
 
   <div class="wipe">
-    <div class="wipe-item">
-      <img src="xxx.jpg" alt="" />
+    <div class="au-wipe-wrapper">
+      <div class="au-wipe-item">
+        <img src="xxx.jpg" alt="" />
+      </div>
+      <div class="au-cover"></div>
     </div>
-    <div class="cover"></div>
   </div>
 
   <div>
     <div class="wipe">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="wipe delay1">
+    <div class="wipe au-delay1">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="wipe delay2">
+    <div class="wipe au-delay2">
       <img src="xxx.jpg" alt="" />
     </div>
   </div>
   <!-- 時間差をつけたいときはwipeに個別にdelayユーティリティを付与する -->
   ```
 
+## 4.x からの移行
+
+5.0.0 から、ユーティリティと自動生成されるクラスに接頭辞（既定値 `au-`）が付くようになりました。Tailwind CSS などの `delay-100` や `duration-300` といったクラスが、誤ってユーティリティとして解釈されないようにするためです。
+
+| | 4.x | 5.0.0 |
+| --- | --- | --- |
+| ユーティリティ | `delay1` `move-y` | `au-delay1` `au-move-y` |
+| 自動生成クラス | `.char` `.cover` `.wipe-item` `.wipe-wrapper` `.animation-target` | `.au-char` `.au-cover` `.au-wipe-item` `.au-wipe-wrapper` `.au-animation-target` |
+| 基本クラス | `text-animation` `box-animation` `wipe` | 変更なし |
+
+テキストアニメーションでは、新たに次のクラスが自動生成されます。
+
+- `.au-word`：英数字の単語のまとまり。単語の途中で改行されないようにする
+- `.au-sr-text`：スクリーンリーダー用の、視覚的に隠したテキスト
+
+HTML をすぐに書き換えられない場合は、`legacyClassNames: true` を指定すると 4.x の書き方もそのまま動きます。このとき自動生成される要素には旧クラス名も付くため、旧クラス名に当てた CSS も引き続き効きます。
+
+```JavaScript
+new AnimationUtils({ legacyClassNames: true });
+```
+
 ## configuration
 
 `AnimationUtils`をインスタンスする際にプロパティを指定することで設定をカスタマイズできます。
 
-| param  | description | default |
+| param | description | default |
 | ------ | ----------- | ------- |
-| **共通** |            |         |
-| backConfig | easing に .back を指定した際の揺り戻しの大きさ。| 4 |
-| duration | アニメーションの始動から終了までにかかる時間(単位：秒) <br>delay ユーティリティ、duration ユーティリティはこの値が基準となる。| 0.3 |
+| **共通** | すべてのアニメーションに関わる設定 | - |
+| classPrefix | ユーティリティと自動生成クラスの接頭辞。 | "au-" |
+| legacyClassNames | true にすると 4.x までの接頭辞なしの書き方も受け付ける（移行用）。 | false |
+| useLoading | ローディング画面を表示する。 | false |
+| backConfig | easing に .back を指定した際の揺り戻しの大きさ。 | 4 |
+| duration | アニメーションの始動から終了までにかかる時間(単位：秒)。delay ユーティリティ、duration ユーティリティはこの値が基準となる。 | 0.6 |
 | elasticConfig | easing に .elastic を指定した際の振幅と周波数。 | [1, 0.2] |
 | initialTransparency | デフォルトの透過度。 | 0 |
-| rootMargin | 発火地点。オブジェクトが画面上部からn%のいちまで来たら発火する。| 80 |
-| scaleDownFrom | .scale-down を指定した際の初期拡大値。 | 5 |
+| rootMargin | 発火地点。オブジェクトが画面上部からn%の位置まで来たら発火する。 | 80 |
+| scaleDownFrom | scale ユーティリティで数値を指定しなかった際の初期倍率。 | 5 |
 | scrub | scrub を指定した際の遅延時間。false にすると scrub が解除される。 | 0.3 |
-| scrubEnd | scrub を指定した際にアニメーションが終了するまでに要するスクロール量(単位：px) | 300 |
-| slowMoConfig | easing に slowMo を指定した際の減速度と変化の大きさ。<ul><li>第 1 引数：大きいほど減速度が急角度になります。1 で直角。</li><li>第 2 引数：大きいほど減速時の動きが緩やかになります。1 で水平、1 より大きいと戻りが発生します。</li> </ul> | [0.7, 0.7] |
-| **テキストアニメーション** | | |
-| markers| 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。 | false |
-| moveDistance | move-x, move-y で数値を設定しなかった際のデフォルトの移動距離(単位：px) | false |
-| textAmountTime | amount が指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br>個々の文字同士のラグは amount÷ 文字数になります。 | 2 |
+| scrubEnd | scrub を指定した際にアニメーションが終了するまでに要するスクロール量(単位：px)。文字列を指定した場合は ScrollTrigger の end としてそのまま使われる(例：`"+=100%"`)。 | 300 |
+| slowMoConfig | easing に slowMo を指定した際の減速度と変化の大きさ。第 1 引数は大きいほど減速度が急角度になります（1 で直角）。第 2 引数は大きいほど減速時の動きが緩やかになります（1 で水平、1 より大きいと戻りが発生）。 | [0.7, 0.7] |
+| **テキストアニメーション** | テキストアニメーションの設定 | - |
+| markers | 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。 | false |
+| moveDistance | move-x, move-y で数値を設定しなかった際のデフォルトの移動距離(単位：px) | 100 |
+| textAmountTime | amount が指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)。個々の文字同士のラグは amount÷ 文字数になります。 | 2 |
 | textDelayTime | 通常時、次の文字が動き出すまでのラグ(単位：秒) | 0.03 |
-| **オブジェクトアニメーショ**ン | | |
-| boxMarkers| 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。 | false |
-| **ワイプアニメーション**| | |
+| **ボックスアニメーション** | ボックスアニメーションの設定 | - |
+| boxMarkers | 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。 | false |
+| **ワイプアニメーション** | ワイプアニメーションの設定 | - |
 | coverColor | ワイプにかけるカバーの色 | "#eaeaea" |
+| delay | ワイプの発火を遅らせる時間(単位：秒)。delay ユーティリティを指定した場合はそちらが優先される。 | 0 |
+| initialScale | アイテムの初期倍率。この倍率で出現し、等倍に縮小する。 | 1.2 |
 | lines | stripeユーティリティ使用時のデフォルトの本数 | 5 |
 | angle | 通常時、stripeの際にカバーが走る角度 | 0 |
-| divisions | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
+| division | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
+| rings | rippleユーティリティ使用時のデフォルトの輪の数 | 1 |
+| **ローディング画面** | ローディング画面の設定 | - |
+| backgroundColor | ローディング画面の背景色 | "#070f26" |
+| progressColor | 進捗(%)の文字色 | "#fff" |
+| progressBarColor | ローディングアニメーションの図形の色 | "#0072bc" |
+| styles | 生成する CSS の上書き。`common` / `animationTypes` / `pace` ごとに、プロパティをキャメルケースで指定する。指定したプロパティだけが既定値に上書きされる。 | - |
+| animations | ローディングアニメーションの上書き。`loading` に `duration`(秒) / `timing` / `iterations` / `keyframes`(キーは %)を指定する。 | - |
+
+```JavaScript
+new AnimationUtils({
+  useLoading: true,
+  backgroundColor: '#000',
+  progressBarColor: 'tomato',
+  styles: {
+    pace: { progress: { fontSize: '2em' } },
+  },
+  animations: {
+    loading: { duration: 3 },
+  },
+});
+```
 
 ## utils
+
+下の表では接頭辞を省略しています。実際には `au-root-margin50` のように接頭辞を付けて記述してください。
 
 | utility | 用途 | 解説 |
 | ------- | --- | ---- |
 | root-margin0~100 | 共通 | 発火地点を個別に設定する。末尾の数字は画面上部からの％（1%刻み）。root-margin100 ならブラウザ領域内に入ると同時に発火する。 |
-| alpha0~100 | 共通 | 初期透過度（1%刻み）。alpha100 なら最初から表示された状態から始まる。|
-| duration2~ | 共通 | アニメーションに要する時間を長くする。末尾の数字は duration に対する倍率|
+| alpha0~100 | 共通 | 初期透過度（1%刻み）。alpha100 なら最初から表示された状態から始まる。 |
+| duration2~ | 共通 | アニメーションに要する時間を長くする。末尾の数字は duration に対する倍率 |
 | shuffle | テキスト | アニメーションの発火順をランダムにする |
-| center | テキスト | 中央の文字から発火し、左右に波及する。|
+| center | テキスト | 中央の文字から発火し、左右に波及する。 |
 | end | テキスト | 最後の文字から逆順で発火する |
 | edges | テキスト | 両端から発火し中央に波及する |
 | amount | テキスト | 時間内にすべてのアニメーションを発火させる |
-| typewriter | テキスト | タイプライターで文字を打つようなエフェクト。|
-| blur | テキスト・ボックス| 初期状態にぼかしを入れる。|
+| textDelayTime1~ | テキスト | 次の文字が動き出すまでのラグを個別に設定する。**単位はミリ秒**（textDelayTime50 で 0.05 秒）。設定の textDelayTime（単位：秒）より優先される。 |
+| typewriter | テキスト | タイプライターで文字を打つようなエフェクト。 |
+| blur | テキスト・ボックス | 初期状態にぼかしを入れる。 |
 | delay1~ | テキスト・ボックス | アニメーションの発火を遅らせる。末尾の数字は duration に対する倍率。多段アニメーションの際に使用する |
-| move-y | テキスト・ボックス| 上から下に moveDistance で指定した距離(初期値：100px) 移動する。 |
-| move-x | テキスト・ボックス| 左から右に moveDistance で指定した距離(初期値：100px) 移動する。 |
+| move-y | テキスト・ボックス | 上から下に moveDistance で指定した距離(初期値：100px) 移動する。 |
+| move-x | テキスト・ボックス | 左から右に moveDistance で指定した距離(初期値：100px) 移動する。 |
 | vertical | テキスト・ボックス | 画面上端から規定の位置まで垂直移動 |
 | vertical-up | テキスト・ボックス | 画面下端から規定の位置まで垂直移動 |
 | horizontal | テキスト・ボックス | 画面右端から規定の位置まで水平移動 |
 | horizontal-right | テキスト・ボックス | 画面左端から規定の位置まで水平移動 |
-| leave-y | テキスト・ボックス| 上から下に moveDistance で指定した距離(初期値：100px) 移動して初期位置からずれる。自動で scrub がかかる。 |
-| leave-x | テキスト・ボックス| 左から右に moveDistance で指定した距離(初期値：100px) 移動して初期位置からずれる。自動で scrub がかかる。 |
+| leave-y | テキスト・ボックス | 上から下に moveDistance で指定した距離(初期値：100px) 移動して初期位置からずれる。自動で scrub がかかる。 |
+| leave-x | テキスト・ボックス | 左から右に moveDistance で指定した距離(初期値：100px) 移動して初期位置からずれる。自動で scrub がかかる。 |
 | leave-vertical | テキスト・ボックス | ブラウザの表示サイズの高さ分、上に移動して初期位置からずれる。自動で scrub がかかる。 |
 | leave-vertical-down | テキスト・ボックス | ブラウザの表示サイズの高さ分、下に移動して初期位置からずれる。自動で scrub がかかる。 |
 | leave-horizontal | テキスト・ボックス | ブラウザの表示サイズの横幅分、右に移動して初期位置からずれる。自動で scrub がかかる。 |
 | leave-horizontal-left | テキスト・ボックス | ブラウザの表示サイズの横幅分、左に移動して初期位置からずれる。自動で scrub がかかる。 |
-| linear | テキスト・ボックス | easing 設定。緩急のない直線的な変化|
-| back| テキスト・ボックス | easing 設定。一度オーバーしてから戻る変化|
+| linear | テキスト・ボックス | easing 設定。緩急のない直線的な変化 |
+| back | テキスト・ボックス | easing 設定。一度オーバーしてから戻る変化 |
 | bounce | テキスト・ボックス | easing 設定。終点を境界としてバウンドするような変化 |
 | elastic | テキスト・ボックス | easing 設定。終点で収束するバネのような変化 |
 | slowMo | テキスト・ボックス | easing 設定。中間でスローモーションになる変化 |
-| stepped | テキスト・ボックス | easing 設定。中間で一度だけ表示し、前後を省略する変化|
+| stepped | テキスト・ボックス | easing 設定。中間で一度だけ表示し、前後を省略する変化 |
 | scale0.1~ | テキスト・ボックス | 指定された倍率から開始し、既定値まで戻る |
 | scale-0.1 | テキスト・ボックス | 指定された倍率から開始し、一度0まで縮小した後、既定値まで戻る |
 | rotate1~ | テキスト・ボックス | Z 軸で反時計回りに回転を加える（1度刻み） |
 | rotate-1~ | テキスト・ボックス | Z 軸で時計回りに回転を加える（1度刻み） |
-| rotate-radius1~ | テキスト・ボックス | rotate の際の回転半径を設定する（1px 刻み）|
+| rotate-radius1~ | テキスト・ボックス | rotate の際の回転半径を設定する（1px 刻み） |
 | rotateX1~ | テキスト・ボックス | X 軸で回転（1度刻み） |
 | rotateY1~ | テキスト・ボックス | Y 軸で回転（1度刻み） |
-| standup | テキスト・ボックス | 画面奥側に倒れた状態から立上る。|
+| standup | テキスト・ボックス | 画面奥側に倒れた状態から立上る。 |
 | hang-down | テキスト・ボックス | 水平状態から垂れ下がる。 |
 | whirl-wind | テキスト・ボックス | 風に巻かれるように一回転。この項目のみ duration は 1 秒で固定。rotate rotate-radius150 duration3 に相当する。 |
-| whirl-wind2 | テキスト・ボックス | 風に巻かれるように 2 回転。この項目のみ duration は 1 秒で固定。rotate2 rotate-radius150 duration3 に相当する。|
-| scrub | テキスト・ボックス | スクロール量とアニメーションの変化量を比例させる。|
-| pin | テキスト・ボックス | 発火地点で要素を固定する(position: fixed;)。|
-| box-move-y | ボックス | 要素の高さ分、下に移動して所定の位置に収まる。|
+| whirl-wind2 | テキスト・ボックス | 風に巻かれるように 2 回転。この項目のみ duration は 1 秒で固定。rotate2 rotate-radius150 duration3 に相当する。 |
+| scrub | テキスト・ボックス | スクロール量とアニメーションの変化量を比例させる。 |
+| pin | テキスト・ボックス | 発火地点で要素を固定する(position: fixed;)。 |
+| box-move-y | ボックス | 要素の高さ分、下に移動して所定の位置に収まる。 |
 | box-move-x | ボックス | 要素の幅分、左に移動して所定の位置に収まる |
 | leave-box-y | ボックス | 要素の高さ分、下に移動して初期位置からずれる。自動で scrub がかかる。 |
 | leave-box-x | ボックス | 要素の幅分、左に移動して初期位置からずれる。自動で scrub がかかる。 |
 | marker | 開発 | 付与したアイテムのマーカーを表示（settings.markers: false の状況で使用。特定要素の動作確認に用いる）。リリース時には削除する |
 | stripe | ワイプ | ワイプの際にカバーを末尾の数字で指定した本数に分割して動作させる。数値がない場合は初期値(=5)が適用される |
-| [number]deg | ワイプ | ワイプの際にカバーが走る角度を変更する。windmillでは無効|
-| windmill | ワイプ | ワイプの際に扇が広がるようにカバーが展開する。末尾に周知を入れるとと円を分割する扇の数を変更できる |
-| ripple | ワイプ | ワイプの際に波紋が広がるようにカバーが展開する。末尾に周知を入れるとと輪の数を変更できる |
+| [number]deg | ワイプ | ワイプの際にカバーが走る角度を変更する。windmillでは無効 |
+| windmill | ワイプ | ワイプの際に扇が広がるようにカバーが展開する。末尾に数字を入れると円を分割する扇の数を変更できる |
+| ripple | ワイプ | ワイプの際に波紋が広がるようにカバーが展開する。末尾に数字を入れると輪の数を変更できる |
 | repeat | テキスト・ボックス | （**実験的機能**）アニメーションをエンドレスで繰り返す |
 
 ## change log
 
+- 5.0.0 20261210
+  - **破壊的変更** ユーティリティに接頭辞を付けて記述するように変更（例：`delay1` → `au-delay1`）
+    - Tailwind CSS などの `delay-100` や `duration-300` がユーティリティとして誤って解釈されないようにするため
+    - 接頭辞は`classPrefix`で変更可能
+    - `legacyClassNames: true`で4.xの接頭辞なしの書き方も利用可能（移行用）
+  - **破壊的変更** 自動生成クラスに接頭辞を付与（`.char` → `.au-char`、`.cover` → `.au-cover`、`.wipe-item` → `.au-wipe-item`、`.wipe-wrapper` → `.au-wipe-wrapper`、`.animation-target` → `.au-animation-target`）
+  - 「視差効果を減らす（prefers-reduced-motion）」設定の利用者にはフェードだけを適用するように変更
+  - テキストアニメーションをスクリーンリーダーで読み上げられるように修正（要素への`aria-label`付与を廃止し、読み上げ用テキスト`.au-sr-text`を追加）
+  - テキストアニメーションで英単語の途中で改行されないように修正（`.au-word`を追加）
+  - 絵文字やサロゲートペアの文字（𠮷 など）が分割で崩れる不具合を修正
+  - ローディング画面のスタイル設定（`backgroundColor`、`styles`、`animations` など）を他の設定と同じ階層に書けるように変更（従来の書き方も利用可能）
+  - `marker`ユーティリティが効かない不具合を修正
+  - `scrubEnd`がページ上の絶対位置として扱われる不具合を修正
+  - `fade`ユーティリティがフェードせず、終わり際に急に消える不具合を修正
+  - `whirl-wind`、`whirl-wind2`がボックスアニメーションで効かない不具合を修正
+  - `wipe`の`duration`、`delay`ユーティリティの解析を修正
+  - ローディング完了後にアニメーションが二重に適用されうる不具合を修正
+  - アニメーションの設定に失敗した要素が非表示のまま残る不具合を修正
+  - `destroy()`でGSAPのアニメーションとScrollTriggerを破棄するように修正
+  - 読み込んだだけでDOMを書き換えないように変更し、ラップや文字分割で要素を作り直さないように修正（要素に付けたイベントリスナーが保持される）
+  - 設定の既定値を一本化し、READMEの記載を実際の既定値に修正
+  - デバッグ用の`console.log`を削除
+  - テストを追加（`npm test`）
+  - 依存パッケージの脆弱性に対応
 - 4.3.0 20250317
   - `useLoading`の初期値をfalseに変更
   - `text-animation`において、子要素を保持したまますべてのテキストにアニメーションを加えるように変更

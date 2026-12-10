@@ -7,16 +7,16 @@
     <title>animation utils</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
-    <script src="./public/assets/scripts/toggle.js" type="module"></script>
+    <script src="./scripts/toggle.js" type="module"></script>
   </head>
   <body>
     <div class="container">
       <header>
         <div>
-          <h1 class="text-animation move-y-100 back rotateY360 duration3">
+          <h1 class="text-animation au-move-y-100 au-back au-rotateY360 au-duration3">
             Anima<span class="red">tion</span> Utils
           </h1>
-          <p style="text-align: end; font-size: 1.5rem">version4.3.0</p>
+          <p style="text-align: end; font-size: 1.5rem">version5.0.0</p>
         </div>
       </header>
       <span id="nav_toggle">
@@ -35,12 +35,12 @@
       </nav>
       <div class="copy">
         <p
-          class="text-animation rotate720 vertical bounce shuffle duration6 delay2"
+          class="text-animation au-rotate720 au-vertical au-bounce au-shuffle au-duration6 au-delay2"
         >
           手軽に使える
         </p>
-        <p class="box-animation delay8 scale back duration2">アニメーション</p>
-        <div class="wipe delay10 center">
+        <p class="box-animation au-delay8 au-scale au-back au-duration2">アニメーション</p>
+        <div class="wipe au-delay10 au-center">
           <p>フレームワーク</p>
         </div>
       </div>
@@ -72,10 +72,17 @@
         <h2 class="download">Download</h2>
         <ul>
           <li>
-            <a href="/zip/animation.utils430.zip">animation.utils430.zip</a>
-            (ver4.3.0) 20250317
+            <a href="/zip/animation.utils500.zip">animation.utils500.zip</a>
+            (ver5.0.0) 20261210
           </li>
           <li>
+            <a href="/zip/source_code500.zip">source_code</a>
+            (ver5.0.0) 20261210
+          </li>
+          <li>
+            旧バージョン（ユーティリティに接頭辞 au- が付く前）：
+            <a href="/zip/animation.utils430.zip">animation.utils430.zip</a>
+            /
             <a href="/zip/source_code430.zip">source_code</a>
             (ver4.3.0) 20250317
           </li>
@@ -135,13 +142,16 @@ new AnimationUtils()
   &lt;p class="text-animation"&gt;動かしたい文字列&lt;/p&gt;
   &lt;!-- テキストが入っていればタグは何でも良い --&gt;
 
-  &lt;p class="text-animation move-y back"&gt;動かしたい文字列&lt;/p&gt;
-  &lt;!-- ユーティリティはtext-animationに続けて記述します --&gt;
+  &lt;p class="text-animation au-move-y au-back"&gt;動かしたい文字列&lt;/p&gt;
+  &lt;!-- ユーティリティは接頭辞 au- を付けて text-animation に続けて記述します --&gt;
 </code>
           </pre>
           <ul>
             <li>
-              text-animationのクラスを付与したタグに他のタグを入れ子にした場合。子要素はテキストのみ抽出されてタグはすべて無視されます。一例としてテキストの一部をspanで区切ってスタイルを当てようとしても無効になります。
+              ユーティリティには接頭辞 au- を付けます（例：au-delay1）。各ページの見出しや説明では接頭辞を省略して表記しています。
+            </li>
+            <li>
+              text-animationのクラスを付与したタグに他のタグを入れ子にした場合も、タグの構造は保持されたまま、中のテキストすべてにアニメーションが適用されます。テキストの一部をspanで区切ってスタイルを当てることや、リンクを入れることもできます。
               <ul>
                 <li>
                   text-animationのクラスを付与したタグ自体に当てたスタイルは有効です。
@@ -160,13 +170,13 @@ new AnimationUtils()
         <div class="item">
           <h3>sample</h3>
           <p
-            class="text-animation large-text rotate360 rotate-radius150 duration3 back"
+            class="text-animation large-text au-rotate360 au-rotate-radius150 au-duration3 au-back"
           >
             Lorem ipsum dolor sit amet.
           </p>
           <pre>
 <code>
-  &lt;p class="text-animation rotate360 rotate-radius150 duration3 back"&gt;
+  &lt;p class="text-animation au-rotate360 au-rotate-radius150 au-duration3 au-back"&gt;
     Lorem ipsum dolor sit amet.
   &lt;/p&gt;
 </code>
@@ -185,7 +195,7 @@ new AnimationUtils()
         <p>
           box-animationが所定の位置までスクロールするとアニメーションが発火します。
         </p>
-        <div class="animation-target flex">
+        <div class="au-animation-target flex">
           <div class="box-animation box"></div>
         </div>
 
@@ -199,7 +209,7 @@ new AnimationUtils()
 
   &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
 
-  &lt;div class="animation-target"&gt;
+  &lt;div class="au-animation-target"&gt;
     &lt;div class="box-animation"&gt;
       &lt;!-- コンテンツ --&gt;
     &lt;/div&gt;
@@ -210,7 +220,7 @@ new AnimationUtils()
             <li>
               アニメーションさせたい要素に.box-animationを付与してください。
               <ul>
-                <li>自動的に.animation-targetでラップされます。</li>
+                <li>自動的に.au-animation-targetでラップされます。</li>
               </ul>
             </li>
             <li>
@@ -241,10 +251,10 @@ new AnimationUtils()
         </div>
         <div class="item">
           <h3>sample</h3>
-          <div class="box-animation box horizontal bounce duration3"></div>
+          <div class="box-animation box au-horizontal au-bounce au-duration3"></div>
           <pre>
 <code>
-  &lt;div class="box-animation horizontal bounce duration3 "&gt;&lt;/div&gt;
+  &lt;div class="box-animation au-horizontal au-bounce au-duration3"&gt;&lt;/div&gt;
 </code>
           </pre>
           <ul>
@@ -261,8 +271,8 @@ new AnimationUtils()
         <p>
           .wipeが規定の位置までスクロールするとカバーが開き、画像が表示されます。
         </p>
-        <div class="thumbnail-target flex">
-          <div class="wipe cover-slide">
+        <div class="flex">
+          <div class="wipe">
             <img src="./images/001.jpg" alt="" />
           </div>
         </div>
@@ -277,10 +287,12 @@ new AnimationUtils()
   &lt;!-- ↓↓↓ラッパーとカバーが自動生成される↓↓↓ --&gt;
 
   &lt;div class="wipe"&gt;
-    &lt;div class="wipe-item"&gt;
-      &lt;img src="xxx.jpg" alt="xxx"&gt;
+    &lt;div class="au-wipe-wrapper"&gt;
+      &lt;div class="au-wipe-item"&gt;
+        &lt;img src="xxx.jpg" alt="xxx"&gt;
+      &lt;/div&gt;
+      &lt;div class="au-cover"&gt;&lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class="cover"&gt;&lt;/div&gt;
   &lt;/div&gt;
 </code>
           </pre>
@@ -306,12 +318,12 @@ new AnimationUtils()
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="wipe delay.5">
+              <div class="wipe au-delay.5">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
             <div class="item-wrapper">
-              <div class="wipe delay1">
+              <div class="wipe au-delay1">
                 <img src="./images/001.jpg" alt="" />
               </div>
             </div>
@@ -325,12 +337,12 @@ new AnimationUtils()
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="item-wrapper"&gt;
-      &lt;div class="wipe delay.5"&gt;
+      &lt;div class="wipe au-delay.5"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="item-wrapper"&gt;
-      &lt;div class="wipe delay1"&gt;
+      &lt;div class="wipe au-delay1"&gt;
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;

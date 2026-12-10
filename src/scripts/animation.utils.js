@@ -1,16 +1,21 @@
-/*!
- * animation.utils 4.3.0
- * https://github.com/naobeep/animation_utils_gsap
- *
- * @author: naobeep
- */
+// animation.utils
+// バージョン等のヘッダーコメントは、ビルド時に vite.lib.config.js で出力の先頭に付ける
+// (バージョンは package.json で管理する)
 
 import { setTextAnimation } from './modules/animationModules/setTextAnimation.module';
-import { setBoxAnimation } from './modules/animationModules/setBoxAnimation.module';
+import {
+  setBoxAnimation,
+  wrapBoxAnimationTargets,
+} from './modules/animationModules/setBoxAnimation.module';
 import { Wipes } from './modules/wipes/wipes';
 import { getSettings } from './modules/initialize/getSettings.module';
-import { setStyle } from './modules/initialize/index';
+import {
+  setStyle,
+  resolveStyleOptions,
+} from './modules/initialize/index';
 import { start } from 'pace-js';
+import { gsap } from 'gsap';
+import { createClassNames } from './modules/classNames';
 
 /**
  * AnimationUtils - A class for managing animations and loading state
@@ -31,6 +36,15 @@ export class AnimationUtils {
     /** @private */
     this.observer = null;
 
+    /** @private */
+    this.animationsApplied = false;
+
+    /**
+     * 作成した GSAP のアニメーションと ScrollTrigger をまとめて管理する
+     * @private
+     */
+    this.gsapContext = null;
+
     this.initialize();
   }
 
@@ -43,13 +57,21 @@ export class AnimationUtils {
     if (this.initialized) return this;
 
     try {
-      setStyle(this.settings.styles);
+      setStyle(
+        resolveStyleOptions(this.settings),
+        createClassNames(this.settings)
+      );
+      // レイアウトが変わりうるラップは、ページが表示される前に済ませておく
+      wrapBoxAnimationTargets(this.settings);
       this.setupLoadingObserver();
       this.initializeLoading();
 
       this.initialized = true;
     } catch (error) {
       console.error('Animation initialization failed:', error);
+      // 生成した CSS で隠れたままにならないよう、すべて表示する
+      this.revealElements(['wipe', 'box', 'text']);
+      document.body.classList.add('pace-done');
     }
 
     return this;
@@ -85,7 +107,6 @@ export class AnimationUtils {
    * @private
    */
   skipLoading() {
-    console.log('Skipping loading animation');
     document.body.classList.add('pace-done');
     return this;
   }
@@ -96,13 +117,49 @@ export class AnimationUtils {
    * @private
    */
   applyAnimations() {
-    try {
-      new Wipes(this.settings);
-      setBoxAnimation(this.settings);
-      setTextAnimation(this.settings);
-    } catch (error) {
-      console.error('Failed to apply animations:', error);
-    }
+    // DOM の書き換え(ラップ・文字分割)を伴うため、二重に適用しない
+    if (this.animationsApplied) return this;
+    this.animationsApplied = true;
+
+    // 1種類が失敗しても他の種類は設定できるよう、種類ごとに処理する
+    const steps = [
+      ['wipe', () => new Wipes(this.settings)],
+      ['box', () => setBoxAnimation(this.settings)],
+      ['text', () => setTextAnimation(this.settings)],
+    ];
+    // destroy() でまとめて破棄できるよう、GSAP のコンテキスト内で作成する
+    this.gsapContext = gsap.context(() => {
+      steps.forEach(([type, apply]) => {
+        try {
+          apply();
+        } catch (error) {
+          console.error(`Failed to apply ${type} animations:`, error);
+          // 生成した CSS で隠れたままにならないよう、失敗した種類の要素を表示する
+          this.revealElements([type]);
+        }
+      });
+    });
+    return this;
+  }
+
+  /**
+   * アニメーションの設定に失敗した要素を、生成した CSS で隠れたままにしないよう強制的に表示する
+   * @param {Array<'wipe'|'box'|'text'>} types 表示する種類
+   * @returns {AnimationUtils} - Instance for chaining
+   * @private
+   */
+  revealElements(types) {
+    const names = createClassNames(this.settings);
+    const visible = 'opacity:1!important;visibility:visible!important';
+    const rules = {
+      wipe: `.${names.wipeItem}{${visible}}.${names.cover}{display:none!important}`,
+      box: `.box-animation{${visible}}`,
+      text: `.text-animation,.${names.char}{${visible}}`,
+    };
+
+    const style = document.createElement('style');
+    style.textContent = types.map(type => rules[type]).join('');
+    document.head.append(style);
     return this;
   }
 
@@ -161,6 +218,8 @@ export class AnimationUtils {
       );
 
       if (loadingCompleted) {
+        // 遅延の間に再度 class が変わっても多重に呼ばれないよう、検知した時点で監視を止める
+        this.cleanupObserver();
         this.finalizeInitialization();
       }
     });
@@ -185,10 +244,18 @@ export class AnimationUtils {
 
   /**
    * Destroys the instance, cleaning up resources
+   *
+   * 作成した GSAP のアニメーションと ScrollTrigger を破棄し、GSAP が要素に付けた
+   * インラインスタイルを元に戻す。ラップや文字分割による DOM の変更は元に戻さない。
+   * DOM を二重に書き換えないよう、破棄したインスタンスでアニメーションを再適用することはできない。
    * @public
    */
   destroy() {
     this.cleanupObserver();
+    if (this.gsapContext) {
+      this.gsapContext.revert();
+      this.gsapContext = null;
+    }
     this.initialized = false;
   }
 }

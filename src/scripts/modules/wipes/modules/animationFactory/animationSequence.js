@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { GradientGenerator } from './gradientGenerator';
+import { prefersReducedMotion } from '../../../reducedMotion';
 
 // animationSequence.js
 export class AnimationSequence {
@@ -12,6 +13,19 @@ export class AnimationSequence {
 
   create(elements, props) {
     const timeline = this.createTimeline(elements, props);
+
+    // 動きを減らす設定の利用者には、カバーを出さずにフェードで表示する
+    if (prefersReducedMotion()) {
+      return () => {
+        gsap.set(elements.cover, { display: 'none' });
+        timeline.fromTo(
+          elements.item,
+          { opacity: 0 },
+          { opacity: 1, duration: props.duration }
+        );
+      };
+    }
+
     const gradientProps = this.gradientGenerator.generateGradient(props);
     const gradientType = this.gradientGenerator.getGradientType(props.type);
 

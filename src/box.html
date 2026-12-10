@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>animation utils|object</title>
+    <title>animation utils|box</title>
     <link
       rel="shortcut icon"
       href="/assets/images/vite.svg"
@@ -12,13 +12,13 @@
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
-    <script src="./public/assets/scripts/toggle.js" type="module"></script>
+    <script src="./scripts/toggle.js" type="module"></script>
   </head>
 
   <body>
     <div class="container">
       <header>
-        <h1 class="box-animation box-move-y elastic duration6">
+        <h1 class="box-animation au-box-move-y au-elastic au-duration6">
           Box Animation
         </h1>
       </header>
@@ -42,7 +42,7 @@
         <p>
           .box-animationを囲むラッパーを自動生成し、ラッパーが所定の位置までスクロールしたらアニメーションが発火します。
         </p>
-        <div class="box-animation box box-move-y delay2">
+        <div class="box-animation box au-box-move-y au-delay2">
           Lorem ipsum dolor sit amet.
         </div>
 
@@ -56,7 +56,7 @@
 
   &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
 
-  &lt;div class="animation-target"&gt;
+  &lt;div class="au-animation-target"&gt;
     &lt;div class="box-animation"&gt;
       &lt;!-- コンテンツ --&gt;
     &lt;/div&gt;
@@ -65,6 +65,9 @@
 </code>
           </pre>
           <ul>
+            <li>
+              ユーティリティには接頭辞 au- を付けます（例：au-delay1）。このページの見出しや説明では接頭辞を省略して表記しています。
+            </li>
             <li>
               同じ項目のユーティリティは最後に書いたものに上書きされます
               <ul>
@@ -147,7 +150,7 @@
         <h2>duration</h2>
         <p>
           アニメーションに要する時間<br />
-          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字はanim.config.jsonに記されたdurationの数値に対する倍率になる
+          アニメーションの時間をデフォルトよりも長く取る際に使用する。末尾の数字は設定のdurationの値に対する倍率になる
         </p>
         <p>
           bounceやelasticなどの複雑な動きや、ボックスなどの大きなものを動かすときは、durationを長めに取ると動きが映えます。
@@ -159,7 +162,7 @@
           <div class="flex">
             <div class="item-wrapper">
               <h3>default</h3>
-              <div class="box-animation box box-move-y elastic">
+              <div class="box-animation box au-box-move-y au-elastic">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -168,7 +171,7 @@
             </div>
             <div class="item-wrapper">
               <h3>duration2</h3>
-              <div class="box-animation box duration2 box-move-y elastic">
+              <div class="box-animation box au-duration2 au-box-move-y au-elastic">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -177,7 +180,7 @@
             </div>
             <div class="item-wrapper">
               <h3>duration4</h3>
-              <div class="box-animation box duration4 box-move-y elastic">
+              <div class="box-animation box au-duration4 au-box-move-y au-elastic">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -186,7 +189,7 @@
             </div>
             <div class="item-wrapper">
               <h3>duration12</h3>
-              <div class="box-animation box duration12 box-move-y elastic">
+              <div class="box-animation box au-duration12 au-box-move-y au-elastic">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -212,15 +215,15 @@
         <div class="item">
           <h3>アニメーションの多段発火</h3>
           <div class="flex">
-            <div class="box-animation box horizontal">
-              <p class="text-animation delay1">Lorem ipsum dolor</p>
+            <div class="box-animation box au-horizontal">
+              <p class="text-animation au-delay1">Lorem ipsum dolor</p>
             </div>
           </div>
           <pre>
 <code>
 &lt;div class="flex"&gt;
-  &lt;div class="box-animation box horizontal"&gt;
-    &lt;p class="text-animation delay1"&gt;Lorem ipsum dolor&lt;/p&gt;
+  &lt;div class="box-animation box au-horizontal"&gt;
+    &lt;p class="text-animation au-delay1"&gt;Lorem ipsum dolor&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 </code>
@@ -234,7 +237,7 @@
               >のマーカーが二重になっていることに注目してください。上の<span
                 class="start-marker"
                 >start</span
-              >はanimation-target、下の<span class="start-marker">start</span
+              >はau-animation-target、下の<span class="start-marker">start</span
               >はtext-animationの発火点です。テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれてしまうことに注意してください。
             </li>
             <li>
@@ -245,17 +248,17 @@
         <div class="item">
           <h3>3段アニメーション</h3>
           <div class="flex">
-            <div class="content box-animation horizontal">
-              <div class="box-animation box box-right delay1">
-                <p class="text-animation move-y delay2">Lorem ipsum dolor</p>
+            <div class="content box-animation au-horizontal">
+              <div class="box-animation box box-right au-delay1">
+                <p class="text-animation au-move-y au-delay2">Lorem ipsum dolor</p>
               </div>
             </div>
           </div>
           <pre>
 <code>
-  &lt;div class="content box-animation horizontal"&gt;
-    &lt;div class="box-animation box-right delay1"&gt;
-      &lt;p class="text-animation move-y delay2"&gt;Lorem ipsum dolor&lt;/p&gt;
+  &lt;div class="content box-animation au-horizontal"&gt;
+    &lt;div class="box-animation box-right au-delay1"&gt;
+      &lt;p class="text-animation au-move-y au-delay2"&gt;Lorem ipsum dolor&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 </code>
@@ -312,7 +315,7 @@
           <div class="flex">
             <div class="item-wrapper" style="width: 50%">
               <h3>box-move-y1~(整数倍)</h3>
-              <div class="box-animation box box-move-y">
+              <div class="box-animation box au-box-move-y">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -324,7 +327,7 @@
             </div>
             <div class="item-wrapper" style="width: 50%">
               <h3>box-move-y-1~(整数倍)</h3>
-              <div class="box-animation box box-move-y-1">
+              <div class="box-animation box au-box-move-y-1">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -335,7 +338,7 @@
           <div class="flex">
             <div class="item-wrapper" style="width: 50%">
               <h3>box-move-x0.1~(倍率)</h3>
-              <div class="box-animation box box-move-x">
+              <div class="box-animation box au-box-move-x">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -345,7 +348,7 @@
             </div>
             <div class="item-wrapper" style="width: 50%">
               <h3>box-move-x-0.1~(倍率)</h3>
-              <div class="box-animation box box-move-x-1">
+              <div class="box-animation box au-box-move-x-1">
                 Lorem ipsum dolor sit amet.
               </div>
               <ul>
@@ -357,7 +360,7 @@
         <div class="item">
           <h3>vertical</h3>
           <div class="flex">
-            <div class="box-animation box vertical">
+            <div class="box-animation box au-vertical">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -368,7 +371,7 @@
         <div class="item">
           <h3>vertical-up</h3>
           <div class="flex">
-            <div class="box-animation box vertical-up">
+            <div class="box-animation box au-vertical-up">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -379,7 +382,7 @@
         <div class="item">
           <h3>horizontal</h3>
           <div class="flex">
-            <div class="box-animation box horizontal">
+            <div class="box-animation box au-horizontal">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -391,7 +394,7 @@
         <div class="item">
           <h3>horizontal-right</h3>
           <div class="flex">
-            <div class="box-animation box horizontal-right">
+            <div class="box-animation box au-horizontal-right">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -403,7 +406,7 @@
         </div>
         <div class="item">
           <h3>leave-box-y0.1~（倍率）</h3>
-          <div class="box-animation box leave-box-y">
+          <div class="box-animation box au-leave-box-y">
             Lorem ipsum dolor sit amet.
           </div>
           <ul>
@@ -418,7 +421,7 @@
         </div>
         <div class="item">
           <h3>leave-box-x0.1~（倍率）</h3>
-          <div class="box-animation box leave-box-x">
+          <div class="box-animation box au-leave-box-x">
             Lorem ipsum dolor sit amet.
           </div>
           <ul>
@@ -431,7 +434,7 @@
         </div>
         <div class="item">
           <h3>leave-horizontal</h3>
-          <div class="box-animation box leave-horizontal">
+          <div class="box-animation box au-leave-horizontal">
             Lorem ipsum dolor sit amet.
           </div>
           <ul>
@@ -443,7 +446,7 @@
         </div>
         <div class="item">
           <h3>leave-horizontal-left</h3>
-          <div class="box-animation box leave-horizontal-left">
+          <div class="box-animation box au-leave-horizontal-left">
             Lorem ipsum dolor sit amet.
           </div>
           <ul>
@@ -455,7 +458,7 @@
         </div>
         <div class="item">
           <h3>leave-vertical</h3>
-          <div class="box-animation box leave-vertical">
+          <div class="box-animation box au-leave-vertical">
             Lorem ipsum dolor sit amet.
           </div>
           <ul>
@@ -467,7 +470,7 @@
         </div>
         <div class="item">
           <h3>leave-vertical-down</h3>
-          <div class="box-animation box leave-vertical-down">
+          <div class="box-animation box au-leave-vertical-down">
             Lorem ipsum dolor sit amet.
           </div>
           <ul>
@@ -493,7 +496,7 @@
         <div class="item">
           <h3>default</h3>
           <div class="flex">
-            <div class="box-animation box box-move-y">
+            <div class="box-animation box au-box-move-y">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -504,7 +507,7 @@
         <div class="item">
           <h3>linear</h3>
           <div class="flex">
-            <div class="box-animation box box-move-y linear">
+            <div class="box-animation box au-box-move-y au-linear">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -515,7 +518,7 @@
         <div class="item">
           <h3>back</h3>
           <div class="flex">
-            <div class="box-animation box box-move-y back">
+            <div class="box-animation box au-box-move-y au-back">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -526,7 +529,7 @@
         <div class="item">
           <h3>bounce</h3>
           <div class="flex">
-            <div class="box-animation box box-move-y bounce">
+            <div class="box-animation box au-box-move-y au-bounce">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -537,7 +540,7 @@
         <div class="item">
           <h3>elastic</h3>
           <div class="flex">
-            <div class="box-animation box box-move-y elastic">
+            <div class="box-animation box au-box-move-y au-elastic">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -548,7 +551,7 @@
         <div class="item">
           <h3>slowMo</h3>
           <div class="flex">
-            <div class="box-animation box box-move-y slowMo">
+            <div class="box-animation box au-box-move-y au-slowMo">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -559,7 +562,7 @@
         <div class="item">
           <h3>stepped</h3>
           <div class="flex">
-            <div class="box-animation box box-move-y stepped">
+            <div class="box-animation box au-box-move-y au-stepped">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -588,7 +591,7 @@
           <div>
             <h3>scale0.1~（倍率）</h3>
             <div class="flex">
-              <div class="box-animation box scale">
+              <div class="box-animation box au-scale">
                 Lorem ipsum dolor sit amet.
               </div>
             </div>
@@ -605,7 +608,7 @@
         <div class="item">
           <h3>scale-0.1~（倍率）</h3>
           <div class="flex">
-            <div class="box-animation box scale-1">
+            <div class="box-animation box au-scale-1">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -637,7 +640,7 @@
         <div class="item">
           <h3>rotate1~（整数）</h3>
           <div class="flex">
-            <div class="box-animation box rotate">
+            <div class="box-animation box au-rotate">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -654,7 +657,7 @@
         <div class="item">
           <h3>rotateX1~（整数）</h3>
           <div class="flex">
-            <div class="box-animation box rotateX">
+            <div class="box-animation box au-rotateX">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -671,7 +674,7 @@
         <div class="item">
           <h3>rotateY1~（整数）</h3>
           <div class="flex">
-            <div class="box-animation box rotateY duration">
+            <div class="box-animation box au-rotateY au-duration">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -696,7 +699,7 @@
         <div class="item">
           <h3>standup</h3>
           <div class="flex">
-            <div class="box-animation box standup">
+            <div class="box-animation box au-standup">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -708,7 +711,7 @@
         <div class="item">
           <h3>hang-down</h3>
           <div class="flex">
-            <div class="box-animation box hang-down">
+            <div class="box-animation box au-hang-down">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -720,7 +723,7 @@
         <div class="item">
           <h3>scrub</h3>
           <div class="flex">
-            <div class="box-animation box scrub">
+            <div class="box-animation box au-scrub">
               Lorem ipsum dolor sit amet.
             </div>
           </div>
@@ -736,7 +739,7 @@
         <div class="item">
           <h3>pin</h3>
           <div class="flex">
-            <div class="box-animation box pin">Lorem ipsum dolor sit amet.</div>
+            <div class="box-animation box au-pin">Lorem ipsum dolor sit amet.</div>
           </div>
           <ul>
             <li>発火した場所で要素を固定します。(position: fixed;)</li>

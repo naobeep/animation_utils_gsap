@@ -1,5 +1,5 @@
 // src/styles/index.js
-import { setStyle } from './setStyle';
+import { setStyle, resolveStyleOptions } from './setStyle';
 
 // 必要な関数のみをエクスポート
-export { setStyle };
+export { setStyle, resolveStyleOptions };

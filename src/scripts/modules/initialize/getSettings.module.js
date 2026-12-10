@@ -1,30 +1,35 @@
 /**
- * 設定の既定値です。
- * @type {
+ * 設定の既定値です。既定値はここだけで定義し、各モジュールでは重複して持たないこと。
+ * @type {{
+ * classPrefix: string,
+ * legacyClassNames: boolean,
  * useLoading: boolean,
  * backConfig: number,
  * duration: number,
  * elasticConfig: [number, number],
  * initialTransparency: number,
- * rootMargin: string,
+ * rootMargin: number,
  * scaleDownFrom: number,
- * scrub: boolean|number
+ * scrub: boolean|number,
+ * scrubEnd: number|string,
  * slowMoConfig: [number, number],
+ * markers: boolean,
  * textAmountTime: number,
  * textDelayTime: number,
- * markers: boolean,
  * moveDistance: number,
- * coverColor: string,
  * boxMarkers: boolean,
+ * coverColor: string,
+ * delay: number,
+ * initialScale: number,
  * angle: number,
  * lines: number,
  * division: number,
- * initialScale: number,
- * delay: number,
  * rings: number
- * }
+ * }}
  */
-const defaultSettings = {
+export const defaultSettings = {
+  classPrefix: 'au-', //  ユーティリティと自動生成クラスの接頭辞
+  legacyClassNames: false, //  true にすると 4.x までの接頭辞なしの書き方も受け付ける
   useLoading: false,
   backConfig: 4,
   duration: 0.6,
@@ -49,11 +54,30 @@ const defaultSettings = {
   rings: 1, //  rippleの際のデフォルトのリング数
 };
 
+/**
+ * 値が undefined の項目を取り除く(明示的に undefined を渡された項目は既定値を使う)
+ * @param {Object} obj
+ * @returns {Object}
+ */
+const omitUndefined = (obj = {}) =>
+  Object.fromEntries(
+    Object.entries(obj).filter(([, value]) => value !== undefined)
+  );
+
+/**
+ * 既定値・インスタンス生成時の設定・ページ固有の設定をマージする
+ *
+ * ページ固有の設定(uniqueSettings)は、HTML の通常の script で
+ * `const uniqueSettings = { ... }` と宣言されたグローバル変数を参照する。
+ * そのページだけ設定を変えたい場合に使い、インスタンス生成時の設定より優先される。
+ * @param {Object} props インスタンス生成時の設定
+ * @returns {Object} マージした設定
+ */
 export const getSettings = props => {
   const userSettings =
     typeof uniqueSettings !== 'undefined'
-      ? { ...props, ...uniqueSettings }
-      : props;
+      ? { ...omitUndefined(props), ...omitUndefined(uniqueSettings) }
+      : omitUndefined(props);
   // 設定のマージ
   return { ...defaultSettings, ...userSettings };
 };

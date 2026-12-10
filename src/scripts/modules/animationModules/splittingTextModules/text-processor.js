@@ -1,12 +1,12 @@
 /**
  * テキスト処理の実装モジュール
  */
-import {
-  splitTextIntoCharacters,
-  wrapCharactersWithSpan,
-  wrapWithAriaHidden,
-} from './text-utils.js';
+import { splitTextIntoCharacters } from './text-utils.js';
 import { extractLeadingSpaces, extractTrailingSpaces } from './space-utils.js';
+import {
+  createScreenReaderText,
+  createAriaHiddenWrapper,
+} from './accessibility.js';
 
 /**
  * 単純なテキスト分割処理を実行します
@@ -15,12 +15,9 @@ import { extractLeadingSpaces, extractTrailingSpaces } from './space-utils.js';
  * @return {Element} 処理された要素
  */
 export function processSimple(element, options) {
-  const characters = splitTextIntoCharacters(element.textContent);
-  const wrappedCharacters = wrapCharactersWithSpan(
-    characters,
-    options.charClass
-  );
-  element.innerHTML = wrapWithAriaHidden(wrappedCharacters);
+  const fragment = document.createDocumentFragment();
+  appendSplitText(element.textContent, fragment, options);
+  element.replaceChildren(fragment);
   return element;
 }
 
@@ -31,34 +28,25 @@ export function processSimple(element, options) {
  * @return {Element} 処理された要素
  */
 export function processWithStructure(element, options) {
-  const tempContainer = document.createElement('div');
-  tempContainer.innerHTML = element.innerHTML;
-
-  const ariaHiddenWrapper = document.createElement('span');
-  ariaHiddenWrapper.setAttribute('aria-hidden', 'true');
-
-  processChildNodes(tempContainer, ariaHiddenWrapper, options);
-
-  element.innerHTML = '';
-  element.appendChild(ariaHiddenWrapper);
-
+  processChildNodes(element, options);
   return element;
 }
 
 /**
  * 子ノードを再帰的に処理します
+ * テキストノードだけを分割したものに置き換え、要素はそのまま残す
+ * (作り直さないので、イベントリスナーや要素への参照は保たれる)
  * @param {Node} node 処理対象のノード
- * @param {Element} container 処理結果を格納するコンテナ
  * @param {object} options 設定オプション
  */
-export function processChildNodes(node, container, options) {
+export function processChildNodes(node, options) {
   Array.from(node.childNodes).forEach(childNode => {
     if (childNode.nodeType === Node.TEXT_NODE) {
-      processTextNode(childNode, container, options);
+      const fragment = document.createDocumentFragment();
+      processTextNode(childNode, fragment, options);
+      childNode.replaceWith(fragment);
     } else if (childNode.nodeType === Node.ELEMENT_NODE) {
-      processElementNode(childNode, container, options);
-    } else {
-      container.appendChild(childNode.cloneNode(true));
+      processChildNodes(childNode, options);
     }
   });
 }
@@ -66,7 +54,7 @@ export function processChildNodes(node, container, options) {
 /**
  * テキストノードを処理します
  * @param {Node} textNode 処理対象のテキストノード
- * @param {Element} container 処理結果を格納するコンテナ
+ * @param {Node} container 処理結果を格納するコンテナ
  * @param {object} options 設定オプション
  */
 function processTextNode(textNode, container, options) {
@@ -82,15 +70,12 @@ function processTextNode(textNode, container, options) {
   const trailingSpaces = options.preserveSpaces
     ? extractTrailingSpaces(text)
     : '';
-  const trimmedText = text.trim();
 
   if (leadingSpaces) {
     container.appendChild(document.createTextNode(leadingSpaces));
   }
 
-  if (trimmedText) {
-    appendCharactersToContainer(trimmedText, container, options.charClass);
-  }
+  appendSplitText(text, container, options);
 
   if (trailingSpaces) {
     container.appendChild(document.createTextNode(trailingSpaces));
@@ -98,33 +83,56 @@ function processTextNode(textNode, container, options) {
 }
 
 /**
- * 文字をコンテナに追加します
- * @param {string} text テキスト
- * @param {Element} container 格納先コンテナ
- * @param {string} charClass 文字要素に適用するクラス名
+ * 前後どちらでも改行してよい文字(空白、漢字・かな・ハングル、全角の記号や句読点)
+ * これ以外の文字(英数字や半角記号など)が連続する部分は1つの単語として扱う
  */
-function appendCharactersToContainer(text, container, charClass) {
-  const characters = splitTextIntoCharacters(text);
-  const fragment = document.createDocumentFragment();
+const BREAKABLE_CHAR =
+  /^(\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿！-｠￠-￯ー])/u;
 
-  characters.forEach(char => {
-    const span = document.createElement('span');
-    span.classList.add(charClass);
-    span.innerHTML = char === ' ' ? '&nbsp;' : char;
-    fragment.appendChild(span);
-  });
-
-  container.appendChild(fragment);
+/**
+ * 1文字ごとに改行してよい文字か
+ * @param {string} char 文字(書記素)
+ * @return {boolean}
+ */
+function isBreakableChar(char) {
+  return BREAKABLE_CHAR.test(char);
 }
 
 /**
- * 要素ノードを処理します
- * @param {Element} elementNode 処理対象の要素ノード
- * @param {Element} container 処理結果を格納するコンテナ
+ * テキストを、読み上げ用の非表示テキストと、1文字ずつ span で囲んだ表示用テキスト(aria-hidden)にしてコンテナに追加します
+ * @param {string} text テキスト
+ * @param {Node} container 格納先コンテナ
  * @param {object} options 設定オプション
  */
-function processElementNode(elementNode, container, options) {
-  const newElement = elementNode.cloneNode(false); // 属性だけをコピー
-  processChildNodes(elementNode, newElement, options);
-  container.appendChild(newElement);
+function appendSplitText(text, container, options) {
+  const characters = splitTextIntoCharacters(text);
+  if (characters.length === 0) {
+    return;
+  }
+
+  const visual = createAriaHiddenWrapper();
+  // 英単語などは、途中で改行されないよう単語ごとのまとまりで囲む
+  let word = null;
+  characters.forEach(char => {
+    const span = document.createElement('span');
+    span.classList.add(options.charClass, ...options.additionalCharClasses);
+    span.textContent = char === ' ' ? ' ' : char;
+
+    if (isBreakableChar(char)) {
+      word = null;
+      visual.appendChild(span);
+      return;
+    }
+    if (!word) {
+      word = document.createElement('span');
+      word.classList.add(options.wordClass);
+      visual.appendChild(word);
+    }
+    word.appendChild(span);
+  });
+
+  container.appendChild(
+    createScreenReaderText(characters.join(''), options.srClass)
+  );
+  container.appendChild(visual);
 }

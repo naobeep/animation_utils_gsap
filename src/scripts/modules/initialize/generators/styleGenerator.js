@@ -6,9 +6,10 @@ import { objectToCss } from '../utils/cssUtils';
 /**
  * スタイルテキストを生成
  * @param {Object} options - スタイル設定オプション
+ * @param {Object} classNames - 自動生成クラス名(createClassNames の戻り値)
  * @return {string} 生成されたスタイルテキスト
  */
-export const generateStyleText = options => {
+export const generateStyleText = (options, classNames) => {
   // アニメーション関連のCSSを生成
   const keyframeAnimationCss = generateAnimationsCSS(options.animations);
 
@@ -16,10 +17,13 @@ export const generateStyleText = options => {
   const styles = options.styles;
 
   // 共通スタイル
-  const commonCss = generateCommonStyles(styles.common);
+  const commonCss = generateCommonStyles(styles.common, classNames);
 
   // アニメーションスタイル
-  const animationTypeCss = generateAnimationStyles(styles.animationTypes);
+  const animationTypeCss = generateAnimationStyles(
+    styles.animationTypes,
+    classNames
+  );
 
   // Paceローダースタイル
   const paceCss = generatePaceStyles(styles.pace, options);
@@ -31,36 +35,48 @@ export const generateStyleText = options => {
 /**
  * 共通スタイルの生成
  * @param {Object} commonStyles - 共通スタイル設定
+ * @param {Object} classNames - 自動生成クラス名
  * @return {string} 生成されたCSS
  */
-const generateCommonStyles = commonStyles => {
-  const { cover, wipeWrapper, wipeWrapperLists, wipeWrapperNonLists } =
-    commonStyles;
+const generateCommonStyles = (commonStyles, classNames) => {
+  const {
+    cover,
+    wipeWrapper,
+    wipeWrapperLists,
+    wipeWrapperNonLists,
+    screenReaderText,
+    word,
+  } = commonStyles;
+  const names = classNames;
 
   return `
-.cover{${objectToCss(cover)}}
-.wipe-wrapper{${objectToCss(wipeWrapper)}}
-.wipe-wrapper ol,.wipe-wrapper ul{${objectToCss(wipeWrapperLists)}}
-.wipe-wrapper>:not(ul):not(ol){${objectToCss(wipeWrapperNonLists)}}
+.${names.word}{${objectToCss(word)}}
+.${names.srText}{${objectToCss(screenReaderText)}}
+.${names.cover}{${objectToCss(cover)}}
+.${names.wipeWrapper}{${objectToCss(wipeWrapper)}}
+.${names.wipeWrapper} ol,.${names.wipeWrapper} ul{${objectToCss(wipeWrapperLists)}}
+.${names.wipeWrapper}>:not(ul):not(ol){${objectToCss(wipeWrapperNonLists)}}
 `;
 };
 
 /**
  * アニメーションスタイルの生成
  * @param {Object} animStyles - アニメーションスタイル設定
+ * @param {Object} classNames - 自動生成クラス名
  * @return {string} 生成されたCSS
  */
-const generateAnimationStyles = animStyles => {
+const generateAnimationStyles = (animStyles, classNames) => {
   const { boxAnimation, char, textAnimation, wipeItem } = animStyles;
+  const names = classNames;
 
   return `
-.box-animation,.char,.pace-running .container,.pace-running footer,.pace-running header,.pace-running main,.text-animation,.wipe-item,body{${objectToCss(
+.box-animation,.${names.char},.pace-running .container,.pace-running footer,.pace-running header,.pace-running main,.text-animation,.${names.wipeItem},body{${objectToCss(
     { opacity: 0 }
   )}}
-.char{${objectToCss(char)}}
+.${names.char}{${objectToCss(char)}}
 .box-animation{${objectToCss(boxAnimation)}}
 .text-animation{${objectToCss(textAnimation)}}
-.wipe-item{${objectToCss(wipeItem)}}
+.${names.wipeItem}{${objectToCss(wipeItem)}}
 `;
 };
 

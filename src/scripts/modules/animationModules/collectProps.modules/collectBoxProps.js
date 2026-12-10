@@ -8,12 +8,12 @@ import { CONSTANTS } from './constants';
  * @param {Object} settings 設定オブジェクト
  * @returns {Object} 収集したプロパティ
  */
-export const collectBoxProps = (name, settings = {}) => {
+export const collectBoxProps = (name, settings) => {
   const fromProps = {};
   const toProps = {};
   const staggerProps = {};
   const triggerProps = {};
-  const { moveDistance = CONSTANTS.DEFAULT_MOVE_DISTANCE } = settings;
+  const { moveDistance, scaleDownFrom } = settings;
 
   // 回転系のプロパティ処理
   if (/^rotate-radius.*$/.test(name)) {
@@ -75,11 +75,7 @@ export const collectBoxProps = (name, settings = {}) => {
   }
   // スケール関連のプロパティ処理
   else if (/^scale.*$/.test(name)) {
-    const scale =
-      utils.getFloat(name, 'scale') ||
-      settings.scaleDownFrom ||
-      CONSTANTS.DEFAULT_SCALE;
-    fromProps.scale = scale;
+    fromProps.scale = utils.getFloat(name, 'scale') || scaleDownFrom;
   }
   // 方向と特殊効果の処理
   else {

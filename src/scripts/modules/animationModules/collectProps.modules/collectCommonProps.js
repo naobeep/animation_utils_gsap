@@ -10,20 +10,14 @@ import { CONSTANTS } from './constants';
  * @param {Object} settings 設定オブジェクト
  * @returns {Object} 収集したプロパティ
  */
-export const collectCommonProps = (name, settings = {}) => {
+export const collectCommonProps = (name, settings) => {
   const fromProps = {};
   const toProps = {};
   const staggerProps = {};
   const triggerProps = {};
 
-  const {
-    backConfig,
-    duration = 1,
-    elasticConfig = [1, 0.3],
-    scrub = true,
-    scrubEnd = '+=100%',
-    slowMoConfig = [0.7, 0.7],
-  } = settings;
+  const { backConfig, duration, elasticConfig, scrub, scrubEnd, slowMoConfig } =
+    settings;
 
   // ルートマージン関連
   if (/^root-margin.*$/.test(name)) {
@@ -82,9 +76,22 @@ export const collectCommonProps = (name, settings = {}) => {
         break;
 
       // 特殊効果
+      case 'whirl-wind':
+        fromProps.transformOrigin = '150px center';
+        fromProps.rotation = 360;
+        toProps.duration = 1;
+        break;
+      case 'whirl-wind2':
+        fromProps.transformOrigin = '150px center';
+        fromProps.rotation = 720;
+        toProps.duration = 1;
+        break;
       case 'scrub':
         triggerProps.scrub = scrub;
-        triggerProps.end = scrubEnd;
+        // 数値は「発火地点からのスクロール量(px)」として扱う。
+        // ScrollTrigger の end に数値をそのまま渡すとページ上の絶対位置になってしまうため。
+        triggerProps.end =
+          typeof scrubEnd === 'number' ? `+=${scrubEnd}` : scrubEnd;
         break;
       case 'pin':
         triggerProps.pin = true;
