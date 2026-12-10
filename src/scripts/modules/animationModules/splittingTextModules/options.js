@@ -10,6 +10,7 @@
 export function initializeOptions(options) {
   return {
     charClass: options.charClass || 'char',
+    srClass: options.srClass || 'text-animation-sr',
     preserveStructure:
       options.preserveStructure !== undefined
         ? options.preserveStructure

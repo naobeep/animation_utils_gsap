@@ -3,7 +3,6 @@
  */
 import { initializeOptions } from './options.js';
 import { processElement } from './processor.js';
-import { setAriaLabel } from './accessibility.js';
 
 export class SplittingText {
   /**
@@ -38,7 +37,6 @@ export class SplittingText {
    */
   process() {
     const processedElements = Array.from(this.elements).map(element => {
-      setAriaLabel(element);
       processElement(element, this.options);
       return element;
     });

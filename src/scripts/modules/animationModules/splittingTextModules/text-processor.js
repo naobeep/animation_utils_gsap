@@ -1,12 +1,12 @@
 /**
  * テキスト処理の実装モジュール
  */
-import {
-  splitTextIntoCharacters,
-  wrapCharactersWithSpan,
-  wrapWithAriaHidden,
-} from './text-utils.js';
+import { splitTextIntoCharacters } from './text-utils.js';
 import { extractLeadingSpaces, extractTrailingSpaces } from './space-utils.js';
+import {
+  createScreenReaderText,
+  createAriaHiddenWrapper,
+} from './accessibility.js';
 
 /**
  * 単純なテキスト分割処理を実行します
@@ -15,12 +15,9 @@ import { extractLeadingSpaces, extractTrailingSpaces } from './space-utils.js';
  * @return {Element} 処理された要素
  */
 export function processSimple(element, options) {
-  const characters = splitTextIntoCharacters(element.textContent);
-  const wrappedCharacters = wrapCharactersWithSpan(
-    characters,
-    options.charClass
-  );
-  element.innerHTML = wrapWithAriaHidden(wrappedCharacters);
+  const fragment = document.createDocumentFragment();
+  appendSplitText(element.textContent, fragment, options);
+  element.replaceChildren(fragment);
   return element;
 }
 
@@ -34,13 +31,10 @@ export function processWithStructure(element, options) {
   const tempContainer = document.createElement('div');
   tempContainer.innerHTML = element.innerHTML;
 
-  const ariaHiddenWrapper = document.createElement('span');
-  ariaHiddenWrapper.setAttribute('aria-hidden', 'true');
+  const fragment = document.createDocumentFragment();
+  processChildNodes(tempContainer, fragment, options);
 
-  processChildNodes(tempContainer, ariaHiddenWrapper, options);
-
-  element.innerHTML = '';
-  element.appendChild(ariaHiddenWrapper);
+  element.replaceChildren(fragment);
 
   return element;
 }
@@ -48,7 +42,7 @@ export function processWithStructure(element, options) {
 /**
  * 子ノードを再帰的に処理します
  * @param {Node} node 処理対象のノード
- * @param {Element} container 処理結果を格納するコンテナ
+ * @param {Node} container 処理結果を格納するコンテナ
  * @param {object} options 設定オプション
  */
 export function processChildNodes(node, container, options) {
@@ -66,7 +60,7 @@ export function processChildNodes(node, container, options) {
 /**
  * テキストノードを処理します
  * @param {Node} textNode 処理対象のテキストノード
- * @param {Element} container 処理結果を格納するコンテナ
+ * @param {Node} container 処理結果を格納するコンテナ
  * @param {object} options 設定オプション
  */
 function processTextNode(textNode, container, options) {
@@ -82,15 +76,12 @@ function processTextNode(textNode, container, options) {
   const trailingSpaces = options.preserveSpaces
     ? extractTrailingSpaces(text)
     : '';
-  const trimmedText = text.trim();
 
   if (leadingSpaces) {
     container.appendChild(document.createTextNode(leadingSpaces));
   }
 
-  if (trimmedText) {
-    appendCharactersToContainer(trimmedText, container, options.charClass);
-  }
+  appendSplitText(text, container, options);
 
   if (trailingSpaces) {
     container.appendChild(document.createTextNode(trailingSpaces));
@@ -98,30 +89,35 @@ function processTextNode(textNode, container, options) {
 }
 
 /**
- * 文字をコンテナに追加します
+ * テキストを、読み上げ用の非表示テキストと、1文字ずつ span で囲んだ表示用テキスト(aria-hidden)にしてコンテナに追加します
  * @param {string} text テキスト
- * @param {Element} container 格納先コンテナ
- * @param {string} charClass 文字要素に適用するクラス名
+ * @param {Node} container 格納先コンテナ
+ * @param {object} options 設定オプション
  */
-function appendCharactersToContainer(text, container, charClass) {
+function appendSplitText(text, container, options) {
   const characters = splitTextIntoCharacters(text);
-  const fragment = document.createDocumentFragment();
+  if (characters.length === 0) {
+    return;
+  }
 
+  const visual = createAriaHiddenWrapper();
   characters.forEach(char => {
     const span = document.createElement('span');
-    span.classList.add(charClass);
-    // textContent 由来の文字はエスケープが解除されているため、innerHTML ではなく textContent で入れる
+    span.classList.add(options.charClass);
     span.textContent = char === ' ' ? ' ' : char;
-    fragment.appendChild(span);
+    visual.appendChild(span);
   });
 
-  container.appendChild(fragment);
+  container.appendChild(
+    createScreenReaderText(characters.join(''), options.srClass)
+  );
+  container.appendChild(visual);
 }
 
 /**
  * 要素ノードを処理します
  * @param {Element} elementNode 処理対象の要素ノード
- * @param {Element} container 処理結果を格納するコンテナ
+ * @param {Node} container 処理結果を格納するコンテナ
  * @param {object} options 設定オプション
  */
 function processElementNode(elementNode, container, options) {

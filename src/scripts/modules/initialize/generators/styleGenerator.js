@@ -34,10 +34,16 @@ export const generateStyleText = options => {
  * @return {string} 生成されたCSS
  */
 const generateCommonStyles = commonStyles => {
-  const { cover, wipeWrapper, wipeWrapperLists, wipeWrapperNonLists } =
-    commonStyles;
+  const {
+    cover,
+    wipeWrapper,
+    wipeWrapperLists,
+    wipeWrapperNonLists,
+    screenReaderText,
+  } = commonStyles;
 
   return `
+.text-animation-sr{${objectToCss(screenReaderText)}}
 .cover{${objectToCss(cover)}}
 .wipe-wrapper{${objectToCss(wipeWrapper)}}
 .wipe-wrapper ol,.wipe-wrapper ul{${objectToCss(wipeWrapperLists)}}
