@@ -54,8 +54,7 @@ const windmill = ({ division }, coverColor) => {
 /**
  * 波紋: 中心から rings 個の輪が広がって消える
  */
-const ripple = ({ rings }, coverColor) => {
-  const count = rings || 1;
+const ripple = ({ rings: count }, coverColor) => {
   const step = 100 / count;
 
   /** 各輪の色の区切り (4 つ) を並べる */

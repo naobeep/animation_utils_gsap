@@ -49,4 +49,45 @@ describe('wipe のパラメータ', () => {
   ])('種類: %j', (utilities, expected) => {
     expect(extract(utilities)).toMatchObject(expected);
   });
+
+  it.each([
+    [['stripe0'], {}, { type: 'stripe', lines: 1, step: 100 }],
+    [['windmill0'], {}, { type: 'windmill', division: 1 }],
+    [['ripple0'], {}, { type: 'ripple', rings: 1 }],
+    [['stripe'], { lines: 0 }, { type: 'stripe', lines: 1, step: 100 }],
+    [['windmill'], { division: 0 }, { type: 'windmill', division: 1 }],
+    [['ripple'], { rings: 0 }, { type: 'ripple', rings: 1 }],
+  ])('数が 0 の場合は 1 にする: %j %j', (utilities, settings, expected) => {
+    expect(extract(utilities, settings)).toMatchObject(expected);
+  });
+
+  it('種類として読めないユーティリティは無視する', () => {
+    expect(extract(['stripes', 'windmill-2', 'ripple1.5'])).toMatchObject({
+      type: 'stripe',
+      lines: 1,
+    });
+  });
+
+  it.each([
+    [['-45deg'], 45],
+    [['30.5deg'], 120], // 整数として読む
+    [['deg'], 90], // 数値が無ければ設定の angle を使う
+    [[], 90],
+  ])('角度: %j → %d', (utilities, expected) => {
+    expect(extract(utilities).angle).toBe(expected);
+  });
+
+  it('角度の既定値は設定の angle', () => {
+    expect(extract([], { angle: 30 }).angle).toBe(120);
+  });
+
+  it('root-margin の数値が無ければ設定の rootMargin を使う', () => {
+    expect(extract(['root-margin']).rootMargin).toBe(80);
+    expect(extract([], { rootMargin: 60 }).rootMargin).toBe(60);
+  });
+
+  it('同じ種類のユーティリティが複数あれば最初のものを使う', () => {
+    expect(extract(['delay2', 'delay1']).delay).toBeCloseTo(1.2);
+    expect(extract(['stripe2', 'stripe4'])).toMatchObject({ lines: 2 });
+  });
 });
