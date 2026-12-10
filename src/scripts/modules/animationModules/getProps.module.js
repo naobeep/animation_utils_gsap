@@ -2,6 +2,7 @@
 import { collectCommonProps } from './collectProps.modules/collectCommonProps';
 import { collectTextProps } from './collectProps.modules/collectTextProps';
 import { collectBoxProps } from './collectProps.modules/collectBoxProps';
+import { createClassNames } from '../classNames';
 
 /**
  * 要素から収集したクラス名に基づいて、アニメーションプロパティを取得します
@@ -20,8 +21,9 @@ export const getProps = (element, settings) => {
     triggerProps: { start: `top ${rootMargin}%` },
   };
 
-  // 全てのクラス名からプロパティを取得してマージ
-  return Array.from(element.classList).reduce((accumulator, className) => {
+  // ユーティリティ名(接頭辞を除いたクラス名)からプロパティを取得してマージ
+  const utilityNames = createClassNames(settings).utilities(element.classList);
+  return utilityNames.reduce((accumulator, className) => {
     // 各クラス名からプロパティを収集
     const { fromProps, toProps, staggerProps, triggerProps } = mergeClassProps(
       className,

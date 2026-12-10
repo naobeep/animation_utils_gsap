@@ -3,6 +3,8 @@ import { defaultSettings } from '../../initialize/getSettings.module';
 
 /** wipe で使う設定項目 */
 const WIPE_SETTING_KEYS = [
+  'classPrefix',
+  'legacyClassNames',
   'coverColor',
   'rootMargin',
   'duration',

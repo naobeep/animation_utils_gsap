@@ -53,6 +53,17 @@
           <li>
             共通
             <dl>
+              <dt>classPrefix:</dt>
+              <dd class="desc">
+                ユーティリティと自動生成されるクラス（au-char, au-cover など）の接頭辞。<br />
+                既定値ではユーティリティを au-delay1 のように記述します。
+              </dd>
+              <dd class="default">初期値： 'au-'</dd>
+              <dt>legacyClassNames:</dt>
+              <dd class="desc">
+                trueにすると4.x以前の接頭辞なしの書き方（delay1 など）も受け付けます。自動生成される要素には旧クラス名（char, cover など）も付与されます。移行用の設定です。
+              </dd>
+              <dd class="default">初期値： false</dd>
               <dt>useLoading:</dt>
               <dd class="desc">
                 遷移時にローディング画面を表示するかどうか。trueにするとローディング画面が表示されます。

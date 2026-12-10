@@ -10,7 +10,9 @@
 export function initializeOptions(options) {
   return {
     charClass: options.charClass || 'char',
-    srClass: options.srClass || 'text-animation-sr',
+    // 文字要素に併せて付けるクラス(旧クラス名の互換用など)
+    additionalCharClasses: options.additionalCharClasses || [],
+    srClass: options.srClass || 'sr-text',
     preserveStructure:
       options.preserveStructure !== undefined
         ? options.preserveStructure

@@ -36,13 +36,18 @@ export const resolveStyleOptions = settings => {
   );
 };
 
-export const setStyle = (userOptions = {}) => {
+/**
+ * スタイルを生成して head に追加する
+ * @param {Object} userOptions スタイル設定(resolveStyleOptions の戻り値)
+ * @param {Object} classNames 自動生成クラス名(createClassNames の戻り値)
+ */
+export const setStyle = (userOptions = {}, classNames) => {
   // ユーザーオプションをデフォルト設定とマージ
   const options = mergeOptions(defaultOptions, userOptions);
   console.log(options);
 
   // スタイルテキストを生成
-  const styleText = generateStyleText(options);
+  const styleText = generateStyleText(options, classNames);
 
   // スタイルをDOMに適用
   const head = document.querySelector('head');

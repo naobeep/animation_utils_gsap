@@ -17,6 +17,7 @@ import {
   resolveStyleOptions,
 } from './modules/initialize/index';
 import { start } from 'pace-js';
+import { createClassNames } from './modules/classNames';
 
 /**
  * AnimationUtils - A class for managing animations and loading state
@@ -52,9 +53,12 @@ export class AnimationUtils {
     if (this.initialized) return this;
 
     try {
-      setStyle(resolveStyleOptions(this.settings));
+      setStyle(
+        resolveStyleOptions(this.settings),
+        createClassNames(this.settings)
+      );
       // レイアウトが変わりうるラップは、ページが表示される前に済ませておく
-      wrapBoxAnimationTargets();
+      wrapBoxAnimationTargets(this.settings);
       this.setupLoadingObserver();
       this.initializeLoading();
 

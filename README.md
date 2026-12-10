@@ -22,6 +22,8 @@ new AnimationUtils()
 
 ## usage
 
+ユーティリティには接頭辞 `au-` を付けて記述します（例：`au-delay1`）。接頭辞は設定 `classPrefix` で変更できます。
+
 - テキストアニメーション
 
   - テキストアニメーションを行いたいタグに`.text-animation`のクラスを付与する
@@ -30,65 +32,83 @@ new AnimationUtils()
   <p class="text-animation">Lorem ipsum dolor sit amet.</p>
   <!-- テキストを含んでいればタグは何でも良い -->
 
-  <p class="text-animation fall scale-down">Lorem ipsum dolor sit amet.</p>
-  <!-- ユーティリティはtext-animation に続けて記述する-->
+  <p class="text-animation au-move-y au-scale">Lorem ipsum dolor sit amet.</p>
+  <!-- ユーティリティは text-animation に続けて記述する -->
   ```
 
 - ボックスアニメーション
 
-  - `.box-animation`のクラスを付与すると自動的に`.animation-target`でラップされる。
+  - `.box-animation`のクラスを付与すると自動的に`.au-animation-target`でラップされる。
 
   ```html
   <div class="box-animation">
- <!-- コンテンツ -->
+    <!-- コンテンツ -->
   </div>
 
-  <!-- -- ↓↓↓ラッパーが自動生成される↓↓↓ -->
+  <!-- ↓↓↓ラッパーが自動生成される↓↓↓ -->
 
-  <div class="animation-target">
- <div class="box-animation">
-<!-- コンテンツ -->
- </div>
+  <div class="au-animation-target">
+    <div class="box-animation">
+      <!-- コンテンツ -->
+    </div>
   </div>
-  <!-- animation-targetが所定の位置に到達すると発火する -->
+  <!-- au-animation-target が所定の位置に到達すると発火する -->
 
-  <div class="animation-target flex">
- <div class="box-animation box-rise elastic"></div>
+  <div class="au-animation-target flex">
+    <div class="box-animation au-box-move-y au-elastic"></div>
   </div>
-  <!-- ユーティリティは.box-animation側に記述する -->
+  <!-- ユーティリティは .box-animation 側に記述する -->
   ```
 
 - ワイプアニメーション
 
-  - `.wipe`のクラスを付与すると自動的にアイテムが`.wipe-item`でラップされる
+  - `.wipe`のクラスを付与すると自動的にアイテムが`.au-wipe-item`でラップされる
 
   ```html
   <div class="wipe">
     <img src="xxx.jpg" alt="" />
   </div>
 
-  <!-- ↓↓↓ラッパーが自動生成される↓↓↓ -->
+  <!-- ↓↓↓ラッパーとカバーが自動生成される↓↓↓ -->
 
   <div class="wipe">
-    <div class="wipe-item">
-      <img src="xxx.jpg" alt="" />
+    <div class="au-wipe-wrapper">
+      <div class="au-wipe-item">
+        <img src="xxx.jpg" alt="" />
+      </div>
+      <div class="au-cover"></div>
     </div>
-    <div class="cover"></div>
   </div>
 
   <div>
     <div class="wipe">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="wipe delay1">
+    <div class="wipe au-delay1">
       <img src="xxx.jpg" alt="" />
     </div>
-    <div class="wipe delay2">
+    <div class="wipe au-delay2">
       <img src="xxx.jpg" alt="" />
     </div>
   </div>
   <!-- 時間差をつけたいときはwipeに個別にdelayユーティリティを付与する -->
   ```
+
+## 4.x からの移行
+
+5.0.0 から、ユーティリティと自動生成されるクラスに接頭辞（既定値 `au-`）が付くようになりました。Tailwind CSS などの `delay-100` や `duration-300` といったクラスが、誤ってユーティリティとして解釈されないようにするためです。
+
+| | 4.x | 5.0.0 |
+| --- | --- | --- |
+| ユーティリティ | `delay1` `move-y` | `au-delay1` `au-move-y` |
+| 自動生成クラス | `.char` `.cover` `.wipe-item` `.wipe-wrapper` `.animation-target` | `.au-char` `.au-cover` `.au-wipe-item` `.au-wipe-wrapper` `.au-animation-target` |
+| 基本クラス | `text-animation` `box-animation` `wipe` | 変更なし |
+
+HTML をすぐに書き換えられない場合は、`legacyClassNames: true` を指定すると 4.x の書き方もそのまま動きます。このとき自動生成される要素には旧クラス名も付くため、旧クラス名に当てた CSS も引き続き効きます。
+
+```JavaScript
+new AnimationUtils({ legacyClassNames: true });
+```
 
 ## configuration
 
@@ -97,6 +117,8 @@ new AnimationUtils()
 | param  | description | default |
 | ------ | ----------- | ------- |
 | **共通** |            |         |
+| classPrefix | ユーティリティと自動生成クラスの接頭辞。 | "au-" |
+| legacyClassNames | true にすると 4.x までの接頭辞なしの書き方も受け付ける（移行用）。 | false |
 | useLoading | ローディング画面を表示する。 | false |
 | backConfig | easing に .back を指定した際の揺り戻しの大きさ。| 4 |
 | duration | アニメーションの始動から終了までにかかる時間(単位：秒) <br>delay ユーティリティ、duration ユーティリティはこの値が基準となる。| 0.6 |
@@ -144,6 +166,8 @@ new AnimationUtils({
 ```
 
 ## utils
+
+下の表では接頭辞を省略しています。実際には `au-root-margin50` のように接頭辞を付けて記述してください。
 
 | utility | 用途 | 解説 |
 | ------- | --- | ---- |

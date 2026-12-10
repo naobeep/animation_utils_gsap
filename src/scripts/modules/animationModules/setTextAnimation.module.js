@@ -6,6 +6,7 @@
 import { SplittingText } from './splittingTextModules/splittingText.js';
 import { getProps } from './getProps.module';
 import { setProps } from './setProps.module';
+import { createClassNames } from '../classNames';
 
 /**
  * テキストアニメーションを設定する
@@ -18,7 +19,13 @@ export const setTextAnimation = async (
   selector = '.text-animation'
 ) => {
   // テキスト分割処理
-  const textSplitter = new SplittingText(selector);
+  const classNames = createClassNames(settings);
+  const [charClass, ...additionalCharClasses] = classNames.list('char');
+  const textSplitter = new SplittingText(selector, {
+    charClass,
+    additionalCharClasses,
+    srClass: classNames.srText,
+  });
   const elements = textSplitter.elements;
 
   // 結果格納用オブジェクト

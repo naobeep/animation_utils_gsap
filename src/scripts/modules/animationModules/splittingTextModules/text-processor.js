@@ -97,7 +97,7 @@ function appendSplitText(text, container, options) {
   const visual = createAriaHiddenWrapper();
   characters.forEach(char => {
     const span = document.createElement('span');
-    span.classList.add(options.charClass);
+    span.classList.add(options.charClass, ...options.additionalCharClasses);
     span.textContent = char === ' ' ? ' ' : char;
     visual.appendChild(span);
   });

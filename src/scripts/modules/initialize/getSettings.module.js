@@ -1,6 +1,8 @@
 /**
  * 設定の既定値です。既定値はここだけで定義し、各モジュールでは重複して持たないこと。
  * @type {{
+ * classPrefix: string,
+ * legacyClassNames: boolean,
  * useLoading: boolean,
  * backConfig: number,
  * duration: number,
@@ -26,6 +28,8 @@
  * }}
  */
 export const defaultSettings = {
+  classPrefix: 'au-', //  ユーティリティと自動生成クラスの接頭辞
+  legacyClassNames: false, //  true にすると 4.x までの接頭辞なしの書き方も受け付ける
   useLoading: false,
   backConfig: 4,
   duration: 0.6,
