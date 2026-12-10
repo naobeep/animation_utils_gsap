@@ -35,12 +35,15 @@ export const setTextAnimation = (
     // 表示を有効化
     element.style.opacity = 1;
 
+    // 入れ子になった .text-animation の文字は、その要素のアニメーションで動かす
+    const chars = [
+      ...element.querySelectorAll(`.${textSplitter.options.charClass}`),
+    ].filter(char => char.closest(selector) === element);
+
     return {
       element,
       animation: setProps({
-        animationItems: element.querySelectorAll(
-          `.${textSplitter.options.charClass}`
-        ),
+        animationItems: chars,
         triggerTarget: element,
         props: getProps(element, settings),
         settings,

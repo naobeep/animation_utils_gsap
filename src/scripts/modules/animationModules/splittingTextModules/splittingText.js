@@ -10,7 +10,12 @@ export class SplittingText {
    * @param {object} options 設定オプション
    */
   constructor(selector, options = {}) {
-    this.options = initializeOptions(options);
+    this.options = {
+      ...initializeOptions(options),
+      // 対象の要素の中にある対象の要素は、それ自身の処理で分割するので飛ばす
+      // (外側の処理で分割すると、内側の処理で二重に分割されてしまう)
+      skipSelector: selector,
+    };
     this.elements = document.querySelectorAll(selector);
 
     if (this._shouldShowWarning()) {
