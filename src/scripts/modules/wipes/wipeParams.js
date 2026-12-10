@@ -61,6 +61,13 @@ const WIPE_TYPES = [
 const DEFAULT_TYPE = { type: 'stripe', lines: 1, step: 100 };
 
 /**
+ * 帯・扇・輪の数。0 以下ではカバーが出なくなるため、1 以上にする
+ * @param {number} count
+ * @returns {number}
+ */
+const atLeastOne = count => (count >= 1 ? count : 1);
+
+/**
  * ワイプの種類と、種類ごとのパラメータを読む
  * @param {string[]} utilities
  * @param {Object} settings
@@ -73,7 +80,7 @@ const parseType = (utilities, settings) => {
       if (match) {
         const count =
           match[1] === undefined ? defaultCount(settings) : parseInt(match[1], 10);
-        return create(count);
+        return create(atLeastOne(count));
       }
     }
   }

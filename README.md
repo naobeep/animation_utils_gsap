@@ -308,6 +308,9 @@ new AnimationUtils({
 
 ## change log
 
+- 5.2.3 20261211
+  - `stripe0`、`windmill0`（設定の `lines: 0`、`division: 0` も同様）でカバーが出なくなる不具合を修正（`ripple0` と同じく 1 として扱う）
+  - ワイプのテストを追加
 - 5.2.2 20261211
   - 数値の無い `alpha`、`rotate-radius`、`textDelayTime` ユーティリティで値が壊れる（`NaN` になる）不具合を修正（無視して設定値を使う）
   - README の `whirl-wind2` の説明を修正（`rotate2` → `rotate720`）
