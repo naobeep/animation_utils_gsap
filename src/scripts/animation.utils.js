@@ -16,6 +16,7 @@ import {
 import { start } from 'pace-js';
 import { gsap } from 'gsap';
 import { createClassNames } from './modules/classNames';
+import { AnimationController } from './modules/animationController';
 
 /**
  * AnimationUtils - A class for managing animations and loading state
@@ -46,11 +47,25 @@ export class AnimationUtils {
     this.gsapContext = null;
 
     /**
-     * 要素ごとのアニメーション (要素 → GSAP の tween / timeline)
+     * 要素ごとのアニメーションの操作 (要素 → AnimationController)
      * @private
-     * @type {Map<HTMLElement, gsap.core.Animation>}
+     * @type {Map<HTMLElement, AnimationController>}
      */
     this.animations = new Map();
+
+    /** @private */
+    this.resolveReady = () => {};
+
+    /**
+     * アニメーションの設定が終わると解決する Promise (値はこのインスタンス)
+     * ローディング完了後に非同期で設定されるため、get() はこれを待ってから使う。
+     * 設定に失敗した場合や、設定前に destroy() した場合も解決する。
+     * @type {Promise<AnimationUtils>}
+     * @public
+     */
+    this.ready = new Promise(resolve => {
+      this.resolveReady = () => resolve(this);
+    });
 
     this.initialize();
   }
@@ -79,6 +94,7 @@ export class AnimationUtils {
       // 生成した CSS で隠れたままにならないよう、すべて表示する
       this.revealElements(['wipe', 'box', 'text']);
       document.body.classList.add('pace-done');
+      this.resolveReady();
     }
 
     return this;
@@ -140,7 +156,13 @@ export class AnimationUtils {
       steps.forEach(([type, apply]) => {
         try {
           apply(this.settings).forEach(({ element, animation }) =>
-            this.animations.set(element, animation)
+            this.animations.set(
+              element,
+              new AnimationController(element, animation, {
+                // 要素ごとに destroy() されたら管理から外す
+                onDestroy: () => this.animations.delete(element),
+              })
+            )
           );
         } catch (error) {
           console.error(`Failed to apply ${type} animations:`, error);
@@ -149,7 +171,27 @@ export class AnimationUtils {
         }
       });
     });
+    this.resolveReady();
     return this;
+  }
+
+  /**
+   * 要素のアニメーションを操作するコントローラーを取得する
+   *
+   * 対象は .text-animation / .box-animation / .wipe の要素。
+   * アニメーションはローディング完了後に設定されるので、ready を待ってから呼ぶ。
+   * @example
+   * const au = new AnimationUtils();
+   * await au.ready;
+   * au.get('#hero')?.pause();
+   * @param {HTMLElement|string} target 要素、またはそのセレクタ
+   * @returns {AnimationController|undefined} 見つからない場合は undefined
+   * @public
+   */
+  get(target) {
+    const element =
+      typeof target === 'string' ? document.querySelector(target) : target;
+    return element ? this.animations.get(element) : undefined;
   }
 
   /**
@@ -266,7 +308,10 @@ export class AnimationUtils {
       this.gsapContext.revert();
       this.gsapContext = null;
     }
+    this.animations.forEach(controller => controller._release());
     this.animations.clear();
+    // 設定前に破棄した場合も、ready を待っている処理が止まらないようにする
+    this.resolveReady();
     this.initialized = false;
   }
 }
