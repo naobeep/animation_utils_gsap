@@ -52,16 +52,24 @@ export class Wipes {
 //     head.append(style);
 //   }
 
+  /**
+   * .wipe の中身を .wipe-wrapper > .wipe-item に移し、.cover を追加する
+   * 要素を作り直さずに移動するので、イベントリスナーや要素への参照は保たれる。
+   */
   _initializedElements(wipes) {
     wipes.forEach(target => {
-      const defaultItem = target.innerHTML;
-      const wipeChildNodes = `
-      <div class="wipe-wrapper">
-        <div class="wipe-item">${defaultItem}</div>
-        <div class="cover"></div>
-      </div>
-      `;
-      target.innerHTML = wipeChildNodes;
+      const wrapper = document.createElement('div');
+      wrapper.classList.add('wipe-wrapper');
+
+      const item = document.createElement('div');
+      item.classList.add('wipe-item');
+      item.append(...target.childNodes);
+
+      const cover = document.createElement('div');
+      cover.classList.add('cover');
+
+      wrapper.append(item, cover);
+      target.append(wrapper);
     });
   }
 

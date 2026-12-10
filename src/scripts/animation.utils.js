@@ -6,7 +6,10 @@
  */
 
 import { setTextAnimation } from './modules/animationModules/setTextAnimation.module';
-import { setBoxAnimation } from './modules/animationModules/setBoxAnimation.module';
+import {
+  setBoxAnimation,
+  wrapBoxAnimationTargets,
+} from './modules/animationModules/setBoxAnimation.module';
 import { Wipes } from './modules/wipes/wipes';
 import { getSettings } from './modules/initialize/getSettings.module';
 import { setStyle } from './modules/initialize/index';
@@ -47,6 +50,8 @@ export class AnimationUtils {
 
     try {
       setStyle(this.settings.styles);
+      // レイアウトが変わりうるラップは、ページが表示される前に済ませておく
+      wrapBoxAnimationTargets();
       this.setupLoadingObserver();
       this.initializeLoading();
 

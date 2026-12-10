@@ -28,31 +28,25 @@ export function processSimple(element, options) {
  * @return {Element} 処理された要素
  */
 export function processWithStructure(element, options) {
-  const tempContainer = document.createElement('div');
-  tempContainer.innerHTML = element.innerHTML;
-
-  const fragment = document.createDocumentFragment();
-  processChildNodes(tempContainer, fragment, options);
-
-  element.replaceChildren(fragment);
-
+  processChildNodes(element, options);
   return element;
 }
 
 /**
  * 子ノードを再帰的に処理します
+ * テキストノードだけを分割したものに置き換え、要素はそのまま残す
+ * (作り直さないので、イベントリスナーや要素への参照は保たれる)
  * @param {Node} node 処理対象のノード
- * @param {Node} container 処理結果を格納するコンテナ
  * @param {object} options 設定オプション
  */
-export function processChildNodes(node, container, options) {
+export function processChildNodes(node, options) {
   Array.from(node.childNodes).forEach(childNode => {
     if (childNode.nodeType === Node.TEXT_NODE) {
-      processTextNode(childNode, container, options);
+      const fragment = document.createDocumentFragment();
+      processTextNode(childNode, fragment, options);
+      childNode.replaceWith(fragment);
     } else if (childNode.nodeType === Node.ELEMENT_NODE) {
-      processElementNode(childNode, container, options);
-    } else {
-      container.appendChild(childNode.cloneNode(true));
+      processChildNodes(childNode, options);
     }
   });
 }
@@ -112,16 +106,4 @@ function appendSplitText(text, container, options) {
     createScreenReaderText(characters.join(''), options.srClass)
   );
   container.appendChild(visual);
-}
-
-/**
- * 要素ノードを処理します
- * @param {Element} elementNode 処理対象の要素ノード
- * @param {Node} container 処理結果を格納するコンテナ
- * @param {object} options 設定オプション
- */
-function processElementNode(elementNode, container, options) {
-  const newElement = elementNode.cloneNode(false); // 属性だけをコピー
-  processChildNodes(elementNode, newElement, options);
-  container.appendChild(newElement);
 }
