@@ -11,9 +11,11 @@
     "preview": "vite preview --config vite.app.config.js",
     "test": "vitest run",
     "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
     "postbuild": "npx rimraf ./dist/app/_animation.utils.html"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.4.21",
     "css-declaration-sorter": "^7.2.0",
     "cssnano": "^10.1.1",
