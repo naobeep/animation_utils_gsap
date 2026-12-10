@@ -86,6 +86,11 @@ describe('wipe のパラメータ', () => {
     expect(extract([], { rootMargin: 60 }).rootMargin).toBe(60);
   });
 
+  it('replay を読む', () => {
+    expect(extract(['replay']).replay).toBe(true);
+    expect(extract(['stripe']).replay).toBe(false);
+  });
+
   it('同じ種類のユーティリティが複数あれば最初のものを使う', () => {
     expect(extract(['delay2', 'delay1']).delay).toBeCloseTo(1.2);
     expect(extract(['stripe2', 'stripe4'])).toMatchObject({ lines: 2 });

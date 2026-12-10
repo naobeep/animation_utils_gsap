@@ -86,6 +86,19 @@ describe('wipe のタイムライン', () => {
     ).toMatchSnapshot();
   });
 
+  it('replay を付けたワイプだけ、戻ったら最初の状態に戻して再生し直す', async () => {
+    document.body.innerHTML =
+      '<div class="wipe au-replay"><img src="x.jpg"></div><div class="wipe"><img src="x.jpg"></div>';
+    const AnimationUtils = await loadAnimationUtils();
+    const instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+
+    const [replay, normal] = ScrollTrigger.getAll();
+    expect(replay.vars.toggleActions).toBe('play none none reset');
+    expect(normal.vars.toggleActions).not.toBe('play none none reset');
+    instance.destroy();
+  });
+
   it('動きを減らす設定', async () => {
     globalThis.__reducedMotion = true;
     expect(await run({})).toMatchSnapshot();

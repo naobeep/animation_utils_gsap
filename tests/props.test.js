@@ -131,6 +131,13 @@ describe('共通のユーティリティ', () => {
     expect(propsOf('au-repeat').toProps.repeat).toBe(-1);
   });
 
+  it('replay は発火地点より上に戻ったら最初の状態に戻し、もう一度入ったら再生する', () => {
+    expect(propsOf('au-replay').triggerProps.toggleActions).toBe(
+      'play none none reset'
+    );
+    expect(propsOf('').triggerProps.toggleActions).toBeUndefined();
+  });
+
   it('設定の rootMargin が発火地点の既定値になる', () => {
     expect(propsOf('', { rootMargin: 60 }).triggerProps.start).toBe('top 60%');
   });
@@ -306,5 +313,10 @@ describe('toReducedMotionProps', () => {
       scrub: 0.3,
       end: '+=300',
     });
+  });
+
+  it('replay の再生し直しは残す', () => {
+    const reduced = toReducedMotionProps(propsOf('au-move-y au-replay'));
+    expect(reduced.triggerProps.toggleActions).toBe('play none none reset');
   });
 });

@@ -94,7 +94,8 @@ const parseType = (utilities, settings) => {
  * @returns {{
  *   type: 'stripe'|'windmill'|'ripple',
  *   lines?: number, step?: number, division?: number, rings?: number,
- *   angle: number, rootMargin: number, delay: number, duration: number
+ *   angle: number, rootMargin: number, delay: number, duration: number,
+ *   replay: boolean
  * }}
  */
 export const parseWipeParams = (utilities, settings) => {
@@ -115,5 +116,7 @@ export const parseWipeParams = (utilities, settings) => {
       durationMultiplier === null
         ? settings.duration
         : durationMultiplier * settings.duration,
+    // 発火地点より上に戻ったら最初の状態に戻し、もう一度入ったら再生し直す
+    replay: utilities.includes('replay'),
   };
 };

@@ -4,6 +4,12 @@
  */
 
 /**
+ * replay ユーティリティで ScrollTrigger に渡す toggleActions
+ * (入ったら再生し、発火地点より上に戻ったら最初の状態に戻す。もう一度入ると再生し直す)
+ */
+export const REPLAY_TOGGLE_ACTIONS = 'play none none reset';
+
+/**
  * name が prefix で始まれば、prefix より後ろの文字列を返す
  * @param {string} name ユーティリティ名
  * @param {string} prefix 接頭部分 (例: 'delay')
