@@ -45,10 +45,12 @@ const generateCommonStyles = (commonStyles, classNames) => {
     wipeWrapperLists,
     wipeWrapperNonLists,
     screenReaderText,
+    word,
   } = commonStyles;
   const names = classNames;
 
   return `
+.${names.word}{${objectToCss(word)}}
 .${names.srText}{${objectToCss(screenReaderText)}}
 .${names.cover}{${objectToCss(cover)}}
 .${names.wipeWrapper}{${objectToCss(wipeWrapper)}}

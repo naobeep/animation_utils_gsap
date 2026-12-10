@@ -83,6 +83,22 @@ function processTextNode(textNode, container, options) {
 }
 
 /**
+ * 前後どちらでも改行してよい文字(空白、漢字・かな・ハングル、全角の記号や句読点)
+ * これ以外の文字(英数字や半角記号など)が連続する部分は1つの単語として扱う
+ */
+const BREAKABLE_CHAR =
+  /^(\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿！-｠￠-￯ー])/u;
+
+/**
+ * 1文字ごとに改行してよい文字か
+ * @param {string} char 文字(書記素)
+ * @return {boolean}
+ */
+function isBreakableChar(char) {
+  return BREAKABLE_CHAR.test(char);
+}
+
+/**
  * テキストを、読み上げ用の非表示テキストと、1文字ずつ span で囲んだ表示用テキスト(aria-hidden)にしてコンテナに追加します
  * @param {string} text テキスト
  * @param {Node} container 格納先コンテナ
@@ -95,11 +111,24 @@ function appendSplitText(text, container, options) {
   }
 
   const visual = createAriaHiddenWrapper();
+  // 英単語などは、途中で改行されないよう単語ごとのまとまりで囲む
+  let word = null;
   characters.forEach(char => {
     const span = document.createElement('span');
     span.classList.add(options.charClass, ...options.additionalCharClasses);
     span.textContent = char === ' ' ? ' ' : char;
-    visual.appendChild(span);
+
+    if (isBreakableChar(char)) {
+      word = null;
+      visual.appendChild(span);
+      return;
+    }
+    if (!word) {
+      word = document.createElement('span');
+      word.classList.add(options.wordClass);
+      visual.appendChild(word);
+    }
+    word.appendChild(span);
   });
 
   container.appendChild(

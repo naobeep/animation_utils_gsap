@@ -25,6 +25,7 @@ export const setTextAnimation = async (
     charClass,
     additionalCharClasses,
     srClass: classNames.srText,
+    wordClass: classNames.word,
   });
   const elements = textSplitter.elements;
 

@@ -12,6 +12,7 @@
 /** 自動生成する要素のクラス名(接頭辞を除いた部分) */
 const GENERATED_CLASS_NAMES = {
   char: 'char',
+  word: 'word',
   srText: 'sr-text',
   animationTarget: 'animation-target',
   wipeWrapper: 'wipe-wrapper',

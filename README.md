@@ -104,6 +104,11 @@ new AnimationUtils()
 | 自動生成クラス | `.char` `.cover` `.wipe-item` `.wipe-wrapper` `.animation-target` | `.au-char` `.au-cover` `.au-wipe-item` `.au-wipe-wrapper` `.au-animation-target` |
 | 基本クラス | `text-animation` `box-animation` `wipe` | 変更なし |
 
+テキストアニメーションでは、新たに次のクラスが自動生成されます。
+
+- `.au-word`：英数字の単語のまとまり。単語の途中で改行されないようにする
+- `.au-sr-text`：スクリーンリーダー用の、視覚的に隠したテキスト
+
 HTML をすぐに書き換えられない場合は、`legacyClassNames: true` を指定すると 4.x の書き方もそのまま動きます。このとき自動生成される要素には旧クラス名も付くため、旧クラス名に当てた CSS も引き続き効きます。
 
 ```JavaScript
