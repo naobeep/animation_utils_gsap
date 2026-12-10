@@ -7,7 +7,7 @@ export class StringParser {
   }
   static extractFloat(input, prefix) {
     const numericPart = input.slice(prefix.length);
-    const parsedValue = parent(numericPart, 10);
+    const parsedValue = parseFloat(numericPart);
     return isNaN(parsedValue) ? null : parsedValue;
   }
 
