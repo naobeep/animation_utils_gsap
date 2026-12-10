@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
@@ -47,14 +47,14 @@
           手軽に使える
         </p>
         <p class="box-animation au-delay8 au-scale au-back au-duration2">アニメーション</p>
-        <div class="wipe au-delay10 au-center">
+        <div class="wipe au-delay10 center">
           <p>フレームワーク</p>
         </div>
       </div>
 
       <h3>コンセプト</h3>
       <p>
-        <a href="https://greensock.com/gsap/">GSAP</a
+        <a href="https://gsap.com/">GSAP</a
         >によるアニメーションを手軽に実装するためのフレームワーク
       </p>
       <ul>
@@ -72,7 +72,8 @@
           <li><a href="#install">install</a></li>
           <li><a href="#text-animation">text-animation</a></li>
           <li><a href="#box-animation">box-animation</a></li>
-          <li><a href="#wipe-asnimation">wipe-animation</a></li>
+          <li><a href="#wipe">wipe-animation</a></li>
+          <li><a href="#control">control</a></li>
         </ul>
       </div>
       <section class="download">
@@ -101,7 +102,7 @@
           </li> -->
         </ul>
       </section>
-      <section id="#install">
+      <section id="install">
         <h2>install</h2>
         <ol class="install">
           <li>
@@ -133,7 +134,27 @@ new AnimationUtils()
     </code>
             </pre>
           </li>
+          <li>
+            （推奨）読み込み直後にページが一瞬見えてしまうのを防ぐため、
+            <span class="file">&lt;head&gt;</span>に次の記述を加える。
+            <pre>
+    <code>
+&lt;style&gt;
+  body { opacity: 0; animation: au-reveal-fallback 0s 5s forwards; }
+  @keyframes au-reveal-fallback { to { opacity: 1; } }
+&lt;/style&gt;
+&lt;noscript&gt;&lt;style&gt;body { opacity: 1; animation: none; }&lt;/style&gt;&lt;/noscript&gt;
+
+&lt;!-- スクリプトを読み込めなかった場合も 5 秒後には表示されます --&gt;
+    </code>
+            </pre>
+          </li>
         </ol>
+        <p>
+          ページ内で GSAP を自分でも使う場合は、GSAP を含まない
+          <span class="file">animation.utils.no-gsap.js</span>
+          を使うと GSAP を二重に読み込まずに済みます（使い方は同梱の README を参照）。
+        </p>
       </section>
       <section id="text-animation">
         <h2><a href="./text.html">text-animation</a></h2>
@@ -162,6 +183,9 @@ new AnimationUtils()
               <ul>
                 <li>
                   text-animationのクラスを付与したタグ自体に当てたスタイルは有効です。
+                </li>
+                <li>
+                  入れ子にしたタグにも text-animation を付与すると、その部分だけ別のユーティリティでアニメーションさせられます（5.2.5〜）。
                 </li>
               </ul>
             </li>
@@ -353,8 +377,8 @@ new AnimationUtils()
         &lt;img src="xxx.jpg" alt="" /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-    <!-- 省略 -->
-  &lt;/div>
+    &lt;!-- 省略 --&gt;
+  &lt;/div&gt;
 </code>
           </pre>
           <ul>
@@ -383,6 +407,6 @@ new AnimationUtils()
       <div class="dummy-box"></div>
       <div class="dummy-box"></div>
     </div>
-    <script src="./scripts//main.js" type="module"></script>
+    <script src="./scripts/main.js" type="module"></script>
   </body>
 </html>
