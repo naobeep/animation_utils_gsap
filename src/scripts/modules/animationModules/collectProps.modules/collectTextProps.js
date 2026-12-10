@@ -44,16 +44,6 @@ export const collectTextProps = (name, settings = {}) => {
         break;
 
       // 特殊効果
-      case 'whirl-wind':
-        fromProps.transformOrigin = '150px center';
-        fromProps.rotation = 360;
-        toProps.duration = 1;
-        break;
-      case 'whirl-wind2':
-        fromProps.transformOrigin = '150px center';
-        fromProps.rotation = 720;
-        toProps.duration = 1;
-        break;
       case 'typewriter':
         fromProps.scale = 5;
         toProps.ease = SteppedEase.config(2);

@@ -82,6 +82,16 @@ export const collectCommonProps = (name, settings = {}) => {
         break;
 
       // 特殊効果
+      case 'whirl-wind':
+        fromProps.transformOrigin = '150px center';
+        fromProps.rotation = 360;
+        toProps.duration = 1;
+        break;
+      case 'whirl-wind2':
+        fromProps.transformOrigin = '150px center';
+        fromProps.rotation = 720;
+        toProps.duration = 1;
+        break;
       case 'scrub':
         triggerProps.scrub = scrub;
         // 数値は「発火地点からのスクロール量(px)」として扱う。
