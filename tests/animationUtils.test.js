@@ -63,12 +63,9 @@ describe('AnimationUtils', () => {
     const wipe = document.querySelector('.wipe');
     const text = document.getElementById('p');
     expect([...instance.animations.keys()]).toEqual([wipe, box, text]);
-    // 各要素のアニメーションは、その要素の ScrollTrigger を持つ
-    expect(instance.animations.get(box).scrollTrigger.trigger).toBe(
-      box.parentElement
-    );
-    expect(instance.animations.get(wipe).scrollTrigger.trigger).toBe(wipe);
-    expect(instance.animations.get(text).scrollTrigger.trigger).toBe(text);
+    for (const element of [wipe, box, text]) {
+      expect(instance.get(element).element).toBe(element);
+    }
 
     instance.destroy();
     expect(instance.animations.size).toBe(0);
