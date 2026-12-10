@@ -110,7 +110,6 @@ export class AnimationUtils {
    * @private
    */
   skipLoading() {
-    console.log('Skipping loading animation');
     document.body.classList.add('pace-done');
     return this;
   }
