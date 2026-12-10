@@ -20,6 +20,22 @@ new AnimationUtils()
 <!-- モジュールを使用しているので type="module"が必須になります -->
 ```
 
+### 読み込み直後のチラ見えを防ぐ
+
+ページを隠す CSS はスクリプトの実行後に追加されるため、それまでの一瞬だけページが見えてしまうことがあります。`<head>` に次の記述を加えると、最初からページを隠しておけます。
+
+```html
+<style>
+  body { opacity: 0; animation: au-reveal-fallback 0s 5s forwards; }
+  @keyframes au-reveal-fallback { to { opacity: 1; } }
+</style>
+<noscript><style>body { opacity: 1; animation: none; }</style></noscript>
+```
+
+- スクリプトが動き始めると、ローディング画面またはページが表示されます。
+- スクリプトを読み込めなかった場合でも、5 秒たつとページが表示されます（秒数は `5s` を変えて調整できます）。
+- JavaScript が無効な環境では、`<noscript>` の記述によりそのまま表示されます。
+
 ### GSAP を別に読み込む場合
 
 `animation.utils.js` には GSAP が組み込まれています。ページ内で GSAP を自分でも使う場合は、GSAP を含まない `animation.utils.no-gsap.js` を使うと、GSAP を二重に読み込まずに済みます。

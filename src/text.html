@@ -8,6 +8,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <script src="./scripts/toggle.js" type="module"></script>
+    <!-- animation.utils が動くまでページを隠す (5 秒たったら必ず表示する) -->
+    <style>
+      body { opacity: 0; animation: au-reveal-fallback 0s 5s forwards; }
+      @keyframes au-reveal-fallback { to { opacity: 1; } }
+    </style>
+    <noscript><style>body { opacity: 1; animation: none; }</style></noscript>
   </head>
   <body>
     <div class="container">
