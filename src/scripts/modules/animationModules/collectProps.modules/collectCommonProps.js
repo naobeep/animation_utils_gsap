@@ -84,7 +84,10 @@ export const collectCommonProps = (name, settings = {}) => {
       // 特殊効果
       case 'scrub':
         triggerProps.scrub = scrub;
-        triggerProps.end = scrubEnd;
+        // 数値は「発火地点からのスクロール量(px)」として扱う。
+        // ScrollTrigger の end に数値をそのまま渡すとページ上の絶対位置になってしまうため。
+        triggerProps.end =
+          typeof scrubEnd === 'number' ? `+=${scrubEnd}` : scrubEnd;
         break;
       case 'pin':
         triggerProps.pin = true;
