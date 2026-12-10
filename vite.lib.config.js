@@ -1,5 +1,21 @@
 import { defineConfig } from 'vite';
 import { minify } from 'terser';
+import { readFileSync } from 'fs';
+
+const { version } = JSON.parse(
+  readFileSync(new URL('./package.json', import.meta.url), 'utf-8')
+);
+
+/**
+ * 出力の先頭に付けるヘッダーコメント
+ * (エントリーファイル先頭のコメントは import 文と一緒にバンドル時に消えるため、ここで付ける)
+ */
+const banner = `/*!
+ * animation.utils ${version}
+ * https://github.com/naobeep/animation_utils_gsap
+ *
+ * @author: naobeep
+ */`;
 
 /**
  * ライブラリモード(es)では Vite が空白を圧縮しないため、出力チャンクを terser で圧縮する
@@ -32,6 +48,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         exports: 'named',
+        banner,
       },
       plugins: [
         terserOutputPlugin({

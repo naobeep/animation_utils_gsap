@@ -1,9 +1,6 @@
-/*!
- * animation.utils 5.0.0
- * https://github.com/naobeep/animation_utils_gsap
- *
- * @author: naobeep
- */
+// animation.utils
+// バージョン等のヘッダーコメントは、ビルド時に vite.lib.config.js で出力の先頭に付ける
+// (バージョンは package.json で管理する)
 
 import { setTextAnimation } from './modules/animationModules/setTextAnimation.module';
 import {
