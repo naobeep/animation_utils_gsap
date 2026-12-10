@@ -1,17 +1,27 @@
 // config.js
+import { defaultSettings } from '../../initialize/getSettings.module';
+
+/** wipe で使う設定項目 */
+const WIPE_SETTING_KEYS = [
+  'coverColor',
+  'rootMargin',
+  'duration',
+  'delay',
+  'initialScale',
+  'angle',
+  'lines',
+  'division',
+  'rings',
+];
+
 export class WipeConfigManager {
+  /**
+   * wipe で使う設定項目の既定値(AnimationUtils 全体の既定値から取り出す)
+   */
   static getDefaultConfig() {
-    return {
-      coverColor: '#eaeaea', //  カバーの色
-      rootMargin: 80, //  発火位置（％）。ターゲットが画面の上から80％の位置まで来たら発火する
-      duration: 0.6, //  エフェクトに要する時間。0.3秒かけてカバーが展開し、0.3秒かけてカバーが除かれる
-      delay: 0, //  遅延
-      initialScale: 1.2, //  アイテムの初期倍率。1.2倍のサイズで出現し等倍に縮小する
-      angle: 0, //  デフォルト, stripeの際の角度
-      lines: 5, //  stripeを指定した際のデフォルトのストライプ本数
-      division: 1, //  windmillを指定した際のデフォルトの扇の数
-      rings: 1, //  rippleの際のデフォルトのリング数
-    };
+    return Object.fromEntries(
+      WIPE_SETTING_KEYS.map(key => [key, defaultSettings[key]])
+    );
   }
 
   static mergeWithDefaults(options) {

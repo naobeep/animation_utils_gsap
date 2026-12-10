@@ -9,12 +9,8 @@ import { collectBoxProps } from './collectProps.modules/collectBoxProps';
  * @param {Object} settings 設定オブジェクト
  * @returns {Object} マージされたアニメーションプロパティ
  */
-export const getProps = (element, settings = {}) => {
-  const {
-    textDelayTime = 0.05,
-    rootMargin = 10,
-    initialTransparency = 0,
-  } = settings;
+export const getProps = (element, settings) => {
+  const { textDelayTime, rootMargin, initialTransparency } = settings;
 
   // デフォルトのプロパティ設定
   const defaultProps = {

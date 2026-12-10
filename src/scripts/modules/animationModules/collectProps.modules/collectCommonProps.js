@@ -10,20 +10,14 @@ import { CONSTANTS } from './constants';
  * @param {Object} settings 設定オブジェクト
  * @returns {Object} 収集したプロパティ
  */
-export const collectCommonProps = (name, settings = {}) => {
+export const collectCommonProps = (name, settings) => {
   const fromProps = {};
   const toProps = {};
   const staggerProps = {};
   const triggerProps = {};
 
-  const {
-    backConfig,
-    duration = 1,
-    elasticConfig = [1, 0.3],
-    scrub = true,
-    scrubEnd = '+=100%',
-    slowMoConfig = [0.7, 0.7],
-  } = settings;
+  const { backConfig, duration, elasticConfig, scrub, scrubEnd, slowMoConfig } =
+    settings;
 
   // ルートマージン関連
   if (/^root-margin.*$/.test(name)) {

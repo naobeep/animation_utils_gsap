@@ -8,13 +8,13 @@ import { utils } from './utils';
  * @param {Object} settings 設定オブジェクト
  * @returns {Object} 収集したプロパティ
  */
-export const collectTextProps = (name, settings = {}) => {
+export const collectTextProps = (name, settings) => {
   const fromProps = {};
   const toProps = {};
   const staggerProps = {};
   const triggerProps = {};
 
-  const { textAmountTime = 0.5, textDelayTime = 0.05 } = settings;
+  const { textAmountTime, textDelayTime } = settings;
 
   // テキスト遅延時間
   if (/^textDelayTime.*$/.test(name)) {

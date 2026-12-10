@@ -1,30 +1,31 @@
 /**
- * 設定の既定値です。
- * @type {
+ * 設定の既定値です。既定値はここだけで定義し、各モジュールでは重複して持たないこと。
+ * @type {{
  * useLoading: boolean,
  * backConfig: number,
  * duration: number,
  * elasticConfig: [number, number],
  * initialTransparency: number,
- * rootMargin: string,
+ * rootMargin: number,
  * scaleDownFrom: number,
- * scrub: boolean|number
+ * scrub: boolean|number,
+ * scrubEnd: number|string,
  * slowMoConfig: [number, number],
+ * markers: boolean,
  * textAmountTime: number,
  * textDelayTime: number,
- * markers: boolean,
  * moveDistance: number,
- * coverColor: string,
  * boxMarkers: boolean,
+ * coverColor: string,
+ * delay: number,
+ * initialScale: number,
  * angle: number,
  * lines: number,
  * division: number,
- * initialScale: number,
- * delay: number,
  * rings: number
- * }
+ * }}
  */
-const defaultSettings = {
+export const defaultSettings = {
   useLoading: false,
   backConfig: 4,
   duration: 0.6,
@@ -49,11 +50,21 @@ const defaultSettings = {
   rings: 1, //  rippleの際のデフォルトのリング数
 };
 
+/**
+ * 値が undefined の項目を取り除く(明示的に undefined を渡された項目は既定値を使う)
+ * @param {Object} obj
+ * @returns {Object}
+ */
+const omitUndefined = (obj = {}) =>
+  Object.fromEntries(
+    Object.entries(obj).filter(([, value]) => value !== undefined)
+  );
+
 export const getSettings = props => {
   const userSettings =
     typeof uniqueSettings !== 'undefined'
-      ? { ...props, ...uniqueSettings }
-      : props;
+      ? { ...omitUndefined(props), ...omitUndefined(uniqueSettings) }
+      : omitUndefined(props);
   // 設定のマージ
   return { ...defaultSettings, ...userSettings };
 };

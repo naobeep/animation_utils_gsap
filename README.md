@@ -97,27 +97,31 @@ new AnimationUtils()
 | param  | description | default |
 | ------ | ----------- | ------- |
 | **共通** |            |         |
+| useLoading | ローディング画面を表示する。 | false |
 | backConfig | easing に .back を指定した際の揺り戻しの大きさ。| 4 |
-| duration | アニメーションの始動から終了までにかかる時間(単位：秒) <br>delay ユーティリティ、duration ユーティリティはこの値が基準となる。| 0.3 |
+| duration | アニメーションの始動から終了までにかかる時間(単位：秒) <br>delay ユーティリティ、duration ユーティリティはこの値が基準となる。| 0.6 |
 | elasticConfig | easing に .elastic を指定した際の振幅と周波数。 | [1, 0.2] |
 | initialTransparency | デフォルトの透過度。 | 0 |
-| rootMargin | 発火地点。オブジェクトが画面上部からn%のいちまで来たら発火する。| 80 |
-| scaleDownFrom | .scale-down を指定した際の初期拡大値。 | 5 |
+| rootMargin | 発火地点。オブジェクトが画面上部からn%の位置まで来たら発火する。| 80 |
+| scaleDownFrom | scale ユーティリティで数値を指定しなかった際の初期倍率。 | 5 |
 | scrub | scrub を指定した際の遅延時間。false にすると scrub が解除される。 | 0.3 |
-| scrubEnd | scrub を指定した際にアニメーションが終了するまでに要するスクロール量(単位：px) | 300 |
+| scrubEnd | scrub を指定した際にアニメーションが終了するまでに要するスクロール量(単位：px)<br>文字列を指定した場合は ScrollTrigger の end としてそのまま使われる(例：`"+=100%"`)。 | 300 |
 | slowMoConfig | easing に slowMo を指定した際の減速度と変化の大きさ。<ul><li>第 1 引数：大きいほど減速度が急角度になります。1 で直角。</li><li>第 2 引数：大きいほど減速時の動きが緩やかになります。1 で水平、1 より大きいと戻りが発生します。</li> </ul> | [0.7, 0.7] |
 | **テキストアニメーション** | | |
 | markers| 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。 | false |
-| moveDistance | move-x, move-y で数値を設定しなかった際のデフォルトの移動距離(単位：px) | false |
+| moveDistance | move-x, move-y で数値を設定しなかった際のデフォルトの移動距離(単位：px) | 100 |
 | textAmountTime | amount が指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br>個々の文字同士のラグは amount÷ 文字数になります。 | 2 |
 | textDelayTime | 通常時、次の文字が動き出すまでのラグ(単位：秒) | 0.03 |
-| **オブジェクトアニメーショ**ン | | |
+| **ボックスアニメーション** | | |
 | boxMarkers| 開発用。true にするとすべてのアニメーション発火地点のマーカーが画面上に表示される。 | false |
 | **ワイプアニメーション**| | |
 | coverColor | ワイプにかけるカバーの色 | "#eaeaea" |
+| delay | ワイプの発火を遅らせる時間(単位：秒)。delay ユーティリティを指定した場合はそちらが優先される。 | 0 |
+| initialScale | アイテムの初期倍率。この倍率で出現し、等倍に縮小する。 | 1.2 |
 | lines | stripeユーティリティ使用時のデフォルトの本数 | 5 |
 | angle | 通常時、stripeの際にカバーが走る角度 | 0 |
-| divisions | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
+| division | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
+| rings | rippleユーティリティ使用時のデフォルトの輪の数 | 1 |
 
 ## utils
 
