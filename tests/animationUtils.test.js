@@ -184,6 +184,75 @@ describe('AnimationUtils', () => {
     expect(document.body.classList.contains('au-loaded')).toBe(true);
   });
 
+  it('テキストアニメーションの無いページでも警告を出さない', async () => {
+    document.body.innerHTML = '<div class="box-animation">box</div>';
+    const warn = vi.spyOn(console, 'warn');
+    const AnimationUtils = await loadAnimationUtils();
+    instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  describe('useLoading: true', () => {
+    afterEach(() => {
+      vi.doUnmock('pace-js');
+    });
+
+    it('ローディングを始め、完了したらアニメーションを適用する', async () => {
+      const start = vi.fn();
+      vi.doMock('pace-js', () => ({ start }));
+      const AnimationUtils = await loadAnimationUtils();
+      instance = new AnimationUtils({ useLoading: true });
+
+      expect(start).toHaveBeenCalledTimes(1);
+      expect(document.querySelectorAll('.au-char')).toHaveLength(0);
+
+      // Pace がローディングを終えると body に pace-done を付ける
+      document.body.classList.add('pace-done');
+      await instance.ready;
+      expect(document.querySelectorAll('.au-char').length).toBeGreaterThan(0);
+    });
+
+    it('ローディングを始められなければ、飛ばしてアニメーションを適用する', async () => {
+      vi.doMock('pace-js', () => ({
+        start: () => {
+          throw new Error('pace の起動に失敗');
+        },
+      }));
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const AnimationUtils = await loadAnimationUtils();
+      instance = new AnimationUtils({ useLoading: true });
+
+      expect(warn).toHaveBeenCalledWith(
+        'Loading animation failed to start:',
+        expect.any(Error)
+      );
+      expect(document.body.classList.contains('pace-done')).toBe(true);
+      await instance.ready;
+      expect(ScrollTrigger.getAll().length).toBe(3);
+    });
+  });
+
+  it('初期化に失敗したら、隠れたままにならないようすべて表示する', async () => {
+    const AnimationUtils = await loadAnimationUtils();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    // 最初の head への追加 (生成した CSS) で失敗させる
+    vi.spyOn(document.head, 'append').mockImplementationOnce(() => {
+      throw new Error('スタイルの追加に失敗');
+    });
+    instance = new AnimationUtils({ useLoading: false });
+
+    const css = [...document.head.querySelectorAll('style')]
+      .map(style => style.textContent)
+      .join('');
+    expect(css).toContain('.box-animation{opacity:1!important');
+    expect(css).toContain('.text-animation,.au-char{opacity:1!important');
+    expect(document.body.classList.contains('pace-done')).toBe(true);
+    expect(document.body.classList.contains('au-loaded')).toBe(true);
+    await expect(instance.ready).resolves.toBe(instance);
+  });
+
   it('legacyClassNames では接頭辞なしのユーティリティを解釈し、旧クラス名も付ける', async () => {
     document.body.innerHTML =
       '<div class="box-animation move-y" id="box">box</div>';

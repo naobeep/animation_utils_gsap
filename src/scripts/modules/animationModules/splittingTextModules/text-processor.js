@@ -60,7 +60,12 @@ export function processChildNodes(node, options) {
 function processTextNode(textNode, container, options) {
   const text = textNode.textContent;
 
-  if (text === '') {
+  // 空白だけのテキスト (要素の間の空白など) は分割せずにそのまま残す
+  // (前後の空白の両方として二重に追加しないため)
+  if (text.trim() === '') {
+    if (text && options.preserveSpaces) {
+      container.appendChild(document.createTextNode(text));
+    }
     return;
   }
 

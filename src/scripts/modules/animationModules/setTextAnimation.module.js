@@ -26,6 +26,8 @@ export const setTextAnimation = (
     additionalCharClasses,
     srClass: classNames.srText,
     wordClass: classNames.word,
+    // テキストアニメーションを使わないページもあるので、要素が無くても警告しない
+    showWarnings: false,
   });
 
   // 各要素にアニメーションを適用
