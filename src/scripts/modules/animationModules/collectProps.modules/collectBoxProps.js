@@ -1,6 +1,7 @@
 // collectBoxProps.js
 import { utils } from './utils';
 import { CONSTANTS } from './constants';
+import { parseInteger } from '../../utilityParsers';
 
 /**
  * ボックス要素のアニメーションプロパティを収集します
@@ -17,8 +18,9 @@ export const collectBoxProps = (name, settings) => {
 
   // 回転系のプロパティ処理
   if (/^rotate-radius.*$/.test(name)) {
-    const radius = utils.getInt(name, 'rotate-radius');
-    fromProps.transformOrigin = `${radius}px center`;
+    // 数値の無いものは無視する (回転の中心を変えない)
+    const radius = parseInteger(name, 'rotate-radius');
+    if (radius !== null) fromProps.transformOrigin = `${radius}px center`;
   } else if (/^rotateX.*$/.test(name)) {
     const rotateX = utils.getInt(name, 'rotateX') || CONSTANTS.ONE_ROTATION;
     fromProps.rotationX = rotateX;
