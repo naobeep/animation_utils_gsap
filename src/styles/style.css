@@ -18,8 +18,14 @@ h2 {
 
 h1 {
   text-align: center;
-  font-size: 3rem;
+  /* スマホでは「Animation Utils」が 1 行に収まる大きさにする */
+  font-size: 2.2rem;
   color: #070f26;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 .center {
   margin: 0 auto;
@@ -62,7 +68,7 @@ dl.nav {
 }
 
 .settings dd {
-  padding-left: 4rem;
+  padding-left: 1.5rem;
   line-height: 1.2rem;
   margin-bottom: 0.25rem;
 }
@@ -97,13 +103,15 @@ pre {
   padding: 10px;
   border-radius: 5px;
   margin: 10px 0;
-  /* width: 800px; */
+  /* 長い行は切れずに横スクロールで読めるようにする */
+  max-width: 100%;
+  overflow-x: auto;
 }
 code {
   font-family: 'inconsolata-g', メイリオ, Meiryo, 'ヒラギノ角ゴ ProN W3',
     KakuProN-W3Hira, 游ゴシック, 'Yu Gothic', Verdana, Helvetica, Arial,
     sans-serif;
-  font-size: 1.1rem;
+  font-size: 0.85rem;
   word-wrap: break-word;
 }
 
@@ -167,6 +175,7 @@ section {
 
 .content {
   width: 700px;
+  max-width: 100%;
   height: 200px;
   background-color: #eee;
   overflow: hidden;
@@ -237,10 +246,15 @@ nav.global-nav.open {
 nav.global-nav ul {
   list-style: none;
   height: 100%;
+  margin: 0;
+  padding: 0;
+  /* 項目の数に合わせて高さを等分する (項目を増やしてもはみ出さない) */
+  display: flex;
+  flex-direction: column;
 }
 nav.global-nav ul li {
+  flex: 1;
   width: 100%;
-  height: 20%;
   padding: 5px;
   text-align: center;
   margin: 0;
@@ -321,23 +335,52 @@ span.comment {
   line-height: 4rem;
 }
 
-@media only screen and (min-width: 900px) {
-  .container {
-    width: 900px;
-    /* position: relative; */
+/* タブレット以上: 見本を横に並べる */
+@media only screen and (min-width: 600px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  code {
+    font-size: 1rem;
+  }
+
+  .settings dd {
+    padding-left: 4rem;
   }
 
   .flex {
     display: flex;
+    flex-wrap: wrap;
   }
 
   .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 
     ul {
       padding: 0;
     }
+  }
+}
+
+/* パソコン: 幅を固定し、メニューを横に並べる */
+@media only screen and (min-width: 900px) {
+  .container {
+    width: 900px;
+  }
+
+  .flex {
+    flex-wrap: nowrap;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  code {
+    font-size: 1.1rem;
   }
 
   #nav_toggle {
@@ -348,13 +391,14 @@ span.comment {
     position: sticky;
   }
   nav.global-nav ul {
-    display: flex;
+    flex-direction: row;
     justify-content: space-around;
   }
   nav.global-nav ul li {
-    width: 20%;
-    height: unset;
-    margin: 8px;
+    flex: 1 1 0;
+    width: auto;
+    margin: 8px 4px;
+    white-space: nowrap;
   }
 
   nav.global-nav ul li a {
