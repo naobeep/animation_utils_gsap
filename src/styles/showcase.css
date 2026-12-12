@@ -192,7 +192,7 @@
 
 .cafe-title {
   position: relative;
-  font-size: clamp(3rem, 13vw, 7rem);
+  font-size: clamp(3rem, 12vw, 5.5rem);
   line-height: 1.15;
   margin: 1rem 0 0;
   font-weight: 700;
@@ -269,32 +269,37 @@
   color: var(--c-ink-2);
 }
 
-.about-photos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 16px;
-}
-
-.about-photos img,
-.space img,
-.access img,
-.workshop img {
+/* 写真: 列の幅いっぱいに表示する
+   (wipe が自動で作るラッパーは中身の大きさに合わせる指定なので、ここで幅を広げる) */
+.photo,
+.photo .au-wipe-wrapper,
+.photo .au-wipe-item {
   display: block;
-  border-radius: 6px;
+  width: 100%;
 }
 
-.circle {
-  border-radius: 50%;
-  overflow: hidden;
-  width: fit-content;
-  height: 150px;
+.photo .au-wipe-wrapper {
+  border-radius: 10px;
 }
 
-.circle img {
-  border-radius: 0;
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
+.photo.box-animation img {
+  border-radius: 10px;
+}
+
+.hero-photo {
+  position: relative;
+  margin-top: 48px;
+}
+
+.space-photo {
+  max-width: 420px;
+}
 /* 流れる文字 */
 .band {
   overflow: hidden;
@@ -389,11 +394,6 @@
   margin: 0.5rem 0 0;
 }
 
-/* Workshop */
-.workshop > :first-child {
-  width: fit-content;
-}
-
 /* Access */
 .info {
   display: grid;
@@ -459,8 +459,19 @@
     right: -40px;
   }
 
+  .cafe-hero {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-photo {
+    margin-top: 0;
+  }
+
   .about {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   .space {
@@ -468,11 +479,11 @@
   }
 
   .workshop {
-    grid-template-columns: auto 1fr;
-    gap: 64px;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
   }
 
-  .access {
-    grid-template-columns: auto 1fr;
+  .access .info {
+    grid-template-columns: repeat(3, auto 1fr);
   }
 }

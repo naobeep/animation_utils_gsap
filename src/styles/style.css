@@ -1245,6 +1245,24 @@ dl.nav dd {
   justify-items: start;
 }
 
+/* 写真を枠の幅いっぱいに (wipe のラッパーは中身の大きさに合わせる指定なので広げる) */
+.s-photo-img,
+.s-photo-img .au-wipe-wrapper,
+.s-photo-img .au-wipe-item {
+  display: block;
+  width: 100%;
+}
+
+.s-photo-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.s-photo {
+  justify-items: stretch;
+}
+
 .s-caption {
   font-weight: 800;
   font-size: 1.2rem;
@@ -1324,6 +1342,14 @@ dl.nav dd {
   background-color: #f3ede3;
   color: #2b2118;
   padding: 24px;
+}
+
+.showcase-thumb {
+  text-decoration: none;
+}
+
+.showcase-banner .showcase-thumb .brand {
+  color: #2b2118;
 }
 
 .showcase-thumb .brand {
