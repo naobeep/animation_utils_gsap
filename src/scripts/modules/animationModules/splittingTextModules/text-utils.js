@@ -24,7 +24,7 @@ export function splitTextIntoCharacters(text) {
  * @param {string} text 分割対象のテキスト
  * @return {string[]} 分割された文字の配列
  */
-function splitIntoGraphemes(text) {
+export function splitIntoGraphemes(text) {
   if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
     const segmenter = new Intl.Segmenter(undefined, {
       granularity: 'grapheme',
@@ -32,4 +32,20 @@ function splitIntoGraphemes(text) {
     return Array.from(segmenter.segment(text), ({ segment }) => segment);
   }
   return Array.from(text);
+}
+
+/**
+ * 前後どちらでも改行してよい文字(空白、漢字・かな・ハングル、全角の記号や句読点)
+ * これ以外の文字(英数字や半角記号など)が連続する部分は1つの単語として扱う
+ */
+const BREAKABLE_CHAR =
+  /^(\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿！-｠￠-￯ー])/u;
+
+/**
+ * 1文字ごとに改行してよい文字か
+ * @param {string} char 文字(書記素)
+ * @return {boolean}
+ */
+export function isBreakableChar(char) {
+  return BREAKABLE_CHAR.test(char);
 }

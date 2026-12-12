@@ -1,7 +1,8 @@
 /**
  * テキスト処理の実装モジュール
  */
-import { splitTextIntoCharacters } from './text-utils.js';
+import { splitTextIntoCharacters, isBreakableChar } from './text-utils.js';
+import { joinWordsAcrossElements } from './word-joiner.js';
 import { extractLeadingSpaces, extractTrailingSpaces } from './space-utils.js';
 import {
   createScreenReaderText,
@@ -28,6 +29,8 @@ export function processSimple(element, options) {
  * @return {Element} 処理された要素
  */
 export function processWithStructure(element, options) {
+  // 要素をまたいで続く単語 (Anima<span>tion</span> など) を先にまとめておく
+  joinWordsAcrossElements(element, options);
   processChildNodes(element, options);
   return element;
 }
@@ -89,22 +92,6 @@ function processTextNode(textNode, container, options) {
   if (trailingSpaces) {
     container.appendChild(document.createTextNode(trailingSpaces));
   }
-}
-
-/**
- * 前後どちらでも改行してよい文字(空白、漢字・かな・ハングル、全角の記号や句読点)
- * これ以外の文字(英数字や半角記号など)が連続する部分は1つの単語として扱う
- */
-const BREAKABLE_CHAR =
-  /^(\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿！-｠￠-￯ー])/u;
-
-/**
- * 1文字ごとに改行してよい文字か
- * @param {string} char 文字(書記素)
- * @return {boolean}
- */
-function isBreakableChar(char) {
-  return BREAKABLE_CHAR.test(char);
 }
 
 /**
