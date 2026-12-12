@@ -16,28 +16,35 @@
     <noscript><style>body { opacity: 1; animation: none; }</style></noscript>
   </head>
   <body>
-    <div class="container">
-      <header>
-        <h1 class="text-animation au-horizontal au-rotate360 au-back au-duration3">
-          Text-Animation
-        </h1>
-      </header>
-      <span id="nav_toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-      <nav class="global-nav">
+    <header class="site-header">
+      <a class="logo" href="./index.html"
+        ><span class="logo-mark"></span>animation.utils</a
+      >
+      <button id="nav_toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="global-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="global-nav" id="global-nav">
         <ul>
-          <li><a href="./index.html">top</a></li>
-          <li class="active"><a href="./text.html">text-animation</a></li>
-          <li><a href="./box.html">box-animation</a></li>
-          <li><a href="./wipe.html">wipe-animation</a></li>
-          <li><a href="./control.html">control</a></li>
-          <li><a href="./settings.html">settings</a></li>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html" aria-current="page">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
         </ul>
       </nav>
-      <p>テキストを1文字ずつ分割してアニメーションさせます。</p>
+    </header>
+
+    <div class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Reference · text-animation</p>
+        <h1 class="text-animation au-horizontal au-rotate360 au-back au-duration3">Text Animation</h1>
+        <p class="lead">テキストを1文字ずつ分割してアニメーションさせます。</p>
+      </div>
+    </div>
+
+    <main class="container">
       <section id="text-animation">
         <h2>text-animation</h2>
         <p class="text-animation large-text au-delay3">
@@ -919,7 +926,23 @@
       </section>
       <a href="#">goto top</a>
       <div class="dummy-box"></div>
-    </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="logo" href="./index.html"><span class="logo-mark"></span>animation.utils</a>
+        <ul>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
+        </ul>
+        <small>version 5.4.0 · Built with GSAP</small>
+      </div>
+    </footer>
     <script src="./scripts/main.js" type="module"></script>
   </body>
 </html>

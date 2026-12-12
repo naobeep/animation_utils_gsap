@@ -10,26 +10,35 @@
     <script src="./scripts/toggle.js" type="module"></script>
   </head>
   <body>
-    <div class="container">
-      <header>
-        <h1>Settings</h1>
-      </header>
-      <span id="nav_toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-      <nav class="global-nav">
+    <header class="site-header">
+      <a class="logo" href="./index.html"
+        ><span class="logo-mark"></span>animation.utils</a
+      >
+      <button id="nav_toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="global-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="global-nav" id="global-nav">
         <ul>
-          <li><a href="./index.html">top</a></li>
-          <li><a href="./text.html">text-animation</a></li>
-          <li><a href="./box.html">box-animation</a></li>
-          <li><a href="./wipe.html">wipe-animation</a></li>
-          <li><a href="./control.html">control</a></li>
-          <li class="active"><a href="./settings.html">settings</a></li>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html" aria-current="page">Settings</a></li>
         </ul>
       </nav>
-      <p>初期設定のカスタマイズ。</p>
+    </header>
+
+    <div class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Reference · settings</p>
+        <h1>Settings</h1>
+        <p class="lead">初期設定のカスタマイズ。</p>
+      </div>
+    </div>
+
+    <main class="container">
       <section class="usage">
         <h2>usage</h2>
         <ul>
@@ -225,6 +234,22 @@
       </section>
       <a href="#">goto top</a>
       <div class="dummy-box"></div>
-    </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="logo" href="./index.html"><span class="logo-mark"></span>animation.utils</a>
+        <ul>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
+        </ul>
+        <small>version 5.4.0 · Built with GSAP</small>
+      </div>
+    </footer>
   </body>
 </html>

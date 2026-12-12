@@ -5,6 +5,10 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>animation utils</title>
+    <meta
+      name="description"
+      content="HTML にクラスを書くだけで、スクロールに合わせたアニメーションを付けられる GSAP ベースのユーティリティ。"
+    />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <script src="./scripts/toggle.js" type="module"></script>
@@ -16,397 +20,522 @@
     <noscript><style>body { opacity: 1; animation: none; }</style></noscript>
   </head>
   <body>
-    <div class="container">
-      <header>
-        <div>
-          <h1 class="text-animation au-move-y-100 au-back au-rotateY360 au-duration3">
-            Anima<span class="red">tion</span> Utils
-          </h1>
-          <p style="text-align: end; font-size: 1.5rem">version5.4.0</p>
-        </div>
-      </header>
-      <span id="nav_toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-      <nav class="global-nav">
+    <header class="site-header">
+      <a class="logo" href="./index.html"
+        ><span class="logo-mark"></span>animation.utils</a
+      >
+      <button id="nav_toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="global-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="global-nav" id="global-nav">
         <ul>
-          <li class="active"><a href="./index.html">top</a></li>
-          <li><a href="./text.html">text-animation</a></li>
-          <li><a href="./box.html">box-animation</a></li>
-          <li><a href="./wipe.html">wipe-animation</a></li>
-          <li><a href="./control.html">control</a></li>
-          <li><a href="./settings.html">settings</a></li>
+          <li><a href="./index.html" aria-current="page">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
         </ul>
       </nav>
-      <div class="copy">
-        <p
-          class="text-animation au-rotate720 au-vertical au-bounce au-shuffle au-duration6 au-delay2"
-        >
-          手軽に使える
-        </p>
-        <p class="box-animation au-delay8 au-scale au-back au-duration2">アニメーション</p>
-        <div class="wipe au-delay10 center">
-          <p>フレームワーク</p>
+    </header>
+
+    <main>
+      <!-- ===== Hero ===== -->
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">GSAP scroll animation utility</p>
+            <h1 class="text-animation au-move-y-100 au-back au-rotateY360 au-duration3">
+              Anima<span class="accent">tion</span> Utils
+            </h1>
+            <p class="tagline text-animation au-clip-up au-delay3">
+              HTML にクラスを書くだけで、<br />スクロールアニメーション。
+            </p>
+            <p class="sub">
+              JavaScript も CSS も書きません。動かしたい要素にクラスを足すと、画面に入ってきたときに動き出します。
+              <span class="version">v5.4.0</span>
+            </p>
+            <div class="actions">
+              <a class="button" href="#scenes">用例を見る</a>
+              <a class="button ghost" href="./showcase.html">ショーケース</a>
+              <a class="button ghost" href="#download">ダウンロード</a>
+            </div>
+          </div>
+
+          <div class="hero-code box-animation au-move-y au-delay4">
+            <p class="label">書くのはこれだけ</p>
+<pre><code><span class="t-tag">&lt;h2</span> <span class="t-attr">class</span>=<span class="t-val">"text-animation au-move-y au-back"</span><span class="t-tag">&gt;</span>
+  ようこそ
+<span class="t-tag">&lt;/h2&gt;</span></code></pre>
+            <p class="result text-animation au-move-y au-back au-replay">ようこそ</p>
+          </div>
         </div>
-      </div>
-
-      <h3>コンセプト</h3>
-      <p>
-        <a href="https://gsap.com/">GSAP</a
-        >によるアニメーションを手軽に実装するためのフレームワーク
-      </p>
-      <ul>
-        <li>
-          JavaScript、CSSに一切触らずHTMLの編集だけで要素をアニメーションさせる
-        </li>
-        <li>スクロールに連動してアニメーションを発火させる</li>
-        <li>
-          ユーティリティクラスの組み合わせで多彩なアニメーションを可能にする
-        </li>
-      </ul>
-      <div class="index">
-        <h3>index</h3>
-        <ul>
-          <li><a href="#install">install</a></li>
-          <li><a href="#text-animation">text-animation</a></li>
-          <li><a href="#box-animation">box-animation</a></li>
-          <li><a href="#wipe">wipe-animation</a></li>
-          <li><a href="#control">control</a></li>
-        </ul>
-      </div>
-      <section class="download">
-        <h2 class="download">Download</h2>
-        <ul>
-          <li>
-            <a href="/zip/animation.utils540.zip">animation.utils540.zip</a>
-            (ver5.4.0) 20261212
-          </li>
-          <li>
-            <a href="/zip/source_code540.zip">source_code</a>
-            (ver5.4.0) 20261212
-          </li>
-          <li>
-            旧バージョン（ユーティリティに接頭辞 au- が付く前）：
-            <a href="/zip/animation.utils430.zip">animation.utils430.zip</a>
-            /
-            <a href="/zip/source_code430.zip">source_code</a>
-            (ver4.3.0) 20250317
-          </li>
-          <!-- <li>
-            (prototype)<a href="/zip/plugin-animationUtils000.zip"
-              >WordPress plugin</a
-            >
-            (ver0.0.0) 20250310
-          </li> -->
-        </ul>
       </section>
-      <section id="install">
-        <h2>install</h2>
-        <ol class="install">
-          <li>
-            <span class="file">animation.utils.js</span>
-            を任意の場所に格納する。
-          </li>
-          <li>
-            任意のJSファイルで<span class="file">animation.utils.js</span
-            >から<span class="file">AnimationUtils</span>をインポートし
-            インスタンスする。
-            <pre>
-    <code>
-//  index.js
 
+      <!-- ===== Concept ===== -->
+      <section class="block" id="concept">
+        <div class="wrap">
+          <div class="block-head">
+            <p class="eyebrow">Concept</p>
+            <h2 class="text-animation au-clip-up">クラスを書く。それだけ。</h2>
+            <p>
+              <a href="https://gsap.com/">GSAP</a>
+              の表現力を、HTML を書く人がそのまま使えるようにするためのライブラリです。
+            </p>
+          </div>
+
+          <div class="pillars">
+            <div class="box-animation au-move-y">
+              <div class="pillar">
+                <p class="num">01</p>
+                <h3>HTML だけで完結</h3>
+                <p>JavaScript・CSS には一切触りません。マークアップの段階で動きまで決められます。</p>
+              </div>
+            </div>
+            <div class="box-animation au-move-y au-delay.5">
+              <div class="pillar">
+                <p class="num">02</p>
+                <h3>スクロールで発火</h3>
+                <p>要素が画面の決まった位置（初期値は上から 80%）まで来ると、自動で再生されます。</p>
+              </div>
+            </div>
+            <div class="box-animation au-move-y au-delay1">
+              <div class="pillar">
+                <p class="num">03</p>
+                <h3>組み合わせで表現</h3>
+                <p>動き・イージング・タイミングのユーティリティを掛け合わせて、多彩な動きを作れます。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula">
+            <h3>クラスの組み立て方</h3>
+            <div class="formula-row">
+              <div class="formula-part">
+                <span class="chip type">text-animation</span>
+                <small>種類</small>
+              </div>
+              <span class="formula-op">+</span>
+              <div class="formula-part">
+                <span class="chip util">au-flip</span>
+                <small>動き</small>
+              </div>
+              <span class="formula-op">+</span>
+              <div class="formula-part">
+                <span class="chip util">au-back</span>
+                <small>イージング</small>
+              </div>
+              <span class="formula-op">+</span>
+              <div class="formula-part">
+                <span class="chip util">au-shuffle</span>
+                <small>順番</small>
+              </div>
+              <span class="formula-op">+</span>
+              <div class="formula-part">
+                <span class="chip util">au-duration2</span>
+                <small>時間</small>
+              </div>
+            </div>
+            <div class="formula-result">
+              <p class="text-animation au-flip au-back au-shuffle au-duration2 au-replay">
+                Mix and match.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 3 types ===== -->
+      <section class="block dark" id="types">
+        <div class="wrap">
+          <div class="block-head">
+            <p class="eyebrow">3 types</p>
+            <h2>動かすものは 3 種類</h2>
+            <p>まず「何を動かすか」をクラスで選び、そこにユーティリティを足していきます。</p>
+          </div>
+          <div class="types">
+            <a class="type-card" href="./text.html">
+              <div class="stage">
+                <span class="big text-animation au-move-y au-elastic au-replay">Text</span>
+              </div>
+              <h3>text-animation</h3>
+              <p>文字を 1 文字ずつに分けて、順番に動かします。見出しやキャッチコピーに。</p>
+              <span class="more">リファレンスを見る →</span>
+            </a>
+            <a class="type-card" href="./box.html">
+              <div class="stage">
+                <div class="mini-box box-animation au-rotate au-back au-replay"></div>
+              </div>
+              <h3>box-animation</h3>
+              <p>要素をまるごと動かします。カード・ボタン・セクションなど、どんな要素にも。</p>
+              <span class="more">リファレンスを見る →</span>
+            </a>
+            <a class="type-card" href="./wipe.html">
+              <div class="stage">
+                <div class="wipe au-stripe au-replay">
+                  <img src="./images/001.jpg" alt="" width="150" height="150" />
+                </div>
+              </div>
+              <h3>wipe</h3>
+              <p>カバーが開いて、画像が現れます。写真やサムネイルに。</p>
+              <span class="more">リファレンスを見る →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Scenes ===== -->
+      <section class="block" id="scenes">
+        <div class="wrap">
+          <div class="block-head">
+            <p class="eyebrow">Use cases</p>
+            <h2 class="text-animation au-clip-up">場面ごとの使い方</h2>
+            <p>
+              よくある Web ページの部品に、そのまま使える組み合わせです。見本は、添えてあるクラスだけで動いています。
+            </p>
+          </div>
+
+          <!-- 1. ヒーロー -->
+          <div class="scene">
+            <div class="stage-frame">
+              <div class="stage dark">
+                <p class="s-hero-title text-animation au-standup au-duration2">
+                  Make it move.
+                </p>
+                <p class="s-hero-sub box-animation au-move-y au-delay3">
+                  ページを開いた瞬間の、最初のひと目に。
+                </p>
+              </div>
+            </div>
+            <div class="scene-text">
+              <span class="num">Scene 01</span>
+              <h3>ヒーローの見出し</h3>
+              <p>
+                大きな見出しを奥から立ち上げ、少し遅れてサブコピーを出します。delay は duration（初期値 0.6 秒）の倍数なので、見出しが動き終わる頃に合わせられます。
+              </p>
+<pre><code>&lt;h1 class="text-animation au-standup au-duration2"&gt;
+  Make it move.
+&lt;/h1&gt;
+&lt;p class="box-animation au-move-y au-delay3"&gt;…&lt;/p&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- 2. セクション見出し -->
+          <div class="scene">
+            <div class="stage-frame">
+              <div class="stage">
+                <p class="s-eyebrow text-animation au-move-x-20">ABOUT US</p>
+                <p class="s-heading text-animation au-clip-up au-delay1">私たちについて</p>
+                <p class="s-lead box-animation au-move-y-30 au-delay2">
+                  各セクションの頭に、同じ組み合わせを使うと、ページ全体にリズムが生まれます。
+                </p>
+              </div>
+            </div>
+            <div class="scene-text">
+              <span class="num">Scene 02</span>
+              <h3>セクションの見出し</h3>
+              <p>
+                小見出し → 見出し → リードの順に、少しずつずらして出します。clip-up は色のカバーを使わずに、下から切り抜くように現れます。
+              </p>
+<pre><code>&lt;p class="text-animation au-move-x-20"&gt;ABOUT US&lt;/p&gt;
+&lt;h2 class="text-animation au-clip-up au-delay1"&gt;
+  私たちについて
+&lt;/h2&gt;
+&lt;p class="box-animation au-move-y-30 au-delay2"&gt;…&lt;/p&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- 3. カード -->
+          <div class="scene">
+            <div class="stage-frame">
+              <div class="stage">
+                <div class="s-cards">
+                  <div class="box-animation au-box-move-y au-back">
+                    <div class="s-card"><span class="icon"></span><b>Plan</b>計画する</div>
+                  </div>
+                  <div class="box-animation au-box-move-y au-back au-delay.5">
+                    <div class="s-card"><span class="icon"></span><b>Make</b>つくる</div>
+                  </div>
+                  <div class="box-animation au-box-move-y au-back au-delay1">
+                    <div class="s-card"><span class="icon"></span><b>Ship</b>届ける</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="scene-text">
+              <span class="num">Scene 03</span>
+              <h3>カードを順番に</h3>
+              <p>
+                並んだカードに delay を少しずつ付けると、左から順に下から上がってきます。box-move-y は要素の高さを基準に動かすので、大きさが変わっても動きの印象が揃います。
+              </p>
+<pre><code>&lt;div class="box-animation au-box-move-y au-back"&gt;
+&lt;div class="box-animation au-box-move-y au-back au-delay.5"&gt;
+&lt;div class="box-animation au-box-move-y au-back au-delay1"&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- 4. 写真 -->
+          <div class="scene">
+            <div class="stage-frame">
+              <div class="stage">
+                <div class="s-photo">
+                  <div class="wipe au-stripe au-45deg">
+                    <img src="./images/003.jpg" alt="窓辺の机に置かれたノートパソコン" width="450" height="150" />
+                  </div>
+                  <p class="s-caption text-animation au-move-y-20 au-delay2">静かに集中できる席</p>
+                </div>
+              </div>
+            </div>
+            <div class="scene-text">
+              <span class="num">Scene 04</span>
+              <h3>写真を見せる</h3>
+              <p>
+                写真を wipe で包むと、カバーが開いて現れます。stripe でカバーを分割し、角度を付けました。キャプションは写真が開いた後に。
+              </p>
+<pre><code>&lt;div class="wipe au-stripe au-45deg"&gt;
+  &lt;img src="desk.jpg" alt="…"&gt;
+&lt;/div&gt;
+&lt;p class="text-animation au-move-y-20 au-delay2"&gt;
+  静かに集中できる席
+&lt;/p&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- 5. 数字 -->
+          <div class="scene">
+            <div class="stage-frame">
+              <div class="stage dark">
+                <div class="s-stats">
+                  <div>
+                    <p class="value text-animation au-flip-x au-duration2">0</p>
+                    <p class="label">lines of JS</p>
+                  </div>
+                  <div>
+                    <p class="value text-animation au-flip-x au-duration2 au-delay.5">3</p>
+                    <p class="label">types</p>
+                  </div>
+                  <div>
+                    <p class="value text-animation au-flip-x au-duration2 au-delay1">80%</p>
+                    <p class="label">trigger point</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="scene-text">
+              <span class="num">Scene 05</span>
+              <h3>数字で伝える</h3>
+              <p>
+                実績や特長の数字は、横の軸でくるりと裏返して見せると目に留まります。flip-x は遠近感が付くので、立体的に回ります。
+              </p>
+<pre><code>&lt;p class="text-animation au-flip-x au-duration2"&gt;0&lt;/p&gt;
+&lt;p class="text-animation au-flip-x au-duration2 au-delay.5"&gt;3&lt;/p&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- 6. 引用 -->
+          <div class="scene">
+            <div class="stage-frame">
+              <div class="stage">
+                <p class="s-quote text-animation au-blur au-amount au-shuffle">
+                  “動きは、マークアップの段階で決められる。”
+                </p>
+                <p class="s-quote-by box-animation au-alpha0 au-delay3">— animation.utils のコンセプト</p>
+              </div>
+            </div>
+            <div class="scene-text">
+              <span class="num">Scene 06</span>
+              <h3>言葉を印象づける</h3>
+              <p>
+                ぼかしから浮かび上がらせる blur に、ランダムな順番の shuffle を合わせます。amount は文字数に関係なく、全体が出るまでの時間を揃えます。
+              </p>
+<pre><code>&lt;p class="text-animation au-blur au-amount au-shuffle"&gt;
+  “動きは、マークアップの段階で決められる。”
+&lt;/p&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- 7. CTA -->
+          <div class="scene">
+            <div class="stage-frame">
+              <div class="stage">
+                <div class="s-cta">
+                  <p class="text-animation au-move-y au-back au-center">さあ、はじめましょう</p>
+                  <div class="box-animation au-scale.6 au-elastic au-duration3 au-delay1">
+                    <a class="button" href="#download">ダウンロード</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="scene-text">
+              <span class="num">Scene 07</span>
+              <h3>ボタンへ誘導する</h3>
+              <p>
+                中央から広がるように文字を出し、最後にボタンをバネのように弾ませます。scale.6 は 0.6 倍の大きさから始まります。
+              </p>
+<pre><code>&lt;p class="text-animation au-move-y au-back au-center"&gt;
+  さあ、はじめましょう
+&lt;/p&gt;
+&lt;div class="box-animation au-scale.6 au-elastic
+            au-duration3 au-delay1"&gt;
+  &lt;a class="button" href="…"&gt;ダウンロード&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Showcase ===== -->
+      <section class="block dark">
+        <div class="wrap showcase-banner">
+          <div>
+            <p class="eyebrow">Showcase</p>
+            <h2 class="text-animation au-clip-up">1 つのサイトに<br />まとめると。</h2>
+            <p>
+              架空のカフェ「木漏れ日珈琲」のサイトを、animation.utils だけで動かしました。ボタン 1 つで、どこにどのクラスを付けたかを表示できます。
+            </p>
+            <a class="button" href="./showcase.html">ショーケースを見る</a>
+          </div>
+          <a class="showcase-thumb box-animation au-flip au-duration2" href="./showcase.html" aria-label="ショーケースを見る">
+            <p class="brand">木漏れ日珈琲</p>
+            <img src="./images/004.jpg" alt="" width="500" height="300" />
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== Reference ===== -->
+      <section class="block" id="reference">
+        <div class="wrap">
+          <div class="block-head">
+            <p class="eyebrow">Reference</p>
+            <h2>リファレンス</h2>
+            <p>
+              ユーティリティには接頭辞 <code>au-</code> を付けます（例：<code>au-delay1</code>）。同じ項目に作用するユーティリティは、最後に書いたもので上書きされます。
+            </p>
+          </div>
+          <div class="ref-list">
+            <a class="ref-card" href="./text.html">
+              <h3>text-animation</h3>
+              <p>文字ごとの動き。発火の順番・間隔、タイプライターなど。</p>
+            </a>
+            <a class="ref-card" href="./box.html">
+              <h3>box-animation</h3>
+              <p>要素ごとの動き。多段アニメーションの作り方も。</p>
+            </a>
+            <a class="ref-card" href="./wipe.html">
+              <h3>wipe</h3>
+              <p>カバーの開き方。stripe・windmill・ripple・角度。</p>
+            </a>
+            <a class="ref-card" href="./control.html">
+              <h3>control</h3>
+              <p>JavaScript から一時停止・再開・再生し直し・破棄。</p>
+            </a>
+            <a class="ref-card" href="./settings.html">
+              <h3>settings</h3>
+              <p>初期設定の変更と、ページごとの設定。</p>
+            </a>
+            <a class="ref-card" href="./showcase.html">
+              <h3>showcase</h3>
+              <p>架空のサイトで、組み合わせの実例を見る。</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Download ===== -->
+      <section class="block" id="download">
+        <div class="wrap">
+          <div class="block-head">
+            <p class="eyebrow">Download</p>
+            <h2>ダウンロード</h2>
+          </div>
+          <ul class="download-list">
+            <li class="primary">
+              <a href="/zip/animation.utils540.zip">animation.utils540.zip</a>
+              <span class="meta">ver5.4.0 · 20261212</span>
+            </li>
+            <li>
+              <a href="/zip/source_code540.zip">source_code</a>
+              <span class="meta">ver5.4.0 · 20261212</span>
+            </li>
+            <li>
+              旧バージョン（ユーティリティに接頭辞 au- が付く前）：
+              <a href="/zip/animation.utils430.zip">animation.utils430.zip</a>
+              /
+              <a href="/zip/source_code430.zip">source_code</a>
+              <span class="meta">ver4.3.0 · 20250317</span>
+            </li>
+            <!-- <li>
+              (prototype)<a href="/zip/plugin-animationUtils000.zip"
+                >WordPress plugin</a
+              >
+              (ver0.0.0) 20250310
+            </li> -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== Install ===== -->
+      <section class="block" id="install">
+        <div class="wrap">
+          <div class="block-head">
+            <p class="eyebrow">Install</p>
+            <h2>導入</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="file">animation.utils.js</span> を任意の場所に格納する。
+            </li>
+            <li>
+              任意の JS ファイルで <span class="file">animation.utils.js</span> から
+              <span class="file">AnimationUtils</span> をインポートし、インスタンスを作る。
+<pre><code>// index.js
 import { AnimationUtils } from "./path/animation.utils";
-new AnimationUtils()
-    </code>
-            </pre>
-          </li>
-          <li>
-            HTMLで
-            <span class="file">AnimationUtils</span>
-            をインスタンスしたJSファイルをモジュールとして読み込む。
-            <pre>
-    <code>
-&lt;script type="module" src="./path/index.js"&gt;&lt;/script&gt;
+new AnimationUtils()</code></pre>
+            </li>
+            <li>
+              HTML で、<span class="file">AnimationUtils</span>
+              をインスタンスした JS ファイルをモジュールとして読み込む。
+<pre><code>&lt;script type="module" src="./path/index.js"&gt;&lt;/script&gt;
 
-&lt;!-- importを使用しているので type="module" 属性が必須となります --&gt;
-    </code>
-            </pre>
-          </li>
-          <li>
-            （推奨）読み込み直後にページが一瞬見えてしまうのを防ぐため、
-            <span class="file">&lt;head&gt;</span>に次の記述を加える。
-            <pre>
-    <code>
-&lt;style&gt;
+&lt;!-- import を使用しているので type="module" 属性が必須となります --&gt;</code></pre>
+            </li>
+            <li>
+              （推奨）読み込み直後にページが一瞬見えてしまうのを防ぐため、<span class="file">&lt;head&gt;</span>
+              に次の記述を加える。
+<pre><code>&lt;style&gt;
   body { opacity: 0; animation: au-reveal-fallback 0s 5s forwards; }
   @keyframes au-reveal-fallback { to { opacity: 1; } }
 &lt;/style&gt;
 &lt;noscript&gt;&lt;style&gt;body { opacity: 1; animation: none; }&lt;/style&gt;&lt;/noscript&gt;
 
-&lt;!-- スクリプトを読み込めなかった場合も 5 秒後には表示されます --&gt;
-    </code>
-            </pre>
-          </li>
-        </ol>
-        <p>
-          ページ内で GSAP を自分でも使う場合は、GSAP を含まない
-          <span class="file">animation.utils.no-gsap.js</span>
-          を使うと GSAP を二重に読み込まずに済みます（使い方は同梱の README を参照）。
-        </p>
-      </section>
-      <section id="text-animation">
-        <h2><a href="./text.html">text-animation</a></h2>
-        <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
-        <p>
-          text-animationのクラスを付与されたタグが規定の位置までスクロールするとアニメーションが発火します。
-        </p>
-
-        <div class="usage">
-          <h3>usage</h3>
-          <pre>
-<code>
-  &lt;p class="text-animation"&gt;動かしたい文字列&lt;/p&gt;
-  &lt;!-- テキストが入っていればタグは何でも良い --&gt;
-
-  &lt;p class="text-animation au-move-y au-back"&gt;動かしたい文字列&lt;/p&gt;
-  &lt;!-- ユーティリティは接頭辞 au- を付けて text-animation に続けて記述します --&gt;
-</code>
-          </pre>
-          <ul>
-            <li>
-              ユーティリティには接頭辞 au- を付けます（例：au-delay1）。各ページの見出しや説明では接頭辞を省略して表記しています。
+&lt;!-- スクリプトを読み込めなかった場合も 5 秒後には表示されます --&gt;</code></pre>
             </li>
-            <li>
-              text-animationのクラスを付与したタグに他のタグを入れ子にした場合も、タグの構造は保持されたまま、中のテキストすべてにアニメーションが適用されます。テキストの一部をspanで区切ってスタイルを当てることや、リンクを入れることもできます。
-              <ul>
-                <li>
-                  text-animationのクラスを付与したタグ自体に当てたスタイルは有効です。
-                </li>
-                <li>
-                  入れ子にしたタグにも text-animation を付与すると、その部分だけ別のユーティリティでアニメーションさせられます（5.2.5〜）。
-                </li>
-              </ul>
-            </li>
-            <li>
-              同じ項目に作用するユーティリティは最後に書いたものに上書きされます。
-              <ul>
-                <li>項目の違うユーティリティは併用可能です</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <div class="item">
-          <h3>sample</h3>
-          <p
-            class="text-animation large-text au-rotate360 au-rotate-radius150 au-duration3 au-back"
-          >
-            Lorem ipsum dolor sit amet.
+          </ol>
+          <p class="note">
+            ページ内で GSAP を自分でも使う場合は、GSAP を含まない
+            <span class="file">animation.utils.no-gsap.js</span>
+            を使うと GSAP を二重に読み込まずに済みます（使い方は同梱の README を参照）。
           </p>
-          <pre>
-<code>
-  &lt;p class="text-animation au-rotate360 au-rotate-radius150 au-duration3 au-back"&gt;
-    Lorem ipsum dolor sit amet.
-  &lt;/p&gt;
-</code>
-          </pre>
-          <ul>
-            <li>rotate: 反時計回りに一回転させます。</li>
-            <li>rotate-radius150: 回転半径150px</li>
-            <li>duration3: アニメーションに要する時間を基準の3倍にします。</li>
-            <li>back: easingにbackを指定します。</li>
-          </ul>
-        </div>
-        <a href="#">goto top</a>
-      </section>
-      <section id="box-animation">
-        <h2><a href="./box.html">box-animation</a></h2>
-        <p>
-          box-animationが所定の位置までスクロールするとアニメーションが発火します。
-        </p>
-        <div class="au-animation-target flex">
-          <div class="box-animation box"></div>
-        </div>
-
-        <div class="usage">
-          <h3>usage</h3>
-          <pre>
-<code>
-  &lt;div class="box-animation"&gt;
-    &lt;!-- コンテンツ --&gt;
-  &lt;/div&gt;
-
-  &lt;!-- ↓↓↓ラッパーが自動生成される↓↓↓ --&gt;
-
-  &lt;div class="au-animation-target"&gt;
-    &lt;div class="box-animation"&gt;
-      &lt;!-- コンテンツ --&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-</code>
-          </pre>
-          <ul>
-            <li>
-              アニメーションさせたい要素に.box-animationを付与してください。
-              <ul>
-                <li>自動的に.au-animation-targetでラップされます。</li>
-              </ul>
-            </li>
-            <li>
-              同じ項目に作用するユーティリティは最後に書いたもので上書きされます。
-              <ul>
-                <li>項目の違うユーティリティは併用可能です。</li>
-              </ul>
-            </li>
-            <li>
-              cssで.box-animationが付与されたタグにtransformプロパティに属するスタイルを加えた場合、
-              <ul>
-                <li>
-                  cssが適用された状態でアニメーションが開始し、完了後cssで加えたスタイルは無効化されます。
-                </li>
-                <li>
-                  アニメーションはcssで追加されたスタイルとユーティリティで指定された動きの合成されたものになります
-                </li>
-                <li>
-                  要素の位置調整にtranslateを使用する際はbox-animationをラッパーで囲み、ラッパーにスタイルを当てるようにしてください。
-                </li>
-              </ul>
-            </li>
-            <li>
-              box-animationを付与した要素をラッパーで囲み、ラッパーにoverflow:
-              hidden;を掛けるのが基本的な使い方になります。
-            </li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>sample</h3>
-          <div class="box-animation box au-horizontal au-bounce au-duration3"></div>
-          <pre>
-<code>
-  &lt;div class="box-animation au-horizontal au-bounce au-duration3"&gt;&lt;/div&gt;
-</code>
-          </pre>
-          <ul>
-            <li>horizontal:画面右端から所定の位置まで水平に移動します。</li>
-            <li>bounce:終点を壁としてバウンドするeasingを加えます。</li>
-            <li>
-              duration3:アニメーションに要する時間を基準の3倍に設定します。
-            </li>
-          </ul>
         </div>
       </section>
-      <section id="wipe">
-        <h2><a href="./wipe.html">wipe-animation</a></h2>
-        <p>
-          .wipeが規定の位置までスクロールするとカバーが開き、画像が表示されます。
-        </p>
-        <div class="flex">
-          <div class="wipe">
-            <img src="./images/001.jpg" alt="" />
-          </div>
-        </div>
-        <div class="usage">
-          <h3>usage</h3>
-          <pre>
-<code>
-  &lt;div class="wipe"&gt;
-    &lt;img src="xxx.jpg" alt="xxx"&gt;
-  &lt;/div&gt;
+    </main>
 
-  &lt;!-- ↓↓↓ラッパーとカバーが自動生成される↓↓↓ --&gt;
-
-  &lt;div class="wipe"&gt;
-    &lt;div class="au-wipe-wrapper"&gt;
-      &lt;div class="au-wipe-item"&gt;
-        &lt;img src="xxx.jpg" alt="xxx"&gt;
-      &lt;/div&gt;
-      &lt;div class="au-cover"&gt;&lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-</code>
-          </pre>
-          <ul>
-            <li>
-              シャッターアクションを加えたい画像をラッパーで囲み、wipeを付与してください。
-            </li>
-            <li>
-              カバーのサイズはwipeと同じになります
-              <ul>
-                <li>画像のサイズではないことに注意してください。</li>
-              </ul>
-            </li>
-            <li>画像にユーティリティを付与しても無効です。</li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>sample</h3>
-          <div class="flex">
-            <div class="item-wrapper">
-              <div class="wipe">
-                <img src="./images/001.jpg" alt="" />
-              </div>
-            </div>
-            <div class="item-wrapper">
-              <div class="wipe au-delay.5">
-                <img src="./images/001.jpg" alt="" />
-              </div>
-            </div>
-            <div class="item-wrapper">
-              <div class="wipe au-delay1">
-                <img src="./images/001.jpg" alt="" />
-              </div>
-            </div>
-          </div>
-          <pre>
-<code>
-  &lt;div class="flex"&gt;
-    &lt;div class="item-wrapper"&gt;
-      &lt;div class="wipe"&gt;
-        &lt;img src="xxx.jpg" alt="" /&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="item-wrapper"&gt;
-      &lt;div class="wipe au-delay.5"&gt;
-        &lt;img src="xxx.jpg" alt="" /&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="item-wrapper"&gt;
-      &lt;div class="wipe au-delay1"&gt;
-        &lt;img src="xxx.jpg" alt="" /&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;!-- 省略 --&gt;
-  &lt;/div&gt;
-</code>
-          </pre>
-          <ul>
-            <li>delay: アニメーションの発火を遅延させます。</li>
-          </ul>
-        </div>
-      </section>
-      <section id="control">
-        <h2><a href="./control.html">control</a></h2>
-        <p>
-          要素ごとにアニメーションを一時停止・再開・再生し直し・破棄できます（5.2.0〜）。
-        </p>
-        <div class="usage">
-          <h3>usage</h3>
-          <pre>
-<code>
-  const au = new AnimationUtils();
-  await au.ready;
-
-  au.get('#hero')?.pause();
-</code>
-          </pre>
-        </div>
-      </section>
-      <a href="#">goto top</a>
-      <div class="dummy-box"></div>
-      <div class="dummy-box"></div>
-    </div>
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="logo" href="./index.html"><span class="logo-mark"></span>animation.utils</a>
+        <ul>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
+        </ul>
+        <small>version 5.4.0 · Built with GSAP</small>
+      </div>
+    </footer>
     <script src="./scripts/main.js" type="module"></script>
   </body>
 </html>
