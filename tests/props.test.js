@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getProps } from '../src/scripts/modules/animationModules/getProps.module';
-import { getSettings } from '../src/scripts/modules/initialize/getSettings.module';
+import { getProps } from '../src/scripts/modules/utilities/getProps';
+import { getSettings } from '../src/scripts/modules/settings';
 import { toReducedMotionProps } from '../src/scripts/modules/reducedMotion';
 
 const propsOf = (className, userSettings = {}) => {
@@ -276,6 +276,13 @@ describe('leave- のユーティリティ', () => {
   it('距離の既定値は設定の moveDistance', () => {
     expect(propsOf('au-leave-y', { moveDistance: 40 }).toProps.y).toBe(40);
   });
+
+  it('向きの分からないものは、表示された状態と scrub だけを付ける', () => {
+    const props = propsOf('au-leave-foo');
+    expect(props.toProps).toEqual({});
+    expect(props.fromProps.autoAlpha).toBe(1);
+    expect(props.triggerProps.scrub).toBe(0.3);
+  });
 });
 
 describe('数値が必要なユーティリティを数値なしで書いた場合', () => {
@@ -291,6 +298,10 @@ describe('数値が必要なユーティリティを数値なしで書いた場�
       autoAlpha: 0,
       rotation: 360,
     });
+  });
+
+  it('数値として読めない duration / delay は無視する', () => {
+    expect(propsOf('au-durationx au-delayx').toProps).toEqual({});
   });
 
   it('textDelayTime は無視して設定の textDelayTime を使う', () => {

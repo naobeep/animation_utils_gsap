@@ -1,13 +1,25 @@
 /**
  * テキスト処理の実装モジュール
  */
-import { splitTextIntoCharacters, isBreakableChar } from './text-utils.js';
-import { joinWordsAcrossElements } from './word-joiner.js';
-import { extractLeadingSpaces, extractTrailingSpaces } from './space-utils.js';
+import { splitTextIntoCharacters, isBreakableChar } from './textUtils.js';
+import { joinWordsAcrossElements } from './wordJoiner.js';
+import { extractLeadingSpaces, extractTrailingSpaces } from './spaceUtils.js';
 import {
   createScreenReaderText,
   createAriaHiddenWrapper,
 } from './accessibility.js';
+
+/**
+ * 要素に対してテキスト分割処理を適用します
+ * @param {Element} element 処理対象の要素
+ * @param {object} options 設定オプション
+ * @return {Element} 処理された要素
+ */
+export function processElement(element, options) {
+  return options.preserveStructure
+    ? processWithStructure(element, options)
+    : processSimple(element, options);
+}
 
 /**
  * 単純なテキスト分割処理を実行します

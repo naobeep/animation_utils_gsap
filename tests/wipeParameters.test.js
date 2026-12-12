@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseWipeParams } from '../src/scripts/modules/wipes/wipeParams';
-import { defaultSettings } from '../src/scripts/modules/initialize/getSettings.module';
+import { parseWipeParams } from '../src/scripts/modules/animations/wipe/wipeParams';
+import { defaultSettings } from '../src/scripts/modules/settings';
 
 const extract = (utilities, settings = {}) =>
   parseWipeParams(utilities, { ...defaultSettings, ...settings });

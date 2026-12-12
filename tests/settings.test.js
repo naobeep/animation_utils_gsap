@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   defaultSettings,
   getSettings,
-} from '../src/scripts/modules/initialize/getSettings.module';
-import { resolveStyleOptions } from '../src/scripts/modules/initialize/setStyle';
-import { defaultOptions } from '../src/scripts/modules/initialize/defaultOptions';
-import { mergeOptions } from '../src/scripts/modules/initialize/utils/cssUtils';
-import { generateStyleText } from '../src/scripts/modules/initialize/generators/styleGenerator';
+} from '../src/scripts/modules/settings';
+import { resolveStyleOptions } from '../src/scripts/modules/styles/setStyle';
+import { defaultOptions } from '../src/scripts/modules/styles/defaultOptions';
+import { mergeOptions } from '../src/scripts/modules/styles/cssUtils';
+import { generateStyleText } from '../src/scripts/modules/styles/styleGenerator';
 import { createClassNames } from '../src/scripts/modules/classNames';
 
 describe('getSettings', () => {
@@ -49,6 +49,11 @@ describe('ローディング画面のスタイル設定', () => {
     expect(css).toContain('background-color:tomato');
     expect(css).toContain('font-size:2em');
     expect(css).toContain('animation:3s linear infinite loading');
+  });
+
+  it('ローディングのアニメーションに足した項目は、ローダーの宣言に加える', () => {
+    const css = cssOf({ animations: { loading: { animationDelay: '1s' } } });
+    expect(css).toContain('animation:1.5s linear infinite loading;animation-delay:1s}');
   });
 
   it('従来の styles の中に書く形式でも同じ CSS になる', () => {

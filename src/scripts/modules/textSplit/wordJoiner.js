@@ -9,7 +9,7 @@
  * 空白や和文を含む要素は囲まない(囲むと要素の中でも改行できなくなるため)。
  * その要素の境目は、これまでどおり改行されることがある。
  */
-import { splitIntoGraphemes, isBreakableChar } from './text-utils.js';
+import { splitIntoGraphemes, isBreakableChar } from './textUtils.js';
 
 /**
  * 要素の中の、要素をまたいで続く単語をまとまりで囲みます

@@ -5,7 +5,7 @@ import {
   parseDelayMultiplier,
   parseDurationMultiplier,
   parseRootMargin,
-} from '../utilityParsers';
+} from '../../utilities/parsers';
 
 /**
  * 最初に値を読み取れたユーティリティの値を返す

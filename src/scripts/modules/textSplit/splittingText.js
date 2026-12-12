@@ -2,7 +2,7 @@
  * テキストを1文字ずつspanで囲むユーティリティの中核モジュール
  */
 import { initializeOptions } from './options.js';
-import { processElement } from './processor.js';
+import { processElement } from './textProcessor.js';
 
 export class SplittingText {
   /**

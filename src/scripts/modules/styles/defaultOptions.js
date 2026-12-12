@@ -10,8 +10,8 @@ export const defaultOptions = {
   // スタイル設定を取り込む
   styles: defaultStyles,
 
+  // ローディング画面のアニメーション (形は styles/keyframes.js を参照)
   animations: {
     loading: loadingKeyframe,
-    // 他のアニメーションの設定をここに追加できます
   },
 };
