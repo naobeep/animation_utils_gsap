@@ -8,10 +8,9 @@ import {
 } from '../reducedMotion';
 
 /**
- * 終了時の値。ユーティリティで変えた開始時の値から、元の位置・姿に戻す
+ * 終了時の位置・姿。ユーティリティで変えた開始時の値から、元に戻す
  */
-const RESTING_STATE = {
-  autoAlpha: 1,
+const RESTING_TRANSFORM = {
   x: 0,
   y: 0,
   scale: 1,
@@ -20,6 +19,30 @@ const RESTING_STATE = {
   rotation: 0,
   rotationX: 0,
   rotationY: 0,
+};
+
+/**
+ * 現れるアニメーションの終了時の値
+ * (消えるアニメーションは、透明度を toProps の autoAlpha に任せて RESTING_TRANSFORM を使う)
+ */
+const RESTING_STATE = { opacity: 1, ...RESTING_TRANSFORM };
+
+/**
+ * 現れるアニメーションの開始時の透明度を、autoAlpha から opacity に置き換える
+ *
+ * autoAlpha: 0 は visibility: hidden も付けるため、発火前の要素が読み上げの対象から外れ、
+ * 中のリンクなどにも Tab で移れなくなる。opacity なら見た目は同じまま、どちらも妨げない。
+ * 消えるアニメーション (fade / leave-) は、消した後に隠すのが目的なので autoAlpha のままにする。
+ * @param {Object} fromProps
+ * @param {Object} toProps
+ * @returns {{ fromProps: Object, toProps: Object }}
+ */
+const keepAccessible = (fromProps, toProps) => {
+  if ('autoAlpha' in toProps || !('autoAlpha' in fromProps)) {
+    return { fromProps, toProps };
+  }
+  const { autoAlpha, ...rest } = fromProps;
+  return { fromProps: { ...rest, opacity: autoAlpha }, toProps };
 };
 
 /**
@@ -35,14 +58,16 @@ const RESTING_STATE = {
  */
 export const createTween = ({ targets, trigger, props, duration, markers }) => {
   // 動きを減らす設定の利用者にはフェードだけを適用する
-  const { fromProps, toProps, staggerProps, triggerProps } =
-    prefersReducedMotion() ? toReducedMotionProps(props) : props;
+  const reduced = prefersReducedMotion() ? toReducedMotionProps(props) : props;
+  const { staggerProps, triggerProps } = reduced;
+  const { fromProps, toProps } = keepAccessible(reduced.fromProps, reduced.toProps);
+  const resting = 'autoAlpha' in toProps ? RESTING_TRANSFORM : RESTING_STATE;
 
   return gsap.fromTo(
     targets,
     { ...fromProps },
     {
-      ...RESTING_STATE,
+      ...resting,
       duration,
       ...toProps,
       stagger: { ...staggerProps },

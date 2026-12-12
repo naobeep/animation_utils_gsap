@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const html = `
-<div class="box-animation au-move-y" id="box">box</div>
+<div class="box-animation au-move-y" id="box">box <a href="#" id="link">link</a></div>
+<div class="box-animation au-fade" id="fade">fade</div>
 <div class="box-animation au-scrub" id="scrub">scrub</div>
 <div class="box-animation au-repeat" id="repeat">repeat</div>
 <div class="wipe" id="wipe"><img src="x.jpg"></div>
@@ -135,11 +136,63 @@ describe('要素ごとの操作', () => {
     expect(instance.get(box)).toBeUndefined();
     expect(ScrollTrigger.getAll()).toHaveLength(triggers - 1);
     expect(box.style.opacity).toBe('1');
-    expect(box.style.visibility).toBe('inherit');
     // move-y の移動 (100px) が終わって元の位置にある
     expect(box.style.transform).toMatch(/translate\(0px(, 0px)?\)/);
     // 他の要素は残る
     expect(instance.get('#text')).toBeDefined();
+  });
+
+  it('発火前の要素は opacity だけで隠し、読み上げや Tab の対象から外さない', async () => {
+    instance = await createInstance();
+    await instance.ready;
+    const box = document.getElementById('box');
+    expect(instance.get(box).progress).toBe(0);
+    expect(box.style.opacity).toBe('0');
+    expect(box.style.visibility).not.toBe('hidden');
+  });
+
+  it('消えるアニメーション (fade) は、消えた後に visibility: hidden で隠す', async () => {
+    instance = await createInstance();
+    await instance.ready;
+    const fade = document.getElementById('fade');
+    instance.get(fade).destroy();
+    expect(fade.style.opacity).toBe('0');
+    expect(fade.style.visibility).toBe('hidden');
+  });
+
+  it('発火前の要素の中にフォーカスが移ったら、終わった姿にして表示する', async () => {
+    instance = await createInstance();
+    await instance.ready;
+    const controller = instance.get('#box');
+    expect(controller.progress).toBe(0);
+
+    document.getElementById('link').focus();
+
+    expect(controller.progress).toBe(1);
+    expect(document.getElementById('box').style.opacity).toBe('1');
+  });
+
+  it('scrub のアニメーションは、フォーカスが移ってもスクロール位置に任せる', async () => {
+    instance = await createInstance();
+    await instance.ready;
+    const scrub = document.getElementById('scrub');
+    scrub.tabIndex = -1;
+    const progress = instance.get(scrub).progress;
+
+    scrub.focus();
+
+    expect(instance.get(scrub).progress).toBe(progress);
+  });
+
+  it('全体の destroy() のあとは、フォーカスが移っても何もしない', async () => {
+    instance = await createInstance();
+    await instance.ready;
+    const controller = instance.get('#box');
+    instance.destroy();
+    const progress = controller.progress;
+
+    expect(() => document.getElementById('link').focus()).not.toThrow();
+    expect(controller.progress).toBe(progress);
   });
 
   it('wipe を destroy() するとカバーが消えた状態になる', async () => {
