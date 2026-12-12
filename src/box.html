@@ -120,6 +120,12 @@
             <dd>アイテムサイズの変動</dd>
             <dt><a href="#rotate">rotate</a></dt>
             <dd>アイテムの回転</dd>
+            <dt><a href="#skew">skew</a></dt>
+            <dd>アイテムの傾き</dd>
+            <dt><a href="#flip">flip</a></dt>
+            <dd>アイテムの裏返し</dd>
+            <dt><a href="#clip">clip</a></dt>
+            <dd>切り抜きで現れる</dd>
             <dt><a href="#special">special</a></dt>
             <dd>特殊なエフェクト</dd>
           </dl>
@@ -695,6 +701,122 @@
             </li>
           </ul>
         </div>
+      </section>
+      <section id="skew">
+        <h2>skew</h2>
+        <p>傾き</p>
+        <ul>
+          <li>skew</li>
+          <li>skew-y</li>
+        </ul>
+        <div class="item">
+          <h3>skew（整数）</h3>
+          <div class="flex">
+            <div class="box-animation box au-skew au-horizontal">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>
+              横方向に斜めにゆがんだ状態から始まり元に戻ります。数値を省略すると 20 度です。-（マイナス）の値で逆向きに傾きます。
+            </li>
+            <li>
+              単独では動きが小さいので、移動と組み合わせると勢いのある動きになります。（この例は skew horizontal）
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>skew-y（整数）</h3>
+          <div class="flex">
+            <div class="box-animation box au-skew-y">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>縦方向に斜めにゆがんだ状態から始まり元に戻ります。数値を省略すると 20 度です。</li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
+      </section>
+      <section id="flip">
+        <h2>flip</h2>
+        <p>裏返し</p>
+        <ul>
+          <li>flip</li>
+          <li>flip-x</li>
+        </ul>
+        <div class="item">
+          <h3>flip</h3>
+          <div class="flex">
+            <div class="box-animation box au-flip">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>
+              縦の軸（Y軸）で裏返った状態から、表に戻ります。遠近感が付くので、rotateY より立体的に見えます。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>flip-x</h3>
+          <div class="flex">
+            <div class="box-animation box au-flip-x">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>横の軸（X軸）で裏返った状態から、表に戻ります。</li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
+      </section>
+      <section id="clip">
+        <h2>clip</h2>
+        <p>切り抜きで現れる</p>
+        <ul>
+          <li>clip-up</li>
+          <li>clip-down</li>
+          <li>clip-left</li>
+          <li>clip-right</li>
+          <li>clip-circle</li>
+        </ul>
+        <div class="item">
+          <h3>clip-up / clip-down</h3>
+          <div class="flex">
+            <div class="box-animation box au-clip-up">clip-up</div>
+            <div class="box-animation box au-clip-down">clip-down</div>
+          </div>
+          <ul>
+            <li>
+              見える範囲が下から上へ（clip-down は上から下へ）広がって現れます。フェードはしません。
+            </li>
+            <li>色のカバーを使わないので、背景が透明な要素や写真にも自然に使えます。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>clip-left / clip-right</h3>
+          <div class="flex">
+            <div class="box-animation box au-clip-left">clip-left</div>
+            <div class="box-animation box au-clip-right">clip-right</div>
+          </div>
+          <ul>
+            <li>見える範囲が右から左へ（clip-right は左から右へ）広がって現れます。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>clip-circle</h3>
+          <div class="flex">
+            <div class="box-animation box au-clip-circle">clip-circle</div>
+          </div>
+          <ul>
+            <li>見える範囲が中心から円形に広がって現れます。</li>
+            <li>
+              切り抜きは終わった後も残るため、要素からはみ出す影（box-shadow）などは表示されません。
+            </li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
       </section>
       <section id="special">
         <h2>special</h2>
