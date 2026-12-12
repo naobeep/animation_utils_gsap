@@ -155,6 +155,85 @@ describe('SplittingText', () => {
     expect(readable.textContent).toBe('AB CD EF');
   });
 
+  describe('要素をまたいで続く単語', () => {
+    // 単語のまとまりごとの文字(入れ子のまとまりは外側だけ数える)
+    const wordTexts = p =>
+      [...p.querySelectorAll('.au-word')]
+        .filter(word => !word.parentElement.closest('.au-word'))
+        .map(word =>
+          [...word.querySelectorAll('.au-char')].map(c => c.textContent).join('')
+        );
+    const readableText = p => {
+      const readable = p.cloneNode(true);
+      readable.querySelectorAll('[aria-hidden]').forEach(el => el.remove());
+      return readable.textContent;
+    };
+
+    it.each([
+      ['Hello Anima<span>tion</span> is fun', ['Hello', 'Animation', 'is', 'fun']],
+      ['<span>Anima</span>tion is', ['Animation', 'is']],
+      ['An<b>i</b>ma<i>tion</i>s, ok', ['Animations,', 'ok']],
+      ['<em>very</em>, <a href="#">good</a>.', ['very,', 'good.']],
+      ['An<b>i<i>m</i></b>ation', ['Animation']],
+    ])('%s の単語を 1 つのまとまりにする', (html, expected) => {
+      document.body.innerHTML = `<p id="t">${html}</p>`;
+      new SplittingText('#t', options);
+
+      const p = document.getElementById('t');
+      expect(wordTexts(p)).toEqual(expected);
+      // 読み上げ用テキストは元の文と同じ
+      const original = document.createElement('p');
+      original.innerHTML = html;
+      expect(readableText(p)).toBe(original.textContent);
+    });
+
+    it('空白や和文で区切られた要素の境目はまとめない', () => {
+      document.body.innerHTML =
+        '<p id="t">Hi <b>bold</b> text<i>アニメ</i>ok <br>end<img alt="">x</p>';
+      new SplittingText('#t', options);
+
+      const p = document.getElementById('t');
+      // 要素はまとまりの外にそのまま残る
+      expect(p.querySelector('b').parentElement).toBe(p);
+      expect(p.querySelector('i').parentElement).toBe(p);
+      expect(p.querySelector('img').parentElement).toBe(p);
+      expect(wordTexts(p)).toEqual(['Hi', 'bold', 'text', 'ok', 'end', 'x']);
+    });
+
+    it('空白を含む要素は囲まず、その中で続く単語をまとめる', () => {
+      document.body.innerHTML =
+        '<p id="t">x<a href="#">big wor<b>ld</b></a></p>';
+      new SplittingText('#t', options);
+
+      const p = document.getElementById('t');
+      expect(p.querySelector('a').parentElement).toBe(p);
+      expect(wordTexts(p)).toEqual(['x', 'big', 'world']);
+    });
+
+    it('入れ子になった対象の要素とはまとめない', () => {
+      document.body.innerHTML =
+        '<p class="t" id="outer">AB<span class="t" id="inner">CD</span>EF</p>';
+      new SplittingText('.t', options);
+
+      const inner = document.getElementById('inner');
+      expect(inner.parentElement.id).toBe('outer');
+      expect(inner.querySelectorAll('.au-char')).toHaveLength(2);
+    });
+
+    it('まとめても子要素は作り直さず、文字の順番も変わらない', () => {
+      document.body.innerHTML =
+        '<p id="t">Go Anima<a id="link" href="#">tion</a>s now</p>';
+      const link = document.getElementById('link');
+      new SplittingText('#t', options);
+
+      const p = document.getElementById('t');
+      expect(p.contains(link)).toBe(true);
+      expect(
+        [...p.querySelectorAll('.au-char')].map(c => c.textContent).join('')
+      ).toBe('GoAnimationsnow');
+    });
+  });
+
   it('要素を作り直さないので、子要素のイベントリスナーが残る', () => {
     document.body.innerHTML = '<p id="t">Hi <a id="link" href="#">link</a></p>';
     const link = document.getElementById('link');
