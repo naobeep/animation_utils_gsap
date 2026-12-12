@@ -797,6 +797,32 @@ dl.nav dd {
   cursor: pointer;
 }
 
+/* スライダーと「false」のチェックボックス */
+.preview-range {
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 460px;
+}
+
+.preview-range input[type='range'] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.preview-range input[type='range']:disabled {
+  opacity: 0.35;
+}
+
+.preview-false {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
 .preview-input output {
   min-width: 4em;
 }

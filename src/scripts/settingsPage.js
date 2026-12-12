@@ -13,9 +13,10 @@ import { createEaseGraph, easeRange } from './easeGraph';
 /**
  * @typedef {{ label?: string, type?: 'range'|'color'|'checkbox'|'select',
  *   min?: number, max?: number, step?: number, options?: string[],
- *   value: number|string|boolean, unit?: string }} PreviewParam
+ *   value: number|string|boolean, unit?: string, allowFalse?: boolean }} PreviewParam
  *   入力欄 1 つ分 (value は変更後の値の初期値)
  *   type: range (既定) はスライダー、color はカラーピッカー、checkbox は true/false、select は options から選ぶ
+ *   allowFalse: スライダーの横に「false」のチェックボックスを置き、false も選べるようにする
  * @typedef {{ kind: 'box'|'text'|'wipe'|'loader', cls?: string, params: PreviewParam[],
  *   base?: Object, scroll?: boolean,
  *   note?: string, ease?: (value: any) => (t: number) => number }} Preview
@@ -153,8 +154,8 @@ const PREVIEWS = {
     scroll: true,
     // 見本が画面の外に出ないよう、画面の上の方で発火させて固定 (pin) する
     base: { boxMarkers: true, rootMargin: 20 },
-    params: [{ min: 0.1, max: 3, step: 0.1, value: 2, unit: '秒' }],
-    note: 'box-animation au-scrub au-pin au-move-x au-rotate の見本です（左右とも boxMarkers: true、rootMargin: 20）。スクロールを止めてから、見本がスクロール位置に追いつくまでの時間が変わります。',
+    params: [{ min: 0.1, max: 3, step: 0.1, value: 2, unit: '秒', allowFalse: true }],
+    note: 'box-animation au-scrub au-pin au-move-x au-rotate の見本です（左右とも boxMarkers: true、rootMargin: 20）。スクロールを止めてから、見本がスクロール位置に追いつくまでの時間が変わります。false にするとスクロールには連動せず、発火したら最後まで再生します。',
   },
   scrubEnd: {
     kind: 'box',
@@ -332,7 +333,23 @@ const createInput = param => {
     default: {
       const { min, max, step, value } = param;
       const input = h('input', { type: 'range', min, max, step, value });
-      return { input, read: () => Number(input.value) };
+      if (!param.allowFalse) return { input, read: () => Number(input.value) };
+
+      // false にするチェックボックス (チェック中はスライダーを使えなくする)
+      const off = h('input', { type: 'checkbox' });
+      off.addEventListener('input', () => {
+        input.disabled = off.checked;
+        // 親の label の input イベントで、表示と見本を更新させる
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      const wrapper = h('span', { className: 'preview-range' }, [
+        input,
+        h('label', { className: 'preview-false' }, [off, 'false']),
+      ]);
+      return {
+        input: wrapper,
+        read: () => (off.checked ? false : Number(input.value)),
+      };
     }
   }
 };
@@ -349,15 +366,20 @@ const createInputs = (key, params, onInput) => {
     const output = h('output');
     const { input, read } = createInput(param);
     const render = () => {
-      output.textContent = `${read()}${param.unit ?? ''}`;
+      const value = read();
+      output.textContent = typeof value === 'number' ? `${value}${param.unit ?? ''}` : `${value}`;
     };
-    input.addEventListener('input', () => {
+    input.addEventListener('input', event => {
+      // false のチェックボックスの input は、スライダーから送り直したものだけを受ける
+      if (event.target.type === 'checkbox' && input.tagName === 'SPAN') return;
       render();
       onInput();
     });
     render();
     const name = param.label ? `${key} ${param.label}: ` : `${key}: `;
-    return { read, element: h('label', { className: 'preview-input' }, [name, input, output]) };
+    // チェックボックスを抱える入力は label を入れ子にしないよう div で包む
+    const tag = input.tagName === 'SPAN' ? 'div' : 'label';
+    return { read, element: h(tag, { className: 'preview-input' }, [name, input, output]) };
   });
   return {
     element: h('div', { className: 'preview-inputs' }, rows.map(row => row.element)),

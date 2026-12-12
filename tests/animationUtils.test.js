@@ -242,6 +242,55 @@ describe('AnimationUtils', () => {
       expect(document.querySelectorAll('.au-char').length).toBeGreaterThan(0);
     });
 
+    it('ローディング中はスクリーンリーダーにプログレスバーとして伝え、終わったら外す', async () => {
+      document.documentElement.lang = 'ja';
+      // Pace と同じように、開始時にローダーを作る
+      const start = vi.fn(() => {
+        document.body.insertAdjacentHTML(
+          'afterbegin',
+          '<div class="pace pace-active"><div class="pace-progress" data-progress-text="0%"><div class="pace-progress-inner"></div></div><div class="pace-activity"></div></div>'
+        );
+      });
+      vi.doMock('pace-js', () => ({ start }));
+      const AnimationUtils = await loadAnimationUtils();
+      instance = new AnimationUtils({ useLoading: true });
+
+      const progress = document.querySelector('.pace-progress');
+      expect(document.body.getAttribute('aria-busy')).toBe('true');
+      await vi.waitFor(() => expect(progress.getAttribute('role')).toBe('progressbar'));
+      expect(progress.getAttribute('aria-label')).toBe('読み込み中');
+      expect(progress.getAttribute('aria-valuemin')).toBe('0');
+      expect(progress.getAttribute('aria-valuemax')).toBe('100');
+
+      // 進み具合が変わったら写す
+      progress.setAttribute('data-progress-text', '42%');
+      await vi.waitFor(() => expect(progress.getAttribute('aria-valuenow')).toBe('42'));
+
+      // 読み込みが終わったら、ローディング中の印を外す
+      document.body.classList.add('pace-done');
+      await instance.ready;
+      expect(document.body.hasAttribute('aria-busy')).toBe(false);
+      document.documentElement.lang = '';
+    });
+
+    it('ページの言語が日本語でなければ、読み上げ用の名前は英語にする', async () => {
+      document.documentElement.lang = 'en';
+      vi.doMock('pace-js', () => ({
+        start: () =>
+          document.body.insertAdjacentHTML(
+            'afterbegin',
+            '<div class="pace"><div class="pace-progress" data-progress-text="0%"></div></div>'
+          ),
+      }));
+      const AnimationUtils = await loadAnimationUtils();
+      instance = new AnimationUtils({ useLoading: true });
+
+      await vi.waitFor(() =>
+        expect(document.querySelector('.pace-progress').getAttribute('aria-label')).toBe('Loading')
+      );
+      document.documentElement.lang = '';
+    });
+
     it('ローディングを始められなければ、飛ばしてアニメーションを適用する', async () => {
       vi.doMock('pace-js', () => ({
         start: () => {
@@ -257,6 +306,8 @@ describe('AnimationUtils', () => {
         expect.any(Error)
       );
       expect(document.body.classList.contains('pace-done')).toBe(true);
+      // 始められなかったら、ローディング中の印も残さない
+      expect(document.body.hasAttribute('aria-busy')).toBe(false);
       await instance.ready;
       expect(ScrollTrigger.getAll().length).toBe(3);
     });
