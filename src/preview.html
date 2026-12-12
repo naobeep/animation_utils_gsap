@@ -36,16 +36,54 @@
       .preview-stage .large-text {
         text-align: center;
       }
+      /* scroll: 見本の中をスクロールして発火地点やスクロール量を確かめる */
+      .is-scroll body {
+        overflow-y: auto;
+      }
+      .is-scroll .preview-stage {
+        min-height: 0;
+        padding: calc(100vh + 40px) 16px 1200px;
+        place-items: start center;
+      }
+      .scroll-hint {
+        position: fixed;
+        top: 8px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .loader-page {
+        display: grid;
+        gap: 8px;
+        justify-items: center;
+        text-align: center;
+      }
+      /* pause() でローダーのアニメーションも止める */
+      .is-paused .pace,
+      .is-paused .pace * {
+        animation-play-state: paused !important;
+      }
+      .is-paused .pace *::before,
+      .is-paused .pace *::after {
+        animation-play-state: paused !important;
+      }
     </style>
     <script src="./scripts/preview.js" type="module"></script>
   </head>
   <body>
     <main class="preview-stage">
-      <!-- kind で選んだもの以外は、アニメーションを設定する前に取り除く -->
+      <!-- kind で選んだもの以外は、アニメーションを設定する前に取り除く
+           (loader はローディング画面の見本。読み込みの進み具合は preview.js で擬似的に進める) -->
       <div class="box-animation box" data-kind="box">box</div>
       <p class="text-animation large-text" data-kind="text">Animation Utils</p>
       <div class="wipe" data-kind="wipe">
         <img src="./images/002.jpg" alt="" width="640" height="400" />
+      </div>
+      <div class="loader-page" data-kind="loader">
+        <p class="large-text">ページの内容</p>
+        <p>読み込みが終わると表示されます</p>
       </div>
     </main>
   </body>

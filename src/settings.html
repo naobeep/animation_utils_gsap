@@ -79,7 +79,7 @@
                 trueにすると4.x以前の接頭辞なしの書き方（delay1 など）も受け付けます。自動生成される要素には旧クラス名（char, cover など）も付与されます。移行用の設定です。
               </dd>
               <dd class="default">初期値： false</dd>
-              <dt>useLoading:</dt>
+              <dt data-setting="useLoading">useLoading:</dt>
               <dd class="desc">
                 遷移時にローディング画面を表示するかどうか。trueにするとローディング画面が表示されます。
               </dd>
@@ -97,31 +97,33 @@
               <dd class="default">初期値： 0.6</dd>
               <dt data-setting="elasticConfig">elasticConfig:</dt>
               <dd class="desc">
-                easingにelasticを指定した際の振幅と周波数です。
+                easingにelasticを指定した際の振幅と周期です。振幅が大きいほど大きく揺れ、周期が小さいほど細かく揺れます。
               </dd>
               <dd class="default">初期値： [1, 0.2]</dd>
-              <dt>initialTransparency:</dt>
-              <dd class="desc">デフォルトの透過度です。</dd>
+              <dt data-setting="initialTransparency">initialTransparency:</dt>
+              <dd class="desc">
+                動き始めの不透明度です。0 で透明な状態から、1 で最初から表示された状態から始まります。
+              </dd>
               <dd class="default">初期値： 0</dd>
-              <dt>moveDistance:</dt>
+              <dt data-setting="moveDistance">moveDistance:</dt>
               <dd class="desc">
                 move-x,
                 move-yで数値を指定しなかった際に適用されるデフォルトの移動量(単位
                 px)。
               </dd>
               <dd class="default">初期値： 100</dd>
-              <dt>rootMargin:</dt>
+              <dt data-setting="rootMargin">rootMargin:</dt>
               <dd class="desc">画面の上から何%の位置で発火するか(単位：%)</dd>
               <dd class="default">初期値： 80</dd>
-              <dt>scaleDownFrom:</dt>
+              <dt data-setting="scaleDownFrom">scaleDownFrom:</dt>
               <dd class="desc">scaleで数値を指定しなかった際の初期倍率です。</dd>
               <dd class="default">初期値： 5</dd>
-              <dt>scrub:</dt>
+              <dt data-setting="scrub">scrub:</dt>
               <dd class="desc">
                 scrubを指定した際、一度のスクロールで対応するアニメーションに要する時間です。数字が大きいほど余韻が残り、falseにするとscrubが無効化されます。
               </dd>
               <dd class="default">初期値： 0.3</dd>
-              <dt>scrubEnd:</dt>
+              <dt data-setting="scrubEnd">scrubEnd:</dt>
               <dd class="desc">
                 scrubを指定した際、アニメーションが終了するまでに要するスクロール量(単位：px)
               </dd>
@@ -142,18 +144,18 @@
           <li>
             テキストアニメーション関連
             <dl>
-              <dt>markers:</dt>
+              <dt data-setting="markers">markers:</dt>
               <dd class="desc">
                 開発用。trueにするとすべてのアニメーション発火地点のマーカーが画面上に表示されます。
               </dd>
               <dd class="default">初期値： false</dd>
-              <dt>textAmountTime</dt>
+              <dt data-setting="textAmountTime">textAmountTime:</dt>
               <dd class="desc">
                 amountが指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br />
                 個々の文字同士のラグはamount÷文字数になります。
               </dd>
               <dd class="default">初期値： 2</dd>
-              <dt>textDelayTime:</dt>
+              <dt data-setting="textDelayTime">textDelayTime:</dt>
               <dd class="desc">
                 通常時、次の文字が動き出すまでのラグ(単位：秒)
               </dd>
@@ -163,7 +165,7 @@
           <li>
             ボックスアニメーション関連
             <dl>
-              <dt>boxMarkers:</dt>
+              <dt data-setting="boxMarkers">boxMarkers:</dt>
               <dd class="desc">
                 開発用。trueにするとボックスアニメーション発火地点のマーカーが画面上に表示されます。
               </dd>
@@ -173,7 +175,7 @@
           <li>
             ワイプアニメーション関連
             <dl>
-              <dt>coverColor:</dt>
+              <dt data-setting="coverColor">coverColor:</dt>
               <dd class="desc">カバーの色</dd>
               <dd class="default">
                 初期値：
@@ -189,25 +191,25 @@
               <dt data-setting="delay">delay:</dt>
               <dd class="desc">デフォルトの遅延時間。(単位：秒)</dd>
               <dd class="default">初期値： 0</dd>
-              <dt>angle:</dt>
+              <dt data-setting="angle">angle:</dt>
               <dd class="desc">カバーが走る角度。windmillでは無効</dd>
               <dd class="default">初期値： 0</dd>
-              <dt>initialScale:</dt>
+              <dt data-setting="initialScale">initialScale:</dt>
               <dd class="desc">
                 アイテムの初期サイズ。このサイズからアクションを開始し等倍に縮小する
               </dd>
               <dd class="default">初期値： 1.2</dd>
-              <dt>lines:</dt>
+              <dt data-setting="lines">lines:</dt>
               <dd class="desc">
                 stripeユーティリティを使用した際のデフォルトのストライプ本数。
               </dd>
               <dd class="default">初期値： 5</dd>
-              <dt>division:</dt>
+              <dt data-setting="division">division:</dt>
               <dd class="desc">
                 windmillユーティリティを使用した際のデフォルトの羽の数。
               </dd>
               <dd class="default">初期値： 1</dd>
-              <dt>rings:</dt>
+              <dt data-setting="rings">rings:</dt>
               <dd class="desc">
                 rippleユーティリティを使用した際のデフォルトの輪の数。
               </dd>
@@ -217,12 +219,12 @@
           <li>
             ローディング画面関連（useLoading: true のとき）
             <dl>
-              <dt>loadingType:</dt>
+              <dt data-setting="loadingType">loadingType:</dt>
               <dd class="desc">
                 ローディング画面の種類。'default'（数字の上で図形が伸び縮みする）、'bar'（読み込みの進み具合に合わせて線が伸びる）、'dots'（3つの点が順に跳ねる。数字は出さない）から選びます。
               </dd>
               <dd class="default">初期値： 'default'</dd>
-              <dt>backgroundColor:</dt>
+              <dt data-setting="backgroundColor">backgroundColor:</dt>
               <dd class="desc">背景の色</dd>
               <dd class="default">
                 初期値：
@@ -235,7 +237,7 @@
                   >#070f26</span
                 >
               </dd>
-              <dt>progressColor:</dt>
+              <dt data-setting="progressColor">progressColor:</dt>
               <dd class="desc">進捗（%）の文字の色</dd>
               <dd class="default">
                 初期値：
@@ -248,7 +250,7 @@
                   >#fff</span
                 >
               </dd>
-              <dt>progressBarColor:</dt>
+              <dt data-setting="progressBarColor">progressBarColor:</dt>
               <dd class="desc">ローダーの図形・線・点の色</dd>
               <dd class="default">
                 初期値：
@@ -261,7 +263,7 @@
                   >#0072bc</span
                 >
               </dd>
-              <dt>progressAccentColor:</dt>
+              <dt data-setting="progressAccentColor">progressAccentColor:</dt>
               <dd class="desc">
                 ローダーの2色目。default では図形の変化先の色、bar では線の下地と流れる光の色、dots では跳ねた点の色になります。
               </dd>
@@ -293,7 +295,7 @@
   &lt;script&gt;
     const uniqueSettings = {
       duration: 0.3,  // このページだけアニメーションに要する時間を0.3秒にする
-      initialTransparency: 1  //  このページだけ初期透過度を1（最初から表示）にする
+      initialTransparency: 1  //  このページだけ初期不透明度を1（最初から表示）にする
     }
   &lt;/script&gt;
 
