@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
  * wipe が作る GSAP タイムラインの中身を記録し、書き換えで動きが変わらないことを確かめる
@@ -47,8 +47,8 @@ const wipeClassLists = [
   'wipe au-stripe2 au-windmill3',
 ];
 
-const run = async settings => {
-  document.body.innerHTML = wipeClassLists
+const run = async (settings, classLists = wipeClassLists) => {
+  document.body.innerHTML = classLists
     .map(classes => `<div class="${classes}"><img src="x.jpg"></div>`)
     .join('');
   const AnimationUtils = await loadAnimationUtils();
@@ -102,5 +102,95 @@ describe('wipe のタイムライン', () => {
   it('動きを減らす設定', async () => {
     globalThis.__reducedMotion = true;
     expect(await run({})).toMatchSnapshot();
+  });
+});
+
+describe('吹雪のワイプ', () => {
+  const fubukiClassLists = [
+    'wipe au-sakura',
+    'wipe au-icho au-duration2',
+    'wipe au-chidori au-delay1',
+  ];
+
+  /** canvas の描画を記録する偽物 */
+  let fills;
+  beforeEach(() => {
+    document.head.innerHTML = '';
+    document.body.className = '';
+    globalThis.__reducedMotion = false;
+    fills = 0;
+    vi.stubGlobal('Path2D', class {});
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
+      function () {
+        return {
+          canvas: this,
+          setTransform() {},
+          clearRect() {},
+          translate() {},
+          fill: () => fills++,
+        };
+      }
+    );
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('タイムライン (所要時間は duration の 3 倍)', async () => {
+    expect(await run({}, fubukiClassLists)).toMatchSnapshot();
+  });
+
+  it('動きを減らす設定では、canvas も幕も使わずフェードで表示する', async () => {
+    globalThis.__reducedMotion = true;
+    const [result] = await run({}, ['wipe au-sakura']);
+    expect(result.tweens).toEqual([
+      expect.objectContaining({
+        vars: expect.objectContaining({ opacity: 1 }),
+        duration: 0.6,
+      }),
+    ]);
+    expect(document.querySelector('.au-cover').children).toHaveLength(0);
+  });
+
+  it('canvas は再生中だけあり、終わったら・巻き戻したら取り除く', async () => {
+    document.body.innerHTML =
+      '<div class="wipe au-sakura10 au-replay"><img src="x.jpg"></div>';
+    const AnimationUtils = await loadAnimationUtils();
+    const instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+    const [trigger] = ScrollTrigger.getAll();
+    const timeline = trigger.animation;
+    const cover = document.querySelector('.au-cover');
+    const canvases = () => cover.querySelectorAll('canvas').length;
+
+    expect(canvases()).toBe(0);
+    timeline.progress(0.4);
+    expect(canvases()).toBe(1);
+    expect(fills).toBeGreaterThan(0); // 粒を描いている
+    timeline.progress(0.6);
+    expect(canvases()).toBe(1); // 同じ canvas を使い続ける
+    timeline.progress(1);
+    expect(canvases()).toBe(0);
+    timeline.progress(0.5);
+    expect(canvases()).toBe(1);
+    timeline.progress(0); // replay で巻き戻したとき
+    expect(canvases()).toBe(0);
+    instance.destroy();
+  });
+
+  it('canvas が使えない環境では粒を描かずに、幕だけで切り替える', async () => {
+    vi.unstubAllGlobals(); // Path2D が無い状態に戻す
+    document.body.innerHTML =
+      '<div class="wipe au-icho"><img src="x.jpg"></div>';
+    const AnimationUtils = await loadAnimationUtils();
+    const instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+    const [trigger] = ScrollTrigger.getAll();
+    trigger.animation.progress(0.5);
+    expect(document.querySelectorAll('canvas').length).toBe(0);
+    trigger.animation.progress(1);
+    expect(getComputedStyle(document.querySelector('.au-wipe-item')).opacity).toBe('1');
+    instance.destroy();
   });
 });
