@@ -9,43 +9,77 @@ import {
 } from './modules/animations/boxAnimation';
 import { setWipeAnimation } from './modules/animations/wipe/wipeAnimation';
 import { getSettings } from './modules/settings';
-import {
-  setStyle,
-  resolveStyleOptions,
-} from './modules/styles/setStyle';
-import { start } from 'pace-js';
-import { gsap } from 'gsap';
+import { setStyle, resolveStyleOptions } from './modules/styles/setStyle';
+import { gsap } from './modules/gsap';
 import { createClassNames } from './modules/classNames';
 import { AnimationController } from './modules/animationController';
-import { getTransitionMs } from './modules/transitionTime';
+import { PageLoading } from './modules/loading';
 
 /**
- * AnimationUtils - A class for managing animations and loading state
+ * アニメーションの種類と、その種類の要素にアニメーションを設定する処理
+ * 各処理は、要素ごとのアニメーション ({ element, animation } の配列) を返す。
+ * @type {Array<{ type: 'wipe'|'box'|'text',
+ *   apply: (settings: Object) => Array<{ element: HTMLElement, animation: gsap.core.Animation }> }>}
+ */
+const ANIMATION_TYPES = [
+  { type: 'wipe', apply: setWipeAnimation },
+  { type: 'box', apply: setBoxAnimation },
+  { type: 'text', apply: setTextAnimation },
+];
+
+/** ローディングが終わってからアニメーションを設定するまでの待ち時間 (ms) */
+const APPLY_DELAY_MS = 10;
+
+/**
+ * 生成した CSS で隠した要素を、強制的に表示する CSS を作る
+ * (アニメーションの設定に失敗した要素が、隠れたままにならないようにする)
+ * @param {Array<'wipe'|'box'|'text'>} types 表示する種類
+ * @param {ReturnType<typeof createClassNames>} classNames
+ * @returns {string}
+ */
+const createRevealCss = (types, classNames) => {
+  const visible = 'opacity:1!important;visibility:visible!important';
+  const rules = {
+    wipe: `.${classNames.wipeItem}{${visible}}.${classNames.cover}{display:none!important}`,
+    box: `.box-animation{${visible}}`,
+    text: `.text-animation,.${classNames.char}{${visible}}`,
+  };
+  return types.map(type => rules[type]).join('');
+};
+
+/**
+ * スクロールに合わせて要素をアニメーションさせる
+ *
+ * 生成すると、スタイルを追加してローディング画面を出し、読み込みが終わったら
+ * .text-animation / .box-animation / .wipe の要素にアニメーションを設定する。
  * @class
  */
 export class AnimationUtils {
   /**
-   * Creates an instance of AnimationUtils
-   * @param {Object} userSettings - User configuration settings
+   * @param {Object} userSettings 設定 (既定値は modules/settings.js の defaultSettings)
    */
   constructor(userSettings = {}) {
     /** @private */
     this.settings = getSettings(userSettings);
 
     /** @private */
-    this.initialized = false;
+    this.classNames = createClassNames(this.settings);
 
     /** @private */
-    this.observer = null;
+    this.initialized = false;
 
     /** @private */
     this.animationsApplied = false;
 
     /**
-     * ローディング後のフェードインが終わったら loaded クラスを付けるタイマー
+     * ローディング画面とフェードイン
      * @private
      */
-    this.loadedTimer = null;
+    this.loading = new PageLoading({
+      useLoading: this.settings.useLoading,
+      loadedClass: this.classNames.loaded,
+      onDone: () => this.applyAnimationsLater(),
+    });
 
     /**
      * 作成した GSAP のアニメーションと ScrollTrigger をまとめて管理する
@@ -78,30 +112,24 @@ export class AnimationUtils {
   }
 
   /**
-   * Initializes the animation utilities
-   * @returns {AnimationUtils} - Instance for chaining
+   * スタイルを追加し、ローディングを始める (生成時に呼ばれる)
+   * @returns {AnimationUtils}
    * @public
    */
   initialize() {
     if (this.initialized) return this;
 
     try {
-      setStyle(
-        resolveStyleOptions(this.settings),
-        createClassNames(this.settings)
-      );
+      setStyle(resolveStyleOptions(this.settings), this.classNames);
       // レイアウトが変わりうるラップは、ページが表示される前に済ませておく
       wrapBoxAnimationTargets(this.settings);
-      this.setupLoadingObserver();
-      this.initializeLoading();
-
+      this.loading.start();
       this.initialized = true;
     } catch (error) {
       console.error('Animation initialization failed:', error);
       // 生成した CSS で隠れたままにならないよう、すべて表示する
-      this.revealElements(['wipe', 'box', 'text']);
-      document.body.classList.add('pace-done');
-      this.markLoaded();
+      this.revealElements(ANIMATION_TYPES.map(({ type }) => type));
+      this.loading.finish({ force: true });
       this.resolveReady();
     }
 
@@ -109,42 +137,23 @@ export class AnimationUtils {
   }
 
   /**
-   * Handles the initial loading state based on settings
-   * @returns {AnimationUtils} - Instance for chaining
+   * 少し待ってからアニメーションを設定する (ローディングが終わったときに呼ばれる)
+   * @returns {Promise<AnimationUtils>}
    * @private
    */
-  initializeLoading() {
-    return this.settings.useLoading ? this.startLoading() : this.skipLoading();
-  }
-
-  /**
-   * Starts the loading animation
-   * @returns {AnimationUtils} - Instance for chaining
-   * @private
-   */
-  startLoading() {
+  async applyAnimationsLater() {
+    await new Promise(resolve => setTimeout(resolve, APPLY_DELAY_MS));
     try {
-      start();
+      this.applyAnimations();
     } catch (error) {
-      console.warn('Loading animation failed to start:', error);
-      this.skipLoading();
+      console.error('Finalization failed:', error);
     }
     return this;
   }
 
   /**
-   * Skips the loading animation by marking it as complete
-   * @returns {AnimationUtils} - Instance for chaining
-   * @private
-   */
-  skipLoading() {
-    document.body.classList.add('pace-done');
-    return this;
-  }
-
-  /**
-   * Applies all animations defined in the settings
-   * @returns {AnimationUtils} - Instance for chaining
+   * すべての種類のアニメーションを設定する
+   * @returns {AnimationUtils}
    * @private
    */
   applyAnimations() {
@@ -152,25 +161,13 @@ export class AnimationUtils {
     if (this.animationsApplied) return this;
     this.animationsApplied = true;
 
-    // 1種類が失敗しても他の種類は設定できるよう、種類ごとに処理する
-    // 各処理は、要素ごとのアニメーション ({ element, animation } の配列) を返す
-    const steps = [
-      ['wipe', setWipeAnimation],
-      ['box', setBoxAnimation],
-      ['text', setTextAnimation],
-    ];
     // destroy() でまとめて破棄できるよう、GSAP のコンテキスト内で作成する
     this.gsapContext = gsap.context(() => {
-      steps.forEach(([type, apply]) => {
+      // 1種類が失敗しても他の種類は設定できるよう、種類ごとに処理する
+      ANIMATION_TYPES.forEach(({ type, apply }) => {
         try {
           apply(this.settings).forEach(({ element, animation }) =>
-            this.animations.set(
-              element,
-              new AnimationController(element, animation, {
-                // 要素ごとに destroy() されたら管理から外す
-                onDestroy: () => this.animations.delete(element),
-              })
-            )
+            this.register(element, animation)
           );
         } catch (error) {
           console.error(`Failed to apply ${type} animations:`, error);
@@ -181,6 +178,22 @@ export class AnimationUtils {
     });
     this.resolveReady();
     return this;
+  }
+
+  /**
+   * 要素のアニメーションを、get() で取得できるように登録する
+   * @param {HTMLElement} element
+   * @param {gsap.core.Animation} animation
+   * @private
+   */
+  register(element, animation) {
+    this.animations.set(
+      element,
+      new AnimationController(element, animation, {
+        // 要素ごとに destroy() されたら管理から外す
+        onDestroy: () => this.animations.delete(element),
+      })
+    );
   }
 
   /**
@@ -205,137 +218,28 @@ export class AnimationUtils {
   /**
    * アニメーションの設定に失敗した要素を、生成した CSS で隠れたままにしないよう強制的に表示する
    * @param {Array<'wipe'|'box'|'text'>} types 表示する種類
-   * @returns {AnimationUtils} - Instance for chaining
+   * @returns {AnimationUtils}
    * @private
    */
   revealElements(types) {
-    const names = createClassNames(this.settings);
-    const visible = 'opacity:1!important;visibility:visible!important';
-    const rules = {
-      wipe: `.${names.wipeItem}{${visible}}.${names.cover}{display:none!important}`,
-      box: `.box-animation{${visible}}`,
-      text: `.text-animation,.${names.char}{${visible}}`,
-    };
-
     const style = document.createElement('style');
-    style.textContent = types.map(type => rules[type]).join('');
+    style.textContent = createRevealCss(types, this.classNames);
     document.head.append(style);
     return this;
   }
 
   /**
-   * Creates a promise that resolves after a specified delay
-   * @param {number} delayMs - Delay in milliseconds
-   * @returns {Promise<void>} - Promise that resolves after the delay
-   * @private
-   */
-  delay(delayMs) {
-    return new Promise(resolve => setTimeout(resolve, delayMs));
-  }
-
-  /**
-   * Completes the initialization process after loading is done
-   * @param {number} [delayMs=10] - Delay before applying animations
-   * @returns {Promise<AnimationUtils>} - Promise resolving to this instance
-   * @private
-   */
-  async finalizeInitialization(delayMs = 10) {
-    try {
-      await this.delay(delayMs);
-      this.applyAnimations();
-      this.cleanupObserver();
-    } catch (error) {
-      console.error('Finalization failed:', error);
-    }
-    return this;
-  }
-
-  /**
-   * Cleans up the mutation observer
-   * @returns {AnimationUtils} - Instance for chaining
-   * @private
-   */
-  cleanupObserver() {
-    if (this.observer) {
-      this.observer.disconnect();
-      this.observer = null;
-    }
-    return this;
-  }
-
-  /**
-   * Sets up an observer to watch for loading completion
-   * @returns {AnimationUtils} - Instance for chaining
-   * @private
-   */
-  setupLoadingObserver() {
-    // Cleanup any existing observer first
-    this.cleanupObserver();
-
-    this.observer = new MutationObserver(mutations => {
-      const loadingCompleted = mutations.some(mutation =>
-        mutation.target.classList.contains('pace-done')
-      );
-
-      if (loadingCompleted) {
-        // 遅延の間に再度 class が変わっても多重に呼ばれないよう、検知した時点で監視を止める
-        this.cleanupObserver();
-        this.scheduleLoaded();
-        this.finalizeInitialization();
-      }
-    });
-
-    this.observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
-
-    return this;
-  }
-
-  /**
-   * ローディング後のフェードインが終わる頃に loaded クラスを付ける
-   *
-   * フェードインの transition は body 直下の要素すべてに付くため、
-   * 終わったら外して要素自身の transition を上書きし続けないようにする。
-   * @returns {AnimationUtils} - Instance for chaining
-   * @private
-   */
-  scheduleLoaded() {
-    clearTimeout(this.loadedTimer);
-    const child = [...document.body.children].find(
-      element => !element.classList.contains('pace')
-    );
-    // 少し余裕を持たせて、フェードインが確実に終わってから外す
-    const ms = child ? getTransitionMs(child) + 50 : 0;
-    this.loadedTimer = setTimeout(() => this.markLoaded(), ms);
-    return this;
-  }
-
-  /**
-   * ローディング後のフェードインが終わったことを示す loaded クラスを body に付ける
-   * @returns {AnimationUtils} - Instance for chaining
-   * @private
-   */
-  markLoaded() {
-    clearTimeout(this.loadedTimer);
-    this.loadedTimer = null;
-    document.body.classList.add(createClassNames(this.settings).loaded);
-    return this;
-  }
-
-  /**
-   * Manually triggers animations (useful for testing or direct invocation)
-   * @returns {AnimationUtils} - Instance for chaining
+   * ローディングの完了を待たずに、すぐアニメーションを設定する (テストなどで使う)
+   * @returns {AnimationUtils}
    * @public
    */
   triggerAnimations() {
-    this.cleanupObserver();
+    this.loading.stopWatching();
     return this.applyAnimations();
   }
 
   /**
-   * Destroys the instance, cleaning up resources
+   * インスタンスを破棄する
    *
    * 作成した GSAP のアニメーションと ScrollTrigger を破棄し、GSAP が要素に付けた
    * インラインスタイルを元に戻す。ラップや文字分割による DOM の変更は元に戻さない。
@@ -343,9 +247,8 @@ export class AnimationUtils {
    * @public
    */
   destroy() {
-    this.cleanupObserver();
     // フェードインの途中で破棄しても、transition が残り続けないようにする
-    if (this.loadedTimer) this.markLoaded();
+    this.loading.finish();
     if (this.gsapContext) {
       this.gsapContext.revert();
       this.gsapContext = null;

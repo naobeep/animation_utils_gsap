@@ -3,7 +3,7 @@
  */
 import { SplittingText } from '../textSplit/splittingText.js';
 import { getProps } from '../utilities/getProps';
-import { setProps } from './createTween';
+import { createTween } from './createTween';
 import { createClassNames } from '../classNames';
 
 /**
@@ -41,11 +41,12 @@ export const setTextAnimation = (
 
     return {
       element,
-      animation: setProps({
-        animationItems: chars,
-        triggerTarget: element,
+      animation: createTween({
+        targets: chars,
+        trigger: element,
         props: getProps(element, settings),
-        settings,
+        duration: settings.duration,
+        markers: settings.markers,
       }),
     };
   });

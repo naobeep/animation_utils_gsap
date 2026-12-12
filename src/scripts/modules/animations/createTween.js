@@ -1,67 +1,52 @@
-import { gsap } from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger.js';
+/**
+ * テキスト・ボックスのアニメーション (スクロールで発火する GSAP の tween) を作る
+ */
+import { gsap } from '../gsap';
 import {
   prefersReducedMotion,
   toReducedMotionProps,
 } from '../reducedMotion';
-gsap.registerPlugin(ScrollTrigger);
-
-gsap.config({
-  nullTargetWarn: false,
-});
 
 /**
- * GSAPアニメーションにプロパティを設定する
- * @param {Object} config アニメーション設定オブジェクト
- * @param {NodeList|HTMLElement} config.animationItems アニメーション対象要素
- * @param {HTMLElement} config.triggerTarget スクロールトリガー要素
- * @param {Object} config.props アニメーションプロパティ
- * @param {Object} config.settings 全体設定
- * @param {boolean} [config.isText=true] テキストアニメーションか否か
- * @returns {gsap.core.Tween} 作成したアニメーション
+ * 終了時の値。ユーティリティで変えた開始時の値から、元の位置・姿に戻す
  */
-export const setProps = ({
-  animationItems,
-  triggerTarget,
-  props: rawProps,
-  settings,
-  isText = true,
-}) => {
-  const { duration, markers, boxMarkers } = settings;
+const RESTING_STATE = {
+  autoAlpha: 1,
+  x: 0,
+  y: 0,
+  scale: 1,
+  skewX: 0,
+  skewY: 0,
+  rotation: 0,
+  rotationX: 0,
+  rotationY: 0,
+};
 
+/**
+ * スクロールで発火するアニメーションを作る
+ * @param {Object} options
+ * @param {Element|Element[]} options.targets 動かす要素 (テキストは文字の配列)
+ * @param {Element} options.trigger 発火地点の基準にする要素
+ * @param {import('../utilities/define').UtilityProps} options.props getProps で作ったプロパティ
+ * @param {number} options.duration 時間 (秒。ユーティリティの duration で上書きされる)
+ * @param {boolean} options.markers 発火地点のマーカーを表示するか
+ *   (marker ユーティリティで要素ごとに上書きできる)
+ * @returns {gsap.core.Tween}
+ */
+export const createTween = ({ targets, trigger, props, duration, markers }) => {
   // 動きを減らす設定の利用者にはフェードだけを適用する
-  const props = prefersReducedMotion()
-    ? toReducedMotionProps(rawProps)
-    : rawProps;
+  const { fromProps, toProps, staggerProps, triggerProps } =
+    prefersReducedMotion() ? toReducedMotionProps(props) : props;
 
-  // 基本的なターゲットプロパティ
-  const baseToProps = {
-    autoAlpha: 1,
-    x: 0,
-    y: 0,
-    scale: 1,
-    skewX: 0,
-    skewY: 0,
-    rotation: 0,
-    rotationX: 0,
-    rotationY: 0,
-    duration: duration,
-  };
-
-  // GSAPアニメーションを設定
   return gsap.fromTo(
-    animationItems,
-    { ...props.fromProps },
+    targets,
+    { ...fromProps },
     {
-      ...baseToProps,
-      ...props.toProps,
-      stagger: { ...props.staggerProps },
-      scrollTrigger: {
-        trigger: triggerTarget,
-        // 全体設定を既定値とし、marker ユーティリティ(triggerProps.markers)で個別に上書きできるようにする
-        markers: isText ? markers : boxMarkers,
-        ...props.triggerProps,
-      },
+      ...RESTING_STATE,
+      duration,
+      ...toProps,
+      stagger: { ...staggerProps },
+      scrollTrigger: { trigger, markers, ...triggerProps },
     }
   );
 };

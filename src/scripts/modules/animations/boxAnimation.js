@@ -1,6 +1,12 @@
+/**
+ * ボックスアニメーション (.box-animation の要素を丸ごと動かす)
+ */
 import { getProps } from '../utilities/getProps';
-import { setProps } from './createTween';
+import { createTween } from './createTween';
 import { createClassNames } from '../classNames';
+
+/** ボックスアニメーションの対象 */
+const BOX_SELECTOR = '.box-animation';
 
 /**
  * .box-animation を .au-animation-target でラップする(ラップ済みのものはスキップ)
@@ -13,7 +19,7 @@ import { createClassNames } from '../classNames';
 export const wrapBoxAnimationTargets = settings => {
   const classNames = createClassNames(settings);
 
-  document.querySelectorAll('.box-animation').forEach(item => {
+  document.querySelectorAll(BOX_SELECTOR).forEach(item => {
     // すでにアニメーションターゲット内にある場合はスキップ
     if (item.closest(classNames.selector('animationTarget'))) return;
 
@@ -26,6 +32,7 @@ export const wrapBoxAnimationTargets = settings => {
 
 /**
  * ボックスアニメーションを設定する
+ * ラップした .au-animation-target を発火地点の基準にする (要素自身は動いて位置が変わるため)
  * @param {Object} settings アニメーション設定
  * @returns {Array<{ element: HTMLElement, animation: gsap.core.Tween }>}
  *   .box-animation の要素ごとのアニメーション
@@ -33,17 +40,16 @@ export const wrapBoxAnimationTargets = settings => {
 export const setBoxAnimation = settings => {
   wrapBoxAnimationTargets(settings);
 
-  // 各アニメーションターゲットに対してアニメーションを設定
   const targetSelector = createClassNames(settings).selector('animationTarget');
   return [...document.querySelectorAll(targetSelector)].flatMap(target =>
-    [...target.querySelectorAll('.box-animation')].map(item => ({
+    [...target.querySelectorAll(BOX_SELECTOR)].map(item => ({
       element: item,
-      animation: setProps({
-        animationItems: item,
-        triggerTarget: target,
+      animation: createTween({
+        targets: item,
+        trigger: target,
         props: getProps(item, settings),
-        settings,
-        isText: false,
+        duration: settings.duration,
+        markers: settings.boxMarkers,
       }),
     }))
   );

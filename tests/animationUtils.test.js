@@ -178,7 +178,9 @@ describe('AnimationUtils', () => {
     document.body.innerHTML = '<main style="transition: opacity 10s">m</main>';
     const AnimationUtils = await loadAnimationUtils();
     instance = new AnimationUtils({ useLoading: false });
-    await vi.waitFor(() => expect(instance.loadedTimer).not.toBeNull());
+    // ローディングが終わってアニメーションが設定された時点では、まだフェードイン中
+    await instance.ready;
+    expect(document.body.classList.contains('au-loaded')).toBe(false);
 
     instance.destroy();
     expect(document.body.classList.contains('au-loaded')).toBe(true);

@@ -1,13 +1,10 @@
 /**
  * wipe の GSAP タイムラインを作る
  */
-import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger.js';
+import { gsap } from '../../gsap';
 import { createGradient } from './gradients';
 import { prefersReducedMotion } from '../../reducedMotion';
 import { REPLAY_TOGGLE_ACTIONS } from '../../utilities/parsers';
-
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * カバーが伸びて全体を覆い、アイテムを出してから縮んで消えるタイムラインを組む
