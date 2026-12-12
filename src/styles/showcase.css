@@ -297,6 +297,28 @@
   margin-top: 48px;
 }
 
+/* About: 大きな写真に、丸いカップの写真を重ねる */
+.about-photos {
+  position: relative;
+  padding-bottom: 56px;
+}
+
+.about-cup {
+  position: absolute;
+  left: -12px;
+  bottom: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--c-bg);
+  line-height: 0;
+}
+
+.about-cup img {
+  display: block;
+  width: 130px;
+  height: 130px;
+}
+
 .space-photo {
   max-width: 420px;
 }
@@ -472,6 +494,15 @@
 
   .about {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .about-cup {
+    left: -48px;
+  }
+
+  .about-cup img {
+    width: 180px;
+    height: 180px;
   }
 
   .space {
