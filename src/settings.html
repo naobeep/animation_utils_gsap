@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <script src="./scripts/toggle.js" type="module"></script>
+    <script src="./scripts/settingsPage.js" type="module"></script>
   </head>
   <body>
     <header class="site-header">
@@ -35,6 +36,10 @@
         <p class="eyebrow">Reference · settings</p>
         <h1>Settings</h1>
         <p class="lead">初期設定のカスタマイズ。</p>
+        <p class="lead-note">
+          ▶ の付いた項目はクリックすると、既定値と変更後の値の動きを並べて比べられます。
+        </p>
+        <button type="button" class="open-all" id="open_all_previews">すべて開く</button>
       </div>
     </div>
 
@@ -79,18 +84,18 @@
                 遷移時にローディング画面を表示するかどうか。trueにするとローディング画面が表示されます。
               </dd>
               <dd class="default">初期値： false</dd>
-              <dt>backConfig:</dt>
+              <dt data-setting="backConfig">backConfig:</dt>
               <dd class="desc">
                 easingにbackを指定した際の揺り戻しの大きさです。
               </dd>
               <dd class="default">初期値： 4</dd>
-              <dt>duration:</dt>
+              <dt data-setting="duration">duration:</dt>
               <dd class="desc">
                 アニメーションの始動から終了までにかかる時間(単位：秒) <br />
                 delayユーティリティ、durationユーティリティはこの値が基準となります。
               </dd>
               <dd class="default">初期値： 0.6</dd>
-              <dt>elasticConfig:</dt>
+              <dt data-setting="elasticConfig">elasticConfig:</dt>
               <dd class="desc">
                 easingにelasticを指定した際の振幅と周波数です。
               </dd>
@@ -121,7 +126,7 @@
                 scrubを指定した際、アニメーションが終了するまでに要するスクロール量(単位：px)
               </dd>
               <dd class="default">初期値： 300</dd>
-              <dt>slowMoConfig:</dt>
+              <dt data-setting="slowMoConfig">slowMoConfig:</dt>
               <dd class="desc">
                 easingにslowMoを指定した際の減速度と変化の大きさです。<br />
                 <ul>
@@ -181,7 +186,7 @@
                   >#eaeaea</span
                 >
               </dd>
-              <dt>delay:</dt>
+              <dt data-setting="delay">delay:</dt>
               <dd class="desc">デフォルトの遅延時間。(単位：秒)</dd>
               <dd class="default">初期値： 0</dd>
               <dt>angle:</dt>

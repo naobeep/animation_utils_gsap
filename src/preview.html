@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>animation utils|preview</title>
+    <!-- settings.html の設定の見本を iframe で表示するためのページ
+         ?kind=box|text|wipe&cls=ユーティリティ&settings=JSON で見本と設定を指定する -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <style>
+      body {
+        background-color: var(--card);
+        overflow: hidden;
+      }
+      .preview-stage {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 16px;
+      }
+      .preview-stage .box {
+        width: 110px;
+        height: 110px;
+      }
+      .preview-stage .wipe {
+        width: min(100%, 320px);
+      }
+      .preview-stage .wipe img {
+        display: block;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .preview-stage .large-text {
+        text-align: center;
+      }
+    </style>
+    <script src="./scripts/preview.js" type="module"></script>
+  </head>
+  <body>
+    <main class="preview-stage">
+      <!-- kind で選んだもの以外は、アニメーションを設定する前に取り除く -->
+      <div class="box-animation box" data-kind="box">box</div>
+      <p class="text-animation large-text" data-kind="text">Animation Utils</p>
+      <div class="wipe" data-kind="wipe">
+        <img src="./images/002.jpg" alt="" width="640" height="400" />
+      </div>
+    </main>
+  </body>
+</html>
