@@ -1,7 +1,7 @@
 /**
- * 吹雪のワイプ (桜吹雪・銀杏吹雪・千鳥吹雪)
+ * 吹雪のワイプ (桜吹雪・銀杏吹雪・千鳥吹雪・魚群)
  *
- * グラデーションのカバーの代わりに、カバーの中で花びら・葉・千鳥を吹き抜けさせる。
+ * グラデーションのカバーの代わりに、カバーの中で花びら・葉・千鳥・魚を吹き抜けさせる。
  * - カバーに canvas を 1 枚置き、毎フレームまとめて描く。1 枚ずつ要素にして動かすより
  *   メインスレッドの負荷が大幅に小さい (要素ごとのスタイル再計算が起きないため)
  * - canvas は再生中だけ作り、再生していないときは取り除く
@@ -11,25 +11,49 @@
  * その進み具合から計算する。replay で巻き戻しても同じ動きになる。
  */
 
-/** duration に対する倍率。既定の 0.6 秒では吹雪に見えないため長くする */
+/**
+ * duration に対する倍率の既定値。既定の 0.6 秒では吹雪に見えないため長くする
+ * (種類ごとの timeScale で変えられる)
+ */
 export const FUBUKI_TIME_SCALE = 3;
 
 /** 粒の数の上限 (重くなりすぎないように) */
 export const MAX_PARTICLES = 200;
 
+/** 粒ごとの大きさの倍率の範囲 */
+const MIN_SCALE = 0.6;
+const MAX_SCALE = 1.2;
+
 /**
  * 動きの種類
  * - flutter: ひらひら裏返りながら回って落ちる (花びら・葉)
  * - flap: 羽ばたきながら横に飛ぶ (鳥)
+ * - swim: 傾かずに一直線に横へ泳ぐ (魚)
  */
+
+/** クマノミの形 (右向き、viewBox 32×18) */
+const CLOWNFISH = {
+  body: 'M8 9C10 4 16 2.5 22 3C27 3.5 30 6.5 31 9C30 11.5 27 14.5 22 15C16 15.5 10 14 8 9Z',
+  // 尾びれ・背びれ・腹びれ
+  fins: 'M9.5 9C6 5 3 3 1.5 4C0.5 7 0.5 11 1.5 14C3 15 6 13 9.5 9ZM13 4C15 0.5 21 0 24 3.2ZM15 14.5C16 17.5 19.5 17.8 21 15Z',
+  // 体の丸みに沿って曲がった 3 本の白い帯 (体の形で切り抜いて描く)
+  bands:
+    'M21.3 0C23.8 5 23.8 13 21.3 18H24.6C27.1 13 27.1 5 24.6 0ZM15.3 0C16.8 5 16.8 13 15.3 18H18.4C19.9 13 19.9 5 18.4 0ZM9.2 0C10 5 10 13 9.2 18H11C11.8 13 11.8 5 11 0Z',
+  eye: 'M29.4 7.5A1.1 1.1 0 1 1 27.2 7.5A1.1 1.1 0 1 1 29.4 7.5Z',
+};
 
 /**
  * 種類ごとの定義
- * path / viewBox: 形 (粒の中心を viewBox の中心とする)
- * colors: 粒の色 (順に割り当てる)
+ * viewBox: 形の大きさ (粒の中心を viewBox の中心とする)
+ * path / colors: 1 色の形と、粒ごとの色 (順に割り当てる)
+ * layers: 複数の色で描く形 (下から順に重ねる。path / colors の代わりに使う)
+ *   fill: 塗りの色、stroke: 縁取りするか、clip: この形で切り抜いて描く
+ * outline: layers の縁取りの色
+ * direction: 進む向き ('right' または 'left'。形は右向きに描いておく)
  * veil: 中身の切り替えを隠す幕の色
  * count: 粒の数の既定値
  * size: 粒の大きさ (カバーの短い辺に対する割合)
+ * timeScale: 所要時間の duration に対する倍率 (省略時は FUBUKI_TIME_SCALE)
  * motion: 動きの値の範囲 [最小, 最大]
  */
 const KINDS = {
@@ -40,7 +64,7 @@ const KINDS = {
     colors: ['#f9c9d4', '#f5b2c2', '#fbdbe3', '#f2a0b5'],
     veil: '#fbe6ec',
     count: 40,
-    size: 0.07,
+    size: 0.105,
     motion: {
       style: 'flutter',
       drop: [0.1, 0.45],
@@ -57,7 +81,7 @@ const KINDS = {
     colors: ['#f6c945', '#f2b51e', '#f9d867', '#e9a90f'],
     veil: '#fbf1cf',
     count: 30,
-    size: 0.09,
+    size: 0.135,
     motion: {
       style: 'flutter',
       drop: [0.25, 0.6],
@@ -67,14 +91,14 @@ const KINDS = {
       flipFreq: [1, 4],
     },
   },
-  // 右を向いて飛ぶ千鳥 (丸い胴に、後ろへ流れる 2 枚の翼)
+  // 右を向いて飛ぶ白い千鳥 (丸い胴に、後ろへ流れる 2 枚の翼)。幕は空の水色
   chidori: {
     path: 'M2 13C5 16 12 18 17 15C19 14 21 12 22 10L24 9.5L22 9C21 7 19 6 17 7C15 4 12 1 8 1C10 3 11 5 11 7C8 4 5 3 2 3C4 5 6 7 7 9C5 10 3 11 2 13Z',
     viewBox: [24, 19],
-    colors: ['#2b3f6b', '#3a5288', '#1f2f52'],
-    veil: '#e6ebf3',
+    colors: ['#ffffff', '#f3f8fc', '#e6f0f8'],
+    veil: '#93cdef',
     count: 20,
-    size: 0.11,
+    size: 0.165,
     motion: {
       style: 'flap',
       drop: [-0.15, 0.1],
@@ -83,13 +107,37 @@ const KINDS = {
       flapFreq: [6, 10],
     },
   },
+  // 右から左へ泳ぐクマノミの群れ
+  gyogun: {
+    layers: [
+      { path: CLOWNFISH.fins, fill: '#f47a20', stroke: true },
+      { path: CLOWNFISH.body, fill: '#f47a20' },
+      { path: CLOWNFISH.bands, fill: '#ffffff', stroke: true, clip: CLOWNFISH.body },
+      { path: CLOWNFISH.body, stroke: true },
+      { path: CLOWNFISH.eye, fill: '#1a1a1a' },
+    ],
+    outline: '#1a1a1a',
+    viewBox: [32, 18],
+    direction: 'left',
+    veil: '#dcf0f6',
+    count: 60,
+    size: 0.2,
+    timeScale: 1, // 魚群は duration どおりの時間で泳ぎ抜ける
+    // 上下には動かず、一直線に横へ泳ぐ
+    motion: {
+      style: 'swim',
+      drop: [0, 0],
+      swayAmp: [0, 0],
+      swayFreq: [0, 0],
+    },
+  },
 };
 
 /** 吹雪の種類か */
 export const isFubukiType = type => Object.hasOwn(KINDS, type);
 
 /**
- * wipeParams の WIPE_TYPES に加える定義 (sakura / icho / chidori、末尾の数値は粒の数)
+ * wipeParams の WIPE_TYPES に加える定義 (sakura / icho / chidori / gyogun、末尾の数値は粒の数)
  */
 export const FUBUKI_WIPE_TYPES = Object.entries(KINDS).map(
   ([type, kind]) => ({
@@ -129,8 +177,51 @@ const createParticleMotion = (motion, lane, laneWidth) => {
     spin: motion.spin ? pick(motion.spin) : 0, // 横切る間に回る回数
     flipFreq: motion.flipFreq ? pick(motion.flipFreq) : 0, // 裏返る回数
     flapFreq: motion.flapFreq ? pick(motion.flapFreq) : 0, // 羽ばたく回数
-    scale: random(0.6, 1.2),
+    scale: random(MIN_SCALE, MAX_SCALE),
   };
+};
+
+/**
+ * 複数の色の形を重ねて描く (変換は設定済み)
+ * @param {CanvasRenderingContext2D} ctx
+ * @param {Object[]} layers
+ * @param {string} outline 縁取りの色
+ */
+const drawLayers = (ctx, layers, outline) => {
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 0.6;
+  ctx.lineJoin = 'round';
+  for (const layer of layers) {
+    const path = new Path2D(layer.path);
+    if (layer.clip) {
+      ctx.save();
+      ctx.clip(new Path2D(layer.clip));
+    }
+    if (layer.fill) {
+      ctx.fillStyle = layer.fill;
+      ctx.fill(path);
+    }
+    if (layer.stroke) ctx.stroke(path);
+    if (layer.clip) ctx.restore();
+  }
+};
+
+/**
+ * 複数の色で描く形を、あらかじめ 1 枚の画像 (canvas) に描いておく。
+ * 毎フレーム形を重ねて描くより、画像を貼るほうが大幅に軽い
+ * @param {Object} kind
+ * @param {number} scale viewBox の 1 に対する画素数 (いちばん大きく描くときに合わせる)
+ * @returns {HTMLCanvasElement}
+ */
+const createSprite = (kind, scale) => {
+  const [vbWidth, vbHeight] = kind.viewBox;
+  const sprite = document.createElement('canvas');
+  sprite.width = Math.ceil(vbWidth * scale);
+  sprite.height = Math.ceil(vbHeight * scale);
+  const ctx = sprite.getContext('2d');
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  drawLayers(ctx, kind.layers, kind.outline);
+  return sprite;
 };
 
 /**
@@ -153,17 +244,20 @@ const spawn = (cover, kind, count) => {
   cover.append(canvas);
 
   const [vbWidth, vbHeight] = kind.viewBox;
+  // viewBox を粒の大きさに合わせる倍率
+  const unit = Math.max(10, Math.min(width, height) * kind.size) / vbWidth;
   return {
     canvas,
     ctx,
-    path: new Path2D(kind.path),
+    path: kind.path && new Path2D(kind.path),
+    sprite: kind.layers && createSprite(kind, unit * MAX_SCALE * dpr),
+    mirror: kind.direction === 'left',
     vbWidth,
     vbHeight,
-    // viewBox を粒の大きさに合わせる倍率
-    unit: Math.max(10, Math.min(width, height) * kind.size) / vbWidth,
+    unit,
     style: kind.motion.style,
     particles: Array.from({ length: count }, (_, i) => ({
-      color: kind.colors[i % kind.colors.length],
+      color: kind.colors?.[i % kind.colors.length],
       motion: createParticleMotion(kind.motion, i / count, 1 / count),
     })),
     width,
@@ -178,6 +272,10 @@ const spawn = (cover, kind, count) => {
  */
 const pose = (style, m, t) => {
   const wave = freq => Math.sin(t * Math.PI * 2 * freq + m.phase);
+  if (style === 'swim') {
+    // 傾けずに、まっすぐ横へ進む
+    return { rotate: 0, scaleX: 1, scaleY: 1 };
+  }
   if (style === 'flap') {
     // 羽ばたきを縦の伸び縮みで表し、上下の揺れに合わせて少し傾ける
     return {
@@ -198,20 +296,23 @@ const pose = (style, m, t) => {
  * 進み具合 progress (0〜1) のときの粒を描く
  */
 const render = (state, progress) => {
-  const { ctx, path, vbWidth, vbHeight, unit, style, width, height, dpr } =
-    state;
+  const { ctx, path, sprite, mirror, vbWidth, vbHeight, unit } = state;
+  const { style, width, height, dpr } = state;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   for (const { color, motion: m } of state.particles) {
     const t = (progress - m.start) / m.life;
     if (t <= 0 || t >= 1) continue;
-    const x = (m.fromX + (m.toX - m.fromX) * t) * width;
+    const ratioX = m.fromX + (m.toX - m.fromX) * t;
+    // 左へ進む種類は、左右を反転した位置に、左向きにして描く
+    const x = (mirror ? 1 - ratioX : ratioX) * width;
     const y =
       (m.fromY +
         m.drop * t +
         Math.sin(t * Math.PI * 2 * m.swayFreq + m.phase) * m.swayAmp) *
       height;
-    const { rotate, scaleX, scaleY } = pose(style, m, t);
+    const { rotate, scaleY, ...rest } = pose(style, m, t);
+    const scaleX = mirror ? -rest.scaleX : rest.scaleX;
     const s = dpr * unit * m.scale;
     const cos = Math.cos(rotate);
     const sin = Math.sin(rotate);
@@ -224,8 +325,12 @@ const render = (state, progress) => {
       dpr * y
     );
     ctx.translate(-vbWidth / 2, -vbHeight / 2);
-    ctx.fillStyle = color;
-    ctx.fill(path);
+    if (sprite) {
+      ctx.drawImage(sprite, 0, 0, vbWidth, vbHeight);
+    } else {
+      ctx.fillStyle = color;
+      ctx.fill(path);
+    }
   }
 };
 
@@ -243,7 +348,7 @@ export const addFubukiSequence = (
   settings
 ) => {
   const kind = KINDS[params.type];
-  const total = params.duration * FUBUKI_TIME_SCALE;
+  const total = params.duration * (kind.timeScale ?? FUBUKI_TIME_SCALE);
 
   // 中身の切り替えを隠す幕
   const veil = document.createElement('span');

@@ -114,23 +114,82 @@ describe('吹雪のワイプ', () => {
 
   /** canvas の描画を記録する偽物 */
   let fills;
+  let calls;
   beforeEach(() => {
     document.head.innerHTML = '';
     document.body.className = '';
     globalThis.__reducedMotion = false;
     fills = 0;
+    calls = {
+      transforms: [],
+      stroke: 0,
+      clip: 0,
+      save: 0,
+      restore: 0,
+      drawImage: 0,
+    };
     vi.stubGlobal('Path2D', class {});
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
       function () {
         return {
           canvas: this,
-          setTransform() {},
+          setTransform: (...args) => calls.transforms.push(args),
           clearRect() {},
           translate() {},
           fill: () => fills++,
+          stroke: () => calls.stroke++,
+          clip: () => calls.clip++,
+          save: () => calls.save++,
+          restore: () => calls.restore++,
+          drawImage: () => calls.drawImage++,
         };
       }
     );
+  });
+
+  it('魚群は右から入ってきて、左を向いて泳ぐ。クマノミを色を重ねて描く', async () => {
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 300,
+      height: 200,
+    });
+    document.body.innerHTML =
+      '<div class="wipe au-gyogun"><img src="x.jpg"></div>';
+    const AnimationUtils = await loadAnimationUtils();
+    const instance = new AnimationUtils({ useLoading: false });
+    instance.triggerAnimations();
+    const [trigger] = ScrollTrigger.getAll();
+
+    // 魚群は duration (0.6 秒) どおりの時間で泳ぎ抜ける
+    expect(trigger.animation.duration()).toBeCloseTo(0.6);
+
+    trigger.animation.progress(0.1);
+    // クマノミは最初に 1 度だけ画像に描いておく
+    // (体・ひれ・目の塗り、縁取り、帯を体の形で切り抜く)
+    expect(fills).toBeGreaterThan(0);
+    expect(calls.stroke).toBeGreaterThan(0);
+    expect(calls.clip).toBeGreaterThan(0);
+    expect(calls.save).toBe(calls.restore);
+    // 最初の setTransform は画像に描くとき、次は画面を消すための初期化なので除く
+    const fish = calls.transforms.slice(2);
+    expect(fish.length).toBeGreaterThan(0);
+    expect(calls.drawImage).toBe(fish.length); // 1 匹ずつ画像を貼る
+    for (const [a, b, c, , e] of fish) {
+      expect(a).toBeLessThan(0); // 左右反転 (左向き)
+      expect(Math.abs(b)).toBe(0); // 傾けない
+      expect(Math.abs(c)).toBe(0);
+      expect(e).toBeGreaterThan(150); // 始まってすぐは右半分にいる
+    }
+
+    // 次のフレームでは形を描き直さず、画像を貼るだけ
+    const before = { fills, stroke: calls.stroke };
+    calls.transforms = [];
+    trigger.animation.progress(0.2);
+    expect({ fills, stroke: calls.stroke }).toEqual(before);
+
+    // 上下には動かない (さっき泳いでいた魚は、同じ高さのまま泳いでいる)
+    const heightsNow = new Set(calls.transforms.slice(1).map(t => t[5]));
+    for (const [, , , , , f] of fish) expect(heightsNow).toContain(f);
+    instance.destroy();
   });
   afterEach(() => {
     vi.unstubAllGlobals();

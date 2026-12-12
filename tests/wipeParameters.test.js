@@ -57,6 +57,8 @@ describe('wipe のパラメータ', () => {
     [['icho12'], { type: 'icho', particles: 12 }],
     [['chidori'], { type: 'chidori', particles: 20 }],
     [['chidori5'], { type: 'chidori', particles: 5 }],
+    [['gyogun'], { type: 'gyogun', particles: 60 }],
+    [['gyogun100'], { type: 'gyogun', particles: 100 }],
     [['sakura500'], { type: 'sakura', particles: 200 }], // 上限は 200
     [['sakura0'], { type: 'sakura', particles: 1 }], // 0 以下は 1
     // stripe などと併用した場合は stripe → windmill → ripple → 吹雪 の順で優先する
