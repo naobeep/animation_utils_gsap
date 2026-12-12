@@ -51,7 +51,8 @@ export const resolveStyleOptions = settings => {
 export const createStyleOptions = (userOptions = {}, classNames) => {
   const { loadingType, ...rest } = userOptions;
   const loadingPattern = LOADING_PATTERNS[resolveLoadingType(loadingType)](
-    classNames.loadingColorRefs
+    classNames.loadingColorRefs,
+    { progress: classNames.loadingProgressVar }
   );
   const withPattern = mergeOptions(defaultOptions, {
     styles: { pace: loadingPattern.pace },
