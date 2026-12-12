@@ -49,8 +49,7 @@ export const setStyle = (userOptions = {}, classNames) => {
   const styleText = generateStyleText(options, classNames);
 
   // スタイルをDOMに適用
-  const head = document.querySelector('head');
   const style = document.createElement('style');
-  style.innerHTML = styleText;
-  head.append(style);
+  style.textContent = styleText;
+  document.head.append(style);
 };

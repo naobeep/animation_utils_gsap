@@ -1,163 +1,86 @@
-// スタイルテキスト生成関数
-import { generateKeyframes } from './keyframeGenerator';
-import { generateAnimationCSS } from './animationCss';
+/**
+ * ライブラリが head に追加する CSS を作る
+ */
+import { generateKeyframes, toAnimationDeclarations } from './keyframes';
 import { objectToCss } from './cssUtils';
+
+/** ローディング画面のアニメーション名 */
+const LOADING_ANIMATION = 'loading';
+
+/**
+ * セレクタと宣言から CSS のルールを作る
+ * @param {string} selector
+ * @param {Object} declarations
+ * @returns {string}
+ */
+const rule = (selector, declarations) =>
+  `${selector}{${objectToCss(declarations)}}`;
 
 /**
  * スタイルテキストを生成
- * @param {Object} options - スタイル設定オプション
- * @param {Object} classNames - 自動生成クラス名(createClassNames の戻り値)
+ * @param {Object} options スタイル設定 (defaultOptions とマージしたもの)
+ * @param {Object} classNames 自動生成クラス名 (createClassNames の戻り値)
  * @return {string} 生成されたスタイルテキスト
  */
 export const generateStyleText = (options, classNames) => {
-  // アニメーション関連のCSSを生成
-  const keyframeAnimationCss = generateAnimationsCSS(options.animations);
-
-  // 各スタイルブロックをCSSに変換
-  const styles = options.styles;
-
-  // 共通スタイル
-  const commonCss = generateCommonStyles(styles.common, classNames);
-
-  // アニメーションスタイル
-  const animationTypeCss = generateAnimationStyles(
-    styles.animationTypes,
-    classNames
-  );
-
-  // Paceローダースタイル
-  const paceCss = generatePaceStyles(styles.pace, options, classNames);
-
-  // 全てのCSSを結合
-  return `${commonCss}${animationTypeCss}${paceCss}${keyframeAnimationCss.loadingKeyframes}`;
+  const { styles, animations } = options;
+  return [
+    generateCommonStyles(styles.common, classNames),
+    generateAnimationStyles(styles.animationTypes, classNames),
+    generatePaceStyles(styles.pace, options, classNames),
+    generateKeyframes(LOADING_ANIMATION, animations.loading.keyframes),
+  ].join('');
 };
 
 /**
- * 共通スタイルの生成
- * @param {Object} commonStyles - 共通スタイル設定
- * @param {Object} classNames - 自動生成クラス名
- * @return {string} 生成されたCSS
+ * 共通スタイル (単語のまとまり・読み上げ用テキスト・ワイプの部品)
+ * @param {Object} common styles.common
+ * @param {Object} names 自動生成クラス名
+ * @return {string}
  */
-const generateCommonStyles = (commonStyles, classNames) => {
-  const {
-    cover,
-    wipeWrapper,
-    wipeWrapperLists,
-    wipeWrapperNonLists,
-    screenReaderText,
-    word,
-  } = commonStyles;
-  const names = classNames;
-
-  return `
-.${names.word}{${objectToCss(word)}}
-.${names.srText}{${objectToCss(screenReaderText)}}
-.${names.cover}{${objectToCss(cover)}}
-.${names.wipeWrapper}{${objectToCss(wipeWrapper)}}
-.${names.wipeWrapper} ol,.${names.wipeWrapper} ul{${objectToCss(wipeWrapperLists)}}
-.${names.wipeWrapper}>:not(ul):not(ol){${objectToCss(wipeWrapperNonLists)}}
+const generateCommonStyles = (common, names) => `
+${rule(`.${names.word}`, common.word)}
+${rule(`.${names.srText}`, common.screenReaderText)}
+${rule(`.${names.cover}`, common.cover)}
+${rule(`.${names.wipeWrapper}`, common.wipeWrapper)}
+${rule(`.${names.wipeWrapper} ol,.${names.wipeWrapper} ul`, common.wipeWrapperLists)}
+${rule(`.${names.wipeWrapper}>:not(ul):not(ol)`, common.wipeWrapperNonLists)}
 `;
-};
 
 /**
- * アニメーションスタイルの生成
- * @param {Object} animStyles - アニメーションスタイル設定
- * @param {Object} classNames - 自動生成クラス名
- * @return {string} 生成されたCSS
+ * アニメーションする要素の初期状態 (アニメーションが始まるまで隠す)
+ * styles.animationTypes を上書きしても隠れるよう、先にまとめて opacity: 0 にする
+ * @param {Object} types styles.animationTypes
+ * @param {Object} names 自動生成クラス名
+ * @return {string}
  */
-const generateAnimationStyles = (animStyles, classNames) => {
-  const { boxAnimation, char, textAnimation, wipeItem } = animStyles;
-  const names = classNames;
-
-  return `
-.box-animation,.${names.char},.pace-running>:not(.pace),.text-animation,.${names.wipeItem},body{${objectToCss(
-    { opacity: 0 }
-  )}}
-.${names.char}{${objectToCss(char)}}
-.box-animation{${objectToCss(boxAnimation)}}
-.text-animation{${objectToCss(textAnimation)}}
-.${names.wipeItem}{${objectToCss(wipeItem)}}
+const generateAnimationStyles = (types, names) => `
+${rule(`.box-animation,.${names.char},.pace-running>:not(.pace),.text-animation,.${names.wipeItem},body`, { opacity: 0 })}
+${rule(`.${names.char}`, types.char)}
+${rule('.box-animation', types.boxAnimation)}
+${rule('.text-animation', types.textAnimation)}
+${rule(`.${names.wipeItem}`, types.wipeItem)}
 `;
-};
 
 /**
- * Paceローダーのスタイル生成
- * @param {Object} paceStyles - Paceスタイル設定
- * @param {Object} options - 全体オプション
- * @param {Object} classNames - 自動生成クラス名
- * @return {string} 生成されたCSS
+ * ローディング画面 (Pace) のスタイル
+ * @param {Object} pace styles.pace
+ * @param {Object} options スタイル設定 (色とアニメーション)
+ * @param {Object} names 自動生成クラス名
+ * @return {string}
  */
-const generatePaceStyles = (paceStyles, options, classNames) => {
-  const {
-    base,
-    inactive,
-    progress,
-    progressAfter,
-    progressInner,
-    running,
-    runningContainer,
-    done,
-    doneContainer,
-  } = paceStyles;
-
-  // 動的なスタイル値を設定
-  const paceProgressStyle = {
-    ...progress,
-    color: options.progressColor,
-  };
-
-  const paceProgressInnerStyle = {
-    ...progressInner,
-    backgroundColor: options.progressBarColor,
-  };
-
-  const paceRunningStyle = {
-    ...running,
-    backgroundColor: options.backgroundColor,
-  };
-
-  // loadingアニメーションのCSSを取得
-  const loadingAnimation = generateAnimationCSS(
-    'loading',
-    options.animations.loading
-  );
-  paceProgressInnerStyle.animation = loadingAnimation
-    .split('animation:')[1]
-    .trim();
-
-  return `
-.pace{${objectToCss(base)}}
-.pace.pace-inactive{${objectToCss(inactive)}}
-.pace .pace-progress{${objectToCss(paceProgressStyle)}}
-.pace .pace-progress:after{${objectToCss(progressAfter)}}
-.pace-progress-inner{${objectToCss(paceProgressInnerStyle)}}
-.pace-running{${objectToCss(paceRunningStyle)}}
-.pace-running>:not(.pace){${objectToCss(runningContainer)}}
-.pace-done{${objectToCss(done)}}
-.pace-done:not(.${classNames.loaded})>:not(.pace){${objectToCss(doneContainer)}}
+const generatePaceStyles = (pace, options, names) => `
+${rule('.pace', pace.base)}
+${rule('.pace.pace-inactive', pace.inactive)}
+${rule('.pace .pace-progress', { ...pace.progress, color: options.progressColor })}
+${rule('.pace .pace-progress:after', pace.progressAfter)}
+${rule('.pace-progress-inner', {
+  ...pace.progressInner,
+  backgroundColor: options.progressBarColor,
+  ...toAnimationDeclarations(LOADING_ANIMATION, options.animations.loading),
+})}
+${rule('.pace-running', { ...pace.running, backgroundColor: options.backgroundColor })}
+${rule('.pace-running>:not(.pace)', pace.runningContainer)}
+${rule('.pace-done', pace.done)}
+${rule(`.pace-done:not(.${names.loaded})>:not(.pace)`, pace.doneContainer)}
 `;
-};
-
-/**
- * 全てのアニメーションCSSを生成
- * @param {Object} animations - アニメーション設定オブジェクト
- * @return {Object} 生成されたアニメーションCSS
- */
-const generateAnimationsCSS = animations => {
-  const result = {};
-
-  // 各アニメーションに対してCSSとキーフレームを生成
-  for (const animName in animations) {
-    const animSettings = animations[animName];
-    result[`${animName}Animation`] = generateAnimationCSS(
-      animName,
-      animSettings
-    );
-    result[`${animName}Keyframes`] = generateKeyframes(
-      animName,
-      animSettings.keyframes
-    );
-  }
-
-  return result;
-};

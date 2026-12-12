@@ -51,6 +51,11 @@ describe('ローディング画面のスタイル設定', () => {
     expect(css).toContain('animation:3s linear infinite loading');
   });
 
+  it('ローディングのアニメーションに足した項目は、ローダーの宣言に加える', () => {
+    const css = cssOf({ animations: { loading: { animationDelay: '1s' } } });
+    expect(css).toContain('animation:1.5s linear infinite loading;animation-delay:1s}');
+  });
+
   it('従来の styles の中に書く形式でも同じ CSS になる', () => {
     expect(cssOf({ styles: custom })).toBe(cssOf(custom));
   });
