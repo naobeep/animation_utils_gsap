@@ -29,6 +29,9 @@ import { createEaseGraph, easeRange } from './easeGraph';
  *   - ease: 設定値からイージングを作る (あればグラフを表示する)
  */
 
+/** loadingImage の見本に使う画像 */
+const SAMPLE_LOGO = './assets/images/loading-logo.svg';
+
 /** @type {Object<string, Preview>} */
 const PREVIEWS = {
   duration: {
@@ -183,10 +186,23 @@ const PREVIEWS = {
   },
   loadingType: {
     kind: 'loader',
-    base: { useLoading: true },
+    // logo を選んだときに出す画像も渡しておく
+    base: { useLoading: true, loadingImage: SAMPLE_LOGO },
     // 選択肢はライブラリのパターン一覧から作る (パターンを足せば自動で増える)
     params: [{ type: 'select', options: Object.keys(LOADING_PATTERNS), value: 'ring' }],
-    note: 'ローディング画面の見本です（左右とも useLoading: true）。',
+    note: 'ローディング画面の見本です（左右とも useLoading: true。logo の画像は loadingImage で指定します）。',
+  },
+  loadingImage: {
+    kind: 'loader',
+    base: { useLoading: true, loadingType: 'logo' },
+    params: [
+      {
+        type: 'select',
+        options: [SAMPLE_LOGO, './assets/images/komorebi-logo.svg'],
+        value: SAMPLE_LOGO,
+      },
+    ],
+    note: 'ローディング画面の見本です（左右とも useLoading: true、loadingType: \'logo\'）。画像を指定しないと logo は使えず、default のローディング画面になります。',
   },
   backgroundColor: {
     kind: 'loader',

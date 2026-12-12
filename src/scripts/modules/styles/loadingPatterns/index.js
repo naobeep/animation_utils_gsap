@@ -15,10 +15,11 @@ import { barPattern } from './bar';
 import { dotsPattern } from './dots';
 import { ringPattern } from './ring';
 import { ripplePattern } from './ripple';
+import { logoPattern } from './logo';
 
 /**
  * @typedef {{ bg: string, text: string, item: string, accent: string }} LoadingColors
- * @typedef {{ progress: string }} LoadingVars パターンが使う CSS 変数名 (接頭辞付き)
+ * @typedef {{ progress: string, image: string }} LoadingVars パターンが使う CSS 変数名 (接頭辞付き)
  * @typedef {{
  *   pace: Object<string, Object>,
  *   animation: Object,
@@ -34,7 +35,11 @@ export const LOADING_PATTERNS = {
   dots: dotsPattern,
   ring: ringPattern,
   ripple: ripplePattern,
+  logo: logoPattern,
 };
+
+/** loadingImage が必要なパターン */
+export const IMAGE_LOADING_TYPES = ['logo'];
 
 export const DEFAULT_LOADING_TYPE = 'default';
 

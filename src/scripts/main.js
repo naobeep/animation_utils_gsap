@@ -6,4 +6,9 @@ import { AnimationUtils } from './animation.utils';
 const loadingType =
   new URLSearchParams(location.search).get('loading') ?? undefined;
 
-new AnimationUtils({ useLoading: true, loadingType });
+new AnimationUtils({
+  useLoading: true,
+  loadingType,
+  // ?loading=logo で出す画像
+  loadingImage: './assets/images/loading-logo.svg',
+});

@@ -82,6 +82,9 @@ export const createClassNames = ({ classPrefix, legacyClassNames }) => {
     /** ローディング画面の進み具合 (0%〜99%) の CSS 変数名。ring などのパターンが使う */
     loadingProgressVar: `--${classPrefix}loading-progress`,
 
+    /** ローディング画面に出す画像 (url(...)) の CSS 変数名。logo パターンが使う */
+    loadingImageVar: `--${classPrefix}loading-image`,
+
     /** ローディング画面の色の参照 (例: { bg: 'var(--au-loading-bg)', ... }) */
     loadingColorRefs: Object.fromEntries(
       Object.entries(loadingColorVars).map(([key, name]) => [

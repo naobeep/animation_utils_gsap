@@ -80,6 +80,14 @@ const PACE_SELECTORS = [
 ];
 
 /**
+ * URL を CSS の url() にする (引用符とバックスラッシュ・改行をエスケープする)
+ * @param {string} url
+ * @returns {string}
+ */
+const toCssUrl = url =>
+  `url("${String(url).replace(/["\\\n\r]/g, char => `\\${char.charCodeAt(0).toString(16)} `)}")`;
+
+/**
  * ローディング画面の色の CSS 変数を定義する
  * :where() で詳細度を 0 にし、利用者の CSS (:root や body) で上書きできるようにする
  * @param {Object} options スタイル設定
@@ -94,6 +102,10 @@ const generateLoadingColorVars = (options, names) => {
     [vars.item]: options.progressBarColor,
     [vars.accent]: options.progressAccentColor,
   };
+  // 画像は指定されたときだけ定義する (利用者の CSS で指定することもできる)
+  if (options.loadingImage) {
+    values[names.loadingImageVar] = toCssUrl(options.loadingImage);
+  }
   const declarations = Object.entries(values)
     .map(([name, value]) => `${name}:${value}`)
     .join(';');

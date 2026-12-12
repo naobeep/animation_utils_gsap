@@ -237,11 +237,12 @@ new AnimationUtils({ legacyClassNames: true });
 | division | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
 | rings | rippleユーティリティ使用時のデフォルトの輪の数 | 1 |
 | **ローディング画面** | ローディング画面の設定 | - |
-| loadingType | ローディング画面の種類。`"default"`（数字の上で図形が伸び縮みする）/ `"bar"`（読み込みの進み具合に合わせて線が伸びる）/ `"dots"`（3つの点が順に跳ねる。数字は出さない）/ `"ring"`（読み込みの進み具合に合わせて円が塗られる）/ `"ripple"`（中心から輪が広がる。数字は出さない） | "default" |
+| loadingType | ローディング画面の種類。`"default"`（数字の上で図形が伸び縮みする）/ `"bar"`（読み込みの進み具合に合わせて線が伸びる）/ `"dots"`（3つの点が順に跳ねる。数字は出さない）/ `"ring"`（読み込みの進み具合に合わせて円が塗られる）/ `"ripple"`（中心から輪が広がる。数字は出さない）/ `"logo"`（`loadingImage` の画像の上を光沢が走り、その下に線を伸ばす） | "default" |
+| loadingImage | `loadingType: "logo"` のときに中央に出す画像（ロゴなど）の URL。指定しないと `"logo"` は使えず、`"default"` になる | "" |
 | backgroundColor | ローディング画面の背景色 | "#070f26" |
 | progressColor | 進捗(%)の文字色 | "#fff" |
 | progressBarColor | ローダーの図形・線・点の色 | "#0072bc" |
-| progressAccentColor | ローダーの2色目（default：図形の変化先の色、bar・ring：下地と流れる光の色、dots：跳ねた点の色、ripple：広がった輪の色） | "#fff" |
+| progressAccentColor | ローダーの2色目（default：図形の変化先の色、bar・ring：下地と流れる光の色、dots：跳ねた点の色、ripple：広がった輪の色、logo：光沢と線の下地の色） | "#fff" |
 | styles | 生成する CSS の上書き。`common` / `animationTypes` / `pace` ごとに、プロパティをキャメルケースで指定する。指定したプロパティだけが既定値に上書きされる。 | - |
 | animations | ローディングアニメーションの上書き。`loading` に `duration`(秒) / `timing` / `iterations` / `keyframes`(キーは %)を指定する。 | - |
 
@@ -260,7 +261,13 @@ new AnimationUtils({
 });
 ```
 
-ローディング画面の色は CSS 変数（`--au-loading-bg` / `--au-loading-text` / `--au-loading-item` / `--au-loading-accent`、接頭辞は `classPrefix`）で渡しているので、CSS から上書きすることもできます。
+ローディング画面の色は CSS 変数（`--au-loading-bg` / `--au-loading-text` / `--au-loading-item` / `--au-loading-accent`、接頭辞は `classPrefix`）で渡しているので、CSS から上書きすることもできます。`logo` の画像も `--au-loading-image`（例：`url("./logo.svg")`）で指定できます。
+
+`logo` の画像は、読み込まれるまで表示されません（その間は線だけが出ます）。SVG などの軽い画像を使い、`<head>` で先に読み込んでおくと、すぐに表示されます。
+
+```HTML
+<link rel="preload" as="image" href="./logo.svg" />
+```
 
 ```CSS
 :root {
@@ -343,6 +350,10 @@ new AnimationUtils({
 | replay | テキスト・ボックス・ワイプ | 発火地点より上にスクロールして戻ると最初の状態に戻り、もう一度入ってくると再生し直す。scrub（leave- を含む）とは併用できない |
 
 ## change log
+
+- 5.9.0 20261212
+  - ローディング画面に `logo`（指定した画像の上を光沢が走り、その下に読み込みの進み具合に合わせて線を伸ばす）を追加
+  - ロゴなどの画像を指定する `loadingImage` を追加
 
 - 5.8.0 20261212
   - ローディング画面に `ring`（読み込みの進み具合に合わせて円が塗られる）と `ripple`（中心から輪が広がる）を追加
