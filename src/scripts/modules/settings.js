@@ -4,7 +4,7 @@
  * classPrefix: string,
  * legacyClassNames: boolean,
  * useLoading: boolean,
- * loadingType: 'default'|'bar'|'dots',
+ * loadingType: 'default'|'bar'|'dots'|'ring'|'ripple',
  * backConfig: number,
  * duration: number,
  * elasticConfig: [number, number],

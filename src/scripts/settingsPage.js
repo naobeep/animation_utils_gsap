@@ -7,6 +7,7 @@ import { Back, Elastic } from 'gsap';
 import { SlowMo } from 'gsap/EasePack.js';
 import { defaultSettings } from './modules/settings';
 import { defaultOptions } from './modules/styles/defaultOptions';
+import { LOADING_PATTERNS } from './modules/styles/loadingPatterns';
 import { createEaseGraph, easeRange } from './easeGraph';
 
 /**
@@ -183,7 +184,8 @@ const PREVIEWS = {
   loadingType: {
     kind: 'loader',
     base: { useLoading: true },
-    params: [{ type: 'select', options: ['default', 'bar', 'dots'], value: 'bar' }],
+    // 選択肢はライブラリのパターン一覧から作る (パターンを足せば自動で増える)
+    params: [{ type: 'select', options: Object.keys(LOADING_PATTERNS), value: 'ring' }],
     note: 'ローディング画面の見本です（左右とも useLoading: true）。',
   },
   backgroundColor: {

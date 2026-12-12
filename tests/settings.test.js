@@ -146,6 +146,37 @@ describe('ローディング画面の種類 (loadingType)', () => {
     expect(css).not.toContain('attr(data-progress-text)');
   });
 
+  it('ring は進み具合 (data-progress) ごとに CSS 変数を決め、円を塗る', () => {
+    const css = cssOf({ loadingType: 'ring' });
+    expect(css).toContain(
+      "@property --au-loading-progress{syntax:'<percentage>';inherits:false;initial-value:0%}"
+    );
+    expect(css).toContain(
+      '.pace .pace-progress[data-progress="42"] .pace-progress-inner{--au-loading-progress:42%}'
+    );
+    expect(css).toContain(
+      'conic-gradient(var(--au-loading-item) var(--au-loading-progress),transparent 0)'
+    );
+    expect(css).toMatch(/\.pace \.pace-activity\{[^}]*animation:1\.2s linear infinite loading\}/);
+    expect(css).toContain('attr(data-progress-text)');
+  });
+
+  it('ring の CSS 変数にも接頭辞が付く', () => {
+    const css = cssOf({ loadingType: 'ring', classPrefix: 'x-' });
+    expect(css).toContain('@property --x-loading-progress{');
+    expect(css).toContain('{--x-loading-progress:42%}');
+  });
+
+  it('ripple は3つの輪を、ずらして広げる', () => {
+    const css = cssOf({ loadingType: 'ripple' });
+    expect(css).toMatch(
+      /\.pace \.pace-progress:before\{content:"";[^}]*infinite loading;animation-delay:-1\.2s\}/
+    );
+    expect(css).toMatch(/\.pace-progress-inner\{[^}]*animation-delay:-0\.6s\}/);
+    expect(css).toContain('border-color: var(--au-loading-accent);');
+    expect(css).not.toContain('attr(data-progress-text)');
+  });
+
   it('パターンの上に styles と animations の上書きが重なる', () => {
     const css = cssOf({
       loadingType: 'bar',

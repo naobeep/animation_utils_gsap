@@ -237,11 +237,11 @@ new AnimationUtils({ legacyClassNames: true });
 | division | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
 | rings | rippleユーティリティ使用時のデフォルトの輪の数 | 1 |
 | **ローディング画面** | ローディング画面の設定 | - |
-| loadingType | ローディング画面の種類。`"default"`（数字の上で図形が伸び縮みする）/ `"bar"`（読み込みの進み具合に合わせて線が伸びる）/ `"dots"`（3つの点が順に跳ねる。数字は出さない） | "default" |
+| loadingType | ローディング画面の種類。`"default"`（数字の上で図形が伸び縮みする）/ `"bar"`（読み込みの進み具合に合わせて線が伸びる）/ `"dots"`（3つの点が順に跳ねる。数字は出さない）/ `"ring"`（読み込みの進み具合に合わせて円が塗られる）/ `"ripple"`（中心から輪が広がる。数字は出さない） | "default" |
 | backgroundColor | ローディング画面の背景色 | "#070f26" |
 | progressColor | 進捗(%)の文字色 | "#fff" |
 | progressBarColor | ローダーの図形・線・点の色 | "#0072bc" |
-| progressAccentColor | ローダーの2色目（default：図形の変化先の色、bar：線の下地と流れる光の色、dots：跳ねた点の色） | "#fff" |
+| progressAccentColor | ローダーの2色目（default：図形の変化先の色、bar・ring：下地と流れる光の色、dots：跳ねた点の色、ripple：広がった輪の色） | "#fff" |
 | styles | 生成する CSS の上書き。`common` / `animationTypes` / `pace` ごとに、プロパティをキャメルケースで指定する。指定したプロパティだけが既定値に上書きされる。 | - |
 | animations | ローディングアニメーションの上書き。`loading` に `duration`(秒) / `timing` / `iterations` / `keyframes`(キーは %)を指定する。 | - |
 
@@ -343,6 +343,9 @@ new AnimationUtils({
 | replay | テキスト・ボックス・ワイプ | 発火地点より上にスクロールして戻ると最初の状態に戻り、もう一度入ってくると再生し直す。scrub（leave- を含む）とは併用できない |
 
 ## change log
+
+- 5.8.0 20261212
+  - ローディング画面に `ring`（読み込みの進み具合に合わせて円が塗られる）と `ripple`（中心から輪が広がる）を追加
 
 - 5.7.0 20261212
   - ローディング画面の種類を選ぶ `loadingType` を追加（`"default"` / `"bar"` / `"dots"`）

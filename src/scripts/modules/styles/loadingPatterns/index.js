@@ -1,7 +1,7 @@
 /**
  * ローディング画面の種類 (loadingType)
  *
- * 各パターンは色 (CSS 変数の参照) を受け取り、次の形を返す。
+ * 各パターンは色 (CSS 変数の参照) と CSS 変数名を受け取り、次の形を返す。
  * - pace: styles.pace に重ねるスタイル (キーは styleGenerator の PACE_SELECTORS)
  * - animation: ローディングのアニメーション (styles/keyframes.js の形)
  * - animationTargets: アニメーションを付ける pace のキーと、その開始の遅れ (秒)
@@ -13,9 +13,12 @@
 import { defaultPattern } from './default';
 import { barPattern } from './bar';
 import { dotsPattern } from './dots';
+import { ringPattern } from './ring';
+import { ripplePattern } from './ripple';
 
 /**
  * @typedef {{ bg: string, text: string, item: string, accent: string }} LoadingColors
+ * @typedef {{ progress: string }} LoadingVars パターンが使う CSS 変数名 (接頭辞付き)
  * @typedef {{
  *   pace: Object<string, Object>,
  *   animation: Object,
@@ -24,11 +27,13 @@ import { dotsPattern } from './dots';
  * }} LoadingPattern
  */
 
-/** @type {Object<string, (colors: LoadingColors) => LoadingPattern>} */
+/** @type {Object<string, (colors: LoadingColors, vars: LoadingVars) => LoadingPattern>} */
 export const LOADING_PATTERNS = {
   default: defaultPattern,
   bar: barPattern,
   dots: dotsPattern,
+  ring: ringPattern,
+  ripple: ripplePattern,
 };
 
 export const DEFAULT_LOADING_TYPE = 'default';
