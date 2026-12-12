@@ -101,6 +101,12 @@
             <dd>文字サイズの変動</dd>
             <dt><a href="#rotate">rotate</a></dt>
             <dd>文字の回転</dd>
+            <dt><a href="#skew">skew</a></dt>
+            <dd>文字の傾き</dd>
+            <dt><a href="#flip">flip</a></dt>
+            <dd>文字の裏返し</dd>
+            <dt><a href="#clip">clip</a></dt>
+            <dd>切り抜きで現れる</dd>
             <dt><a href="#special">special</a></dt>
             <dd>特殊なエフェクト</dd>
           </dl>
@@ -692,6 +698,105 @@
             </li>
           </ul>
         </div>
+      </section>
+      <section id="skew">
+        <h2>skew</h2>
+        <p>傾き</p>
+        <ul>
+          <li>skew</li>
+          <li>skew-y</li>
+        </ul>
+        <div class="item">
+          <h3>skew（1度刻み）</h3>
+          <p class="text-animation large-text au-skew au-move-x">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>
+              横方向に斜めにゆがんだ状態から始まり元に戻ります。数値を省略すると 20 度です。-（マイナス）の値で逆向きに傾きます。
+            </li>
+            <li>
+              単独では動きが小さいので、move-x などと組み合わせると勢いのある動きになります。（この例は skew move-x）
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>skew-y（1度刻み）</h3>
+          <p class="text-animation large-text au-skew-y">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>縦方向に斜めにゆがんだ状態から始まり元に戻ります。数値を省略すると 20 度です。</li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
+      </section>
+      <section id="flip">
+        <h2>flip</h2>
+        <p>裏返し</p>
+        <ul>
+          <li>flip</li>
+          <li>flip-x</li>
+        </ul>
+        <div class="item">
+          <h3>flip</h3>
+          <p class="text-animation large-text au-flip">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>
+              縦の軸（Y軸）で裏返った状態から、表に戻ります。遠近感が付くので、rotateY より立体的に見えます。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>flip-x</h3>
+          <p class="text-animation large-text au-flip-x">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>横の軸（X軸）で裏返った状態から、表に戻ります。</li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
+      </section>
+      <section id="clip">
+        <h2>clip</h2>
+        <p>切り抜きで現れる</p>
+        <ul>
+          <li>clip-up</li>
+          <li>clip-down</li>
+          <li>clip-left</li>
+          <li>clip-right</li>
+          <li>clip-circle</li>
+        </ul>
+        <div class="item">
+          <h3>clip-up</h3>
+          <p class="text-animation large-text au-clip-up">
+            Lorem ipsum dolor sit amet.
+          </p>
+          <ul>
+            <li>
+              1 文字ずつ、見える範囲が下から上へ広がって現れます。フェードはしません。
+            </li>
+            <li>
+              clip-down（上から下へ）、clip-left（右から左へ）、clip-right（左から右へ）、clip-circle（中心から円形に）も使えます。
+            </li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>clip-right</h3>
+          <p class="text-animation large-text au-clip-right">
+            Lorem ipsum dolor sit amet.
+          </p>
+        </div>
+        <div class="item">
+          <h3>clip-circle</h3>
+          <p class="text-animation large-text au-clip-circle">
+            Lorem ipsum dolor sit amet.
+          </p>
+        </div>
+        <a href="#">goto top</a>
       </section>
       <section id="special">
         <h2>special</h2>

@@ -205,6 +205,12 @@ describe('テキスト・ボックスの動きのユーティリティ', () => {
     ['rotateX90', { rotationX: 90 }],
     ['rotateY', { rotationY: 360 }],
     ['rotateY360', { rotationY: 360 }],
+    ['skew', { skewX: 20 }],
+    ['skew-30', { skewX: -30 }],
+    ['skew-y', { skewY: 20 }],
+    ['skew-y45', { skewY: 45 }],
+    ['flip', { rotationY: -180, transformPerspective: 600 }],
+    ['flip-x', { rotationX: -180, transformPerspective: 600 }],
   ])('%s の開始時の値', (name, expected) => {
     expect(propsOf(`au-${name}`).fromProps).toEqual({
       autoAlpha: 0,
@@ -238,6 +244,24 @@ describe('テキスト・ボックスの動きのユーティリティ', () => {
       transformOrigin: origin,
     });
     expect(props.toProps.rotationX).toBe(0);
+  });
+
+  it.each([
+    ['clip-up', 'inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)'],
+    ['clip-down', 'inset(0% 0% 100% 0%)', 'inset(0% 0% 0% 0%)'],
+    ['clip-left', 'inset(0% 0% 0% 100%)', 'inset(0% 0% 0% 0%)'],
+    ['clip-right', 'inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)'],
+    ['clip-circle', 'circle(0% at 50% 50%)', 'circle(75% at 50% 50%)'],
+  ])('%s はフェードせず、切り抜きを広げて現れる', (name, from, to) => {
+    const props = propsOf(`au-${name}`);
+    expect(props.fromProps).toEqual({ autoAlpha: 1, clipPath: from });
+    expect(props.toProps).toEqual({ clipPath: to });
+  });
+
+  it('動きを減らす設定では、skew / flip / clip の動きを外す', () => {
+    const reduced = toReducedMotionProps(propsOf('au-skew au-flip au-clip-up'));
+    expect(reduced.fromProps).toEqual({ autoAlpha: 1 });
+    expect(reduced.toProps).toEqual({});
   });
 
   it('blur は表示された状態のまま、ぼかしを外す', () => {
