@@ -4,11 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>animation utils|control</title>
-    <link
-      rel="shortcut icon"
-      href="/assets/images/vite.svg"
-      type="image/x-icon"
-    />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <script src="./scripts/toggle.js" type="module"></script>
@@ -21,28 +17,35 @@
   </head>
 
   <body>
-    <div class="container">
-      <header>
-        <h1 class="text-animation au-move-y au-back">Control</h1>
-      </header>
-      <span id="nav_toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-      <nav class="global-nav">
+    <header class="site-header">
+      <a class="logo" href="./index.html"
+        ><span class="logo-mark"></span>animation.utils</a
+      >
+      <button id="nav_toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="global-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="global-nav" id="global-nav">
         <ul>
-          <li><a href="./index.html">top</a></li>
-          <li><a href="./text.html">text-animation</a></li>
-          <li><a href="./box.html">box-animation</a></li>
-          <li><a href="./wipe.html">wipe-animation</a></li>
-          <li class="active"><a href="./control.html">control</a></li>
-          <li><a href="./settings.html">settings</a></li>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html" aria-current="page">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
         </ul>
       </nav>
-      <p>
-        要素ごとにアニメーションを一時停止・再開・再生し直し・破棄できます（5.2.0〜）。
-      </p>
+    </header>
+
+    <div class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Reference · control</p>
+        <h1 class="text-animation au-move-y au-back">Control</h1>
+        <p class="lead">要素ごとにアニメーションを一時停止・再開・再生し直し・破棄できます（5.2.0〜）。</p>
+      </div>
+    </div>
+
+    <main class="container">
 
       <section class="usage">
         <h2>usage</h2>
@@ -170,7 +173,23 @@
 
       <a href="#">goto top</a>
       <div class="dummy-box"></div>
-    </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="logo" href="./index.html"><span class="logo-mark"></span>animation.utils</a>
+        <ul>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
+        </ul>
+        <small>version 5.4.0 · Built with GSAP</small>
+      </div>
+    </footer>
     <script src="./scripts/control.js" type="module"></script>
   </body>
 </html>

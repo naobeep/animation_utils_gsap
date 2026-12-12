@@ -1,0 +1,520 @@
+/* =========================================================
+   showcase.html: 架空のお店「木漏れ日珈琲」のサイト
+   (デモサイト本体とは別のブランドとしてデザインしている)
+   ========================================================= */
+
+.showcase-page {
+  --c-bg: #f3ede3;
+  --c-bg-2: #e9e0d0;
+  --c-ink: #2b2118;
+  --c-ink-2: #6a5a4a;
+  --c-green: #3f5a3c;
+  --c-green-2: #2f452d;
+  --c-gold: #d49a3a;
+  --serif: 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP',
+    Georgia, serif;
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+}
+
+/* ---------- デモの案内バー ---------- */
+.demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background-color: var(--night);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.demo-back {
+  color: #fff;
+  font-family: var(--mono);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.demo-note {
+  margin: 0;
+  flex: 1;
+  color: #bdb8da;
+  display: none;
+}
+
+.demo-note strong {
+  color: #fff;
+}
+
+#show_classes {
+  margin-left: auto;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background-color: transparent;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#show_classes[aria-pressed='true'] {
+  background-color: var(--accent);
+}
+
+#show_classes:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* クラス表示 */
+[data-annotated] {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+
+.cls-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 800;
+  pointer-events: none;
+}
+
+.cls-label {
+  position: absolute;
+  transform: translateY(calc(-100% - 4px));
+  max-width: calc(100vw - 16px);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- サイト本体 ---------- */
+.cafe {
+  overflow-x: clip;
+}
+
+.cafe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.cafe-logo {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--c-ink);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.cafe-logo small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--c-ink-2);
+}
+
+.cafe-nav {
+  display: flex;
+  gap: 18px;
+}
+
+.cafe-nav a {
+  color: var(--c-ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.cafe-nav a:hover {
+  color: var(--c-green);
+}
+
+.cafe h1,
+.cafe h2,
+.cafe h3 {
+  font-family: var(--serif);
+  letter-spacing: 0.02em;
+}
+
+/* Hero */
+.cafe-hero {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 20px 112px;
+}
+
+/* 木漏れ日 (装飾) */
+.sun {
+  position: absolute;
+  right: -80px;
+  top: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(212, 154, 58, 0.35), transparent 55%),
+    radial-gradient(circle at 70% 60%, rgba(63, 90, 60, 0.25), transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(212, 154, 58, 0.2), transparent 45%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.cafe-kicker {
+  font-family: var(--mono);
+  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  color: var(--c-green);
+  margin: 0;
+}
+
+.cafe-title {
+  position: relative;
+  font-size: clamp(3rem, 12vw, 5.5rem);
+  line-height: 1.15;
+  margin: 1rem 0 0;
+  font-weight: 700;
+}
+
+.cafe-hero-lead {
+  position: relative;
+  font-size: 1.05rem;
+  color: var(--c-ink-2);
+  max-width: 26em;
+  margin-top: 1.5rem;
+}
+
+.cafe-button {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  background-color: var(--c-green);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.cafe-button:hover {
+  background-color: var(--c-green-2);
+}
+
+/* Sections */
+.cafe-section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 88px 20px;
+}
+
+.cafe-section.dark {
+  max-width: none;
+  background-color: var(--c-green);
+  color: #f3ede3;
+}
+
+.cafe-section.dark > * {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cafe-label {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin: 0;
+}
+
+.cafe-h2 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.3;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.about,
+.space,
+.workshop,
+.access {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-text p:last-child,
+.workshop p:last-child {
+  color: var(--c-ink-2);
+}
+
+/* 写真: 列の幅いっぱいに表示する
+   (wipe が自動で作るラッパーは中身の大きさに合わせる指定なので、ここで幅を広げる) */
+.photo,
+.photo .au-wipe-wrapper,
+.photo .au-wipe-item {
+  display: block;
+  width: 100%;
+}
+
+.photo .au-wipe-wrapper {
+  border-radius: 10px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo.box-animation img {
+  border-radius: 10px;
+}
+
+.hero-photo {
+  position: relative;
+  margin-top: 48px;
+}
+
+/* About: 大きな写真に、丸いカップの写真を重ねる */
+.about-photos {
+  position: relative;
+  padding-bottom: 56px;
+}
+
+.about-cup {
+  position: absolute;
+  left: -12px;
+  bottom: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--c-bg);
+  line-height: 0;
+}
+
+.about-cup img {
+  display: block;
+  width: 130px;
+  height: 130px;
+}
+
+.space-photo {
+  max-width: 420px;
+}
+/* 流れる文字 */
+.band {
+  overflow: hidden;
+  border-top: 1px solid var(--c-bg-2);
+  border-bottom: 1px solid var(--c-bg-2);
+  padding: 12px 0;
+}
+
+.band-word {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  white-space: nowrap;
+  color: var(--c-bg-2);
+  -webkit-text-stroke: 1px var(--c-ink-2);
+  margin: 0 0 0 10vw;
+  line-height: 1.2;
+}
+
+/* Menu */
+.menu-list {
+  display: grid;
+  gap: 16px;
+}
+
+.menu-card {
+  height: 100%;
+  padding: 28px;
+  border-radius: 12px;
+  background-color: #fffaf2;
+  border: 1px solid var(--c-bg-2);
+}
+
+.cup {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--cup) 0 55%, #fff 56% 70%, var(--c-bg-2) 71%);
+  margin-bottom: 1rem;
+}
+
+.menu-card h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.menu-card p {
+  color: var(--c-ink-2);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.menu-card .price {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--c-ink);
+}
+
+/* Space */
+.features p {
+  margin: 0 0 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: var(--c-green-2);
+}
+
+.features p::before {
+  content: '● ';
+  color: var(--c-gold);
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 64px;
+  text-align: center;
+}
+
+.number {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 9vw, 4.5rem);
+  line-height: 1;
+  margin: 0;
+  color: #fff;
+}
+
+.number-label {
+  font-size: 0.8rem;
+  color: #cfd8c9;
+  margin: 0.5rem 0 0;
+}
+
+/* Access */
+.info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 24px;
+  padding: 28px;
+  border-radius: 12px;
+  background-color: #fffaf2;
+  border: 1px solid var(--c-bg-2);
+}
+
+.info dt {
+  font-weight: 700;
+}
+
+.info dd {
+  margin: 0;
+  color: var(--c-ink-2);
+}
+
+/* Closing */
+.cafe-closing {
+  padding: 96px 20px 120px;
+  text-align: center;
+}
+
+.closing-text {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  margin: 0;
+}
+
+.cafe-footer {
+  padding: 32px 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--c-ink-2);
+  border-top: 1px solid var(--c-bg-2);
+}
+
+.cafe-footer a {
+  color: var(--c-green);
+}
+
+@media only screen and (min-width: 600px) {
+  .demo-note {
+    display: block;
+  }
+
+  .menu-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .cafe-hero {
+    padding: 120px 20px 160px;
+  }
+
+  .sun {
+    width: 600px;
+    height: 600px;
+    right: -40px;
+  }
+
+  .cafe-hero {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-photo {
+    margin-top: 0;
+  }
+
+  .about {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-cup {
+    left: -48px;
+  }
+
+  .about-cup img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .space {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .workshop {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+  }
+
+  .access .info {
+    grid-template-columns: repeat(3, auto 1fr);
+  }
+}

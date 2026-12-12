@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>animation utils|wipe</title>
-    <link
-      rel="shortcut icon"
-      href="/assets/images/vite.svg"
-      type="image/x-icon"
-    />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <script src="./scripts/toggle.js" type="module"></script>
@@ -22,28 +18,35 @@
   </head>
 
   <body>
-    <div class="container">
-      <header>
-        <h1 class="wipe center">Wipe Animation</h1>
-      </header>
-      <span id="nav_toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-      <nav class="global-nav">
+    <header class="site-header">
+      <a class="logo" href="./index.html"
+        ><span class="logo-mark"></span>animation.utils</a
+      >
+      <button id="nav_toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="global-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="global-nav" id="global-nav">
         <ul>
-          <li><a href="./index.html">top</a></li>
-          <li><a href="./text.html">text-animation</a></li>
-          <li><a href="./box.html">box-animation</a></li>
-          <li class="active">
-            <a href="./wipe.html">wipe-animation</a>
-          </li>
-          <li><a href="./control.html">control</a></li>
-          <li><a href="./settings.html">settings</a></li>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html" aria-current="page">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
         </ul>
       </nav>
-      <p>サムネイルにシャッターアニメーションを追加します。</p>
+    </header>
+
+    <div class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Reference · wipe</p>
+        <h1 class="wipe">Wipe Animation</h1>
+        <p class="lead">サムネイルにシャッターアニメーションを追加します。</p>
+      </div>
+    </div>
+
+    <main class="container">
       <section id="wipe">
         <h2>wipe</h2>
         <p>
@@ -316,7 +319,7 @@
         <h2>root-margin</h2>
         <p>発火地点</p>
         <p>
-          詳細は<a href="./index.html#root-margin">text-animation#root-margin</a
+          詳細は<a href="./text.html#root-margin">text-animation#root-margin</a
           >に同じ
         </p>
         <p>
@@ -483,7 +486,23 @@
         <a href="#">goto top</a>
       </section>
       <div class="dummy-box"></div>
-    </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="logo" href="./index.html"><span class="logo-mark"></span>animation.utils</a>
+        <ul>
+          <li><a href="./index.html">Top</a></li>
+          <li><a href="./showcase.html">Showcase</a></li>
+          <li><a href="./text.html">Text</a></li>
+          <li><a href="./box.html">Box</a></li>
+          <li><a href="./wipe.html">Wipe</a></li>
+          <li><a href="./control.html">Control</a></li>
+          <li><a href="./settings.html">Settings</a></li>
+        </ul>
+        <small>version 5.4.0 · Built with GSAP</small>
+      </div>
+    </footer>
     <script src="./scripts/main.js" type="module"></script>
   </body>
 </html>

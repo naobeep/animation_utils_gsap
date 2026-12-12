@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>animation utils|showcase</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/showcase.css" />
+    <!-- animation.utils が動くまでページを隠す (5 秒たったら必ず表示する) -->
+    <style>
+      body { opacity: 0; animation: au-reveal-fallback 0s 5s forwards; }
+      @keyframes au-reveal-fallback { to { opacity: 1; } }
+    </style>
+    <noscript><style>body { opacity: 1; animation: none; }</style></noscript>
+  </head>
+  <body class="showcase-page">
+    <!-- デモであることの案内と、クラス表示の切り替え -->
+    <div class="demo-bar">
+      <a class="demo-back" href="./index.html">← animation.utils</a>
+      <p class="demo-note">
+        これは animation.utils の用例として作った<strong>架空のお店</strong>のサイトです。
+      </p>
+      <button id="show_classes" type="button" aria-pressed="false" disabled>
+        クラスを表示
+      </button>
+    </div>
+
+    <div class="cafe">
+      <header class="cafe-header">
+        <a class="cafe-logo" href="#top">木漏れ日珈琲<small>KOMOREBI COFFEE &amp; DESK</small></a>
+        <nav class="cafe-nav">
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#space">Space</a>
+          <a href="#access">Access</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <!-- Hero -->
+        <section class="cafe-hero">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="hero-text">
+            <p class="cafe-kicker text-animation au-move-y-20 au-delay2">COFFEE &amp; DESK</p>
+            <h1 class="cafe-title text-animation au-blur au-amount au-duration2">
+              一杯と、<br />ひと仕事。
+            </h1>
+            <p class="cafe-hero-lead box-animation au-move-y au-delay4">
+              木漏れ日の入る窓辺で、ゆっくり淹れたコーヒーと、静かな作業席を。
+            </p>
+            <a class="cafe-button box-animation au-scale.6 au-elastic au-duration3 au-delay5" href="#access">
+              お店の場所
+            </a>
+          </div>
+          <div class="photo hero-photo wipe au-stripe au--20deg au-duration2 au-delay2">
+            <img src="./images/009.jpg" alt="本と鉢植えが並ぶ、光の差し込む窓辺の席" width="1200" height="750" />
+          </div>
+        </section>
+
+        <!-- About -->
+        <section class="cafe-section" id="about">
+          <div class="about">
+            <div class="about-text">
+              <p class="cafe-label text-animation au-move-x-30">About</p>
+              <h2 class="cafe-h2 text-animation au-clip-up au-delay1">
+                街角の、<br />小さな作業場。
+              </h2>
+              <p class="box-animation au-move-y-40 au-delay2">
+                駅から歩いて 3 分。朝 7 時から開いている、喫茶と作業席のお店です。豆は毎週、店の奥で少しずつ焙煎しています。
+              </p>
+            </div>
+            <div class="about-photos">
+              <div class="photo wipe au-ripple au-duration2 au-delay1">
+                <img src="./images/008.jpg" alt="窓辺のテーブルに置かれたクロワッサンとアイスカフェラテ" width="900" height="600" />
+              </div>
+              <div class="about-cup wipe au-windmill3 au-duration2 au-delay3">
+                <img src="./images/007.jpg" alt="ラテアートの残るカップ" width="600" height="600" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 流れる文字 (スクロール連動) -->
+        <div class="band" aria-hidden="true">
+          <p class="band-word box-animation au-leave-x-300">roast · brew · work · rest ·</p>
+        </div>
+
+        <!-- Menu -->
+        <section class="cafe-section" id="menu">
+          <p class="cafe-label text-animation au-move-x-30">Menu</p>
+          <h2 class="cafe-h2 text-animation au-clip-up au-delay1">今日の一杯</h2>
+          <div class="menu-list">
+            <div class="box-animation au-flip au-duration2">
+              <div class="menu-card">
+                <span class="cup" style="--cup: #5b3a29"></span>
+                <h3>木漏れ日ブレンド</h3>
+                <p>中深煎り。苦みはやわらかく、後味にナッツの甘さ。</p>
+                <p class="price">¥520</p>
+              </div>
+            </div>
+            <div class="box-animation au-flip au-duration2 au-delay.5">
+              <div class="menu-card">
+                <span class="cup" style="--cup: #c98e5a"></span>
+                <h3>季節のラテ</h3>
+                <p>月替わりのシロップで。今月は焼きりんご。</p>
+                <p class="price">¥620</p>
+              </div>
+            </div>
+            <div class="box-animation au-flip au-duration2 au-delay1">
+              <div class="menu-card">
+                <span class="cup" style="--cup: #e3b04b"></span>
+                <h3>焼き菓子セット</h3>
+                <p>お好きな一杯に、日替わりの焼き菓子を 2 つ。</p>
+                <p class="price">¥780</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Space -->
+        <section class="cafe-section dark" id="space">
+          <div class="space">
+            <div class="photo space-photo wipe au--135deg au-duration2">
+              <img src="./images/010.jpg" alt="窓ガラス越しに見える、植物の影が落ちる席" width="600" height="900" />
+            </div>
+            <div>
+              <p class="cafe-label text-animation au-move-x-30">Space</p>
+              <h2 class="cafe-h2 text-animation au-clip-up au-delay1">長居して、いい席。</h2>
+              <div class="features">
+                <p class="box-animation au-move-x-60 au-back">全席に電源</p>
+                <p class="box-animation au-move-x-60 au-back au-delay.5">Wi-Fi は無料</p>
+                <p class="box-animation au-move-x-60 au-back au-delay1">会話は控えめに、の静かな 2 階</p>
+              </div>
+            </div>
+          </div>
+          <div class="numbers">
+            <div>
+              <p class="number text-animation au-move-y au-elastic au-duration2">28</p>
+              <p class="number-label">席</p>
+            </div>
+            <div>
+              <p class="number text-animation au-move-y au-elastic au-duration2 au-delay.5">7:00</p>
+              <p class="number-label">開店</p>
+            </div>
+            <div>
+              <p class="number text-animation au-move-y au-elastic au-duration2 au-delay1">3</p>
+              <p class="number-label">駅から（分）</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Workshop -->
+        <section class="cafe-section" id="workshop">
+          <div class="workshop">
+            <div class="photo box-animation au-clip-circle au-duration3">
+              <img src="./images/011.jpg" alt="人でにぎわう週末の店内" width="1200" height="720" />
+            </div>
+            <div>
+              <p class="cafe-label text-animation au-move-x-30">Event</p>
+              <h2 class="cafe-h2 text-animation au-clip-up au-delay1">週末は、少しにぎやかに。</h2>
+              <p class="box-animation au-move-y-40 au-delay2">
+                毎月第 2 土曜日は 1 階をひらいて、手帳やノートを持ち寄る会を開いています。参加は一杯の注文だけで。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Access -->
+        <section class="cafe-section" id="access">
+          <p class="cafe-label text-animation au-move-x-30">Access</p>
+          <h2 class="cafe-h2 text-animation au-clip-up au-delay1">お店の場所</h2>
+          <div class="access">
+            <div class="photo wipe au-windmill3 au-duration2">
+              <img src="./images/006.jpg" alt="通りに面したテラス席と、ガラス越しの店内" width="1600" height="640" />
+            </div>
+            <dl class="info box-animation au-clip-right au-duration2 au-delay1">
+              <dt>住所</dt>
+              <dd>架空市 木漏れ日町 1-2-3</dd>
+              <dt>営業時間</dt>
+              <dd>7:00 – 19:00</dd>
+              <dt>定休日</dt>
+              <dd>水曜日</dd>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Closing -->
+        <section class="cafe-closing">
+          <p class="closing-text text-animation au-typewriter">ご来店を、お待ちしています。</p>
+        </section>
+      </main>
+
+      <footer class="cafe-footer">
+        <p>木漏れ日珈琲（架空のお店です）</p>
+        <p>
+          このページのアニメーションは、すべて
+          <a href="./index.html">animation.utils</a> のクラスで付けています。
+        </p>
+      </footer>
+    </div>
+    <script src="./scripts/showcase.js" type="module"></script>
+  </body>
+</html>
