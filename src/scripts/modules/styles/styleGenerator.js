@@ -63,6 +63,65 @@ ${rule(`.${names.wipeItem}`, types.wipeItem)}
 `;
 
 /**
+ * styles.pace のキーと、そのスタイルを当てるセレクタ (書いた順に出力する)
+ * Pace が作る要素: .pace > .pace-progress > .pace-progress-inner と .pace > .pace-activity
+ * @type {Array<[string, string]>}
+ */
+const PACE_SELECTORS = [
+  ['base', '.pace'],
+  ['inactive', '.pace.pace-inactive'],
+  ['progress', '.pace .pace-progress'],
+  ['progressBefore', '.pace .pace-progress:before'],
+  ['progressAfter', '.pace .pace-progress:after'],
+  ['progressInner', '.pace-progress-inner'],
+  ['activity', '.pace .pace-activity'],
+  ['activityBefore', '.pace .pace-activity:before'],
+  ['activityAfter', '.pace .pace-activity:after'],
+];
+
+/**
+ * ローディング画面の色の CSS 変数を定義する
+ * :where() で詳細度を 0 にし、利用者の CSS (:root や body) で上書きできるようにする
+ * @param {Object} options スタイル設定
+ * @param {Object} names 自動生成クラス名
+ * @return {string}
+ */
+const generateLoadingColorVars = (options, names) => {
+  const vars = names.loadingColorVars;
+  const values = {
+    [vars.bg]: options.backgroundColor,
+    [vars.text]: options.progressColor,
+    [vars.item]: options.progressBarColor,
+    [vars.accent]: options.progressAccentColor,
+  };
+  const declarations = Object.entries(values)
+    .map(([name, value]) => `${name}:${value}`)
+    .join(';');
+  return `:where(:root){${declarations}}`;
+};
+
+/**
+ * ローダーの要素のスタイル (アニメーションを付ける要素には animation も加える)
+ * @param {Object} pace styles.pace
+ * @param {Object} options スタイル設定
+ * @return {string}
+ */
+const generateLoaderStyles = (pace, options) => {
+  const { animationTargets = {} } = options.loadingPattern ?? {};
+  return PACE_SELECTORS.map(([key, selector]) => {
+    const hasAnimation = key in animationTargets;
+    if (!pace[key] && !hasAnimation) return '';
+    const delay = animationTargets[key];
+    return rule(selector, {
+      ...pace[key],
+      ...(hasAnimation &&
+        toAnimationDeclarations(LOADING_ANIMATION, options.animations.loading)),
+      ...(delay ? { animationDelay: `${delay}s` } : {}),
+    });
+  }).join('\n');
+};
+
+/**
  * ローディング画面 (Pace) のスタイル
  * @param {Object} pace styles.pace
  * @param {Object} options スタイル設定 (色とアニメーション)
@@ -70,17 +129,12 @@ ${rule(`.${names.wipeItem}`, types.wipeItem)}
  * @return {string}
  */
 const generatePaceStyles = (pace, options, names) => `
-${rule('.pace', pace.base)}
-${rule('.pace.pace-inactive', pace.inactive)}
-${rule('.pace .pace-progress', { ...pace.progress, color: options.progressColor })}
-${rule('.pace .pace-progress:after', pace.progressAfter)}
-${rule('.pace-progress-inner', {
-  ...pace.progressInner,
-  backgroundColor: options.progressBarColor,
-  ...toAnimationDeclarations(LOADING_ANIMATION, options.animations.loading),
-})}
-${rule('.pace-running', { ...pace.running, backgroundColor: options.backgroundColor })}
+${generateLoadingColorVars(options, names)}
+${generateLoaderStyles(pace, options)}
+${options.loadingPattern?.extraCss?.() ?? ''}
+${rule('.pace-running', { ...pace.running, backgroundColor: `var(${names.loadingColorVars.bg})` })}
 ${rule('.pace-running>:not(.pace)', pace.runningContainer)}
 ${rule('.pace-done', pace.done)}
 ${rule(`.pace-done:not(.${names.loaded})>:not(.pace)`, pace.doneContainer)}
+@media (prefers-reduced-motion: reduce){.pace *,.pace :before,.pace :after{animation:none!important}}
 `;

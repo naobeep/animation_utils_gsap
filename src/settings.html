@@ -209,6 +209,70 @@
               <dd class="default">初期値： 1</dd>
             </dl>
           </li>
+          <li>
+            ローディング画面関連（useLoading: true のとき）
+            <dl>
+              <dt>loadingType:</dt>
+              <dd class="desc">
+                ローディング画面の種類。'default'（数字の上で図形が伸び縮みする）、'bar'（読み込みの進み具合に合わせて線が伸びる）、'dots'（3つの点が順に跳ねる。数字は出さない）から選びます。
+              </dd>
+              <dd class="default">初期値： 'default'</dd>
+              <dt>backgroundColor:</dt>
+              <dd class="desc">背景の色</dd>
+              <dd class="default">
+                初期値：
+                <span
+                  style="
+                    background-color: #070f26;
+                    color: #fff;
+                    padding: 0px 4px 0px 2px;
+                  "
+                  >#070f26</span
+                >
+              </dd>
+              <dt>progressColor:</dt>
+              <dd class="desc">進捗（%）の文字の色</dd>
+              <dd class="default">
+                初期値：
+                <span
+                  style="
+                    background-color: #fff;
+                    color: #000;
+                    padding: 0px 4px 0px 2px;
+                  "
+                  >#fff</span
+                >
+              </dd>
+              <dt>progressBarColor:</dt>
+              <dd class="desc">ローダーの図形・線・点の色</dd>
+              <dd class="default">
+                初期値：
+                <span
+                  style="
+                    background-color: #0072bc;
+                    color: #fff;
+                    padding: 0px 4px 0px 2px;
+                  "
+                  >#0072bc</span
+                >
+              </dd>
+              <dt>progressAccentColor:</dt>
+              <dd class="desc">
+                ローダーの2色目。default では図形の変化先の色、bar では線の下地と流れる光の色、dots では跳ねた点の色になります。
+              </dd>
+              <dd class="default">
+                初期値：
+                <span
+                  style="
+                    background-color: #fff;
+                    color: #000;
+                    padding: 0px 4px 0px 2px;
+                  "
+                  >#fff</span
+                >
+              </dd>
+            </dl>
+          </li>
         </ul>
       </section>
       <section class="unique">
@@ -248,7 +312,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 5.6.0 · Built with GSAP</small>
+        <small>version 5.7.0 · Built with GSAP</small>
       </div>
     </footer>
   </body>

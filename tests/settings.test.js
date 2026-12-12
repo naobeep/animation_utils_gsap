@@ -1,11 +1,12 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   defaultSettings,
   getSettings,
 } from '../src/scripts/modules/settings';
-import { resolveStyleOptions } from '../src/scripts/modules/styles/setStyle';
-import { defaultOptions } from '../src/scripts/modules/styles/defaultOptions';
-import { mergeOptions } from '../src/scripts/modules/styles/cssUtils';
+import {
+  createStyleOptions,
+  resolveStyleOptions,
+} from '../src/scripts/modules/styles/setStyle';
 import { generateStyleText } from '../src/scripts/modules/styles/styleGenerator';
 import { createClassNames } from '../src/scripts/modules/classNames';
 
@@ -30,12 +31,14 @@ describe('getSettings', () => {
   });
 });
 
+const cssOf = userSettings => {
+  const settings = getSettings(userSettings);
+  const classNames = createClassNames(settings);
+  const options = createStyleOptions(resolveStyleOptions(settings), classNames);
+  return generateStyleText(options, classNames);
+};
+
 describe('ローディング画面のスタイル設定', () => {
-  const cssOf = userSettings => {
-    const settings = getSettings(userSettings);
-    const options = mergeOptions(defaultOptions, resolveStyleOptions(settings));
-    return generateStyleText(options, createClassNames(settings));
-  };
   const custom = {
     backgroundColor: '#000',
     progressBarColor: 'tomato',
@@ -45,8 +48,9 @@ describe('ローディング画面のスタイル設定', () => {
 
   it('他の設定と同じ階層に書ける', () => {
     const css = cssOf(custom);
-    expect(css).toContain('background-color:#000');
-    expect(css).toContain('background-color:tomato');
+    expect(css).toContain('--au-loading-bg:#000');
+    expect(css).toContain('--au-loading-item:tomato');
+    expect(css).toContain('.pace-running{transition:opacity 1s;opacity:1;background-color:var(--au-loading-bg)}');
     expect(css).toContain('font-size:2em');
     expect(css).toContain('animation:3s linear infinite loading');
   });
@@ -80,6 +84,110 @@ describe('ローディング画面のスタイル設定', () => {
     );
     expect(cssOf({ classPrefix: 'x-' })).toContain(
       '.pace-done:not(.x-loaded)>:not(.pace){'
+    );
+  });
+});
+
+describe('ローディング画面の種類 (loadingType)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('既定 (default) は従来の形のローダーで、色は CSS 変数で渡す', () => {
+    const css = cssOf({});
+    expect(css).toContain(
+      ':where(:root){--au-loading-bg:#070f26;--au-loading-text:#fff;--au-loading-item:#0072bc;--au-loading-accent:#fff}'
+    );
+    expect(css).toContain('.pace .pace-progress{transform:none!important;');
+    expect(css).toContain('color:var(--au-loading-text)');
+    expect(css).toMatch(
+      /\.pace-progress-inner\{[^}]*background-color:var\(--au-loading-item\);animation:1\.5s linear infinite loading\}/
+    );
+  });
+
+  it('キーフレームの色も設定から変えられる (アクセント色が途中の色になる)', () => {
+    const css = cssOf({});
+    expect(css).toMatch(
+      /50% \{[^}]*background-color: var\(--au-loading-accent\);/
+    );
+    expect(cssOf({ progressAccentColor: 'gold' })).toContain(
+      '--au-loading-accent:gold'
+    );
+  });
+
+  it('bar は進み具合 (data-progress) ごとに線の幅を決める', () => {
+    const css = cssOf({ loadingType: 'bar' });
+    expect(css).toContain(
+      '.pace .pace-progress[data-progress="00"] .pace-progress-inner{width:0%}'
+    );
+    expect(css).toContain(
+      '.pace .pace-progress[data-progress="07"] .pace-progress-inner{width:7%}'
+    );
+    expect(css).toContain(
+      '.pace .pace-progress[data-progress="99"] .pace-progress-inner{width:99%}'
+    );
+    expect(css).toContain('.pace .pace-activity{');
+    expect(css).toContain('background-position: 200% 0;');
+    // default の図形用のスタイルは残らない
+    expect(css).not.toContain('transform-origin:center 500%');
+  });
+
+  it('dots は3つの点を、ずらして跳ねさせる', () => {
+    const css = cssOf({ loadingType: 'dots' });
+    expect(css).toMatch(
+      /\.pace \.pace-progress:before\{content:"";[^}]*animation:1\.2s ease-in-out infinite loading;animation-delay:-0\.3s\}/
+    );
+    expect(css).toMatch(
+      /\.pace-progress-inner\{[^}]*animation-delay:-0\.15s\}/
+    );
+    expect(css).toMatch(
+      /\.pace \.pace-progress:after\{content:"";[^}]*infinite loading\}/
+    );
+    expect(css).not.toContain('attr(data-progress-text)');
+  });
+
+  it('パターンの上に styles と animations の上書きが重なる', () => {
+    const css = cssOf({
+      loadingType: 'bar',
+      styles: { pace: { progressInner: { height: '4px' } } },
+      animations: { loading: { duration: 3 } },
+    });
+    expect(css).toMatch(/\.pace-progress-inner\{[^}]*height:4px/);
+    expect(css).toContain('animation:3s ease-in-out infinite loading');
+  });
+
+  it('ページ固有の設定 (uniqueSettings) でも種類と色を変えられる', () => {
+    globalThis.uniqueSettings = { loadingType: 'dots', backgroundColor: '#111' };
+    try {
+      const css = cssOf({ loadingType: 'bar' });
+      expect(css).toContain('--au-loading-bg:#111');
+      expect(css).not.toContain('data-progress="00"');
+    } finally {
+      delete globalThis.uniqueSettings;
+    }
+  });
+
+  it('旧形式 (styles の中に色を書く) でも loadingType は効く', () => {
+    const css = cssOf({ loadingType: 'dots', styles: { backgroundColor: '#222' } });
+    expect(css).toContain('--au-loading-bg:#222');
+    expect(css).toContain('animation-delay:-0.3s');
+  });
+
+  it('知らない種類は警告して default にする', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(cssOf({ loadingType: 'nope' })).toBe(cssOf({}));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('"nope"'));
+  });
+
+  it('CSS 変数にも接頭辞が付く', () => {
+    const css = cssOf({ classPrefix: 'x-' });
+    expect(css).toContain('--x-loading-bg:#070f26');
+    expect(css).toContain('background-color:var(--x-loading-bg)');
+  });
+
+  it('動きを減らす設定ではローダーのアニメーションを止める', () => {
+    expect(cssOf({})).toContain(
+      '@media (prefers-reduced-motion: reduce){.pace *,.pace :before,.pace :after{animation:none!important}}'
     );
   });
 });

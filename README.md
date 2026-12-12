@@ -237,15 +237,18 @@ new AnimationUtils({ legacyClassNames: true });
 | division | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
 | rings | rippleユーティリティ使用時のデフォルトの輪の数 | 1 |
 | **ローディング画面** | ローディング画面の設定 | - |
+| loadingType | ローディング画面の種類。`"default"`（数字の上で図形が伸び縮みする）/ `"bar"`（読み込みの進み具合に合わせて線が伸びる）/ `"dots"`（3つの点が順に跳ねる。数字は出さない） | "default" |
 | backgroundColor | ローディング画面の背景色 | "#070f26" |
 | progressColor | 進捗(%)の文字色 | "#fff" |
-| progressBarColor | ローディングアニメーションの図形の色 | "#0072bc" |
+| progressBarColor | ローダーの図形・線・点の色 | "#0072bc" |
+| progressAccentColor | ローダーの2色目（default：図形の変化先の色、bar：線の下地と流れる光の色、dots：跳ねた点の色） | "#fff" |
 | styles | 生成する CSS の上書き。`common` / `animationTypes` / `pace` ごとに、プロパティをキャメルケースで指定する。指定したプロパティだけが既定値に上書きされる。 | - |
 | animations | ローディングアニメーションの上書き。`loading` に `duration`(秒) / `timing` / `iterations` / `keyframes`(キーは %)を指定する。 | - |
 
 ```JavaScript
 new AnimationUtils({
   useLoading: true,
+  loadingType: 'bar',
   backgroundColor: '#000',
   progressBarColor: 'tomato',
   styles: {
@@ -256,6 +259,16 @@ new AnimationUtils({
   },
 });
 ```
+
+ローディング画面の色は CSS 変数（`--au-loading-bg` / `--au-loading-text` / `--au-loading-item` / `--au-loading-accent`、接頭辞は `classPrefix`）で渡しているので、CSS から上書きすることもできます。
+
+```CSS
+:root {
+  --au-loading-bg: #000;
+}
+```
+
+`styles.pace` と `animations.loading` は、選んだ `loadingType` のスタイルの上に重なります。`styles.pace` のキーは `base` / `progress` / `progressBefore` / `progressAfter` / `progressInner` / `activity` などです（`src/scripts/modules/styles/styleGenerator.js` の `PACE_SELECTORS` を参照）。
 
 ## utils
 
@@ -330,6 +343,12 @@ new AnimationUtils({
 | replay | テキスト・ボックス・ワイプ | 発火地点より上にスクロールして戻ると最初の状態に戻り、もう一度入ってくると再生し直す。scrub（leave- を含む）とは併用できない |
 
 ## change log
+
+- 5.7.0 20261212
+  - ローディング画面の種類を選ぶ `loadingType` を追加（`"default"` / `"bar"` / `"dots"`）
+  - ローダーの2色目を指定する `progressAccentColor` を追加
+  - `progressBarColor` がローディングのアニメーション中に効かない不具合を修正（色を CSS 変数で渡すように変更）
+  - 「視差効果を減らす（prefers-reduced-motion）」設定の利用者にはローダーのアニメーションを止めるように変更
 
 - 5.6.0 20261212
   - ワイプに `gyogun`（魚群）ユーティリティを追加（クマノミの群れが右から左へ泳ぎ抜ける間にアイテムが現れる）

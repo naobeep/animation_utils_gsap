@@ -4,6 +4,7 @@
  * classPrefix: string,
  * legacyClassNames: boolean,
  * useLoading: boolean,
+ * loadingType: 'default'|'bar'|'dots',
  * backConfig: number,
  * duration: number,
  * elasticConfig: [number, number],
@@ -31,6 +32,7 @@ export const defaultSettings = {
   classPrefix: 'au-', //  ユーティリティと自動生成クラスの接頭辞
   legacyClassNames: false, //  true にすると 4.x までの接頭辞なしの書き方も受け付ける
   useLoading: false,
+  loadingType: 'default', //  ローディング画面の種類 (styles/loadingPatterns/ を参照)
   backConfig: 4,
   duration: 0.6,
   elasticConfig: [1, 0.2],

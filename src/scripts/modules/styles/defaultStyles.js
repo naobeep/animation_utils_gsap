@@ -48,6 +48,7 @@ export const defaultStyles = {
     wipeItem: { opacity: 0 },
   },
 
+  // ローディング画面の共通部分 (ローダーの見た目は loadingPatterns/ の各パターンが足す)
   pace: {
     base: {
       position: 'fixed',
@@ -67,24 +68,6 @@ export const defaultStyles = {
     },
     inactive: {
       display: 'none',
-    },
-    progress: {
-      transform: 'none!important',
-      textAlign: 'center',
-      fontWeight: 100,
-      fontSize: '3em',
-      fontFamily: "'Helvetica Neue','Yu Gothic',Meiryo,sans-serif",
-    },
-    progressAfter: {
-      content: 'attr(data-progress-text)',
-      display: 'block',
-    },
-    progressInner: {
-      width: '10px',
-      height: '10px',
-      margin: '0 auto',
-      transformOrigin: 'center 500%',
-      translate: '0 -500%',
     },
     running: {
       transition: 'opacity 1s',

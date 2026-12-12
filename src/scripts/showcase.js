@@ -15,8 +15,17 @@ const annotations = [...document.querySelectorAll(`.cafe ${selector}`)].map(
   })
 );
 
-// カバーの色だけ、このサイトの配色に合わせる
-const au = new AnimationUtils({ useLoading: true, coverColor: '#e8dcc8' });
+// カバーとローディング画面の色を、このサイトの配色に合わせる
+// (?loading=bar のように、ローディング画面の種類をクエリで切り替えられる)
+const au = new AnimationUtils({
+  useLoading: true,
+  loadingType: new URLSearchParams(location.search).get('loading') ?? 'dots',
+  backgroundColor: '#f3ede3',
+  progressColor: '#2b2118',
+  progressBarColor: '#3f5a3c',
+  progressAccentColor: '#d49a3a',
+  coverColor: '#e8dcc8',
+});
 
 const toggle = document.querySelector('#show_classes');
 const layer = document.createElement('div');

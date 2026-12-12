@@ -2,4 +2,8 @@
 import './demo.js';
 import { AnimationUtils } from './animation.utils';
 
-new AnimationUtils({ useLoading: true });
+// ?loading=bar のように、ローディング画面の種類をクエリで切り替えて確認できる
+const loadingType =
+  new URLSearchParams(location.search).get('loading') ?? undefined;
+
+new AnimationUtils({ useLoading: true, loadingType });
