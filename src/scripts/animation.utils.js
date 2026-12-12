@@ -94,6 +94,12 @@ export class AnimationUtils {
      */
     this.animations = new Map();
 
+    /**
+     * 発火前の要素にフォーカスが移ったら表示する (document の focusin で受ける)
+     * @private
+     */
+    this.handleFocusIn = event => this.revealFocused(event.target);
+
     /** @private */
     this.resolveReady = () => {};
 
@@ -176,8 +182,23 @@ export class AnimationUtils {
         }
       });
     });
+    document.addEventListener('focusin', this.handleFocusIn);
     this.resolveReady();
     return this;
+  }
+
+  /**
+   * フォーカスが移った要素を含むアニメーションのうち、発火前で見えないものを表示する
+   *
+   * 発火前の要素は透明なので、Tab などで中のリンクに移ると、見えない場所にフォーカスがある状態になる。
+   * ブラウザはフォーカスした要素を画面内にスクロールするが、発火地点に届かないこともあるため、ここで表示する。
+   * @param {EventTarget|null} target フォーカスが移った要素
+   * @private
+   */
+  revealFocused(target) {
+    for (let node = target; node instanceof Element; node = node.parentElement) {
+      this.animations.get(node)?._reveal();
+    }
   }
 
   /**
@@ -249,6 +270,7 @@ export class AnimationUtils {
   destroy() {
     // フェードインの途中で破棄しても、transition が残り続けないようにする
     this.loading.finish();
+    document.removeEventListener('focusin', this.handleFocusIn);
     if (this.gsapContext) {
       this.gsapContext.revert();
       this.gsapContext = null;

@@ -142,6 +142,25 @@ export class AnimationController {
   }
 
   /**
+   * 発火前で見えない要素に、キーボードなどでフォーカスが移ったときに表示する
+   * - 発火前なら、終わった姿にする (repeat で繰り返すものは再生を始める)
+   * - 再生中・再生後のもの、scrub (スクロール位置で姿が決まる) のものは何もしない
+   * - pause() で止めていても、見えない場所にフォーカスがある状態は避けたいので表示する
+   * @private
+   */
+  _reveal() {
+    if (this.#destroyed || this.scrub) return;
+    if (this.#animation.totalTime() > 0) return;
+
+    if (this.#animation.repeat() === -1) {
+      if (!this.#paused) this.#animation.play();
+      else this.#animation.progress(1);
+      return;
+    }
+    this.#animation.progress(1);
+  }
+
+  /**
    * AnimationUtils#destroy() でまとめて破棄されたときに、操作できない状態にする
    * @private
    */
