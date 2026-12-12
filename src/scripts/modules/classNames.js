@@ -22,6 +22,17 @@ const GENERATED_CLASS_NAMES = {
   loaded: 'loaded',
 };
 
+/**
+ * ローディング画面の色の CSS 変数名(接頭辞と `--` を除いた部分)
+ * 利用者が CSS で上書きすることもできる(例: :root { --au-loading-bg: #000; })
+ */
+const LOADING_COLOR_VARS = {
+  bg: 'loading-bg',
+  text: 'loading-text',
+  item: 'loading-item',
+  accent: 'loading-accent',
+};
+
 /** 4.x までの自動生成クラス名(legacyClassNames 用) */
 const LEGACY_CLASS_NAMES = {
   char: 'char',
@@ -55,9 +66,26 @@ export const createClassNames = ({ classPrefix, legacyClassNames }) => {
       : [names[key]];
   };
 
+  /** ローディング画面の色の CSS 変数名 (例: { bg: '--au-loading-bg', ... }) */
+  const loadingColorVars = Object.fromEntries(
+    Object.entries(LOADING_COLOR_VARS).map(([key, name]) => [
+      key,
+      `--${classPrefix}${name}`,
+    ])
+  );
+
   return {
     ...names,
     list,
+    loadingColorVars,
+
+    /** ローディング画面の色の参照 (例: { bg: 'var(--au-loading-bg)', ... }) */
+    loadingColorRefs: Object.fromEntries(
+      Object.entries(loadingColorVars).map(([key, name]) => [
+        key,
+        `var(${name})`,
+      ])
+    ),
 
     /**
      * 要素を探すためのセレクタ(旧書式が有効なら旧クラス名にも一致する)
