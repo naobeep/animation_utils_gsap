@@ -1,9 +1,9 @@
 /**
  * テキスト処理の実装モジュール
  */
-import { splitTextIntoCharacters, isBreakableChar } from './text-utils.js';
-import { joinWordsAcrossElements } from './word-joiner.js';
-import { extractLeadingSpaces, extractTrailingSpaces } from './space-utils.js';
+import { splitTextIntoCharacters, isBreakableChar } from './textUtils.js';
+import { joinWordsAcrossElements } from './wordJoiner.js';
+import { extractLeadingSpaces, extractTrailingSpaces } from './spaceUtils.js';
 import {
   createScreenReaderText,
   createAriaHiddenWrapper,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getProps } from '../src/scripts/modules/animationModules/getProps.module';
-import { getSettings } from '../src/scripts/modules/initialize/getSettings.module';
+import { getProps } from '../src/scripts/modules/utilities/getProps';
+import { getSettings } from '../src/scripts/modules/settings';
 import { toReducedMotionProps } from '../src/scripts/modules/reducedMotion';
 
 const propsOf = (className, userSettings = {}) => {

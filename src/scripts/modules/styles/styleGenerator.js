@@ -1,7 +1,7 @@
 // スタイルテキスト生成関数
 import { generateKeyframes } from './keyframeGenerator';
-import { generateAnimationCSS } from '../utils/animations';
-import { objectToCss } from '../utils/cssUtils';
+import { generateAnimationCSS } from './animationCss';
+import { objectToCss } from './cssUtils';
 
 /**
  * スタイルテキストを生成

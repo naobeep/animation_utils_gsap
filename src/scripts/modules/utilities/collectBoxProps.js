@@ -1,7 +1,7 @@
 // collectBoxProps.js
 import { utils } from './utils';
 import { CONSTANTS } from './constants';
-import { parseInteger } from '../../utilityParsers';
+import { parseInteger } from './parsers';
 
 /**
  * ボックス要素のアニメーションプロパティを収集します

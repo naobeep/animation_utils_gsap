@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { SplittingText } from '../src/scripts/modules/animationModules/splittingTextModules/splittingText';
-import { splitTextIntoCharacters } from '../src/scripts/modules/animationModules/splittingTextModules/text-utils';
+import { SplittingText } from '../src/scripts/modules/textSplit/splittingText';
+import { splitTextIntoCharacters } from '../src/scripts/modules/textSplit/textUtils';
 
 const options = { charClass: 'au-char', wordClass: 'au-word', srClass: 'au-sr-text' };
 

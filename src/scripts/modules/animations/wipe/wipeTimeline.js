@@ -4,8 +4,8 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger.js';
 import { createGradient } from './gradients';
-import { prefersReducedMotion } from '../reducedMotion';
-import { REPLAY_TOGGLE_ACTIONS } from '../utilityParsers';
+import { prefersReducedMotion } from '../../reducedMotion';
+import { REPLAY_TOGGLE_ACTIONS } from '../../utilities/parsers';
 
 gsap.registerPlugin(ScrollTrigger);
 

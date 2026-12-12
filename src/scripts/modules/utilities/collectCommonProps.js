@@ -8,7 +8,7 @@ import {
   parseInteger,
   parseRootMargin,
   REPLAY_TOGGLE_ACTIONS,
-} from '../../utilityParsers';
+} from './parsers';
 
 /**
  * 共通のアニメーションプロパティを収集します

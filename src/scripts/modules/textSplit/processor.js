@@ -1,7 +1,7 @@
 /**
  * 要素の処理を行うモジュール
  */
-import { processWithStructure, processSimple } from './text-processor.js';
+import { processWithStructure, processSimple } from './textProcessor.js';
 
 /**
  * 要素に対してテキスト分割処理を適用します

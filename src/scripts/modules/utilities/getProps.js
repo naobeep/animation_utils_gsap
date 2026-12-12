@@ -1,7 +1,7 @@
 // getProps.js
-import { collectCommonProps } from './collectProps.modules/collectCommonProps';
-import { collectTextProps } from './collectProps.modules/collectTextProps';
-import { collectBoxProps } from './collectProps.modules/collectBoxProps';
+import { collectCommonProps } from './collectCommonProps';
+import { collectTextProps } from './collectTextProps';
+import { collectBoxProps } from './collectBoxProps';
 import { createClassNames } from '../classNames';
 
 /**

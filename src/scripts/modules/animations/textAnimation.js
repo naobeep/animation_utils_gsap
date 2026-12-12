@@ -1,10 +1,9 @@
 /**
- * setTextAnimation.module.js
- * テキストアニメーションを実行します。
+ * テキストアニメーション (.text-animation の文字を 1 文字ずつ動かす)
  */
-import { SplittingText } from './splittingTextModules/splittingText.js';
-import { getProps } from './getProps.module';
-import { setProps } from './setProps.module';
+import { SplittingText } from '../textSplit/splittingText.js';
+import { getProps } from '../utilities/getProps';
+import { setProps } from './createTween';
 import { createClassNames } from '../classNames';
 
 /**

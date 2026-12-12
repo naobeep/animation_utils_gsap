@@ -1,5 +1,5 @@
-import { getProps } from './getProps.module';
-import { setProps } from './setProps.module';
+import { getProps } from '../utilities/getProps';
+import { setProps } from './createTween';
 import { createClassNames } from '../classNames';
 
 /**

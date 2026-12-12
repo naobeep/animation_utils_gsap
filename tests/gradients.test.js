@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createGradient } from '../src/scripts/modules/wipes/gradients';
+import { createGradient } from '../src/scripts/modules/animations/wipe/gradients';
 
 const COLOR = '#123';
 

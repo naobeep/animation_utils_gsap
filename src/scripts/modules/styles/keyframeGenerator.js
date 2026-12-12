@@ -1,5 +1,5 @@
 // キーフレーム生成関数
-import { kebabCase } from '../utils/cssUtils';
+import { kebabCase } from './cssUtils';
 
 /**
  * キーフレームアニメーションを生成

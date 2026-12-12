@@ -3,7 +3,7 @@
  * .wipe の中身をラップしてカバーを付け、カバーが伸び縮みする間に中身を表示する。
  * (旧 Wipes 1.1.0 https://github.com/naobeep/Wipes を組み込んだもの)
  */
-import { createClassNames } from '../classNames';
+import { createClassNames } from '../../classNames';
 import { parseWipeParams } from './wipeParams';
 import { createWipeTimeline } from './wipeTimeline';
 

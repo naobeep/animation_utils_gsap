@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   defaultSettings,
   getSettings,
-} from '../src/scripts/modules/initialize/getSettings.module';
-import { resolveStyleOptions } from '../src/scripts/modules/initialize/setStyle';
-import { defaultOptions } from '../src/scripts/modules/initialize/defaultOptions';
-import { mergeOptions } from '../src/scripts/modules/initialize/utils/cssUtils';
-import { generateStyleText } from '../src/scripts/modules/initialize/generators/styleGenerator';
+} from '../src/scripts/modules/settings';
+import { resolveStyleOptions } from '../src/scripts/modules/styles/setStyle';
+import { defaultOptions } from '../src/scripts/modules/styles/defaultOptions';
+import { mergeOptions } from '../src/scripts/modules/styles/cssUtils';
+import { generateStyleText } from '../src/scripts/modules/styles/styleGenerator';
 import { createClassNames } from '../src/scripts/modules/classNames';
 
 describe('getSettings', () => {

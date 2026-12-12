@@ -2,17 +2,17 @@
 // バージョン等のヘッダーコメントは、ビルド時に vite.lib.config.js で出力の先頭に付ける
 // (バージョンは package.json で管理する)
 
-import { setTextAnimation } from './modules/animationModules/setTextAnimation.module';
+import { setTextAnimation } from './modules/animations/textAnimation';
 import {
   setBoxAnimation,
   wrapBoxAnimationTargets,
-} from './modules/animationModules/setBoxAnimation.module';
-import { setWipeAnimation } from './modules/wipes/wipes';
-import { getSettings } from './modules/initialize/getSettings.module';
+} from './modules/animations/boxAnimation';
+import { setWipeAnimation } from './modules/animations/wipe/wipeAnimation';
+import { getSettings } from './modules/settings';
 import {
   setStyle,
   resolveStyleOptions,
-} from './modules/initialize/index';
+} from './modules/styles/setStyle';
 import { start } from 'pace-js';
 import { gsap } from 'gsap';
 import { createClassNames } from './modules/classNames';

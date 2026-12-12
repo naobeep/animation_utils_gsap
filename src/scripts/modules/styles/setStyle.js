@@ -1,7 +1,7 @@
 // スタイル適用関数
 import { defaultOptions } from './defaultOptions';
-import { generateStyleText } from './generators/styleGenerator';
-import { mergeOptions } from './utils/cssUtils';
+import { generateStyleText } from './styleGenerator';
+import { mergeOptions } from './cssUtils';
 
 /** スタイル関連の設定項目(defaultOptions のキー) */
 const STYLE_OPTION_KEYS = [
