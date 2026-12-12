@@ -6,17 +6,23 @@
 import { Back, Elastic } from 'gsap';
 import { SlowMo } from 'gsap/EasePack.js';
 import { defaultSettings } from './modules/settings';
+import { defaultOptions } from './modules/styles/defaultOptions';
 import { createEaseGraph, easeRange } from './easeGraph';
 
 /**
- * @typedef {{ label?: string, min: number, max: number, step: number,
- *   value: number, unit?: string }} PreviewParam
- *   スライダー 1 本分 (value は変更後の値の初期値)
- * @typedef {{ kind: 'box'|'text'|'wipe', cls: string, params: PreviewParam[],
+ * @typedef {{ label?: string, type?: 'range'|'color'|'checkbox'|'select',
+ *   min?: number, max?: number, step?: number, options?: string[],
+ *   value: number|string|boolean, unit?: string }} PreviewParam
+ *   入力欄 1 つ分 (value は変更後の値の初期値)
+ *   type: range (既定) はスライダー、color はカラーピッカー、checkbox は true/false、select は options から選ぶ
+ * @typedef {{ kind: 'box'|'text'|'wipe'|'loader', cls?: string, params: PreviewParam[],
+ *   base?: Object, scroll?: boolean,
  *   note?: string, ease?: (value: any) => (t: number) => number }} Preview
  *   見本の定義
- *   - kind: 見本の種類 (preview.html の data-kind)
+ *   - kind: 見本の種類 (preview.html の data-kind。loader はローディング画面)
  *   - cls: 見本に付けるユーティリティ
+ *   - base: 左右の見本の両方にかける設定 (マーカーを出すなど、見やすくするため)
+ *   - scroll: 見本の中をスクロールして確かめる
  *   - params: 値を変えるスライダー。2 本以上なら設定値は配列になる
  *   - note: 見本の補足
  *   - ease: 設定値からイージングを作る (あればグラフを表示する)
@@ -35,6 +41,36 @@ const PREVIEWS = {
     cls: '',
     params: [{ min: 0, max: 3, step: 0.1, value: 1, unit: '秒' }],
     note: 'wipe の見本です。発火してからカバーが動き出すまでの時間が変わります。',
+  },
+  initialTransparency: {
+    kind: 'box',
+    cls: 'au-move-x au-duration3',
+    params: [{ label: '不透明度', min: 0, max: 1, step: 0.05, value: 0.6 }],
+    note: 'box-animation au-move-x au-duration3 の見本です。動き始めの不透明度で、0 で透明から、1 で最初から見えた状態で現れます。',
+  },
+  moveDistance: {
+    kind: 'box',
+    cls: 'au-move-x au-duration2',
+    params: [{ min: 0, max: 300, step: 10, value: 250, unit: 'px' }],
+    note: 'box-animation au-move-x au-duration2 の見本です。数値を付けない move-x / move-y で、どれだけ離れた位置から動いてくるかが変わります。',
+  },
+  scaleDownFrom: {
+    kind: 'box',
+    cls: 'au-scale au-duration2',
+    params: [{ min: 0, max: 10, step: 0.5, value: 2, unit: '倍' }],
+    note: 'box-animation au-scale au-duration2 の見本です。数値を付けない scale で、何倍の大きさから縮んでくるかが変わります（1 より小さいと拡大しながら現れます）。',
+  },
+  textAmountTime: {
+    kind: 'text',
+    cls: 'au-move-y au-amount',
+    params: [{ min: 0.1, max: 5, step: 0.1, value: 0.5, unit: '秒' }],
+    note: 'text-animation au-move-y au-amount の見本です。最初の文字から最後の文字が動き出すまでの時間で、文字数に関係なくこの時間に収まります。',
+  },
+  textDelayTime: {
+    kind: 'text',
+    cls: 'au-move-y',
+    params: [{ min: 0, max: 0.3, step: 0.01, value: 0.15, unit: '秒' }],
+    note: 'text-animation au-move-y の見本です。1 文字ごとの動き出しのずれで、文字数が多いほど全体の時間も長くなります。',
   },
   backConfig: {
     kind: 'box',
@@ -63,10 +99,124 @@ const PREVIEWS = {
     note: 'box-animation au-move-x au-slowMo au-duration3 の見本です。途中でゆっくりになり、前後は速く動きます。',
     ease: ([linearRatio, power]) => SlowMo.ease.config(linearRatio, power, false),
   },
+  coverColor: {
+    kind: 'wipe',
+    cls: '',
+    params: [{ type: 'color', value: '#ff5a36' }],
+    note: 'wipe の見本です。画像を覆って隠しているカバーの色が変わります。',
+  },
+  angle: {
+    kind: 'wipe',
+    cls: '',
+    params: [{ min: -180, max: 180, step: 15, value: 45, unit: '度' }],
+    note: 'wipe の見本です。0 で左から右へ、90 で上から下へカバーが走ります。',
+  },
+  initialScale: {
+    kind: 'wipe',
+    cls: '',
+    params: [{ min: 0.5, max: 2, step: 0.1, value: 1.6, unit: '倍' }],
+    note: 'wipe の見本です。画像はこの倍率で現れ、等倍まで縮みます（1 で拡大縮小なし）。',
+  },
+  lines: {
+    kind: 'wipe',
+    cls: 'au-stripe',
+    params: [{ min: 1, max: 20, step: 1, value: 10, unit: '本' }],
+    note: 'wipe au-stripe の見本です。数値を付けない stripe のストライプの本数が変わります。',
+  },
+  division: {
+    kind: 'wipe',
+    cls: 'au-windmill',
+    params: [{ min: 1, max: 12, step: 1, value: 6, unit: '枚' }],
+    note: 'wipe au-windmill の見本です。数値を付けない windmill の羽の数が変わります。',
+  },
+  rings: {
+    kind: 'wipe',
+    cls: 'au-ripple',
+    params: [{ min: 1, max: 10, step: 1, value: 4, unit: '本' }],
+    note: 'wipe au-ripple の見本です。数値を付けない ripple の輪の数が変わります。',
+  },
+  rootMargin: {
+    kind: 'box',
+    cls: 'au-move-x',
+    scroll: true,
+    base: { boxMarkers: true },
+    params: [{ min: 0, max: 100, step: 5, value: 40, unit: '%' }],
+    note: 'box-animation au-move-x の見本です（発火地点が見えるよう、左右とも boxMarkers: true にしています）。見本の上端（start）が「scroller-start」の線まで来ると動き出します。',
+  },
+  scrub: {
+    kind: 'box',
+    cls: 'au-scrub au-pin au-move-x au-rotate',
+    scroll: true,
+    // 見本が画面の外に出ないよう、画面の上の方で発火させて固定 (pin) する
+    base: { boxMarkers: true, rootMargin: 20 },
+    params: [{ min: 0.1, max: 3, step: 0.1, value: 2, unit: '秒' }],
+    note: 'box-animation au-scrub au-pin au-move-x au-rotate の見本です（左右とも boxMarkers: true、rootMargin: 20）。スクロールを止めてから、見本がスクロール位置に追いつくまでの時間が変わります。',
+  },
+  scrubEnd: {
+    kind: 'box',
+    cls: 'au-scrub au-pin au-move-x au-rotate',
+    scroll: true,
+    // 見本が画面の外に出ないよう、画面の上の方で発火させて固定 (pin) する
+    base: { boxMarkers: true, rootMargin: 20 },
+    params: [{ min: 100, max: 1000, step: 50, value: 800, unit: 'px' }],
+    note: 'box-animation au-scrub au-pin au-move-x au-rotate の見本です（左右とも boxMarkers: true、rootMargin: 20）。発火地点（start）から、アニメーションが終わる位置（end）までのスクロール量が変わります。',
+  },
+  markers: {
+    kind: 'text',
+    cls: 'au-move-y',
+    scroll: true,
+    params: [{ type: 'checkbox', value: true }],
+    note: 'text-animation au-move-y の見本です。テキストアニメーションの発火地点（scroller-start）と要素の位置（start / end）に線が表示されます。',
+  },
+  boxMarkers: {
+    kind: 'box',
+    cls: 'au-move-x',
+    scroll: true,
+    params: [{ type: 'checkbox', value: true }],
+    note: 'box-animation au-move-x の見本です。ボックスアニメーションの発火地点（scroller-start）と要素の位置（start / end）に線が表示されます。',
+  },
+  useLoading: {
+    kind: 'loader',
+    params: [{ type: 'checkbox', value: true }],
+    note: 'ページを開いたときの見本です（読み込みに 2.5 秒かかったことにしています）。true にすると、読み込みが終わるまでローディング画面を出し、終わったらページをフェードインさせます。',
+  },
+  loadingType: {
+    kind: 'loader',
+    base: { useLoading: true },
+    params: [{ type: 'select', options: ['default', 'bar', 'dots'], value: 'bar' }],
+    note: 'ローディング画面の見本です（左右とも useLoading: true）。',
+  },
+  backgroundColor: {
+    kind: 'loader',
+    base: { useLoading: true },
+    params: [{ type: 'color', value: '#f3ede3' }],
+    note: 'ローディング画面の見本です（左右とも useLoading: true）。',
+  },
+  progressColor: {
+    kind: 'loader',
+    base: { useLoading: true },
+    params: [{ type: 'color', value: '#ff5a36' }],
+    note: 'ローディング画面の見本です（左右とも useLoading: true）。進捗（%）の数字の色が変わります。',
+  },
+  progressBarColor: {
+    kind: 'loader',
+    base: { useLoading: true },
+    params: [{ type: 'color', value: '#8de3bd' }],
+    note: 'ローディング画面の見本です（左右とも useLoading: true）。図形の色が変わります。',
+  },
+  progressAccentColor: {
+    kind: 'loader',
+    base: { useLoading: true },
+    params: [{ type: 'color', value: '#ffd166' }],
+    note: 'ローディング画面の見本です（左右とも useLoading: true）。default では図形が伸びたときの色が変わります。',
+  },
 };
 
 /** 操作ボタン (AnimationController のメソッド名) */
 const ACTIONS = ['pause', 'play', 'restart'];
+
+/** 「両方を自動でスクロール」で一番下までかける時間 (ms) */
+const AUTO_SCROLL_MS = 4000;
 
 /** 値の変更から見本を読み込み直すまでの待ち時間 (ms) */
 const RELOAD_DELAY_MS = 300;
@@ -89,16 +239,19 @@ const h = (tag, props = {}, children = []) => {
  * @param {Preview} preview
  * @param {Object} settings
  */
-const previewUrl = ({ kind, cls }, settings) =>
+const previewUrl = ({ kind, cls = '', base = {}, scroll }, settings) =>
   `./preview.html?${new URLSearchParams({
     kind,
     cls,
-    settings: JSON.stringify(settings),
+    settings: JSON.stringify({ ...base, ...settings }),
+    ...(scroll ? { scroll: '1' } : {}),
   })}`;
 
 /** 設定値をコードの書き方で表す */
-const formatValue = value =>
-  Array.isArray(value) ? `[${value.join(', ')}]` : String(value);
+const formatValue = value => {
+  if (Array.isArray(value)) return `[${value.map(formatValue).join(', ')}]`;
+  return typeof value === 'string' ? `'${value}'` : String(value);
+};
 
 /** 設定を書いたコード */
 const codeOf = (key, value) =>
@@ -108,8 +261,9 @@ const codeOf = (key, value) =>
  * 見本 1 つ分 (見出し・グラフ・iframe・操作ボタン)
  * @param {string} title iframe の title
  * @param {boolean} withGraph イージングのグラフを付けるか
+ * @param {boolean} scroll 見本の中をスクロールするか (iframe を高くする)
  */
-const createPane = (title, withGraph) => {
+const createPane = (title, withGraph, scroll) => {
   const label = h('figcaption');
   const frame = h('iframe', { title, loading: 'lazy' });
   const graph = withGraph ? createEaseGraph() : null;
@@ -125,12 +279,48 @@ const createPane = (title, withGraph) => {
     ...(graph ? [graph.element] : []),
     frame,
   ]);
-  const pane = h('figure', { className: 'preview-pane' }, [label, body, controls]);
+  const pane = h('figure', { className: `preview-pane${scroll ? ' is-scroll' : ''}` }, [
+    label,
+    body,
+    controls,
+  ]);
   return { pane, label, frame, graph };
 };
 
 /**
- * スライダーで値を変える入力欄
+ * 入力欄 1 つ分の要素を作る
+ * @param {PreviewParam} param
+ * @returns {{ input: HTMLElement, read: () => number|string|boolean }}
+ */
+const createInput = param => {
+  switch (param.type) {
+    case 'color': {
+      const input = h('input', { type: 'color', value: param.value });
+      return { input, read: () => input.value };
+    }
+    case 'checkbox': {
+      const input = h('input', { type: 'checkbox', checked: param.value });
+      return { input, read: () => input.checked };
+    }
+    case 'select': {
+      const input = h(
+        'select',
+        {},
+        param.options.map(option => h('option', { value: option, textContent: option }))
+      );
+      input.value = param.value;
+      return { input, read: () => input.value };
+    }
+    default: {
+      const { min, max, step, value } = param;
+      const input = h('input', { type: 'range', min, max, step, value });
+      return { input, read: () => Number(input.value) };
+    }
+  }
+};
+
+/**
+ * 値を変える入力欄
  * @param {string} key 設定項目名
  * @param {PreviewParam[]} params
  * @param {() => void} onInput
@@ -139,15 +329,9 @@ const createPane = (title, withGraph) => {
 const createInputs = (key, params, onInput) => {
   const rows = params.map(param => {
     const output = h('output');
-    const input = h('input', {
-      type: 'range',
-      min: param.min,
-      max: param.max,
-      step: param.step,
-      value: param.value,
-    });
+    const { input, read } = createInput(param);
     const render = () => {
-      output.textContent = `${input.value}${param.unit ?? ''}`;
+      output.textContent = `${read()}${param.unit ?? ''}`;
     };
     input.addEventListener('input', () => {
       render();
@@ -155,12 +339,12 @@ const createInputs = (key, params, onInput) => {
     });
     render();
     const name = param.label ? `${key} ${param.label}: ` : `${key}: `;
-    return { input, element: h('label', { className: 'preview-input' }, [name, input, output]) };
+    return { read, element: h('label', { className: 'preview-input' }, [name, input, output]) };
   });
   return {
     element: h('div', { className: 'preview-inputs' }, rows.map(row => row.element)),
     getValue: () => {
-      const values = rows.map(({ input }) => Number(input.value));
+      const values = rows.map(({ read }) => read());
       return values.length === 1 ? values[0] : values;
     },
   };
@@ -173,17 +357,21 @@ const createInputs = (key, params, onInput) => {
  */
 const buildPreview = (key, container) => {
   const preview = PREVIEWS[key];
-  const defaultValue = defaultSettings[key];
+  // ローディング画面の色は、スタイルの既定値 (defaultOptions) にある
+  const defaultValue = defaultSettings[key] ?? defaultOptions[key];
   const withGraph = Boolean(preview.ease);
 
-  const before = createPane(`${key} の既定値の見本`, withGraph);
-  const after = createPane(`${key} を変更した見本`, withGraph);
+  const before = createPane(`${key} の既定値の見本`, withGraph, preview.scroll);
+  const after = createPane(`${key} を変更した見本`, withGraph, preview.scroll);
   before.label.textContent = `既定値 ${key}: ${formatValue(defaultValue)}`;
   before.frame.src = previewUrl(preview, {});
 
   const code = h('code');
   const copy = h('button', { type: 'button', className: 'copy', textContent: 'コピー' });
-  const replayBoth = h('button', { type: 'button', textContent: '両方を最初から' });
+  const replayBoth = h('button', {
+    type: 'button',
+    textContent: preview.scroll ? '両方を自動でスクロール' : '両方を最初から',
+  });
 
   let reloadTimer = null;
   const update = ({ reload }) => {
@@ -219,9 +407,21 @@ const buildPreview = (key, container) => {
   });
 
   replayBoth.addEventListener('click', () => {
-    [before, after].forEach(({ frame }) =>
-      frame.contentWindow?.preview?.control('restart')
-    );
+    if (!preview.scroll) {
+      [before, after].forEach(({ frame }) =>
+        frame.contentWindow?.preview?.control('restart')
+      );
+      return;
+    }
+    // 発火済みの見本は上に戻しても元に戻らないので、読み込み直してからスクロールする
+    [before, after].forEach(({ frame }) => {
+      frame.addEventListener(
+        'load',
+        () => frame.contentWindow.preview?.autoScroll(AUTO_SCROLL_MS),
+        { once: true }
+      );
+      frame.contentWindow?.location.reload();
+    });
   });
 
   container.append(

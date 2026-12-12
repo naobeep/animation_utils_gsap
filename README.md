@@ -214,8 +214,8 @@ new AnimationUtils({ legacyClassNames: true });
 | useLoading | ローディング画面を表示する。 | false |
 | backConfig | easing に .back を指定した際の揺り戻しの大きさ。 | 4 |
 | duration | アニメーションの始動から終了までにかかる時間(単位：秒)。delay ユーティリティ、duration ユーティリティはこの値が基準となる。 | 0.6 |
-| elasticConfig | easing に .elastic を指定した際の振幅と周波数。 | [1, 0.2] |
-| initialTransparency | デフォルトの透過度。 | 0 |
+| elasticConfig | easing に .elastic を指定した際の振幅と周期。振幅が大きいほど大きく揺れ、周期が小さいほど細かく揺れる。 | [1, 0.2] |
+| initialTransparency | 動き始めの不透明度。0 で透明な状態から、1 で最初から表示された状態から始まる。 | 0 |
 | rootMargin | 発火地点。オブジェクトが画面上部からn%の位置まで来たら発火する。 | 80 |
 | scaleDownFrom | scale ユーティリティで数値を指定しなかった際の初期倍率。 | 5 |
 | scrub | scrub を指定した際の遅延時間。false にすると scrub が解除される。 | 0.3 |
@@ -277,7 +277,7 @@ new AnimationUtils({
 | utility | 用途 | 解説 |
 | ------- | --- | ---- |
 | root-margin0~100 | 共通 | 発火地点を個別に設定する。末尾の数字は画面上部からの％（1%刻み）。root-margin100 ならブラウザ領域内に入ると同時に発火する。 |
-| alpha0~100 | 共通 | 初期透過度（1%刻み）。alpha100 なら最初から表示された状態から始まる。 |
+| alpha0~100 | 共通 | 初期不透明度（1%刻み）。alpha100 なら最初から表示された状態から始まる。 |
 | duration2~ | 共通 | アニメーションに要する時間を長くする。末尾の数字は duration に対する倍率 |
 | shuffle | テキスト | アニメーションの発火順をランダムにする |
 | center | テキスト | 中央の文字から発火し、左右に波及する。 |
