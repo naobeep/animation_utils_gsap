@@ -56,7 +56,7 @@ const WIPE_TYPES = [
     defaultCount: settings => settings.rings,
     create: count => ({ type: 'ripple', rings: count }),
   },
-  // 吹雪 (sakura / icho / chidori)
+  // 吹雪 (sakura / icho / chidori / gyogun)
   ...FUBUKI_WIPE_TYPES,
 ];
 
@@ -95,7 +95,7 @@ const parseType = (utilities, settings) => {
  * @param {string[]} utilities ユーティリティ名の一覧
  * @param {Object} settings 設定
  * @returns {{
- *   type: 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'chidori',
+ *   type: 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'chidori'|'gyogun',
  *   lines?: number, step?: number, division?: number, rings?: number,
  *   particles?: number,
  *   angle: number, rootMargin: number, delay: number, duration: number,
