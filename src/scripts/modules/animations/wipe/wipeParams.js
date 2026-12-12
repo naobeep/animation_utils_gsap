@@ -6,6 +6,7 @@ import {
   parseDurationMultiplier,
   parseRootMargin,
 } from '../../utilities/parsers';
+import { FUBUKI_WIPE_TYPES } from './fubuki';
 
 /**
  * 最初に値を読み取れたユーティリティの値を返す
@@ -55,6 +56,8 @@ const WIPE_TYPES = [
     defaultCount: settings => settings.rings,
     create: count => ({ type: 'ripple', rings: count }),
   },
+  // 吹雪 (sakura / icho / chidori)
+  ...FUBUKI_WIPE_TYPES,
 ];
 
 /** 種類のユーティリティが無いときは 1 本のストライプにする */
@@ -92,8 +95,9 @@ const parseType = (utilities, settings) => {
  * @param {string[]} utilities ユーティリティ名の一覧
  * @param {Object} settings 設定
  * @returns {{
- *   type: 'stripe'|'windmill'|'ripple',
+ *   type: 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'chidori',
  *   lines?: number, step?: number, division?: number, rings?: number,
+ *   particles?: number,
  *   angle: number, rootMargin: number, delay: number, duration: number,
  *   replay: boolean
  * }}

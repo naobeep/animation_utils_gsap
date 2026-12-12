@@ -102,6 +102,8 @@
             <dd>ウインドミル</dd>
             <dt><a href="#ripple">ripple</a></dt>
             <dd>波紋</dd>
+            <dt><a href="#fubuki">sakura / icho / chidori</a></dt>
+            <dd>桜吹雪・銀杏吹雪・千鳥吹雪</dd>
             <dt><a href="#root-margin">root-margin</a></dt>
             <dd>発火地点</dd>
             <dt><a href="#delay">delay</a></dt>
@@ -120,6 +122,8 @@
           <li>stripe</li>
           <li>angle</li>
           <li>windmill</li>
+          <li>ripple</li>
+          <li>sakura / icho / chidori</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -312,6 +316,53 @@
             </div>
           </div>
         </div>
+        <div class="item" id="fubuki">
+          <h3>sakura / icho / chidori</h3>
+          <p>
+            桜の花びら・銀杏の葉・千鳥が吹き抜ける間に、アイテムが現れます。末尾の数値で花びらなどの数を指定できます（上限200）
+          </p>
+          <div class="row-wrapper grid">
+            <div class="item-wrapper">
+              <h4>sakura</h4>
+              <div class="wipe au-sakura">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+              <ul>
+                <li>桜吹雪。数値を指定しない場合は40枚</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>icho</h4>
+              <div class="wipe au-icho">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+              <ul>
+                <li>銀杏吹雪。数値を指定しない場合は30枚</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>chidori</h4>
+              <div class="wipe au-chidori">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+              <ul>
+                <li>千鳥吹雪。数値を指定しない場合は20羽</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>sakura80</h4>
+              <div class="wipe au-sakura80">
+                <img src="./images/001.jpg" alt="" />
+              </div>
+              <ul>
+                <li>末尾に数値を入れると数を指定できます</li>
+                <li>
+                  所要時間はdurationの3倍です。色は種類ごとに決まっていて、coverColorの影響を受けません
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
         <a href="#">goto top</a>
       </section>
@@ -500,7 +551,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 5.4.0 · Built with GSAP</small>
+        <small>version 5.5.0 · Built with GSAP</small>
       </div>
     </footer>
     <script src="./scripts/main.js" type="module"></script>

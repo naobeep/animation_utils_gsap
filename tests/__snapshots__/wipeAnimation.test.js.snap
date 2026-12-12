@@ -2222,3 +2222,215 @@ exports[`wipe のタイムライン > 設定を変えた場合 1`] = `
   },
 ]
 `;
+
+exports[`吹雪のワイプ > タイムライン (所要時間は duration の 3 倍) 1`] = `
+[
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 1.8,
+        "startTime": 0,
+        "target": undefined,
+        "vars": {
+          "ease": "none",
+        },
+      },
+      {
+        "duration": 0.54,
+        "startTime": 0.216,
+        "target": "",
+        "vars": {
+          "ease": "power1.in",
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.756,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.54,
+        "startTime": 0.81,
+        "target": "",
+        "vars": {
+          "ease": "power1.out",
+          "opacity": 0,
+        },
+      },
+      {
+        "duration": 0.54,
+        "startTime": 0.81,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 1.8,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-sakura",
+  },
+  {
+    "delay": 0,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 3.6,
+        "startTime": 0,
+        "target": undefined,
+        "vars": {
+          "ease": "none",
+        },
+      },
+      {
+        "duration": 1.08,
+        "startTime": 0.432,
+        "target": "",
+        "vars": {
+          "ease": "power1.in",
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 1.512,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 1.08,
+        "startTime": 1.62,
+        "target": "",
+        "vars": {
+          "ease": "power1.out",
+          "opacity": 0,
+        },
+      },
+      {
+        "duration": 1.08,
+        "startTime": 1.62,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 3.6,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-icho au-duration2",
+  },
+  {
+    "delay": 0.6,
+    "start": "top 80%",
+    "tweens": [
+      {
+        "duration": 0,
+        "startTime": 0,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "scale": 1.2,
+        },
+      },
+      {
+        "duration": 1.8,
+        "startTime": 0,
+        "target": undefined,
+        "vars": {
+          "ease": "none",
+        },
+      },
+      {
+        "duration": 0.54,
+        "startTime": 0.216,
+        "target": "",
+        "vars": {
+          "ease": "power1.in",
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 0.756,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": [Function],
+          "opacity": 1,
+        },
+      },
+      {
+        "duration": 0.54,
+        "startTime": 0.81,
+        "target": "",
+        "vars": {
+          "ease": "power1.out",
+          "opacity": 0,
+        },
+      },
+      {
+        "duration": 0.54,
+        "startTime": 0.81,
+        "target": "au-wipe-item",
+        "vars": {
+          "ease": "power1.out",
+          "scale": 1,
+        },
+      },
+      {
+        "duration": 0,
+        "startTime": 1.8,
+        "target": "au-cover",
+        "vars": {
+          "display": "none",
+          "ease": [Function],
+        },
+      },
+    ],
+    "wipe": "wipe au-chidori au-delay1",
+  },
+]
+`;

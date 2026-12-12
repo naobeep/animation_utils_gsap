@@ -51,6 +51,29 @@ describe('wipe のパラメータ', () => {
   });
 
   it.each([
+    [['sakura'], { type: 'sakura', particles: 40 }],
+    [['sakura80'], { type: 'sakura', particles: 80 }],
+    [['icho'], { type: 'icho', particles: 30 }],
+    [['icho12'], { type: 'icho', particles: 12 }],
+    [['chidori'], { type: 'chidori', particles: 20 }],
+    [['chidori5'], { type: 'chidori', particles: 5 }],
+    [['sakura500'], { type: 'sakura', particles: 200 }], // 上限は 200
+    [['sakura0'], { type: 'sakura', particles: 1 }], // 0 以下は 1
+    // stripe などと併用した場合は stripe → windmill → ripple → 吹雪 の順で優先する
+    [['sakura', 'ripple2'], { type: 'ripple', rings: 2 }],
+    [['chidori', 'sakura'], { type: 'sakura', particles: 40 }],
+  ])('吹雪: %j', (utilities, expected) => {
+    expect(extract(utilities)).toMatchObject(expected);
+  });
+
+  it('吹雪として読めないユーティリティは無視する', () => {
+    expect(extract(['sakuras', 'icho-2', 'chidori1.5'])).toMatchObject({
+      type: 'stripe',
+      lines: 1,
+    });
+  });
+
+  it.each([
     [['stripe0'], {}, { type: 'stripe', lines: 1, step: 100 }],
     [['windmill0'], {}, { type: 'windmill', division: 1 }],
     [['ripple0'], {}, { type: 'ripple', rings: 1 }],

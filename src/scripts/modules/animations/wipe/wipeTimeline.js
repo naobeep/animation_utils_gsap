@@ -3,6 +3,7 @@
  */
 import { gsap } from '../../gsap';
 import { createGradient } from './gradients';
+import { addFubukiSequence, isFubukiType } from './fubuki';
 import { prefersReducedMotion } from '../../reducedMotion';
 import { REPLAY_TOGGLE_ACTIONS } from '../../utilities/parsers';
 
@@ -89,6 +90,12 @@ export const createWipeTimeline = (elements, params, settings) => {
       { opacity: 0 },
       { opacity: 1, duration: params.duration }
     );
+    return timeline;
+  }
+
+  // 吹雪はグラデーションのカバーを使わず、canvas に描く
+  if (isFubukiType(params.type)) {
+    addFubukiSequence(timeline, elements, params, settings);
     return timeline;
   }
 
