@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120">
+  <!-- デモサイトのロゴマーク (ローディング画面 logo の見本用。暗い背景向け) -->
+  <circle cx="120" cy="42" r="30" fill="#ff5a36" />
+  <path d="M120 42 L120 12 A30 30 0 0 0 90 42 Z" fill="#9aa3bd" />
+  <text x="120" y="106" text-anchor="middle" fill="#9aa3bd"
+    font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700">animation.utils</text>
+</svg>

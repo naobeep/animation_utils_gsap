@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120">
+  <!-- 架空のお店「木漏れ日珈琲」のロゴ (showcase のローディング画面 logo 用) -->
+  <!-- カップ -->
+  <path d="M98 30 H138 V52 A20 20 0 0 1 118 72 A20 20 0 0 1 98 52 Z" fill="#3f5a3c" />
+  <path d="M138 36 A9 9 0 0 1 138 54" fill="none" stroke="#3f5a3c" stroke-width="5" />
+  <!-- 木漏れ日の葉 -->
+  <path d="M118 26 C108 18 110 6 122 2 C126 12 126 20 118 26 Z" fill="#d49a3a" />
+  <text x="120" y="106" text-anchor="middle" fill="#2b2118"
+    font-family="'Hiragino Mincho ProN', 'Yu Mincho', serif" font-size="22" font-weight="700">木漏れ日珈琲</text>
+</svg>

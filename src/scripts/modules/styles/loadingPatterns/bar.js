@@ -1,4 +1,14 @@
 /**
+ * 進み具合 (data-progress) ごとに、伸びる線 (.pace-progress-inner) の幅を決める CSS
+ * @returns {string}
+ */
+export const progressWidthCss = () =>
+  Array.from({ length: 100 }, (_, percent) => {
+    const value = String(percent).padStart(2, '0');
+    return `.pace .pace-progress[data-progress="${value}"] .pace-progress-inner{width:${percent}%}`;
+  }).join('');
+
+/**
  * ローディング画面: bar
  * 進捗 (%) の数字の下で、細い線が実際の読み込みの進み具合に合わせて伸びる。
  * 伸びた部分には光が流れる。
@@ -64,9 +74,5 @@ export const barPattern = ({ text, item, accent }) => ({
     },
   },
   animationTargets: { progressInner: 0 },
-  extraCss: () =>
-    Array.from({ length: 100 }, (_, percent) => {
-      const value = String(percent).padStart(2, '0');
-      return `.pace .pace-progress[data-progress="${value}"] .pace-progress-inner{width:${percent}%}`;
-    }).join(''),
+  extraCss: progressWidthCss,
 });

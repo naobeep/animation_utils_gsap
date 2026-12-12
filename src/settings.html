@@ -221,9 +221,15 @@
             <dl>
               <dt data-setting="loadingType">loadingType:</dt>
               <dd class="desc">
-                ローディング画面の種類。'default'（数字の上で図形が伸び縮みする）、'bar'（読み込みの進み具合に合わせて線が伸びる）、'dots'（3つの点が順に跳ねる。数字は出さない）、'ring'（読み込みの進み具合に合わせて円が塗られる）、'ripple'（中心から輪が広がる。数字は出さない）から選びます。
+                ローディング画面の種類。'default'（数字の上で図形が伸び縮みする）、'bar'（読み込みの進み具合に合わせて線が伸びる）、'dots'（3つの点が順に跳ねる。数字は出さない）、'ring'（読み込みの進み具合に合わせて円が塗られる）、'ripple'（中心から輪が広がる。数字は出さない）、'logo'（loadingImage の画像の上を光沢が走り、その下に線を伸ばす）から選びます。
               </dd>
               <dd class="default">初期値： 'default'</dd>
+              <dt data-setting="loadingImage">loadingImage:</dt>
+              <dd class="desc">
+                loadingType: 'logo' のときに中央に出す画像（ロゴなど）の URL。CSS の --au-loading-image で指定することもできます。<br />
+                画像は読み込まれるまで表示されないので、SVG などの軽い画像を使い、&lt;head&gt; に &lt;link rel="preload" as="image" href="画像の URL" /&gt; を書いておくとすぐに表示されます。
+              </dd>
+              <dd class="default">初期値： ''（なし）</dd>
               <dt data-setting="backgroundColor">backgroundColor:</dt>
               <dd class="desc">背景の色</dd>
               <dd class="default">
@@ -265,7 +271,7 @@
               </dd>
               <dt data-setting="progressAccentColor">progressAccentColor:</dt>
               <dd class="desc">
-                ローダーの2色目。default では図形の変化先の色、bar と ring では下地と流れる光の色、dots では跳ねた点の色、ripple では広がった輪の色になります。
+                ローダーの2色目。default では図形の変化先の色、bar と ring では下地と流れる光の色、dots では跳ねた点の色、ripple では広がった輪の色、logo では光沢と線の下地の色になります。
               </dd>
               <dd class="default">
                 初期値：
@@ -319,7 +325,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 5.8.0 · Built with GSAP</small>
+        <small>version 5.9.0 · Built with GSAP</small>
       </div>
     </footer>
   </body>

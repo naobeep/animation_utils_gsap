@@ -25,6 +25,8 @@ const au = new AnimationUtils({
   progressBarColor: '#3f5a3c',
   progressAccentColor: '#d49a3a',
   coverColor: '#e8dcc8',
+  // ?loading=logo で出すお店のロゴ
+  loadingImage: './assets/images/komorebi-logo.svg',
 });
 
 const toggle = document.querySelector('#show_classes');

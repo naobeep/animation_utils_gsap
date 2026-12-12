@@ -177,6 +177,50 @@ describe('ローディング画面の種類 (loadingType)', () => {
     expect(css).not.toContain('attr(data-progress-text)');
   });
 
+  it('logo は loadingImage の画像を CSS 変数で渡し、光沢を走らせ、線を進み具合に合わせて伸ばす', () => {
+    const css = cssOf({ loadingType: 'logo', loadingImage: './logo.svg' });
+    expect(css).toContain('--au-loading-image:url("./logo.svg")');
+    expect(css).toContain(
+      '.pace .pace-activity{position:absolute;top:0px;left:0px;right:0px;bottom:28px;background:var(--au-loading-image) center/contain no-repeat}'
+    );
+    // 光沢は画像の形で切り抜いて走らせる
+    expect(css).toMatch(
+      /\.pace \.pace-activity:before\{content:"";[^}]*mask:var\(--au-loading-image\) center\/contain no-repeat;animation:2\.4s ease-in-out infinite loading\}/
+    );
+    expect(css).toContain(
+      '.pace .pace-progress[data-progress="42"] .pace-progress-inner{width:42%}'
+    );
+    expect(css).not.toContain('attr(data-progress-text)');
+  });
+
+  it('loadingImage の引用符などはエスケープする', () => {
+    const css = cssOf({ loadingType: 'logo', loadingImage: 'a"b\\c.svg' });
+    expect(css).toContain('--au-loading-image:url("a\\22 b\\5c c.svg")');
+  });
+
+  it('logo で loadingImage が無ければ、警告して default にする', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(cssOf({ loadingType: 'logo' })).toBe(cssOf({}));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('loadingImage'));
+  });
+
+  it('loadingImage は logo 以外では画像の変数だけを定義する', () => {
+    const css = cssOf({ loadingImage: './logo.svg' });
+    expect(css).toContain('--au-loading-image:url("./logo.svg")');
+    expect(css).not.toContain('var(--au-loading-image)');
+    expect(cssOf({})).not.toContain('--au-loading-image');
+  });
+
+  it('旧形式でも loadingImage は効く', () => {
+    const css = cssOf({
+      loadingType: 'logo',
+      loadingImage: './logo.svg',
+      styles: { backgroundColor: '#222' },
+    });
+    expect(css).toContain('--au-loading-image:url("./logo.svg")');
+    expect(css).toContain('var(--au-loading-image)');
+  });
+
   it('パターンの上に styles と animations の上書きが重なる', () => {
     const css = cssOf({
       loadingType: 'bar',
