@@ -6,18 +6,52 @@
 
 ## install
 
-1. 任意のJSファイルで`animation.utils.js`から`AnimationUtils`をインポートしてインスタンス
-2. `AnimationUtils`をインスタンスしたJSファイルをHTMLで読み込む
+`animation.utils.js` に GSAP は含まれていません。GSAP 3 を別に読み込んで使います。
+
+### バンドラーを使わない場合
+
+1. `animation.utils.js` を任意の場所に格納する
+2. HTML の `<head>` に、GSAP の読み込み先を指定する import map を書く
+3. 任意のJSファイルで`animation.utils.js`から`AnimationUtils`をインポートしてインスタンス
+4. `AnimationUtils`をインスタンスしたJSファイルをHTMLで読み込む
+
+```html
+<!-- import map は、ほかの <script type="module"> より前に書く -->
+<script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+      "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/"
+    }
+  }
+</script>
+<script type="module" src="./path/index.js"></script>
+<!-- モジュールを使用しているので type="module"が必須になります -->
+```
 
 ```JavaScript
 //  index.js
-import { AnimationUtils } from "./path/animation.utils";
+import { AnimationUtils } from "./path/animation.utils.js";
 new AnimationUtils()
 ```
 
-```html
-<script type="module" src="./path/index.js"></script>
-<!-- モジュールを使用しているので type="module"が必須になります -->
+### バンドラーを使う場合
+
+Vite などのバンドラーを使う場合、import map は不要です。npm で GSAP をインストールすれば、そのまま使われます。
+
+```sh
+npm install gsap
+```
+
+### 自分のアニメーションにも GSAP を使う場合
+
+同じ `gsap` をインポートすれば、二重に読み込まずに使えます。
+
+```JavaScript
+//  index.js
+import { gsap } from "gsap";
+import { AnimationUtils } from "./path/animation.utils.js";
+new AnimationUtils();
 ```
 
 ### 読み込み直後のチラ見えを防ぐ
@@ -35,34 +69,6 @@ new AnimationUtils()
 - スクリプトが動き始めると、ローディング画面またはページが表示されます。
 - スクリプトを読み込めなかった場合でも、5 秒たつとページが表示されます（秒数は `5s` を変えて調整できます）。
 - JavaScript が無効な環境では、`<noscript>` の記述によりそのまま表示されます。
-
-### GSAP を別に読み込む場合
-
-`animation.utils.js` には GSAP が組み込まれています。ページ内で GSAP を自分でも使う場合は、GSAP を含まない `animation.utils.no-gsap.js` を使うと、GSAP を二重に読み込まずに済みます。
-
-`animation.utils.no-gsap.js` は `gsap`、`gsap/ScrollTrigger.js`、`gsap/EasePack.js` を読み込みます。バンドラーを使わない場合は、import map で GSAP の読み込み先を指定してください。
-
-```html
-<script type="importmap">
-  {
-    "imports": {
-      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
-      "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/"
-    }
-  }
-</script>
-<script type="module" src="./path/index.js"></script>
-```
-
-```JavaScript
-//  index.js
-import { gsap } from "gsap";
-import { AnimationUtils } from "./path/animation.utils.no-gsap.js";
-new AnimationUtils();
-// 自分のアニメーションにも同じ gsap が使える
-```
-
-Vite などのバンドラーを使う場合は、npm でインストールした `gsap`（3.x）がそのまま使われます。
 
 ## usage
 
@@ -352,10 +358,16 @@ new AnimationUtils({
 ## GSAP の権利とライセンス
 
 - GSAP の名称、および著作権・商標権などの知的財産権は、[Webflow, Inc.](https://webflow.com/) に帰属します。
-- `animation.utils.js` とデモサイトは GSAP を組み込んでおり、同社の [Standard License](https://gsap.com/standard-license) に基づいて使用しています。`animation.utils.no-gsap.js` は GSAP を含みませんが、動作には GSAP が必要です。
-- このライブラリを使う場合も、GSAP の部分には同じライセンスが適用されます。ファイル内の GSAP の著作権表示（GreenSock の表記を含む）は、削除・改変しないでください。
+- GSAP は同社の [Standard License](https://gsap.com/standard-license) に基づいて提供されています。このライブラリと一緒に使う GSAP にも、同じライセンスが適用されます。
+- 配布している `animation.utils.js` と見本（`sample/`）に GSAP は含まれていません。利用する際は、CDN や npm などから GSAP を別に読み込んでください。
 
 ## change log
+
+- 6.0.0 20261213
+  - **（互換性のない変更）** GSAP を含む版の配布をやめ、`animation.utils.js` を GSAP を含まないファイルに変更。GSAP のライセンスに再配布の許可が明記されていないため
+    - これまでの `animation.utils.js` から更新する場合は、GSAP を読み込む import map を追加する（[install](#install) を参照）
+    - これまでの `animation.utils.no-gsap.js` から更新する場合は、ファイル名を `animation.utils.js` に変更する（import map はそのまま使える）
+  - 配布用 zip の見本（`sample/`）も、GSAP を CDN から読み込むように変更
 
 - 5.9.3 20261213
   - GSAP の名称・知的財産権が Webflow, Inc. に帰属することと、GSAP のライセンスを、出力したライブラリの先頭・README・デモサイトに明記

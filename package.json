@@ -1,18 +1,19 @@
 {
   "name": "animation.utils",
   "private": true,
-  "version": "5.9.3",
+  "version": "6.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.app.config.js",
-    "build": "npm run build:lib && npm run build:app",
-    "build:lib": "vite build --config vite.lib.config.js && vite build --config vite.lib.config.js --mode no-gsap",
+    "build": "npm run build:lib && npm run build:app && npm run build:sample",
+    "build:lib": "vite build --config vite.lib.config.js",
     "build:app": "vite build --config vite.app.config.js",
+    "build:sample": "vite build --config vite.app.config.js --mode sample",
     "preview": "vite preview --config vite.app.config.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "postbuild": "npx rimraf ./dist/app/_animation.utils.html"
+    "postbuild": "npx rimraf ./dist/app/_animation.utils.html ./dist/sample/_animation.utils.html"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
