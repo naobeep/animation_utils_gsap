@@ -20,6 +20,14 @@ const createBanner = noGsap =>
       ? [' * Requires GSAP 3: gsap, gsap/ScrollTrigger.js, gsap/EasePack.js', ' *']
       : []),
     ' * @author: naobeep',
+    ' *',
+    // GSAP 本体の著作権表示 (GreenSock) は改変が禁じられているため、触らずにここで帰属を示す
+    noGsap
+      ? ' * This library works with GSAP (https://gsap.com), which is not included in this file.'
+      : ' * This file includes GSAP (https://gsap.com).',
+    ' * The GSAP name and all intellectual property rights in GSAP, including copyright and',
+    ' * trademarks, are the property of Webflow, Inc.',
+    ' * GSAP is licensed under the Standard License: https://gsap.com/standard-license',
     ' */',
   ].join('\n');
 

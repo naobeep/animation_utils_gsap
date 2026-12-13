@@ -1065,6 +1065,17 @@ dl.nav dd {
   color: #8f8ab0;
 }
 
+/* GSAP の権利の帰属 */
+.site-footer .credit {
+  margin: 0.5rem 0 0;
+  color: #a9a4c6;
+  font-size: 0.8rem;
+}
+
+.site-footer .credit a {
+  text-decoration: underline;
+}
+
 /* =========================================================
    トップページ
    ========================================================= */
