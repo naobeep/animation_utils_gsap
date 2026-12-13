@@ -10,26 +10,21 @@ const { version } = JSON.parse(
  * 出力の先頭に付けるヘッダーコメント
  * (エントリーファイル先頭のコメントは import 文と一緒にバンドル時に消えるため、ここで付ける)
  */
-const createBanner = noGsap =>
-  [
-    '/*!',
-    ` * animation.utils ${version}${noGsap ? ' (GSAP not included)' : ''}`,
-    ' * https://github.com/naobeep/animation_utils_gsap',
-    ' *',
-    ...(noGsap
-      ? [' * Requires GSAP 3: gsap, gsap/ScrollTrigger.js, gsap/EasePack.js', ' *']
-      : []),
-    ' * @author: naobeep',
-    ' *',
-    // GSAP 本体の著作権表示 (GreenSock) は改変が禁じられているため、触らずにここで帰属を示す
-    noGsap
-      ? ' * This library works with GSAP (https://gsap.com), which is not included in this file.'
-      : ' * This file includes GSAP (https://gsap.com).',
-    ' * The GSAP name and all intellectual property rights in GSAP, including copyright and',
-    ' * trademarks, are the property of Webflow, Inc.',
-    ' * GSAP is licensed under the Standard License: https://gsap.com/standard-license',
-    ' */',
-  ].join('\n');
+const BANNER = [
+  '/*!',
+  ` * animation.utils ${version}`,
+  ' * https://github.com/naobeep/animation_utils_gsap',
+  ' *',
+  ' * Requires GSAP 3 (not included): gsap, gsap/ScrollTrigger.js, gsap/EasePack.js',
+  ' *',
+  ' * @author: naobeep',
+  ' *',
+  ' * The GSAP name and all intellectual property rights in GSAP, including copyright and',
+  ' * trademarks, are the property of Webflow, Inc.',
+  ' * GSAP (https://gsap.com) is licensed under the Standard License:',
+  ' * https://gsap.com/standard-license',
+  ' */',
+].join('\n');
 
 /**
  * ライブラリモード(es)では Vite が空白を圧縮しないため、出力チャンクを terser で圧縮する
@@ -48,48 +43,41 @@ const terserOutputPlugin = options => ({
 });
 
 /**
- * 2 通りのビルドを出力する
- * - 既定: GSAP を組み込んだ animation.utils.js
- * - --mode no-gsap: GSAP を外部依存にした animation.utils.no-gsap.js
- *   (利用者が import map やバンドラーで gsap を用意する)
+ * GSAP は組み込まず、外部依存にする
+ * (GSAP のライセンスに再配布の許可が明記されていないため。利用者が import map やバンドラーで用意する)
  */
-export default defineConfig(({ mode }) => {
-  const noGsap = mode === 'no-gsap';
-
-  return {
-    root: 'src',
-    publicDir: false,
-    build: {
-      outDir: '../dist/lib',
-      // 2 回目のビルド (no-gsap) で 1 回目の出力を消さない
-      emptyOutDir: !noGsap,
-      lib: {
-        entry: 'scripts/animation.utils.js',
-        name: 'AnimationUtils',
-        fileName: noGsap ? 'animation.utils.no-gsap' : 'animation.utils',
-        formats: ['es'],
-      },
-      rollupOptions: {
-        external: noGsap ? [/^gsap(\/|$)/] : [],
-        output: {
-          exports: 'named',
-          banner: createBanner(noGsap),
-        },
-        plugins: [
-          terserOutputPlugin({
-            format: { beautify: false },
-            compress: true,
-            keep_classnames: /AnimationUtils/,
-          }),
-        ],
-      },
-      cssCodeSplit: true,
-      target: 'esnext',
-      minify: 'terser',
+export default defineConfig({
+  root: 'src',
+  publicDir: false,
+  build: {
+    outDir: '../dist/lib',
+    emptyOutDir: true,
+    lib: {
+      entry: 'scripts/animation.utils.js',
+      name: 'AnimationUtils',
+      fileName: 'animation.utils',
+      formats: ['es'],
     },
-    base: './',
-    server: {
-      open: true,
+    rollupOptions: {
+      external: [/^gsap(\/|$)/],
+      output: {
+        exports: 'named',
+        banner: BANNER,
+      },
+      plugins: [
+        terserOutputPlugin({
+          format: { beautify: false },
+          compress: true,
+          keep_classnames: /AnimationUtils/,
+        }),
+      ],
     },
-  };
+    cssCodeSplit: true,
+    target: 'esnext',
+    minify: 'terser',
+  },
+  base: './',
+  server: {
+    open: true,
+  },
 });

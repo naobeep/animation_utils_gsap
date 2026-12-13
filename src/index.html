@@ -54,7 +54,7 @@
             </p>
             <p class="sub">
               JavaScript も CSS も書きません。動かしたい要素にクラスを足すと、画面に入ってきたときに動き出します。
-              <span class="version">v5.9.3</span>
+              <span class="version">v6.0.0</span>
             </p>
             <div class="actions">
               <a class="button" href="#scenes">用例を見る</a>
@@ -451,26 +451,18 @@
           </div>
           <ul class="download-list">
             <li class="primary">
-              <a href="/zip/animation.utils593.zip">animation.utils593.zip</a>
-              <span class="meta">ver5.9.3 · 20261213</span>
+              <a href="/zip/animation.utils600.zip">animation.utils600.zip</a>
+              <span class="meta">ver6.0.0 · 20261213</span>
             </li>
             <li>
-              <a href="/zip/source_code593.zip">source_code</a>
-              <span class="meta">ver5.9.3 · 20261213</span>
+              <a href="/zip/source_code600.zip">source_code</a>
+              <span class="meta">ver6.0.0 · 20261213</span>
             </li>
             <li>
               旧バージョン（ユーティリティに接頭辞 au- が付く前）：
-              <a href="/zip/animation.utils430.zip">animation.utils430.zip</a>
-              /
               <a href="/zip/source_code430.zip">source_code</a>
               <span class="meta">ver4.3.0 · 20250317</span>
             </li>
-            <!-- <li>
-              (prototype)<a href="/zip/plugin-animationUtils000.zip"
-                >WordPress plugin</a
-              >
-              (ver0.0.0) 20250310
-            </li> -->
           </ul>
         </div>
       </section>
@@ -487,10 +479,25 @@
               <span class="file">animation.utils.js</span> を任意の場所に格納する。
             </li>
             <li>
+              GSAP は含まれていないため、HTML の <span class="file">&lt;head&gt;</span>
+              に次の記述を加えて CDN から読み込む（ほかの
+              <span class="file">&lt;script type="module"&gt;</span> より前に書く）。
+<pre><code>&lt;script type="importmap"&gt;
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+      "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/"
+    }
+  }
+&lt;/script&gt;
+
+&lt;!-- Vite などのバンドラーを使う場合は不要です。npm install gsap でインストールしてください --&gt;</code></pre>
+            </li>
+            <li>
               任意の JS ファイルで <span class="file">animation.utils.js</span> から
               <span class="file">AnimationUtils</span> をインポートし、インスタンスを作る。
 <pre><code>// index.js
-import { AnimationUtils } from "./path/animation.utils";
+import { AnimationUtils } from "./path/animation.utils.js";
 new AnimationUtils()</code></pre>
             </li>
             <li>
@@ -513,9 +520,9 @@ new AnimationUtils()</code></pre>
             </li>
           </ol>
           <p class="note">
-            ページ内で GSAP を自分でも使う場合は、GSAP を含まない
-            <span class="file">animation.utils.no-gsap.js</span>
-            を使うと GSAP を二重に読み込まずに済みます（使い方は同梱の README を参照）。
+            ページ内で GSAP を自分でも使う場合は、同じ JS ファイルで
+            <span class="file">import { gsap } from "gsap"</span>
+            と書けば、二重に読み込まずに同じ GSAP を使えます。
           </p>
         </div>
       </section>
@@ -533,7 +540,7 @@ new AnimationUtils()</code></pre>
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 5.9.3 · Built with GSAP</small>
+        <small>version 6.0.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の
