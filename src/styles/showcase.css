@@ -460,6 +460,14 @@
   color: var(--c-green);
 }
 
+/* 縦長の写真は、スマートフォンでは画面に収まる高さに切り抜く */
+@media only screen and (max-width: 599px) {
+  .space-photo img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+}
+
 @media only screen and (min-width: 600px) {
   .demo-note {
     display: block;

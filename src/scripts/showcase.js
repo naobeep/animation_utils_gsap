@@ -18,6 +18,8 @@ const annotations = [...document.querySelectorAll(`.cafe ${selector}`)].map(
 // カバーとローディング画面の色を、このサイトの配色に合わせる
 // (?loading=bar のように、ローディング画面の種類をクエリで切り替えられる)
 const au = new AnimationUtils({
+  // 600px 未満では 1 列に並ぶ (showcase.css) ので、時間差や動きを au-sp: で変えている
+  breakpoint: 600,
   useLoading: true,
   loadingType: new URLSearchParams(location.search).get('loading') ?? 'dots',
   backgroundColor: '#f3ede3',
