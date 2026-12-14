@@ -1031,6 +1031,12 @@ dl.nav dd {
   }
 }
 
+/* steal の見本 (文字が舞い上がり、左右に広がる分の余白をとる) */
+.steal-space {
+  padding-top: 5rem;
+  text-align: center;
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   background-color: var(--night);

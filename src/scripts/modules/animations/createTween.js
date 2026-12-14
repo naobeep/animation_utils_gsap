@@ -72,6 +72,8 @@ export const createTween = ({ targets, trigger, props, duration, markers }) => {
       ...toProps,
       stagger: { ...staggerProps },
       scrollTrigger: { trigger, markers, ...triggerProps },
+      // 消えるアニメーションは発火前から見えているので、フォーカスが移っても終わらせない (AnimationController)
+      data: { startsVisible: 'autoAlpha' in toProps },
     }
   );
 };
