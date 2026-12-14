@@ -107,6 +107,7 @@
         <div class="index">
           <h3 class="utils-list">utility</h3>
           <dl class="nav">
+            <dt><a href="#screen">sp: / pc:</a></dt>
             <dt><a href="#root-margin">root-margin</a></dt>
             <dd>発火地点</dd>
             <dt><a href="#auto-alpha">auto-alpha</a></dt>
@@ -133,6 +134,51 @@
             <dd>特殊なエフェクト</dd>
           </dl>
         </div>
+      </section>
+      <section id="screen">
+        <h2>sp: / pc:</h2>
+        <p>画面幅ごとのユーティリティ</p>
+        <p>
+          ユーティリティの名前の前に付けると、スマートフォンなどの狭い画面だけ、または広い画面だけで効かせられます。すべてのユーティリティに付けられ、text-animation と wipe でも使えます。
+        </p>
+        <ul>
+          <li>au-sp:ユーティリティ … 画面幅が768px未満のとき</li>
+          <li>au-pc:ユーティリティ … 画面幅が768px以上のとき</li>
+        </ul>
+        <p>
+          境目の幅は、設定の<a href="./settings.html">breakpoint</a>で変えられます。sp: / pc: の付いたものは、書いた順番によらず、付いていないものより優先されます。<br />
+          画面幅はページを開いたときに調べます。途中で画面幅を変えたときは、読み込み直すと切り替わります。
+        </p>
+        <div class="item">
+          <h3>時間差をPCだけにする</h3>
+          <div class="flex">
+            <div class="box-animation box au-move-y au-duration2">
+              Lorem ipsum dolor sit amet.
+            </div>
+            <div class="box-animation box au-move-y au-duration2 au-delay1 au-sp:delay0">
+              Lorem ipsum dolor sit amet.
+            </div>
+            <div class="box-animation box au-move-y au-duration2 au-delay2 au-sp:delay0">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>横に並べたときの時間差は、縦に並ぶ画面ではただの遅れになります。au-sp:delay0 で、狭い画面だけ遅れをなくします。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>動きを変える</h3>
+          <div class="flex">
+            <div class="box-animation box au-pc:flip au-sp:move-y au-duration2">
+              Lorem ipsum dolor sit amet.
+            </div>
+          </div>
+          <ul>
+            <li>広い画面では裏返り、狭い画面では下から現れます。</li>
+            <li>au-flip au-sp:move-y と書くと、狭い画面では両方の動きが重なります。動きを入れ替えるときは、広い画面の動きに au-pc: を付けてください。</li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
       </section>
       <section id="root-margin">
         <h2>root-margin</h2>
@@ -916,7 +962,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.0.0 · Built with GSAP</small>
+        <small>version 7.1.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

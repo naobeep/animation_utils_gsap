@@ -35,6 +35,12 @@ const SAMPLE_LOGO = './assets/images/loading-logo.svg';
 
 /** @type {Object<string, Preview>} */
 const PREVIEWS = {
+  breakpoint: {
+    kind: 'box',
+    cls: 'au-pc:move-x au-sp:move-y au-duration2',
+    params: [{ min: 200, max: 1200, step: 50, value: 200, unit: 'px' }],
+    note: 'box-animation au-pc:move-x au-sp:move-y au-duration2 の見本です。見本の枠の幅がこの値以上なら au-pc: が効いて横から、この値より狭ければ au-sp: が効いて下から現れます。',
+  },
   duration: {
     kind: 'box',
     cls: 'au-move-x',

@@ -79,6 +79,11 @@
                 trueにすると4.x以前の接頭辞なしの書き方（delay1 など）も受け付けます。自動生成される要素には旧クラス名（char, cover など）も付与されます。移行用の設定です。
               </dd>
               <dd class="default">初期値： false</dd>
+              <dt data-setting="breakpoint">breakpoint:</dt>
+              <dd class="desc">
+                画面幅ごとのユーティリティ（au-sp:delay0、au-pc:flip など）の境目です（単位px）。画面幅がこの値未満なら au-sp: が、この値以上なら au-pc: が効きます。
+              </dd>
+              <dd class="default">初期値： 768</dd>
               <dt data-setting="useLoading">useLoading:</dt>
               <dd class="desc">
                 遷移時にローディング画面を表示するかどうか。trueにするとローディング画面が表示されます。
@@ -327,7 +332,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.0.0 · Built with GSAP</small>
+        <small>version 7.1.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

@@ -13,12 +13,12 @@ const classes = [
 describe('createClassNames', () => {
   it('既定では接頭辞 au- の付いたクラスだけをユーティリティとして扱う', () => {
     const names = createClassNames({ classPrefix: 'au-', legacyClassNames: false });
-    expect(names.utilities(classes)).toEqual(['delay2', 'move-y']);
+    expect(names.utilities(classes).base).toEqual(['delay2', 'move-y']);
   });
 
   it('legacyClassNames では接頭辞の無いクラスもそのまま扱う', () => {
     const names = createClassNames({ classPrefix: 'au-', legacyClassNames: true });
-    expect(names.utilities(classes)).toEqual([
+    expect(names.utilities(classes).base).toEqual([
       'text-animation',
       'delay2',
       'move-y',
@@ -30,7 +30,7 @@ describe('createClassNames', () => {
 
   it('classPrefix を変更できる', () => {
     const names = createClassNames({ classPrefix: 'x-', legacyClassNames: false });
-    expect(names.utilities(['x-delay1', 'au-delay2'])).toEqual(['delay1']);
+    expect(names.utilities(['x-delay1', 'au-delay2']).base).toEqual(['delay1']);
     expect(names.char).toBe('x-char');
     expect(names.cover).toBe('x-cover');
   });

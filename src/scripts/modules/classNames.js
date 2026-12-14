@@ -8,6 +8,7 @@
  * legacyClassNames: true のときは 4.x までの接頭辞なしの書き方も受け付け、
  * 自動生成する要素には旧クラス名も併せて付ける(既存サイトの CSS を壊さないため)。
  */
+import { splitByScreen } from './utilities/screen';
 
 /** 自動生成する要素のクラス名(接頭辞を除いた部分) */
 const GENERATED_CLASS_NAMES = {
@@ -44,9 +45,13 @@ const LEGACY_CLASS_NAMES = {
 
 /**
  * 設定からクラス名の一式を作る
- * @param {{ classPrefix: string, legacyClassNames: boolean }} settings
+ * @param {{ classPrefix: string, legacyClassNames: boolean, breakpoint: number }} settings
  */
-export const createClassNames = ({ classPrefix, legacyClassNames }) => {
+export const createClassNames = ({
+  classPrefix,
+  legacyClassNames,
+  breakpoint,
+}) => {
   const names = Object.fromEntries(
     Object.entries(GENERATED_CLASS_NAMES).map(([key, name]) => [
       key,
@@ -106,15 +111,21 @@ export const createClassNames = ({ classPrefix, legacyClassNames }) => {
     /**
      * 要素のクラスからユーティリティ名(接頭辞を除いたもの)を取り出す
      * 旧書式が有効なら、接頭辞の無いクラスもそのままユーティリティ名として扱う
+     *
+     * 画面幅ごとのもの (au-sp:delay0 など) は、今の画面幅で効くものだけを screen に分けて返す。
+     * 同じ項目では、書いた順番によらず screen を base より優先する。
      * @param {DOMTokenList|string[]} classList
-     * @returns {string[]}
+     * @returns {{ base: string[], screen: string[] }}
      */
     utilities: classList =>
-      Array.from(classList).flatMap(className => {
-        if (classPrefix && className.startsWith(classPrefix)) {
-          return [className.slice(classPrefix.length)];
-        }
-        return !classPrefix || legacyClassNames ? [className] : [];
-      }),
+      splitByScreen(
+        Array.from(classList).flatMap(className => {
+          if (classPrefix && className.startsWith(classPrefix)) {
+            return [className.slice(classPrefix.length)];
+          }
+          return !classPrefix || legacyClassNames ? [className] : [];
+        }),
+        breakpoint
+      ),
   };
 };
