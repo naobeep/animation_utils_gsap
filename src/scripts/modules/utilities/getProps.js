@@ -3,6 +3,7 @@
  */
 import { createClassNames } from '../classNames';
 import { applyUtility } from './define';
+import { createTriggerStart } from './triggerStart';
 import { commonUtilities } from './common';
 import { textUtilities } from './text';
 import { motionUtilities } from './motion';
@@ -48,7 +49,7 @@ export const getProps = (element, settings) => {
     fromProps: { autoAlpha: initialTransparency },
     toProps: {},
     staggerProps: { each: textDelayTime },
-    triggerProps: { start: `top ${rootMargin}%` },
+    triggerProps: { start: createTriggerStart(rootMargin) },
   };
 
   return createClassNames(settings)

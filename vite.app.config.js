@@ -4,10 +4,14 @@ import fs from 'fs';
 
 process.env.BROWSER = 'chrome';
 
+// Windows でドライブ文字が小文字 (c:) の場所から実行すると、Vite 内部のパスの比較に失敗して
+// ビルドできないため、実際の表記にそろえる
+const srcDir = fs.realpathSync.native(resolve(__dirname, 'src'));
+
 const filenameList = fs
-  .readdirSync(resolve(__dirname, 'src'))
+  .readdirSync(srcDir)
   .filter(file => /\.html$/.test(file))
-  .map(file => ({ [file.slice(0, -5)]: resolve(__dirname, 'src', file) }))
+  .map(file => ({ [file.slice(0, -5)]: resolve(srcDir, file) }))
   .reduce((acc, cur) => ({ ...acc, ...cur }), {});
 
 const { version: gsapVersion } = JSON.parse(
@@ -53,7 +57,7 @@ const gsapImportMapPlugin = {
 export default defineConfig(({ mode }) => {
   const isSample = mode === 'sample';
   return {
-    root: 'src',
+    root: srcDir,
     plugins: isSample ? [gsapImportMapPlugin] : [],
     build: {
       rollupOptions: {

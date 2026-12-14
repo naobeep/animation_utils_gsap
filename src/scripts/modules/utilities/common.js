@@ -9,6 +9,7 @@ import {
   toInteger,
   toMultiplier,
 } from './parsers';
+import { createTriggerStart } from './triggerStart';
 
 /**
  * 風に巻かれるように回転する (duration は 1 秒で固定)
@@ -24,7 +25,7 @@ export const commonUtilities = [
   // 発火地点: root-marginN は画面上部から N% (解析はワイプと共通。数値の無いものは無視)
   prefixed('root-margin', (settings, suffix) => {
     const margin = toInteger(suffix);
-    return margin === null ? {} : { triggerProps: { start: `top ${margin}%` } };
+    return margin === null ? {} : { triggerProps: { start: createTriggerStart(margin) } };
   }),
   // 初期の不透明度: alphaN は N% (数値の無いものは無視して設定値を使う)
   prefixed('alpha', (settings, suffix) => {

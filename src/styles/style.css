@@ -632,6 +632,14 @@ dl.nav dd {
   color: var(--muted);
 }
 
+/* 狭い画面では 2 行に折り返すので、文字が入る前後や内容の変化で下の要素がずれないようにする */
+@media only screen and (max-width: 599px) {
+  .controls .status {
+    flex: 1 0 100%;
+    min-height: 3.6em;
+  }
+}
+
 /* settings.html */
 .settings > ul {
   display: block !important;
