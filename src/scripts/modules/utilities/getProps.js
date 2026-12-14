@@ -39,6 +39,7 @@ const mergeProps = (base, addition) =>
 /**
  * 要素のユーティリティからアニメーションのプロパティを作る
  * ユーティリティはクラスに書いた順に重ね、同じ項目は後に書いたものが優先される。
+ * 画面幅ごとのもの (sp: / pc:) は最後に重ねるので、書いた順番によらず優先される。
  * @param {HTMLElement} element アニメーション対象の要素
  * @param {Object} settings 設定オブジェクト
  * @returns {Required<import('./define').UtilityProps>}
@@ -52,11 +53,10 @@ export const getProps = (element, settings) => {
     triggerProps: { start: createTriggerStart(rootMargin) },
   };
 
-  return createClassNames(settings)
-    .utilities(element.classList)
-    .reduce(
-      (props, name) =>
-        mergeProps(props, applyUtility(UTILITIES, name, settings) ?? {}),
-      defaults
-    );
+  const { base, screen } = createClassNames(settings).utilities(element.classList);
+  return [...base, ...screen].reduce(
+    (props, name) =>
+      mergeProps(props, applyUtility(UTILITIES, name, settings) ?? {}),
+    defaults
+  );
 };

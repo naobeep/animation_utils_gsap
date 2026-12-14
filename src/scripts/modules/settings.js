@@ -3,6 +3,7 @@
  * @type {{
  * classPrefix: string,
  * legacyClassNames: boolean,
+ * breakpoint: number,
  * useLoading: boolean,
  * loadingType: 'default'|'bar'|'dots'|'ring'|'ripple'|'logo',
  * loadingImage: string,
@@ -32,6 +33,7 @@
 export const defaultSettings = {
   classPrefix: 'au-', //  ユーティリティと自動生成クラスの接頭辞
   legacyClassNames: false, //  true にすると 4.x までの接頭辞なしの書き方も受け付ける
+  breakpoint: 768, //  画面幅ごとのユーティリティ (au-sp: / au-pc:) の境目(px)。この幅からが pc
   useLoading: false,
   loadingType: 'default', //  ローディング画面の種類 (styles/loadingPatterns/ を参照)
   loadingImage: '', //  loadingType: 'logo' で出す画像の URL

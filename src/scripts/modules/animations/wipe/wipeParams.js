@@ -74,7 +74,7 @@ const atLeastOne = count => (count >= 1 ? count : 1);
  * ワイプの種類と、種類ごとのパラメータを読む
  * @param {string[]} utilities
  * @param {Object} settings
- * @returns {Object}
+ * @returns {Object|null} 種類のユーティリティが無ければ null
  */
 const parseType = (utilities, settings) => {
   for (const { pattern, defaultCount, create } of WIPE_TYPES) {
@@ -87,13 +87,14 @@ const parseType = (utilities, settings) => {
       }
     }
   }
-  return DEFAULT_TYPE;
+  return null;
 };
 
 /**
  * wipe のアニメーションのパラメータを読み取る
- * @param {string[]} utilities ユーティリティ名の一覧
+ * @param {string[]} baseUtilities ユーティリティ名の一覧
  * @param {Object} settings 設定
+ * @param {string[]} [screenUtilities] 今の画面幅で効くもの (sp: / pc:)。baseUtilities より優先する
  * @returns {{
  *   type: 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'chidori'|'gyogun',
  *   lines?: number, step?: number, division?: number, rings?: number,
@@ -102,12 +103,20 @@ const parseType = (utilities, settings) => {
  *   replay: boolean
  * }}
  */
-export const parseWipeParams = (utilities, settings) => {
+export const parseWipeParams = (
+  baseUtilities,
+  settings,
+  screenUtilities = []
+) => {
+  // 最初に読み取れた値を使うので、優先するものを前に置く
+  const utilities = [...screenUtilities, ...baseUtilities];
   const delayMultiplier = findValue(utilities, parseDelayMultiplier);
   const durationMultiplier = findValue(utilities, parseDurationMultiplier);
 
   return {
-    ...parseType(utilities, settings),
+    ...(parseType(screenUtilities, settings) ??
+      parseType(baseUtilities, settings) ??
+      DEFAULT_TYPE),
     angle: parseAngle(utilities, settings.angle),
     rootMargin: findValue(utilities, parseRootMargin) ?? settings.rootMargin,
     // delayN は duration の N 倍。無ければ設定の delay (秒) をそのまま使う

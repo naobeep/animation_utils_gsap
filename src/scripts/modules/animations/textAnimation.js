@@ -46,7 +46,9 @@ export const setTextAnimation = (
       duration: settings.duration,
       markers: settings.markers,
     };
-    const steal = parseSteal(classNames.utilities(element.classList));
+    // 最初に見つかったものが使われるので、優先する画面幅ごとのもの (sp: / pc:) を前に置く
+    const { base, screen } = classNames.utilities(element.classList);
+    const steal = parseSteal([...screen, ...base]);
     return {
       element,
       animation: steal

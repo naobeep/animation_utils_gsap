@@ -47,7 +47,8 @@ export const setWipeAnimation = settings => {
     // 中身に同名のクラスがあっても取り違えないよう、直下の構造で探す
     const cover = wipe.querySelector(`:scope > .${wipeWrapper} > .${coverClass}`);
     const item = wipe.querySelector(`:scope > .${wipeWrapper} > .${wipeItem}`);
-    const params = parseWipeParams(classNames.utilities(wipe.classList), settings);
+    const { base, screen } = classNames.utilities(wipe.classList);
+    const params = parseWipeParams(base, settings, screen);
 
     return {
       element: wipe,
