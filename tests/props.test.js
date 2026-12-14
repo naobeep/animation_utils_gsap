@@ -30,7 +30,9 @@ describe('getProps', () => {
   });
 
   it('読めない root-margin は無視して設定値を使う', () => {
-    expect(propsOf('au-root-margin').triggerProps.start).toBe('top 80%');
+    expect(
+      propsOf('au-root-margin', { rootMargin: 70 }).triggerProps.start
+    ).toBe('top 70%');
     expect(propsOf('au-root-margin50').triggerProps.start).toBe('top 50%');
   });
 
@@ -336,7 +338,8 @@ describe('数値が必要なユーティリティを数値なしで書いた場�
 describe('toReducedMotionProps', () => {
   it('透明度と時間関連だけを残し、動きと pin を無効にする', () => {
     const props = propsOf(
-      'au-move-y au-rotate45 au-back au-delay1 au-shuffle au-pin au-scrub au-repeat'
+      'au-move-y au-rotate45 au-back au-delay1 au-shuffle au-pin au-scrub au-repeat',
+      { rootMargin: 80 }
     );
     const reduced = toReducedMotionProps(props);
 

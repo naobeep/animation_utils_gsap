@@ -146,7 +146,7 @@ const PREVIEWS = {
     scroll: true,
     base: { boxMarkers: true },
     params: [{ min: 0, max: 100, step: 5, value: 40, unit: '%' }],
-    note: 'box-animation au-move-x の見本です（発火地点が見えるよう、左右とも boxMarkers: true にしています）。見本の上端（start）が「scroller-start」の線まで来ると動き出します。',
+    note: 'box-animation au-move-x の見本です（発火地点が見えるよう、左右とも boxMarkers: true にしています）。見本の上端（start）が「scroller-start」の線まで来ると動き出します。既定値の "auto" では、見本の高さに合わせて線の位置が決まります。',
   },
   scrub: {
     kind: 'box',

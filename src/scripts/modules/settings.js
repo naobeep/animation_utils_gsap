@@ -10,7 +10,7 @@
  * duration: number,
  * elasticConfig: [number, number],
  * initialTransparency: number,
- * rootMargin: number,
+ * rootMargin: number|'auto',
  * scaleDownFrom: number,
  * scrub: boolean|number,
  * scrubEnd: number|string,
@@ -39,7 +39,9 @@ export const defaultSettings = {
   duration: 0.6,
   elasticConfig: [1, 0.2],
   initialTransparency: 0,
-  rootMargin: 80, //  発火位置（％）。ターゲットが画面の上から80％の位置まで来たら発火する
+  // 発火位置。'auto' は要素の高さに合わせて、画面によく入ってから発火する (utilities/triggerStart.js)
+  // 数値（％）にすると、ターゲットの上端が画面の上からその位置まで来たら発火する
+  rootMargin: 'auto',
   scaleDownFrom: 5,
   scrub: 0.3,
   scrubEnd: 300,

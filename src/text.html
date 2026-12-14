@@ -151,7 +151,10 @@
           <p class="text-animation large-text">Lorem ipsum dolor sit amet.</p>
           <ul>
             <li>
-              設定のrootMarginで指定した位置（初期値は80。画面の上から80%の位置）に来たら発火します。
+              設定のrootMarginで指定した位置に来たら発火します。初期値の'auto'では、要素の中心が画面の上から75%の位置に来たら発火します。背の高い要素は、上端が50%の位置に来た時点で発火します。
+            </li>
+            <li>
+              root-marginに数字を付けると、要素の上端がその位置に来たら発火します。
             </li>
           </ul>
         </div>
@@ -961,7 +964,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 6.1.0 · Built with GSAP</small>
+        <small>version 7.0.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

@@ -52,7 +52,7 @@ const run = async (settings, classLists = wipeClassLists) => {
     .map(classes => `<div class="${classes}"><img src="x.jpg"></div>`)
     .join('');
   const AnimationUtils = await loadAnimationUtils();
-  const instance = new AnimationUtils({ useLoading: false, ...settings });
+  const instance = new AnimationUtils({ useLoading: false, rootMargin: 80, ...settings });
   instance.triggerAnimations();
   const result = ScrollTrigger.getAll().map(describeTimeline);
   instance.destroy();

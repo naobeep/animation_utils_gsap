@@ -98,7 +98,7 @@ const parseType = (utilities, settings) => {
  *   type: 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'chidori'|'gyogun',
  *   lines?: number, step?: number, division?: number, rings?: number,
  *   particles?: number,
- *   angle: number, rootMargin: number, delay: number, duration: number,
+ *   angle: number, rootMargin: number|'auto', delay: number, duration: number,
  *   replay: boolean
  * }}
  */

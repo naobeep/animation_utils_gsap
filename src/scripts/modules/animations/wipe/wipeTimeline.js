@@ -1,6 +1,7 @@
 /**
  * wipe の GSAP タイムラインを作る
  */
+import { createTriggerStart } from '../../utilities/triggerStart';
 import { gsap } from '../../gsap';
 import { createGradient } from './gradients';
 import { addFubukiSequence, isFubukiType } from './fubuki';
@@ -77,7 +78,7 @@ export const createWipeTimeline = (elements, params, settings) => {
     delay: params.delay,
     scrollTrigger: {
       trigger: elements.wipe,
-      start: `top ${params.rootMargin}%`,
+      start: createTriggerStart(params.rootMargin),
       ...(params.replay && { toggleActions: REPLAY_TOGGLE_ACTIONS }),
     },
   });

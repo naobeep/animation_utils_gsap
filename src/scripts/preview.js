@@ -114,14 +114,18 @@ const createLoadingDemo = useLoading => {
 
 /**
  * 見本のアニメーションが終わるところまでのスクロール量
- * - scrub: 発火地点から scrubEnd だけ進んだところまで
+ * - scrub (rootMargin が数値のとき): 発火地点から scrubEnd だけ進んだところまで
  * - それ以外: 見本が画面の上端に来るまで (rootMargin が 0 でも発火する)
  */
 const scrollDistance = () => {
   const { rootMargin, scrubEnd } = { ...defaultSettings, ...settings };
   const top = target.getBoundingClientRect().top + scrollY;
   const margin = 40;
-  if (utilities.includes('au-scrub') && typeof scrubEnd === 'number') {
+  if (
+    utilities.includes('au-scrub') &&
+    typeof scrubEnd === 'number' &&
+    typeof rootMargin === 'number'
+  ) {
     return top - innerHeight * (rootMargin / 100) + scrubEnd + margin;
   }
   return top + margin;

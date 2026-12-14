@@ -107,7 +107,7 @@ describe('wipe のパラメータ', () => {
   });
 
   it('root-margin の数値が無ければ設定の rootMargin を使う', () => {
-    expect(extract(['root-margin']).rootMargin).toBe(80);
+    expect(extract(['root-margin']).rootMargin).toBe('auto');
     expect(extract([], { rootMargin: 60 }).rootMargin).toBe(60);
   });
 
