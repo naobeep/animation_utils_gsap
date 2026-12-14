@@ -813,6 +813,7 @@
           <li>whirl-wind</li>
           <li>whirl-wind2</li>
           <li>typewriter</li>
+          <li>steal</li>
           <li>scrub</li>
           <li>pin</li>
           <li>replay</li>
@@ -889,6 +890,26 @@
           </ul>
         </div>
         <div class="item">
+          <h3 id="steal">steal</h3>
+          <div class="steal-space">
+            <p class="text-animation large-text au-steal au-root-margin50 au-delay1 au-replay">
+              春の夜の夢のごとし
+            </p>
+          </div>
+          <div class="steal-space">
+            <p class="text-animation large-text au-steal1 au-root-margin50 au-delay1 au-replay">
+              animation
+            </p>
+          </div>
+          <ul>
+            <li>表示された文字が1文字ずつ剥がれて宙に舞い、見えない一点に吸い込まれます。1文字だけが残り、最後に中央へ移動します。</li>
+            <li>中央の文字が残ります。au-steal1 のように数字を付けると、その番号の文字が残ります（空白は数えません）。</li>
+            <li>文字は、文字サイズの約3倍の高さまで舞い上がります。上に余白をとり、overflow: hidden の要素に入れないでください。</li>
+            <li>移動やイージングなど、ほかの動きのユーティリティとは併用できません。</li>
+            <li>最初から表示されているので、読み終わってから始まるよう、root-margin や delay と組み合わせるのがおすすめです。</li>
+          </ul>
+        </div>
+        <div class="item">
           <h3>scrub</h3>
           <p class="text-animation large-text au-scrub">
             Lorem ipsum dolor sit amet.
@@ -940,7 +961,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 6.0.0 · Built with GSAP</small>
+        <small>version 6.1.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

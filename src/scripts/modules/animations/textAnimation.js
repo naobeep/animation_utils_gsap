@@ -4,13 +4,14 @@
 import { SplittingText } from '../textSplit/splittingText.js';
 import { getProps } from '../utilities/getProps';
 import { createTween } from './createTween';
+import { createStealTimeline, parseSteal } from './stealAnimation';
 import { createClassNames } from '../classNames';
 
 /**
  * テキストアニメーションを設定する
  * @param {Object} settings アニメーション設定
  * @param {string} [selector='.text-animation'] ターゲットセレクタ
- * @returns {Array<{ element: HTMLElement, animation: gsap.core.Tween }>}
+ * @returns {Array<{ element: HTMLElement, animation: gsap.core.Animation }>}
  *   .text-animation の要素ごとのアニメーション (1 文字ずつの動きは stagger で 1 つにまとまる)
  */
 export const setTextAnimation = (
@@ -39,15 +40,18 @@ export const setTextAnimation = (
       ...element.querySelectorAll(`.${textSplitter.options.charClass}`),
     ].filter(char => char.closest(selector) === element);
 
+    const options = {
+      trigger: element,
+      props: getProps(element, settings),
+      duration: settings.duration,
+      markers: settings.markers,
+    };
+    const steal = parseSteal(classNames.utilities(element.classList));
     return {
       element,
-      animation: createTween({
-        targets: chars,
-        trigger: element,
-        props: getProps(element, settings),
-        duration: settings.duration,
-        markers: settings.markers,
-      }),
+      animation: steal
+        ? createStealTimeline({ chars, ...steal, ...options })
+        : createTween({ targets: chars, ...options }),
     };
   });
 };

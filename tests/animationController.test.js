@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const html = `
 <div class="box-animation au-move-y" id="box">box <a href="#" id="link">link</a></div>
-<div class="box-animation au-fade" id="fade">fade</div>
+<div class="box-animation au-fade" id="fade">fade <a href="#" id="fade-link">link</a></div>
 <div class="box-animation au-scrub" id="scrub">scrub</div>
 <div class="box-animation au-repeat" id="repeat">repeat</div>
 <div class="wipe" id="wipe"><img src="x.jpg"></div>
@@ -170,6 +170,14 @@ describe('要素ごとの操作', () => {
 
     expect(controller.progress).toBe(1);
     expect(document.getElementById('box').style.opacity).toBe('1');
+  });
+
+  it('消えるアニメーション (fade) は、発火前にフォーカスが移っても消さない', async () => {
+    instance = await createInstance();
+    await instance.ready;
+    document.getElementById('fade-link').focus();
+    expect(instance.get('#fade').progress).toBe(0);
+    expect(document.getElementById('fade').style.visibility).not.toBe('hidden');
   });
 
   it('scrub のアニメーションは、フォーカスが移ってもスクロール位置に任せる', async () => {
