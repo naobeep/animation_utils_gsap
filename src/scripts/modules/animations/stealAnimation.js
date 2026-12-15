@@ -56,7 +56,7 @@ const scatter = (index, seed) => {
 };
 
 /**
- * steal ユーティリティを読む (steal: 中央の文字を残す、stealN: N 文字目を残す)
+ * steal ユーティリティを読む (steal: ランダムに選んだ文字を残す、stealN: N 文字目を残す)
  * @param {string[]} utilities ユーティリティ名の一覧
  * @returns {{ keep: number|null }|null} 指定が無ければ null
  */
@@ -69,12 +69,14 @@ export const parseSteal = utilities => {
 
 /**
  * 残す文字の番号 (0 始まり) を決める。文字数を超える指定は最後の文字にする
+ * 指定が無ければランダムに選ぶ (アニメーションを設定するときに 1 度だけ選ぶので、replay でも同じ文字が残る)
  * @param {number} count 文字数 (空白を除く)
  * @param {number|null} keep 残す文字 (1 始まり)
+ * @param {() => number} [random] 0 以上 1 未満の乱数
  * @returns {number}
  */
-export const keptIndexOf = (count, keep) =>
-  keep === null ? Math.floor(count / 2) : Math.min(keep, count) - 1;
+export const keptIndexOf = (count, keep, random = Math.random) =>
+  keep === null ? Math.floor(random() * count) : Math.min(keep, count) - 1;
 
 /**
  * 変形の影響を受けない、ページ上での要素の中心
@@ -184,7 +186,7 @@ const RESTING_STYLE = { transform: '', opacity: 1, textShadow: '' };
  * @param {HTMLElement} options.trigger 発火地点の基準にする要素
  * @param {import('../utilities/define').UtilityProps} options.props getProps で作ったプロパティ
  *   (時間・遅延・文字の間隔と順番・発火の設定だけを使う。移動やイージングは使わない)
- * @param {number|null} options.keep 残す文字 (1 始まり。null なら中央)
+ * @param {number|null} options.keep 残す文字 (1 始まり。null ならランダム)
  * @param {number} options.duration 時間 (秒。ユーティリティの duration で上書きされる)
  * @param {boolean} options.markers 発火地点のマーカーを表示するか
  * @returns {gsap.core.Timeline}
