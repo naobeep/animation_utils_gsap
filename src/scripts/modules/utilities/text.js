@@ -25,9 +25,14 @@ export const textUtilities = [
   })),
 
   // 大きい文字から段階的に縮め、間隔を textDelayTime の 7 倍にする
-  exact('typewriter', ({ textDelayTime }) => ({
-    fromProps: { scale: 5 },
-    toProps: { ease: SteppedEase.config(2) },
-    staggerProps: { each: textDelayTime * 7 },
-  })),
+  // 既定値のまとまりなので、textDelayTimeN (打鍵間隔) などで書いた順番によらず上書きできる
+  exact(
+    'typewriter',
+    ({ textDelayTime }) => ({
+      fromProps: { scale: 5 },
+      toProps: { ease: SteppedEase.config(2) },
+      staggerProps: { each: textDelayTime * 7 },
+    }),
+    { preset: true }
+  ),
 ];

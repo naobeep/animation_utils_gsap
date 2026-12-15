@@ -35,6 +35,8 @@
  * @property {string} name 名前 (prefix のときは名前の始まり)
  * @property {boolean} prefix 名前で始まるものに当てはめるか
  * @property {Object|UtilityHandler} value 付ける値、または値を作る関数
+ * @property {boolean} [preset] 動きをひとまとめにした既定値か。
+ *   クラスに書いた順番によらず先に当てはめ、ほかのユーティリティで上書きできるようにする
  */
 
 /** 不透明度 1 (最初から表示した状態で始めるユーティリティで使う) */
@@ -47,9 +49,15 @@ export const FULL_ROTATION = 360;
  * 名前が一致するユーティリティを定義する
  * @param {string} name
  * @param {Object|UtilityHandler} value
+ * @param {{ preset?: boolean }} [options] preset: ほかのユーティリティで上書きできる既定値にする
  * @returns {UtilityDefinition}
  */
-export const exact = (name, value) => ({ name, prefix: false, value });
+export const exact = (name, value, { preset = false } = {}) => ({
+  name,
+  prefix: false,
+  value,
+  preset,
+});
 
 /**
  * 名前で始まるユーティリティ (数値などが後ろに続くもの) を定義する
@@ -60,17 +68,26 @@ export const exact = (name, value) => ({ name, prefix: false, value });
 export const prefixed = (name, value) => ({ name, prefix: true, value });
 
 /**
- * 定義の一覧から、名前に当てはまる最初の定義の値を作る
+ * 定義の一覧から、名前に当てはまる最初の定義を探す
  * 一覧は上から順に調べるので、長い名前 (rotate-radius) は短い名前 (rotate) より前に置く。
+ * @param {UtilityDefinition[]} definitions
+ * @param {string} name ユーティリティ名
+ * @returns {UtilityDefinition|undefined}
+ */
+export const findUtility = (definitions, name) =>
+  definitions.find(({ name: defined, prefix }) =>
+    prefix ? name.startsWith(defined) : name === defined
+  );
+
+/**
+ * 定義の一覧から、名前に当てはまる最初の定義の値を作る
  * @param {UtilityDefinition[]} definitions
  * @param {string} name ユーティリティ名
  * @param {Object} settings 設定
  * @returns {Object|null} 当てはまる定義が無ければ null
  */
 export const applyUtility = (definitions, name, settings) => {
-  const definition = definitions.find(({ name: defined, prefix }) =>
-    prefix ? name.startsWith(defined) : name === defined
-  );
+  const definition = findUtility(definitions, name);
   if (!definition) return null;
 
   const { value } = definition;

@@ -2,7 +2,7 @@
  * 要素のユーティリティ (接頭辞を除いたクラス名) から、GSAP に渡すプロパティを作る
  */
 import { createClassNames } from '../classNames';
-import { applyUtility } from './define';
+import { applyUtility, findUtility } from './define';
 import { createTriggerStart } from './triggerStart';
 import { commonUtilities } from './common';
 import { textUtilities } from './text';
@@ -40,6 +40,7 @@ const mergeProps = (base, addition) =>
  * 要素のユーティリティからアニメーションのプロパティを作る
  * ユーティリティはクラスに書いた順に重ね、同じ項目は後に書いたものが優先される。
  * 画面幅ごとのもの (sp: / pc:) は最後に重ねるので、書いた順番によらず優先される。
+ * 既定値のまとまり (typewriter など preset の定義) は最初に重ねるので、ほかのものに上書きされる。
  * @param {HTMLElement} element アニメーション対象の要素
  * @param {Object} settings 設定オブジェクト
  * @returns {Required<import('./define').UtilityProps>}
@@ -54,7 +55,12 @@ export const getProps = (element, settings) => {
   };
 
   const { base, screen } = createClassNames(settings).utilities(element.classList);
-  return [...base, ...screen].reduce(
+  const names = [...base, ...screen];
+  const isPreset = name => Boolean(findUtility(UTILITIES, name)?.preset);
+  return [
+    ...names.filter(isPreset),
+    ...names.filter(name => !isPreset(name)),
+  ].reduce(
     (props, name) =>
       mergeProps(props, applyUtility(UTILITIES, name, settings) ?? {}),
     defaults

@@ -902,8 +902,16 @@
           </p>
           <ul>
             <li>タイプライター風に文字を表示します。</li>
-            <li>打鍵間隔はtextDelayTimeの7倍固定です。</li>
+            <li>打鍵間隔はtextDelayTimeの7倍（初期値0.21秒）です。textDelayTime120 のように付けると、個別に変えられます。</li>
+            <li>duration を変えると、1文字ずつ縮む速さが変わります。</li>
+            <li>ほかのユーティリティは、書いた順番によらず typewriter より優先されます。</li>
           </ul>
+        </div>
+        <div class="item">
+          <h3>typewriter（打鍵間隔を変える）</h3>
+          <p class="text-animation large-text au-typewriter au-textDelayTime80">
+            Lorem ipsum dolor sit amet.
+          </p>
         </div>
         <div class="item">
           <h3 id="steal">steal</h3>
@@ -977,7 +985,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.2.0 · Built with GSAP</small>
+        <small>version 7.2.1 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

@@ -167,6 +167,24 @@ describe('テキストのユーティリティ', () => {
     );
   });
 
+  it.each([
+    'au-typewriter au-textDelayTime120',
+    'au-textDelayTime120 au-typewriter',
+    'au-sp:typewriter au-textDelayTime120',
+  ])('typewriter の打鍵間隔は、書いた順番によらず textDelayTime で変えられる: %s', className => {
+    window.innerWidth = 390;
+    const props = propsOf(className);
+    window.innerWidth = 1024;
+    expect(props.staggerProps.each).toBeCloseTo(0.12);
+    expect(props.fromProps.scale).toBe(5);
+  });
+
+  it('typewriter の大きさや時間も、ほかのユーティリティで上書きできる', () => {
+    const props = propsOf('au-scale3 au-duration2 au-typewriter');
+    expect(props.fromProps.scale).toBe(3);
+    expect(props.toProps.duration).toBeCloseTo(1.2);
+  });
+
   it('typewriter は大きい文字から段階的に縮め、間隔を textDelayTime の 7 倍にする', () => {
     const props = propsOf('au-typewriter', { textDelayTime: 0.02 });
     expect(props.fromProps.scale).toBe(5);
