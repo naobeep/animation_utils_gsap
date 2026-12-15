@@ -18,8 +18,10 @@ describe('parseSteal', () => {
 });
 
 describe('keptIndexOf', () => {
-  it('番号が無ければ中央、あればその番号の文字を残す', () => {
-    expect(keptIndexOf(9, null)).toBe(4);
+  it('番号が無ければランダムに選び、あればその番号の文字を残す', () => {
+    expect(keptIndexOf(9, null, () => 0)).toBe(0);
+    expect(keptIndexOf(9, null, () => 0.5)).toBe(4);
+    expect(keptIndexOf(9, null, () => 0.999)).toBe(8);
     expect(keptIndexOf(1, null)).toBe(0);
     expect(keptIndexOf(9, 1)).toBe(0);
     expect(keptIndexOf(3, 10)).toBe(2); // 文字数を超えたら最後の文字
@@ -57,6 +59,7 @@ describe('steal ユーティリティ', () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     instance?.destroy();
     instance = null;
     globalThis.__reducedMotion = false;
@@ -68,7 +71,15 @@ describe('steal ユーティリティ', () => {
     expect(visibleText(chars)).toBe('あいうえお');
 
     finish(controller);
-    expect(visibleText(chars)).toBe('う');
+    expect(visibleText(chars)).toHaveLength(1);
+  });
+
+  it('番号が無ければ、ランダムに選んだ文字を残す', async () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.9);
+    const { controller, chars } = await create('<p class="text-animation au-steal">あいうえお</p>');
+    finish(controller);
+    expect(visibleText(chars)).toBe('お');
+    random.mockRestore();
   });
 
   it('番号を付けると、空白を除いて数えた文字を残す', async () => {
@@ -94,7 +105,7 @@ describe('steal ユーティリティ', () => {
   });
 
   it('restart() で最初に戻すと、すべての文字が元の姿に戻る', async () => {
-    const { controller, chars } = await create('<p class="text-animation au-steal au-duration.01">あいう</p>');
+    const { controller, chars } = await create('<p class="text-animation au-steal2 au-duration.01">あいう</p>');
     controller.restart();
     await vi.waitFor(() => expect(visibleText(chars)).toBe('い'));
     controller.restart().pause();
@@ -112,7 +123,7 @@ describe('steal ユーティリティ', () => {
 
   it('動きを減らす設定では、動かさずにその場で消す', async () => {
     globalThis.__reducedMotion = true;
-    const { controller, chars } = await create('<p class="text-animation au-steal">あいう</p>');
+    const { controller, chars } = await create('<p class="text-animation au-steal2">あいう</p>');
     finish(controller);
     expect(visibleText(chars)).toBe('い');
     chars.forEach(char => expect(char.style.transform).toBe(''));
