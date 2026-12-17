@@ -120,24 +120,50 @@
           </dl>
         </div>
         <div class="item">
-          <h3>sample</h3>
-          <p
-            class="text-animation large-text au-rotate360 au-rotate-radius150 au-duration3 au-back"
-          >
-            Lorem ipsum dolor sit amet.
-          </p>
+          <h3>sample：星が降る夜のタイトル</h3>
+          <div class="text-stage">
+            <p class="text-stage-kicker text-animation au-typewriter au-textDelayTime50">Night Sky Report · 23:58</p>
+            <p class="text-stage-title text-animation au-vertical au-bounce au-shuffle au-duration3 au-delay2">
+              星が、降ってきた。
+            </p>
+            <p class="text-stage-sub text-animation au-blur au-alpha0 au-amount au-duration2 au-delay6">
+              見上げた空の、<span class="text-stage-accent">ぜんぶ</span>から。
+            </p>
+            <p class="text-stage-stars text-animation au-rotate720 au-scale.2 au-back au-center au-duration2 au-delay8" aria-hidden="true">
+              ★ ☆ ★ ☆ ★
+            </p>
+          </div>
           <pre>
 <code>
-  &lt;p class="text-animation au-rotate360 au-rotate-radius150 au-duration3 au-back"&gt;
-    Lorem ipsum dolor sit amet.
-  &lt;/p&gt;
+&lt;p class="text-animation au-typewriter au-textDelayTime50"&gt;Night Sky Report · 23:58&lt;/p&gt;
+&lt;p class="text-animation au-vertical au-bounce au-shuffle au-duration3 au-delay2"&gt;
+  星が、降ってきた。
+&lt;/p&gt;
+&lt;p class="text-animation au-blur au-alpha0 au-amount au-duration2 au-delay6"&gt;
+  見上げた空の、&lt;span class="accent"&gt;ぜんぶ&lt;/span&gt;から。
+&lt;/p&gt;
+&lt;p class="text-animation au-rotate720 au-scale.2 au-back au-center au-duration2 au-delay8"&gt;
+  ★ ☆ ★ ☆ ★
+&lt;/p&gt;
 </code>
           </pre>
+          <ol>
+            <li>typewriter + textDelayTime50：見出しの上の小さな文字が、0.05 秒ごとに 1 文字ずつ打ち込まれる</li>
+            <li>
+              vertical + bounce + shuffle：見出しの文字が画面の上端からばらばらの順に落ちてきて、着地で弾む（delay2）
+            </li>
+            <li>
+              blur + alpha0 + amount：一文が透明なぼかしの中から浮かび上がる。blur は最初から見えている動きなので、alpha0 で出番まで隠しておく。中の span に当てた色はそのまま残る（delay6）
+            </li>
+            <li>
+              rotate720 + scale.2 + back + center：星が中央から外側へ順に、回りながら大きくなって現れる（delay8）
+            </li>
+          </ol>
           <ul>
-            <li>rotate: 反時計回りに一回転</li>
-            <li>rotate-radius150: 回転半径150px</li>
-            <li>duration3: アニメーションに要する時間を基準の3倍にします</li>
-            <li>back: easingにbackを指定</li>
+            <li>
+              1 つの要素に、動き（move・rotate など）・変化の付け方（easing）・順番（shuffle・center など）・間隔（amount）を 1 つずつ組み合わせると、表情の違う動きになります。
+            </li>
+            <li>delay で行ごとに始まりをずらすと、タイトルシーンのように順に見せられます。</li>
           </ul>
         </div>
         <a href="#">goto top</a>
