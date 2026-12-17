@@ -353,18 +353,21 @@ new AnimationUtils({
 ```JavaScript
 new AnimationUtils({
   blizzards: {
-    momiji: {
-      images: ['./images/momiji-red.svg', './images/momiji-orange.svg'],
-      veil: '#f6dcc8',
-      count: 90,
+    // 青と黄色の蝶が羽ばたきながら横切る
+    chocho: {
+      images: ['./images/chocho-blue.svg', './images/chocho-yellow.svg'],
+      motion: 'flap',
+      veil: '#e3f1dc',
+      count: 60,
+      size: 0.25,
     },
   },
 });
 ```
 
 ```HTML
-<div class="wipe au-momiji">...</div>
-<div class="wipe au-momiji40">...</div>
+<div class="wipe au-chocho">...</div>
+<div class="wipe au-chocho40">...</div>
 ```
 
 | 項目 | 内容 | 初期値 |
@@ -377,8 +380,8 @@ new AnimationUtils({
 | direction | 進む向き。`"right"`（左から右へ）/ `"left"`（右から左へ。画像を左右反転して描く）。画像は右向きに描いておく | "right" |
 
 - 名前は英小文字で、ハイフンで区切れます（`yuki-hana` など）。末尾の数字は粒の数として読むので、名前に数字は使えません。`stripe` / `windmill` / `ripple` / `delay` / `duration` / `root-margin` / `replay` と、`deg` で終わる名前は、ほかのユーティリティと重なるので使えません。使えない名前や読めない値はコンソールに警告を出して無視します。
-- `sakura` / `icho` / `chidori` / `gyogun` の名前で書くと、組み込みの吹雪の指定した項目だけを上書きします（`blizzards: { sakura: { veil: '#fff' } }` など）。`images` を指定すると、組み込みの形の代わりにその画像で描きます。
-- 画像は初期化のときに読み込み始めます。ワイプが始まるまでに読み込めなかった画像の粒は描かず、幕だけで中身を切り替えます（`replay` で再生し直すときには描かれます）。SVG などの軽い画像を使い、`<head>` で先に読み込んでおくと確実です（`<link rel="preload" as="image" href="./images/momiji-red.svg" />`）。
+- `sakura` / `icho` / `momiji` / `chidori` / `gyogun` の名前で書くと、組み込みの吹雪の指定した項目だけを上書きします（`blizzards: { sakura: { veil: '#fff' } }` など）。`images` を指定すると、組み込みの形の代わりにその画像で描きます。
+- 画像は初期化のときに読み込み始めます。ワイプが始まるまでに読み込めなかった画像の粒は描かず、幕だけで中身を切り替えます（`replay` で再生し直すときには描かれます）。SVG などの軽い画像を使い、`<head>` で先に読み込んでおくと確実です（`<link rel="preload" as="image" href="./images/chocho-blue.svg" />`）。
 - 画像の縦横比はそのまま保ちます。`width` / `height` 属性の無い SVG は大きさが分からないことがあり、その場合は正方形として描きます。SVG には `width` と `height` を書いておいてください。
 - 画像は始めに 1 度だけ粒の大きさで描き直してから使うので、大きな画像を指定しても、飛んでいる間の重さは変わりません。
 - `uniqueSettings` の `blizzards` は、インスタンス生成時の `blizzards` に名前ごとに重なります（ページ固有の設定で 1 種類だけ足せます）。
@@ -453,6 +456,7 @@ new AnimationUtils({
 | ripple | ワイプ | ワイプの際に波紋が広がるようにカバーが展開する。末尾に数字を入れると輪の数を変更できる |
 | sakura | ワイプ | 桜吹雪。桜の花びらが吹き抜ける間にアイテムが現れる。末尾に数字を入れると花びらの数を変更できる（初期値 120、上限 400）。この数は正方形の枠のときの数で、横長・縦長の枠では長い辺 ÷ 短い辺の倍率で自動で増える（16:9 なら約 1.8 倍。上限 400）。花びらの大きさは枠の短い辺に合わせて決まる。所要時間は duration の 3 倍。色は固定で coverColor の影響を受けない |
 | icho | ワイプ | 銀杏吹雪。銀杏の葉が吹き抜ける間にアイテムが現れる。末尾の数字は葉の数（初期値 90、上限 400）。そのほかは sakura と同じ |
+| momiji | ワイプ | 紅葉吹雪。紅と橙の紅葉が舞い散る間にアイテムが現れる。末尾の数字は葉の数（初期値 90、上限 400）。そのほかは sakura と同じ |
 | chidori | ワイプ | 千鳥吹雪。千鳥の群れが飛び抜ける間にアイテムが現れる。末尾の数字は千鳥の数（初期値 60、上限 400）。そのほかは sakura と同じ |
 | gyogun | ワイプ | 魚群。クマノミの群れが右から左へ泳ぎ抜ける間にアイテムが現れる。末尾の数字は魚の数（初期値 120、上限 400）。そのほかは sakura と同じ |
 | （blizzards の名前） | ワイプ | 設定の `blizzards` で登録した、画像で描く吹雪。末尾の数字は粒の数。[画像で描く吹雪](#画像で描く吹雪) を参照 |
@@ -468,9 +472,10 @@ new AnimationUtils({
 ## change log
 
 - 7.5.0 20261217
-  - 設定 `blizzards` を追加。名前と画像を登録すると、その名前のユーティリティ（`au-momiji` など）で画像の粒が吹き抜けるワイプを使える。動き（`flutter` / `flap` / `swim`）・幕の色・粒の数・大きさ・向きを指定できる
-  - `blizzards` に `sakura` / `icho` / `chidori` / `gyogun` の名前で書くと、組み込みの吹雪の指定した項目（画像を含む）を上書きできる
-  - wipe のデモの Blizzard に、紅葉の画像で描く見本（`au-momiji`）を追加
+  - ワイプに `momiji`（紅葉吹雪。紅と橙の紅葉が舞い散る間にアイテムが現れる。初期値 90 枚）を追加
+  - 設定 `blizzards` を追加。名前と画像を登録すると、その名前のユーティリティ（`au-chocho` など）で画像の粒が吹き抜けるワイプを使える。動き（`flutter` / `flap` / `swim`）・幕の色・粒の数・大きさ・向きを指定できる
+  - `blizzards` に `sakura` / `icho` / `momiji` / `chidori` / `gyogun` の名前で書くと、組み込みの吹雪の指定した項目（画像を含む）を上書きできる
+  - wipe のデモの Blizzard に、`momiji` と、蝶の画像で描く見本（`au-chocho`）を追加
 
 - 7.4.0 20261217
   - ボックスグループ（`.box-group`）を追加。直下の子要素を順番に動かす。子要素はそれぞれ自分の位置で発火し、同じときに発火したものだけを時間差で動かすので、縦 1 列に並ぶスマートフォンでも画面の外で動き終わらない

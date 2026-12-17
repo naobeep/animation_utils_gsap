@@ -16,25 +16,32 @@ describe('blizzards (吹雪の種類の登録と上書き)', () => {
     vi.restoreAllMocks();
   });
 
-  it('指定が無ければ組み込みの 4 種', () => {
+  it('指定が無ければ組み込みの 5 種', () => {
+    expect(Object.keys(BUILTIN_KINDS)).toEqual([
+      'sakura',
+      'icho',
+      'momiji',
+      'chidori',
+      'gyogun',
+    ]);
     expect(blizzardKinds({ blizzards: {} })).toEqual(BUILTIN_KINDS);
     expect(blizzardKinds({})).toBe(BUILTIN_KINDS);
   });
 
   it('新しい種類は画像で描き、指定の無い項目は既定値にする', () => {
-    const { momiji } = kindsOf({ momiji: { images: ['./a.svg', './b.svg'] } });
-    expect(momiji.images.map(entry => entry.image.getAttribute('src'))).toEqual([
+    const { chocho } = kindsOf({ chocho: { images: ['./a.svg', './b.svg'] } });
+    expect(chocho.images.map(entry => entry.image.getAttribute('src'))).toEqual([
       './a.svg',
       './b.svg',
     ]);
-    expect(momiji).toMatchObject({ count: 120, size: 0.2, motion: MOTIONS.flutter });
+    expect(chocho).toMatchObject({ count: 120, size: 0.2, motion: MOTIONS.flutter });
     // 幕の色は描くときに coverColor を使う
-    expect(momiji.veil).toBeUndefined();
+    expect(chocho.veil).toBeUndefined();
     expect(warn).not.toHaveBeenCalled();
   });
 
   it('画像は 1 つなら文字列でも指定できる', () => {
-    expect(kindsOf({ momiji: { images: './a.svg' } }).momiji.images).toHaveLength(1);
+    expect(kindsOf({ chocho: { images: './a.svg' } }).chocho.images).toHaveLength(1);
   });
 
   it('動き・幕の色・数・大きさ・向きを指定できる', () => {
@@ -58,7 +65,7 @@ describe('blizzards (吹雪の種類の登録と上書き)', () => {
   });
 
   it('粒の数は 400 までにする', () => {
-    expect(kindsOf({ momiji: { images: './a.svg', count: 1000 } }).momiji.count).toBe(400);
+    expect(kindsOf({ chocho: { images: './a.svg', count: 1000 } }).chocho.count).toBe(400);
   });
 
   it('組み込みの種類は、指定した項目だけを上書きする', () => {
@@ -84,14 +91,14 @@ describe('blizzards (吹雪の種類の登録と上書き)', () => {
   });
 
   it('新しい種類に画像が無ければ警告して登録しない', () => {
-    expect(kindsOf({ momiji: { count: 10 } })).not.toHaveProperty('momiji');
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('blizzards.momiji'));
+    expect(kindsOf({ chocho: { count: 10 } })).not.toHaveProperty('chocho');
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('blizzards.chocho'));
   });
 
   it.each([
-    ['momiji2'], // 数字は粒の数として読むため使えない
+    ['chocho2'], // 数字は粒の数として読むため使えない
     ['Momiji'],
-    ['-momiji'],
+    ['-chocho'],
     ['stripe'],
     ['ripple'],
     ['delay'],
@@ -134,7 +141,7 @@ describe('blizzards (吹雪の種類の登録と上書き)', () => {
   });
 
   it('同じ設定では画像を 1 度だけ読み込む', () => {
-    const blizzards = { momiji: { images: './a.svg' } };
+    const blizzards = { chocho: { images: './a.svg' } };
     expect(blizzardKinds({ blizzards })).toBe(blizzardKinds({ blizzards }));
   });
 });

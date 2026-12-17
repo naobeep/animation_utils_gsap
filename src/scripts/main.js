@@ -11,15 +11,17 @@ new AnimationUtils({
   loadingType,
   // ?loading=logo で出す画像
   loadingImage: './assets/images/loading-logo.svg',
-  // wipe.html の au-momiji で使う、画像で描く吹雪
+  // wipe.html の au-chocho で使う、画像で描く吹雪 (羽ばたく蝶)
   blizzards: {
-    momiji: {
+    chocho: {
       images: [
-        './assets/images/momiji-red.svg',
-        './assets/images/momiji-orange.svg',
+        './assets/images/chocho-blue.svg',
+        './assets/images/chocho-yellow.svg',
       ],
-      veil: '#f6dcc8',
-      count: 90,
+      motion: 'flap',
+      veil: '#e3f1dc',
+      count: 60,
+      size: 0.25,
     },
   },
 });

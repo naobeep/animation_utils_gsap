@@ -56,6 +56,8 @@ describe('wipe のパラメータ', () => {
     [['sakura80'], { type: 'sakura', particles: 80 }],
     [['icho'], { type: 'icho', particles: 90 }],
     [['icho12'], { type: 'icho', particles: 12 }],
+    [['momiji'], { type: 'momiji', particles: 90 }],
+    [['momiji30'], { type: 'momiji', particles: 30 }],
     [['chidori'], { type: 'chidori', particles: 60 }],
     [['chidori5'], { type: 'chidori', particles: 5 }],
     [['gyogun'], { type: 'gyogun', particles: 120 }],
@@ -81,33 +83,33 @@ describe('wipe のパラメータ', () => {
 
   describe('blizzards で登録した吹雪', () => {
     const blizzards = {
-      momiji: { images: ['./a.svg', './b.svg'], count: 80 },
+      chocho: { images: ['./a.svg', './b.svg'], count: 80 },
       'yuki-hana': { images: './c.svg' },
       sakura: { count: 30 },
     };
 
     it.each([
-      [['momiji'], { type: 'momiji', particles: 80 }],
-      [['momiji25'], { type: 'momiji', particles: 25 }],
+      [['chocho'], { type: 'chocho', particles: 80 }],
+      [['chocho25'], { type: 'chocho', particles: 25 }],
       [['yuki-hana'], { type: 'yuki-hana', particles: 120 }], // 数の既定値は 120
       [['yuki-hana500'], { type: 'yuki-hana', particles: 400 }], // 上限は 400
       [['sakura'], { type: 'sakura', particles: 30 }], // 組み込みの上書き
       [['icho'], { type: 'icho', particles: 90 }], // 上書きしていないものはそのまま
-      [['momiji', 'ripple2'], { type: 'ripple', rings: 2 }], // カバーの形が優先
+      [['chocho', 'ripple2'], { type: 'ripple', rings: 2 }], // カバーの形が優先
     ])('%j', (utilities, expected) => {
       expect(extract(utilities, { blizzards })).toMatchObject(expected);
     });
 
     it('sp: / pc: でも使える', () => {
       const settings = { ...defaultSettings, blizzards };
-      expect(parseWipeParams(['sakura'], settings, ['momiji40'])).toMatchObject({
-        type: 'momiji',
+      expect(parseWipeParams(['sakura'], settings, ['chocho40'])).toMatchObject({
+        type: 'chocho',
         particles: 40,
       });
     });
 
     it('登録していない名前は読まない', () => {
-      expect(extract(['momiji'])).toMatchObject({ type: 'stripe', lines: 1 });
+      expect(extract(['chocho'])).toMatchObject({ type: 'stripe', lines: 1 });
     });
   });
 

@@ -100,7 +100,7 @@ const parseType = (utilities, settings) => {
  * @param {Object} settings 設定
  * @param {string[]} [screenUtilities] 今の画面幅で効くもの (sp: / pc:)。baseUtilities より優先する
  * @returns {{
- *   type: string, // 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'chidori'|'gyogun' か、blizzards の名前
+ *   type: string, // 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'momiji'|'chidori'|'gyogun' か、blizzards の名前
  *   lines?: number, step?: number, division?: number, rings?: number,
  *   particles?: number,
  *   angle: number, rootMargin: number|'auto', delay: number, duration: number,
