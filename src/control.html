@@ -89,6 +89,64 @@
         </p>
       </section>
 
+      <section id="sample">
+        <h2>sample</h2>
+        <p>
+          レコードプレーヤー。回り続けるレコードを、ボタンで止めたり、続きから回したり、針を最初に戻したりします。コントローラーの
+          playing と progress を毎フレーム読み、イコライザーの動きと 1 回転ぶんの進み具合のバーに映しています。
+        </p>
+        <div class="player" id="player">
+          <div class="player-deck">
+            <div
+              class="player-disc box-animation au-repeat au-rotate-360 au-duration4 au-linear au-alpha100"
+              id="player-disc"
+            >
+              <span class="player-label">au</span>
+            </div>
+          </div>
+          <div class="player-info">
+            <p class="player-now">
+              Now Playing
+              <span class="player-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </p>
+            <p class="player-title">Scroll &amp; Spin</p>
+            <p class="player-artist">animation.utils</p>
+            <div class="player-bar" aria-hidden="true"><span class="player-bar-fill" id="player-bar-fill"></span></div>
+            <div class="controls player-controls" data-target="#player-disc">
+              <button type="button" data-action="play" disabled>▶ play()</button>
+              <button type="button" data-action="pause" disabled>❚❚ pause()</button>
+              <button type="button" data-action="restart" disabled>↺ restart()</button>
+              <output class="status"></output>
+            </div>
+          </div>
+        </div>
+        <pre>
+<code>
+  &lt;div class="box-animation au-repeat au-rotate-360 au-duration4 au-linear au-alpha100" id="disc"&gt;…&lt;/div&gt;
+
+  const disc = au.get('#disc');
+  playButton.addEventListener('click', () =&gt; disc.play());
+  pauseButton.addEventListener('click', () =&gt; disc.pause());
+  restartButton.addEventListener('click', () =&gt; disc.restart());
+
+  // 毎フレーム、コントローラーの状態を画面に映す
+  const render = () =&gt; {
+    player.classList.toggle('is-playing', disc.playing);
+    bar.style.transform = `scaleX(${disc.progress})`;
+    requestAnimationFrame(render);
+  };
+  render();
+</code>
+        </pre>
+        <ul>
+          <li>repeat + rotate-360 + linear で、時計回りに同じ速さで回り続けます（duration4 で 1 回転 2.4 秒）。</li>
+          <li>
+            alpha100 で、最初から不透明にしています。repeat は 1 回ごとに最初の姿から動き直すので、透明から始まる動きでは回転のたびに点滅します。
+          </li>
+          <li>playing は止めているときと発火前は false です。イコライザーはこれを見て、動いたり止まったりします。</li>
+        </ul>
+      </section>
+
       <section id="repeat">
         <h2>repeat を止める</h2>
         <p>repeat で繰り返すアニメーションを pause() で止め、play() で続きから動かします。</p>
@@ -107,7 +165,7 @@
         <h2>もう一度見せる</h2>
         <p>一度再生し終わったアニメーションも、restart() で最初から再生し直せます。</p>
         <p class="text-animation large-text au-move-y au-elastic au-duration2" id="restart-text">
-          Lorem ipsum dolor sit amet.
+          もう一回、はじめから。
         </p>
         <div class="controls" data-target="#restart-text">
           <button type="button" data-action="restart" disabled>restart()</button>
