@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseWipeParams } from '../src/scripts/modules/animations/wipe/wipeParams';
 import { defaultSettings } from '../src/scripts/modules/settings';
+import { particleCountFor } from '../src/scripts/modules/animations/wipe/fubuki';
 
 const extract = (utilities, settings = {}) =>
   parseWipeParams(utilities, { ...defaultSettings, ...settings });
@@ -51,21 +52,31 @@ describe('wipe のパラメータ', () => {
   });
 
   it.each([
-    [['sakura'], { type: 'sakura', particles: 40 }],
+    [['sakura'], { type: 'sakura', particles: 120 }],
     [['sakura80'], { type: 'sakura', particles: 80 }],
-    [['icho'], { type: 'icho', particles: 30 }],
+    [['icho'], { type: 'icho', particles: 90 }],
     [['icho12'], { type: 'icho', particles: 12 }],
-    [['chidori'], { type: 'chidori', particles: 20 }],
+    [['chidori'], { type: 'chidori', particles: 60 }],
     [['chidori5'], { type: 'chidori', particles: 5 }],
-    [['gyogun'], { type: 'gyogun', particles: 60 }],
+    [['gyogun'], { type: 'gyogun', particles: 120 }],
     [['gyogun100'], { type: 'gyogun', particles: 100 }],
-    [['sakura500'], { type: 'sakura', particles: 200 }], // 上限は 200
+    [['sakura500'], { type: 'sakura', particles: 400 }], // 上限は 400
     [['sakura0'], { type: 'sakura', particles: 1 }], // 0 以下は 1
     // stripe などと併用した場合は stripe → windmill → ripple → 吹雪 の順で優先する
     [['sakura', 'ripple2'], { type: 'ripple', rings: 2 }],
-    [['chidori', 'sakura'], { type: 'sakura', particles: 40 }],
+    [['chidori', 'sakura'], { type: 'sakura', particles: 120 }],
   ])('吹雪: %j', (utilities, expected) => {
     expect(extract(utilities)).toMatchObject(expected);
+  });
+
+  it.each([
+    [40, 300, 300, 40], // 正方形はそのまま
+    [40, 960, 540, 71], // 16:9 は長い辺 ÷ 短い辺 倍
+    [40, 540, 960, 71], // 縦長も同じ
+    [300, 960, 540, 400], // 上限は 400
+    [40, 0, 0, 40], // 大きさが無いときはそのまま
+  ])('吹雪の粒の数は縦横比に合わせて増える: %d 個、%d×%d → %d 個', (count, width, height, expected) => {
+    expect(particleCountFor(count, width, height)).toBe(expected);
   });
 
   it('吹雪として読めないユーティリティは無視する', () => {

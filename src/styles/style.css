@@ -1554,6 +1554,26 @@ dl.nav dd {
   width: 100%;
 }
 
+/* wipe.html の Blizzard: 写真を大きく見せる (広い画面でも 4 列にせず 2 列のまま) */
+@media only screen and (min-width: 600px) {
+  .grid.grid-wide {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.wipe-photo,
+.wipe-photo .au-wipe-wrapper,
+.wipe-photo .au-wipe-item {
+  display: block;
+  width: 100%;
+}
+
+.wipe-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .s-photo-img img {
   display: block;
   width: 100%;
