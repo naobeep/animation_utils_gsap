@@ -2,7 +2,7 @@
 // 「クラスを表示」で、各要素にどのクラスを付けたかを重ねて表示する
 import { AnimationUtils } from './animation.utils';
 
-const ANIMATION_CLASSES = ['text-animation', 'box-animation', 'wipe'];
+const ANIMATION_CLASSES = ['text-animation', 'box-animation', 'box-group', 'wipe'];
 const selector = ANIMATION_CLASSES.map(name => `.${name}`).join(',');
 
 // AnimationUtils が要素を包む前に、書いたクラスを控えておく
