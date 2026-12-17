@@ -27,8 +27,19 @@ panels.forEach(panel => {
   });
 });
 
+// sample のレコードプレーヤー: playing でイコライザーを動かし、progress をバーに映す
+const player = document.querySelector('#player');
+const barFill = document.querySelector('#player-bar-fill');
+
+const renderPlayer = () => {
+  const disc = au.get('#player-disc');
+  player.classList.toggle('is-playing', Boolean(disc?.playing));
+  barFill.style.transform = `scaleX(${disc?.progress ?? 0})`;
+};
+
 const render = () => {
   panels.forEach(renderStatus);
+  if (player) renderPlayer();
   requestAnimationFrame(render);
 };
 render();
