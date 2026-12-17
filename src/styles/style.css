@@ -622,14 +622,93 @@ dl.nav dd {
   height: 150px !important;
 }
 
-/* box.html の多段アニメーションの台 */
-.content {
-  width: 700px;
-  max-width: 100%;
-  height: 200px;
-  background-color: var(--paper-2);
+/* box.html の多段アニメーションの見本 (写真と文章のカード。狭い画面では縦に積む) */
+.stage-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 760px;
+  padding: 16px;
+  background-color: var(--night);
+  color: #fff;
+  border-radius: var(--radius);
+}
+
+.stage-photo,
+.stage-photo .au-wipe-wrapper,
+.stage-photo .au-wipe-item {
+  display: block;
+  width: 100%;
+}
+
+.stage-photo .au-wipe-wrapper {
   border-radius: 10px;
-  overflow: hidden;
+}
+
+.stage-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.stage-body {
+  padding: 0 4px 8px;
+}
+
+.stage-label {
+  margin: 0 0 0.5rem;
+  color: var(--mint);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.stage-title {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.stage-text {
+  margin: 0 0 1.25rem;
+  color: #d6d3e6;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.stage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-tags > li {
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  background-color: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  border-radius: 999px;
+}
+
+@media only screen and (min-width: 700px) {
+  .stage-card {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 28px;
+    padding: 20px;
+  }
+
+  .stage-body {
+    padding: 0 12px 0 0;
+  }
 }
 
 .row-wrapper {

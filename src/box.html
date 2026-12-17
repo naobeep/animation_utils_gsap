@@ -363,34 +363,58 @@
           </ul>
         </div>
         <div class="item">
-          <h3>3段アニメーション</h3>
-          <div class="flex">
-            <div class="content box-animation au-horizontal">
-              <div class="box-animation box box-right au-delay1">
-                <p class="text-animation au-move-y au-delay2">Lorem ipsum dolor</p>
-              </div>
+          <h3>多段アニメーション：カードを組み立てる</h3>
+          <article class="stage-card box-animation au-clip-right au-duration2">
+            <div class="stage-photo wipe au-stripe au-delay1">
+              <img src="./images/008.jpg" alt="窓辺のテーブルに置かれたクロワッサンとアイスカフェラテ" width="900" height="600" />
             </div>
-          </div>
+            <div class="stage-body">
+              <p class="stage-label text-animation au-move-x-30 au-delay2">Journal · No.08</p>
+              <p class="stage-title text-animation au-clip-up au-delay2.5">朝の光と、<br />焼きたての一皿。</p>
+              <p class="stage-text box-animation au-move-y au-delay3.5">
+                窓辺の席にクロワッサンとアイスラテ。ひと口目の前に、少しだけ外を眺める時間。
+              </p>
+              <ul class="stage-tags box-group au-scale.5 au-back au-delay4.5">
+                <li>#morning</li>
+                <li>#bakery</li>
+                <li>#latte</li>
+              </ul>
+            </div>
+          </article>
           <pre>
 <code>
-  &lt;div class="content box-animation au-horizontal"&gt;
-    &lt;div class="box-animation box-right au-delay1"&gt;
-      &lt;p class="text-animation au-move-y au-delay2"&gt;Lorem ipsum dolor&lt;/p&gt;
-    &lt;/div&gt;
+&lt;article class="box-animation au-clip-right au-duration2"&gt;
+  &lt;div class="wipe au-stripe au-delay1"&gt;
+    &lt;img src="photo.jpg" alt="…" /&gt;
   &lt;/div&gt;
+  &lt;div&gt;
+    &lt;p class="text-animation au-move-x-30 au-delay2"&gt;Journal · No.08&lt;/p&gt;
+    &lt;p class="text-animation au-clip-up au-delay2.5"&gt;朝の光と、…&lt;/p&gt;
+    &lt;p class="box-animation au-move-y au-delay3.5"&gt;窓辺の席に…&lt;/p&gt;
+    &lt;ul class="box-group au-scale.5 au-back au-delay4.5"&gt;
+      &lt;li&gt;#morning&lt;/li&gt; …
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
 </code>
-            </pre>
+          </pre>
           <ol>
-            <li>コンテンツがスライド（遅延なし）</li>
-            <li>boxにかけられたアニメーションが発火（delay1）</li>
-            <li>テキストアニメーションが発火(delay2)</li>
+            <li>台紙が左から右へ切り抜きで開く（clip-right・duration2、遅延なし）</li>
+            <li>台紙が開ききる前に、写真がストライプのワイプで現れる（delay1）</li>
+            <li>ラベルが横から流れ込む（delay2）</li>
+            <li>見出しが 1 文字ずつ下からせり上がる（delay2.5）</li>
+            <li>本文が浮かび上がる（delay3.5）</li>
+            <li>タグが 1 つずつ弾むように現れる（box-group・delay4.5）</li>
           </ol>
           <ul>
             <li>
-              テキストアニメーションの発火位置は親要素にかけられたpaddingの分だけずれることに注意してください。
+              delay は duration の倍率なので、少しずつ重ねて（2 → 2.5 のように前の動きが終わる前に次を始めて）並べると、流れのある動きになります。
             </li>
             <li>
-              box-move-yやbox-move-yなどで親要素の初期位置が動かされていると、テキストアニメーションの発火位置はそれに合わせて上下にずれることに注意してください。
+              外側の台紙には move 系ではなく clip 系を使っています。clip は要素の位置を動かさないので、中の要素の発火位置がずれません。
+            </li>
+            <li>
+              move 系（box-move-y・horizontal など）で親要素の初期位置を動かすと、中の要素の発火位置はそれに合わせてずれることに注意してください。
             </li>
           </ul>
         </div>

@@ -4,6 +4,17 @@
 アニメーションさせたい要素にクラスを付与するだけでアニメーションを実装できます。
 アニメーションライブラリには GSAP を使用しています（権利の帰属は [GSAP の権利とライセンス](#gsap-の権利とライセンス) を参照）。
 
+## サンプル
+
+実際の動きと各ユーティリティの使い方は、サンプルサイトで確認できます。
+
+**[https://animation-utils-gsap.vercel.app/](https://animation-utils-gsap.vercel.app/)**
+
+- [Showcase](https://animation-utils-gsap.vercel.app/showcase.html)：ユーティリティを組み合わせて作ったページの例
+- [Text](https://animation-utils-gsap.vercel.app/text.html) / [Box](https://animation-utils-gsap.vercel.app/box.html) / [Wipe](https://animation-utils-gsap.vercel.app/wipe.html)：アニメーションごとのリファレンス
+- [Control](https://animation-utils-gsap.vercel.app/control.html)：JavaScript からの操作
+- [Settings](https://animation-utils-gsap.vercel.app/settings.html)：設定項目の一覧
+
 ## install
 
 `animation.utils.js` に GSAP は含まれていません。GSAP 3 を別に読み込んで使います。
