@@ -250,28 +250,27 @@
           <div class="scene">
             <div class="stage-frame">
               <div class="stage">
-                <div class="s-cards">
-                  <div class="box-animation au-box-move-y au-back">
-                    <div class="s-card"><span class="icon"></span><b>Plan</b>計画する</div>
-                  </div>
-                  <div class="box-animation au-box-move-y au-back au-delay.5">
-                    <div class="s-card"><span class="icon"></span><b>Make</b>つくる</div>
-                  </div>
-                  <div class="box-animation au-box-move-y au-back au-delay1">
-                    <div class="s-card"><span class="icon"></span><b>Ship</b>届ける</div>
-                  </div>
-                </div>
+                <ul class="s-cards box-group au-box-move-y au-back">
+                  <li class="s-card"><span class="icon"></span><b>Plan</b>計画する</li>
+                  <li class="s-card"><span class="icon"></span><b>Design</b>描く</li>
+                  <li class="s-card"><span class="icon"></span><b>Make</b>つくる</li>
+                  <li class="s-card"><span class="icon"></span><b>Test</b>確かめる</li>
+                  <li class="s-card"><span class="icon"></span><b>Ship</b>届ける</li>
+                  <li class="s-card"><span class="icon"></span><b>Grow</b>育てる</li>
+                </ul>
               </div>
             </div>
             <div class="scene-text">
               <span class="num">Scene 03</span>
               <h3>カードを順番に</h3>
               <p>
-                並んだカードに delay を少しずつ付けると、左から順に下から上がってきます。box-move-y は要素の高さを基準に動かすので、大きさが変わっても動きの印象が揃います。
+                並んだカードの親に box-group を付けると、子要素が 1 つずつ時間差で現れます。カードが何枚あっても、delay を 1 枚ずつ書く必要はありません。box-move-y は要素の高さを基準に動かすので、大きさが変わっても動きの印象が揃います。
               </p>
-<pre><code>&lt;div class="box-animation au-box-move-y au-back"&gt;
-&lt;div class="box-animation au-box-move-y au-back au-delay.5"&gt;
-&lt;div class="box-animation au-box-move-y au-back au-delay1"&gt;</code></pre>
+<pre><code>&lt;ul class="box-group au-box-move-y au-back"&gt;
+  &lt;li&gt;Plan&lt;/li&gt;
+  &lt;li&gt;Design&lt;/li&gt;
+  …
+&lt;/ul&gt;</code></pre>
             </div>
           </div>
 
@@ -379,6 +378,35 @@
 &lt;div class="box-animation au-scale.6 au-elastic
             au-duration3 au-delay1"&gt;
   &lt;a class="button" href="…"&gt;ダウンロード&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- 8. 404 -->
+          <div class="scene">
+            <div class="stage-frame">
+              <div class="stage dark">
+                <div class="s-404">
+                  <p class="s-404-code text-animation au-flip-x au-back au-duration2">404</p>
+                  <p class="s-404-text text-animation au-steal au-delay2 au-replay">ページが見つかりません</p>
+                  <div class="box-animation au-move-y au-delay6">
+                    <a class="button" href="#">トップへ戻る</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="scene-text">
+              <span class="num">Scene 08</span>
+              <h3>見つからないページで、遊ぶ</h3>
+              <p>
+                「ページが見つかりません」の文字が 1 文字ずつ剥がれて宙に舞い、見えない一点に吸い込まれます。最後に 1 文字だけが残ります。どの文字が残るかは、ページを開くたびに変わります。replay を付けたので、上に戻ってからもう一度スクロールすると見直せます。
+              </p>
+<pre><code>&lt;p class="text-animation au-flip-x au-back au-duration2"&gt;404&lt;/p&gt;
+&lt;p class="text-animation au-steal au-delay2 au-replay"&gt;
+  ページが見つかりません
+&lt;/p&gt;
+&lt;div class="box-animation au-move-y au-delay6"&gt;
+  &lt;a class="button" href="/"&gt;トップへ戻る&lt;/a&gt;
 &lt;/div&gt;</code></pre>
             </div>
           </div>
