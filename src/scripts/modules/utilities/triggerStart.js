@@ -51,6 +51,40 @@ export const autoTopPercent = ({ top, height, viewport, maxScroll }) => {
 };
 
 /**
+ * 要素のページ上の位置と高さを、transform を含めずに測る
+ * (動きの開始位置へずらした要素でも、本来の位置で発火させるため)
+ * @param {HTMLElement} element
+ * @returns {{ top: number, height: number }}
+ */
+const layoutOf = element => {
+  let top = 0;
+  for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
+  return { top, height: element.offsetHeight };
+};
+
+/**
+ * ScrollTrigger の start に渡す値を、要素の本来の位置 (transform を含めない) から作る
+ * 発火地点の基準にする要素そのものを動かすとき (ボックスグループの子要素) に使う。
+ * 値はスクロール量 (px) で、ScrollTrigger が位置を測り直すたびに計算し直す
+ * @param {number|'auto'} rootMargin
+ * @returns {(self: { trigger: HTMLElement }) => number}
+ */
+export const createLayoutTriggerStart = rootMargin => ({ trigger }) => {
+  const viewport = Math.max(window.innerHeight, 1);
+  const { top, height } = layoutOf(trigger);
+  const percent =
+    rootMargin === 'auto'
+      ? autoTopPercent({
+          top,
+          height,
+          viewport,
+          maxScroll: document.documentElement.scrollHeight - viewport,
+        })
+      : rootMargin;
+  return top - (viewport * percent) / 100;
+};
+
+/**
  * ScrollTrigger の start に渡す値を作る
  * 'auto' は、画面の大きさが変わったときなど、ScrollTrigger が位置を測り直すたびに計算し直す
  * @param {number|'auto'} rootMargin

@@ -43,9 +43,11 @@ const mergeProps = (base, addition) =>
  * 既定値のまとまり (typewriter など preset の定義) は最初に重ねるので、ほかのものに上書きされる。
  * @param {HTMLElement} element アニメーション対象の要素
  * @param {Object} settings 設定オブジェクト
+ * @param {{ text?: boolean }} [options]
+ *   text: テキストアニメーションか。false (ボックス) ではテキスト専用のもの (typewriter) を無視する
  * @returns {Required<import('./define').UtilityProps>}
  */
-export const getProps = (element, settings) => {
+export const getProps = (element, settings, { text = true } = {}) => {
   const { textDelayTime, rootMargin, initialTransparency } = settings;
   const defaults = {
     fromProps: { autoAlpha: initialTransparency },
@@ -55,7 +57,9 @@ export const getProps = (element, settings) => {
   };
 
   const { base, screen } = createClassNames(settings).utilities(element.classList);
-  const names = [...base, ...screen];
+  const names = [...base, ...screen].filter(
+    name => text || !findUtility(UTILITIES, name)?.textOnly
+  );
   const isPreset = name => Boolean(findUtility(UTILITIES, name)?.preset);
   return [
     ...names.filter(isPreset),

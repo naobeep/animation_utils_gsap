@@ -171,3 +171,110 @@ export class AnimationController {
     this.#paused = false;
   }
 }
+
+/**
+ * ボックスグループ (.box-group) の子要素のアニメーションを、まとめて操作する
+ *
+ * AnimationUtils#get() でグループの要素を指定すると取得できる。
+ * 子要素ごとの AnimationController に同じ操作を伝える (子要素を指定すれば 1 つずつ操作できる)。
+ */
+export class GroupController {
+  /** @type {HTMLElement} */
+  #element;
+
+  /** @type {AnimationController[]} */
+  #members;
+
+  /** @type {() => void} */
+  #onDestroy;
+
+  #destroyed = false;
+
+  /**
+   * @param {HTMLElement} element グループの要素
+   * @param {AnimationController[]} members 子要素ごとのコントローラー
+   * @param {{ onDestroy?: () => void }} [options]
+   */
+  constructor(element, members, { onDestroy = () => {} } = {}) {
+    this.#element = element;
+    this.#members = members;
+    this.#onDestroy = onDestroy;
+  }
+
+  /** グループの要素 */
+  get element() {
+    return this.#element;
+  }
+
+  /** 子要素ごとのコントローラー */
+  get members() {
+    return [...this.#members];
+  }
+
+  /** pause() で止めているか (すべての子要素を止めていれば true) */
+  get paused() {
+    return this.#members.every(member => member.paused);
+  }
+
+  /** いずれかの子要素が動いているか */
+  get playing() {
+    return this.#members.some(member => member.playing);
+  }
+
+  /** 子要素の進み具合 (0〜1) の平均 */
+  get progress() {
+    const total = this.#members.reduce((sum, member) => sum + member.progress, 0);
+    return this.#members.length ? total / this.#members.length : 0;
+  }
+
+  /** scrub (スクロール量に連動) のアニメーションか */
+  get scrub() {
+    return this.#members.some(member => member.scrub);
+  }
+
+  /** destroy() 済みか */
+  get destroyed() {
+    return this.#destroyed;
+  }
+
+  /** @returns {GroupController} */
+  pause() {
+    if (!this.#destroyed) this.#members.forEach(member => member.pause());
+    return this;
+  }
+
+  /** @returns {GroupController} */
+  play() {
+    if (!this.#destroyed) this.#members.forEach(member => member.play());
+    return this;
+  }
+
+  /**
+   * 最初から再生し直す (子要素は、最後に発火したときの順番と間隔で動く)
+   * @returns {GroupController}
+   */
+  restart() {
+    if (!this.#destroyed) this.#members.forEach(member => member.restart());
+    return this;
+  }
+
+  /** 子要素のアニメーションをすべて破棄し、終わった状態にする */
+  destroy() {
+    if (this.#destroyed) return;
+    this.#members.forEach(member => member.destroy());
+    this._release();
+    this.#onDestroy();
+  }
+
+  /**
+   * フォーカスが移ったときの表示は、フォーカスのある子要素のコントローラーが受け持つ
+   * (グループ全体を表示すると、画面の外の子要素まで動かずに出てしまう)
+   * @private
+   */
+  _reveal() {}
+
+  /** @private */
+  _release() {
+    this.#destroyed = true;
+  }
+}

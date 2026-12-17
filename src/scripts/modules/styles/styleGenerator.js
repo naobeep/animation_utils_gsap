@@ -3,6 +3,7 @@
  */
 import { generateKeyframes, toAnimationDeclarations } from './keyframes';
 import { objectToCss } from './cssUtils';
+import { groupChildrenSelector } from '../animations/boxGroupAnimation';
 
 /** ローディング画面のアニメーション名 */
 const LOADING_ANIMATION = 'loading';
@@ -55,7 +56,7 @@ ${rule(`.${names.wipeWrapper}>:not(ul):not(ol)`, common.wipeWrapperNonLists)}
  * @return {string}
  */
 const generateAnimationStyles = (types, names) => `
-${rule(`.box-animation,.${names.char},.pace-running>:not(.pace),.text-animation,.${names.wipeItem},body`, { opacity: 0 })}
+${rule(`.box-animation,${groupChildrenSelector(names)},.${names.char},.pace-running>:not(.pace),.text-animation,.${names.wipeItem},body`, { opacity: 0 })}
 ${rule(`.${names.char}`, types.char)}
 ${rule('.box-animation', types.boxAnimation)}
 ${rule('.text-animation', types.textAnimation)}

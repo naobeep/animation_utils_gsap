@@ -46,6 +46,30 @@ const keepAccessible = (fromProps, toProps) => {
 };
 
 /**
+ * getProps で作ったプロパティを、GSAP の fromTo に渡す値に組み立てる
+ * (動きを減らす設定の利用者には、フェードだけにする)
+ * @param {import('../utilities/define').UtilityProps} props
+ * @param {number} duration 時間 (秒。ユーティリティの duration で上書きされる)
+ * @returns {{ fromVars: Object, toVars: Object, staggerProps: Object,
+ *   triggerProps: Object, startsVisible: boolean }}
+ *   toVars には stagger と scrollTrigger を含めない
+ */
+export const buildTweenVars = (props, duration) => {
+  const reduced = prefersReducedMotion() ? toReducedMotionProps(props) : props;
+  const { staggerProps, triggerProps } = reduced;
+  const { fromProps, toProps } = keepAccessible(reduced.fromProps, reduced.toProps);
+  const resting = 'autoAlpha' in toProps ? RESTING_TRANSFORM : RESTING_STATE;
+  return {
+    fromVars: { ...fromProps },
+    toVars: { ...resting, duration, ...toProps },
+    staggerProps,
+    triggerProps,
+    // 消えるアニメーションは発火前から見えているので、フォーカスが移っても終わらせない (AnimationController)
+    startsVisible: 'autoAlpha' in toProps,
+  };
+};
+
+/**
  * スクロールで発火するアニメーションを作る
  * @param {Object} options
  * @param {Element|Element[]} options.targets 動かす要素 (テキストは文字の配列)
@@ -57,23 +81,13 @@ const keepAccessible = (fromProps, toProps) => {
  * @returns {gsap.core.Tween}
  */
 export const createTween = ({ targets, trigger, props, duration, markers }) => {
-  // 動きを減らす設定の利用者にはフェードだけを適用する
-  const reduced = prefersReducedMotion() ? toReducedMotionProps(props) : props;
-  const { staggerProps, triggerProps } = reduced;
-  const { fromProps, toProps } = keepAccessible(reduced.fromProps, reduced.toProps);
-  const resting = 'autoAlpha' in toProps ? RESTING_TRANSFORM : RESTING_STATE;
+  const { fromVars, toVars, staggerProps, triggerProps, startsVisible } =
+    buildTweenVars(props, duration);
 
-  return gsap.fromTo(
-    targets,
-    { ...fromProps },
-    {
-      ...resting,
-      duration,
-      ...toProps,
-      stagger: { ...staggerProps },
-      scrollTrigger: { trigger, markers, ...triggerProps },
-      // 消えるアニメーションは発火前から見えているので、フォーカスが移っても終わらせない (AnimationController)
-      data: { startsVisible: 'autoAlpha' in toProps },
-    }
-  );
+  return gsap.fromTo(targets, fromVars, {
+    ...toVars,
+    stagger: { ...staggerProps },
+    scrollTrigger: { trigger, markers, ...triggerProps },
+    data: { startsVisible },
+  });
 };

@@ -47,7 +47,7 @@ export const setBoxAnimation = settings => {
       animation: createTween({
         targets: item,
         trigger: target,
-        props: getProps(item, settings),
+        props: getProps(item, settings, { text: false }),
         duration: settings.duration,
         markers: settings.boxMarkers,
       }),
