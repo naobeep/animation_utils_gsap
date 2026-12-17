@@ -1994,6 +1994,9 @@ dl.nav dd {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .s-card {
@@ -2158,6 +2161,31 @@ dl.nav dd {
 }
 
 .s-cta .button {
+  margin: 0 auto;
+}
+
+/* 404 (steal は文字の高さの約 3 倍まで舞い上がるので、上に余白をとる) */
+.s-404 {
+  padding-top: 2.5rem;
+  text-align: center;
+}
+
+.s-404-code {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(3rem, 12vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.s-404-text {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.s-404 .button {
   margin: 0 auto;
 }
 
