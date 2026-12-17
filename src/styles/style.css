@@ -1233,6 +1233,90 @@ dl.nav dd {
 }
 
 /* 見出し・見本・ボタンの行を左右でそろえる (見出しの行数が違っても見本の位置がずれないように) */
+/* settings.html の sample (設定の組み合わせをタブで切り替える) */
+.mood {
+  margin: 1rem 0;
+  padding: 16px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.mood-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mood-tabs button {
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mood-tabs button:hover {
+  background-color: var(--paper-2);
+}
+
+.mood-tabs button[aria-pressed='true'] {
+  background-color: var(--ink);
+  color: #fff;
+}
+
+.mood-note {
+  margin: 0.75rem 0;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.mood-frame {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+}
+
+.mood-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mood-footer pre {
+  flex: 1 1 280px;
+  min-width: 0;
+  margin: 0;
+}
+
+.mood-replay {
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mood-replay:hover {
+  background-color: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+@media only screen and (max-width: 480px) {
+  .mood-frame {
+    height: 380px;
+  }
+}
+
 .preview-pane {
   display: grid;
   grid-row: span 3;

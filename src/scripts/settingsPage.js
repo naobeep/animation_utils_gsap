@@ -606,3 +606,78 @@ openAll?.addEventListener('click', () => {
   syncOpenAll();
 });
 syncOpenAll();
+
+// sample: いくつかの設定をまとめて変え、同じ見本の性格が変わるのを比べる
+/** @type {Object<string, { note: string, settings: Object }>} */
+const MOODS = {
+  default: {
+    note: '設定を何も変えない場合',
+    settings: {},
+  },
+  snappy: {
+    note: '短い時間・小さな動き・弱い戻りで、きびきびと',
+    settings: {
+      duration: 0.3,
+      moveDistance: 40,
+      backConfig: 1,
+      textDelayTime: 0.015,
+      boxDelayTime: 0.05,
+      lines: 8,
+      coverColor: '#17151f',
+    },
+  },
+  soft: {
+    note: '長い時間・小さな動き・ゆっくりした間隔で、ふんわりと',
+    settings: {
+      duration: 1.4,
+      moveDistance: 30,
+      backConfig: 0.5,
+      textDelayTime: 0.07,
+      boxDelayTime: 0.3,
+      initialScale: 1.05,
+      lines: 2,
+      coverColor: '#f6f2ea',
+    },
+  },
+  bouncy: {
+    note: '大きな動き・強い戻り・大きな拡大で、ぽよんと弾むように',
+    settings: {
+      duration: 0.9,
+      moveDistance: 140,
+      backConfig: 8,
+      textDelayTime: 0.05,
+      initialScale: 1.6,
+      coverColor: '#ffd166',
+    },
+  },
+};
+
+/** 設定の組み合わせを書いたコード */
+const moodCode = settings => {
+  const entries = Object.entries(settings);
+  if (!entries.length) return 'new AnimationUtils();';
+  return `new AnimationUtils({\n${entries
+    .map(([key, value]) => `  ${key}: ${formatValue(value)},`)
+    .join('\n')}\n});`;
+};
+
+const moodFrame = document.querySelector('#mood_frame');
+if (moodFrame) {
+  const tabs = [...document.querySelectorAll('.mood-tabs [data-mood]')];
+  const note = document.querySelector('#mood_note');
+  const code = document.querySelector('#mood_code');
+  let current = 'default';
+
+  const show = name => {
+    current = name;
+    const { settings, note: text } = MOODS[name];
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.mood === name)));
+    note.textContent = text;
+    code.textContent = moodCode(settings);
+    moodFrame.src = previewUrl({ kind: 'scene' }, settings);
+  };
+
+  tabs.forEach(tab => tab.addEventListener('click', () => show(tab.dataset.mood)));
+  document.querySelector('#mood_replay').addEventListener('click', () => show(current));
+  show(current);
+}

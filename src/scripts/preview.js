@@ -1,5 +1,5 @@
 // preview.html: settings.html の見本 1 つ分 (iframe の中身)
-// ?kind=box|text|wipe|loader&cls=ユーティリティ&settings=JSON&scroll=1
+// ?kind=box|text|wipe|scene|loader&cls=ユーティリティ&settings=JSON&scroll=1
 // 親ページからは window.preview.control('restart') のように操作する
 import { AnimationUtils } from './animation.utils';
 import { defaultSettings } from './modules/settings';
