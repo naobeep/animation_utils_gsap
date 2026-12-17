@@ -560,6 +560,19 @@ dl.nav dd {
   content: '↑ ';
 }
 
+/* settings.html の各グループの終わりの「index に戻る」(goto top と同じ見た目) */
+.back-to-index {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.back-to-index::before {
+  content: '↑ ';
+}
+
 .item-wrapper {
   min-width: 0;
   overflow: hidden;
