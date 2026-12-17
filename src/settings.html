@@ -62,80 +62,143 @@
 </code>
         </pre>
       </section>
+      <section class="index settings-index" id="index">
+        <h2>index</h2>
+        <nav class="settings-index-groups" aria-label="設定項目の目次">
+          <div class="settings-index-group">
+            <h3>共通</h3>
+            <ul>
+              <li><a href="#classPrefix">classPrefix</a></li>
+              <li><a href="#legacyClassNames">legacyClassNames</a></li>
+              <li><a href="#breakpoint">breakpoint</a></li>
+              <li><a href="#useLoading">useLoading</a></li>
+              <li><a href="#backConfig">backConfig</a></li>
+              <li><a href="#duration">duration</a></li>
+              <li><a href="#elasticConfig">elasticConfig</a></li>
+              <li><a href="#initialTransparency">initialTransparency</a></li>
+              <li><a href="#moveDistance">moveDistance</a></li>
+              <li><a href="#rootMargin">rootMargin</a></li>
+              <li><a href="#scaleDownFrom">scaleDownFrom</a></li>
+              <li><a href="#scrub">scrub</a></li>
+              <li><a href="#scrubEnd">scrubEnd</a></li>
+              <li><a href="#slowMoConfig">slowMoConfig</a></li>
+            </ul>
+          </div>
+          <div class="settings-index-group">
+            <h3>テキストアニメーション</h3>
+            <ul>
+              <li><a href="#markers">markers</a></li>
+              <li><a href="#textAmountTime">textAmountTime</a></li>
+              <li><a href="#textDelayTime">textDelayTime</a></li>
+            </ul>
+          </div>
+          <div class="settings-index-group">
+            <h3>ボックスアニメーション</h3>
+            <ul>
+              <li><a href="#boxDelayTime">boxDelayTime</a></li>
+              <li><a href="#boxMarkers">boxMarkers</a></li>
+            </ul>
+          </div>
+          <div class="settings-index-group">
+            <h3>ワイプアニメーション</h3>
+            <ul>
+              <li><a href="#coverColor">coverColor</a></li>
+              <li><a href="#delay">delay</a></li>
+              <li><a href="#angle">angle</a></li>
+              <li><a href="#initialScale">initialScale</a></li>
+              <li><a href="#lines">lines</a></li>
+              <li><a href="#division">division</a></li>
+              <li><a href="#rings">rings</a></li>
+              <li><a href="#blizzards">blizzards</a></li>
+            </ul>
+          </div>
+          <div class="settings-index-group">
+            <h3>ローディング画面</h3>
+            <ul>
+              <li><a href="#loadingType">loadingType</a></li>
+              <li><a href="#loadingImage">loadingImage</a></li>
+              <li><a href="#backgroundColor">backgroundColor</a></li>
+              <li><a href="#progressColor">progressColor</a></li>
+              <li><a href="#progressBarColor">progressBarColor</a></li>
+              <li><a href="#progressAccentColor">progressAccentColor</a></li>
+            </ul>
+          </div>
+        </nav>
+      </section>
       <section class="settings">
         <h2>property</h2>
         <ul>
           <li>
             共通
             <dl>
-              <dt>classPrefix:</dt>
+              <dt id="classPrefix">classPrefix:</dt>
               <dd class="desc">
                 ユーティリティと自動生成されるクラス（au-char, au-cover など）の接頭辞。<br />
                 既定値ではユーティリティを au-delay1 のように記述します。
               </dd>
               <dd class="default">初期値： 'au-'</dd>
-              <dt>legacyClassNames:</dt>
+              <dt id="legacyClassNames">legacyClassNames:</dt>
               <dd class="desc">
                 trueにすると4.x以前の接頭辞なしの書き方（delay1 など）も受け付けます。自動生成される要素には旧クラス名（char, cover など）も付与されます。移行用の設定です。
               </dd>
               <dd class="default">初期値： false</dd>
-              <dt data-setting="breakpoint">breakpoint:</dt>
+              <dt id="breakpoint" data-setting="breakpoint">breakpoint:</dt>
               <dd class="desc">
                 画面幅ごとのユーティリティ（au-sp:delay0、au-pc:flip など）の境目です（単位px）。画面幅がこの値未満なら au-sp: が、この値以上なら au-pc: が効きます。
               </dd>
               <dd class="default">初期値： 768</dd>
-              <dt data-setting="useLoading">useLoading:</dt>
+              <dt id="useLoading" data-setting="useLoading">useLoading:</dt>
               <dd class="desc">
                 遷移時にローディング画面を表示するかどうか。trueにするとローディング画面が表示されます。
               </dd>
               <dd class="default">初期値： false</dd>
-              <dt data-setting="backConfig">backConfig:</dt>
+              <dt id="backConfig" data-setting="backConfig">backConfig:</dt>
               <dd class="desc">
                 easingにbackを指定した際の揺り戻しの大きさです。
               </dd>
               <dd class="default">初期値： 4</dd>
-              <dt data-setting="duration">duration:</dt>
+              <dt id="duration" data-setting="duration">duration:</dt>
               <dd class="desc">
                 アニメーションの始動から終了までにかかる時間(単位：秒) <br />
                 delayユーティリティ、durationユーティリティはこの値が基準となります。
               </dd>
               <dd class="default">初期値： 0.6</dd>
-              <dt data-setting="elasticConfig">elasticConfig:</dt>
+              <dt id="elasticConfig" data-setting="elasticConfig">elasticConfig:</dt>
               <dd class="desc">
                 easingにelasticを指定した際の振幅と周期です。振幅が大きいほど大きく揺れ、周期が小さいほど細かく揺れます。
               </dd>
               <dd class="default">初期値： [1, 0.2]</dd>
-              <dt data-setting="initialTransparency">initialTransparency:</dt>
+              <dt id="initialTransparency" data-setting="initialTransparency">initialTransparency:</dt>
               <dd class="desc">
                 動き始めの不透明度です。0 で透明な状態から、1 で最初から表示された状態から始まります。
               </dd>
               <dd class="default">初期値： 0</dd>
-              <dt data-setting="moveDistance">moveDistance:</dt>
+              <dt id="moveDistance" data-setting="moveDistance">moveDistance:</dt>
               <dd class="desc">
                 move-x,
                 move-yで数値を指定しなかった際に適用されるデフォルトの移動量(単位
                 px)。
               </dd>
               <dd class="default">初期値： 100</dd>
-              <dt data-setting="rootMargin">rootMargin:</dt>
+              <dt id="rootMargin" data-setting="rootMargin">rootMargin:</dt>
               <dd class="desc">
                 発火する位置です。'auto'は要素の高さに合わせて、画面によく入ってから発火します。数値にすると、要素の上端が画面の上からその位置に来たら発火します(単位：%)。
               </dd>
               <dd class="default">初期値： 'auto'</dd>
-              <dt data-setting="scaleDownFrom">scaleDownFrom:</dt>
+              <dt id="scaleDownFrom" data-setting="scaleDownFrom">scaleDownFrom:</dt>
               <dd class="desc">scaleで数値を指定しなかった際の初期倍率です。</dd>
               <dd class="default">初期値： 5</dd>
-              <dt data-setting="scrub">scrub:</dt>
+              <dt id="scrub" data-setting="scrub">scrub:</dt>
               <dd class="desc">
                 scrubを指定した際、一度のスクロールで対応するアニメーションに要する時間です。数字が大きいほど余韻が残り、falseにするとscrubが無効化されます。
               </dd>
               <dd class="default">初期値： 0.3</dd>
-              <dt data-setting="scrubEnd">scrubEnd:</dt>
+              <dt id="scrubEnd" data-setting="scrubEnd">scrubEnd:</dt>
               <dd class="desc">
                 scrubを指定した際、アニメーションが終了するまでに要するスクロール量(単位：px)
               </dd>
               <dd class="default">初期値： 300</dd>
-              <dt data-setting="slowMoConfig">slowMoConfig:</dt>
+              <dt id="slowMoConfig" data-setting="slowMoConfig">slowMoConfig:</dt>
               <dd class="desc">
                 easingにslowMoを指定した際の減速度と変化の大きさです。<br />
                 <ul>
@@ -147,47 +210,50 @@
               </dd>
               <dd class="default">初期値： [0.7, 0.7]</dd>
             </dl>
+            <a class="back-to-index" href="#index">index に戻る</a>
           </li>
           <li>
             テキストアニメーション関連
             <dl>
-              <dt data-setting="markers">markers:</dt>
+              <dt id="markers" data-setting="markers">markers:</dt>
               <dd class="desc">
                 開発用。trueにするとすべてのアニメーション発火地点のマーカーが画面上に表示されます。
               </dd>
               <dd class="default">初期値： false</dd>
-              <dt data-setting="textAmountTime">textAmountTime:</dt>
+              <dt id="textAmountTime" data-setting="textAmountTime">textAmountTime:</dt>
               <dd class="desc">
                 amountが指定された際に最後の文字が動き出すまでにかかる時間。(単位：秒)<br />
                 個々の文字同士のラグはamount÷文字数になります。
               </dd>
               <dd class="default">初期値： 2</dd>
-              <dt data-setting="textDelayTime">textDelayTime:</dt>
+              <dt id="textDelayTime" data-setting="textDelayTime">textDelayTime:</dt>
               <dd class="desc">
                 通常時、次の文字が動き出すまでのラグ(単位：秒)
               </dd>
               <dd class="default">初期値： 0.03</dd>
             </dl>
+            <a class="back-to-index" href="#index">index に戻る</a>
           </li>
           <li>
             ボックスアニメーション関連
             <dl>
-              <dt data-setting="boxDelayTime">boxDelayTime:</dt>
+              <dt id="boxDelayTime" data-setting="boxDelayTime">boxDelayTime:</dt>
               <dd class="desc">
                 ボックスグループ（box-group）で、次の子要素が動き出すまでの間隔(単位：秒)
               </dd>
               <dd class="default">初期値： 0.15</dd>
-              <dt data-setting="boxMarkers">boxMarkers:</dt>
+              <dt id="boxMarkers" data-setting="boxMarkers">boxMarkers:</dt>
               <dd class="desc">
                 開発用。trueにするとボックスアニメーション発火地点のマーカーが画面上に表示されます。
               </dd>
               <dd class="default">初期値： false</dd>
             </dl>
+            <a class="back-to-index" href="#index">index に戻る</a>
           </li>
           <li>
             ワイプアニメーション関連
             <dl>
-              <dt data-setting="coverColor">coverColor:</dt>
+              <dt id="coverColor" data-setting="coverColor">coverColor:</dt>
               <dd class="desc">カバーの色</dd>
               <dd class="default">
                 初期値：
@@ -200,54 +266,55 @@
                   >#eaeaea</span
                 >
               </dd>
-              <dt data-setting="delay">delay:</dt>
+              <dt id="delay" data-setting="delay">delay:</dt>
               <dd class="desc">デフォルトの遅延時間。(単位：秒)</dd>
               <dd class="default">初期値： 0</dd>
-              <dt data-setting="angle">angle:</dt>
+              <dt id="angle" data-setting="angle">angle:</dt>
               <dd class="desc">カバーが走る角度。windmillでは無効</dd>
               <dd class="default">初期値： 0</dd>
-              <dt data-setting="initialScale">initialScale:</dt>
+              <dt id="initialScale" data-setting="initialScale">initialScale:</dt>
               <dd class="desc">
                 アイテムの初期サイズ。このサイズからアクションを開始し等倍に縮小する
               </dd>
               <dd class="default">初期値： 1.2</dd>
-              <dt data-setting="lines">lines:</dt>
+              <dt id="lines" data-setting="lines">lines:</dt>
               <dd class="desc">
                 stripeユーティリティを使用した際のデフォルトのストライプ本数。
               </dd>
               <dd class="default">初期値： 5</dd>
-              <dt data-setting="division">division:</dt>
+              <dt id="division" data-setting="division">division:</dt>
               <dd class="desc">
                 windmillユーティリティを使用した際のデフォルトの羽の数。
               </dd>
               <dd class="default">初期値： 1</dd>
-              <dt data-setting="rings">rings:</dt>
+              <dt id="rings" data-setting="rings">rings:</dt>
               <dd class="desc">
                 rippleユーティリティを使用した際のデフォルトの輪の数。
               </dd>
               <dd class="default">初期値： 1</dd>
-              <dt data-setting="blizzards">blizzards:</dt>
+              <dt id="blizzards" data-setting="blizzards">blizzards:</dt>
               <dd class="desc">
                 画像で描く吹雪を名前で登録します。<code>{ butterfly: { images: ['./a.svg', './b.svg'] } }</code> のように書くと、<code>au-butterfly</code>（末尾の数字で粒の数）で使えます。images（必須）のほかに、motion（'flutter'：ひらひら裏返りながら回って落ちる、'flap'：羽ばたきながら横に飛ぶ、'swim'：傾かずに一直線に横へ進む。既定値は 'flutter'）、veil（幕の色）、count（粒の数）、size（粒の大きさ）、direction（'right' / 'left'）を指定できます。sakura / icho / momiji / chidori / gyogun の名前で書くと、組み込みの吹雪の指定した項目だけを上書きします。
               </dd>
               <dd class="default">初期値： {}</dd>
             </dl>
+            <a class="back-to-index" href="#index">index に戻る</a>
           </li>
           <li>
             ローディング画面関連（useLoading: true のとき）
             <dl>
-              <dt data-setting="loadingType">loadingType:</dt>
+              <dt id="loadingType" data-setting="loadingType">loadingType:</dt>
               <dd class="desc">
                 ローディング画面の種類。'default'（数字の上で図形が伸び縮みする）、'bar'（読み込みの進み具合に合わせて線が伸びる）、'dots'（3つの点が順に跳ねる。数字は出さない）、'ring'（読み込みの進み具合に合わせて円が塗られる）、'ripple'（中心から輪が広がる。数字は出さない）、'logo'（loadingImage の画像の上を光沢が走り、その下に線を伸ばす）から選びます。
               </dd>
               <dd class="default">初期値： 'default'</dd>
-              <dt data-setting="loadingImage">loadingImage:</dt>
+              <dt id="loadingImage" data-setting="loadingImage">loadingImage:</dt>
               <dd class="desc">
                 loadingType: 'logo' のときに中央に出す画像（ロゴなど）の URL。CSS の --au-loading-image で指定することもできます。<br />
                 画像は読み込まれるまで表示されないので、SVG などの軽い画像を使い、&lt;head&gt; に &lt;link rel="preload" as="image" href="画像の URL" /&gt; を書いておくとすぐに表示されます。
               </dd>
               <dd class="default">初期値： ''（なし）</dd>
-              <dt data-setting="backgroundColor">backgroundColor:</dt>
+              <dt id="backgroundColor" data-setting="backgroundColor">backgroundColor:</dt>
               <dd class="desc">背景の色</dd>
               <dd class="default">
                 初期値：
@@ -260,7 +327,7 @@
                   >#070f26</span
                 >
               </dd>
-              <dt data-setting="progressColor">progressColor:</dt>
+              <dt id="progressColor" data-setting="progressColor">progressColor:</dt>
               <dd class="desc">進捗（%）の文字の色</dd>
               <dd class="default">
                 初期値：
@@ -273,7 +340,7 @@
                   >#fff</span
                 >
               </dd>
-              <dt data-setting="progressBarColor">progressBarColor:</dt>
+              <dt id="progressBarColor" data-setting="progressBarColor">progressBarColor:</dt>
               <dd class="desc">ローダーの図形・線・点の色</dd>
               <dd class="default">
                 初期値：
@@ -286,7 +353,7 @@
                   >#0072bc</span
                 >
               </dd>
-              <dt data-setting="progressAccentColor">progressAccentColor:</dt>
+              <dt id="progressAccentColor" data-setting="progressAccentColor">progressAccentColor:</dt>
               <dd class="desc">
                 ローダーの2色目。default では図形の変化先の色、bar と ring では下地と流れる光の色、dots では跳ねた点の色、ripple では広がった輪の色、logo では光沢と線の下地の色になります。
               </dd>
@@ -302,6 +369,7 @@
                 >
               </dd>
             </dl>
+            <a class="back-to-index" href="#index">index に戻る</a>
           </li>
         </ul>
       </section>

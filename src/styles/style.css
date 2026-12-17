@@ -506,6 +506,47 @@ dl.nav dd {
   color: var(--muted);
   break-before: avoid;
 }
+/* settings.html の設定項目の目次 (グループを段組みで並べる) */
+.settings-index-groups {
+  columns: 200px 4;
+  column-gap: 24px;
+  margin: 1rem 0 0;
+  padding: 20px 24px 4px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.settings-index-group {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+.settings-index-group h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.settings-index-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-index-group li {
+  margin: 0;
+  padding: 0;
+}
+
+.settings-index-group a {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.8;
+  text-decoration: none;
+}
+
 /* goto top */
 .container a[href='#'] {
   display: inline-block;
@@ -516,6 +557,19 @@ dl.nav dd {
 }
 
 .container a[href='#']::before {
+  content: '↑ ';
+}
+
+/* settings.html の各グループの終わりの「index に戻る」(goto top と同じ見た目) */
+.back-to-index {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.back-to-index::before {
   content: '↑ ';
 }
 
