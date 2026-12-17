@@ -11,12 +11,12 @@ new AnimationUtils({
   loadingType,
   // ?loading=logo で出す画像
   loadingImage: './assets/images/loading-logo.svg',
-  // wipe.html の au-chocho で使う、画像で描く吹雪 (羽ばたく蝶)
+  // wipe.html の au-butterfly で使う、画像で描く吹雪 (羽ばたく蝶)
   blizzards: {
-    chocho: {
+    butterfly: {
       images: [
-        './assets/images/chocho-blue.svg',
-        './assets/images/chocho-yellow.svg',
+        './assets/images/butterfly-blue.svg',
+        './assets/images/butterfly-yellow.svg',
       ],
       motion: 'flap',
       veil: '#e3f1dc',

@@ -83,33 +83,33 @@ describe('wipe のパラメータ', () => {
 
   describe('blizzards で登録した吹雪', () => {
     const blizzards = {
-      chocho: { images: ['./a.svg', './b.svg'], count: 80 },
+      butterfly: { images: ['./a.svg', './b.svg'], count: 80 },
       'yuki-hana': { images: './c.svg' },
       sakura: { count: 30 },
     };
 
     it.each([
-      [['chocho'], { type: 'chocho', particles: 80 }],
-      [['chocho25'], { type: 'chocho', particles: 25 }],
+      [['butterfly'], { type: 'butterfly', particles: 80 }],
+      [['butterfly25'], { type: 'butterfly', particles: 25 }],
       [['yuki-hana'], { type: 'yuki-hana', particles: 120 }], // 数の既定値は 120
       [['yuki-hana500'], { type: 'yuki-hana', particles: 400 }], // 上限は 400
       [['sakura'], { type: 'sakura', particles: 30 }], // 組み込みの上書き
       [['icho'], { type: 'icho', particles: 90 }], // 上書きしていないものはそのまま
-      [['chocho', 'ripple2'], { type: 'ripple', rings: 2 }], // カバーの形が優先
+      [['butterfly', 'ripple2'], { type: 'ripple', rings: 2 }], // カバーの形が優先
     ])('%j', (utilities, expected) => {
       expect(extract(utilities, { blizzards })).toMatchObject(expected);
     });
 
     it('sp: / pc: でも使える', () => {
       const settings = { ...defaultSettings, blizzards };
-      expect(parseWipeParams(['sakura'], settings, ['chocho40'])).toMatchObject({
-        type: 'chocho',
+      expect(parseWipeParams(['sakura'], settings, ['butterfly40'])).toMatchObject({
+        type: 'butterfly',
         particles: 40,
       });
     });
 
     it('登録していない名前は読まない', () => {
-      expect(extract(['chocho'])).toMatchObject({ type: 'stripe', lines: 1 });
+      expect(extract(['butterfly'])).toMatchObject({ type: 'stripe', lines: 1 });
     });
   });
 

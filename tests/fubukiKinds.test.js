@@ -29,19 +29,19 @@ describe('blizzards (吹雪の種類の登録と上書き)', () => {
   });
 
   it('新しい種類は画像で描き、指定の無い項目は既定値にする', () => {
-    const { chocho } = kindsOf({ chocho: { images: ['./a.svg', './b.svg'] } });
-    expect(chocho.images.map(entry => entry.image.getAttribute('src'))).toEqual([
+    const { butterfly } = kindsOf({ butterfly: { images: ['./a.svg', './b.svg'] } });
+    expect(butterfly.images.map(entry => entry.image.getAttribute('src'))).toEqual([
       './a.svg',
       './b.svg',
     ]);
-    expect(chocho).toMatchObject({ count: 120, size: 0.2, motion: MOTIONS.flutter });
+    expect(butterfly).toMatchObject({ count: 120, size: 0.2, motion: MOTIONS.flutter });
     // 幕の色は描くときに coverColor を使う
-    expect(chocho.veil).toBeUndefined();
+    expect(butterfly.veil).toBeUndefined();
     expect(warn).not.toHaveBeenCalled();
   });
 
   it('画像は 1 つなら文字列でも指定できる', () => {
-    expect(kindsOf({ chocho: { images: './a.svg' } }).chocho.images).toHaveLength(1);
+    expect(kindsOf({ butterfly: { images: './a.svg' } }).butterfly.images).toHaveLength(1);
   });
 
   it('動き・幕の色・数・大きさ・向きを指定できる', () => {
@@ -65,7 +65,7 @@ describe('blizzards (吹雪の種類の登録と上書き)', () => {
   });
 
   it('粒の数は 400 までにする', () => {
-    expect(kindsOf({ chocho: { images: './a.svg', count: 1000 } }).chocho.count).toBe(400);
+    expect(kindsOf({ butterfly: { images: './a.svg', count: 1000 } }).butterfly.count).toBe(400);
   });
 
   it('組み込みの種類は、指定した項目だけを上書きする', () => {
@@ -91,14 +91,14 @@ describe('blizzards (吹雪の種類の登録と上書き)', () => {
   });
 
   it('新しい種類に画像が無ければ警告して登録しない', () => {
-    expect(kindsOf({ chocho: { count: 10 } })).not.toHaveProperty('chocho');
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('blizzards.chocho'));
+    expect(kindsOf({ butterfly: { count: 10 } })).not.toHaveProperty('butterfly');
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('blizzards.butterfly'));
   });
 
   it.each([
-    ['chocho2'], // 数字は粒の数として読むため使えない
+    ['butterfly2'], // 数字は粒の数として読むため使えない
     ['Momiji'],
-    ['-chocho'],
+    ['-butterfly'],
     ['stripe'],
     ['ripple'],
     ['delay'],
@@ -141,7 +141,7 @@ describe('blizzards (吹雪の種類の登録と上書き)', () => {
   });
 
   it('同じ設定では画像を 1 度だけ読み込む', () => {
-    const blizzards = { chocho: { images: './a.svg' } };
+    const blizzards = { butterfly: { images: './a.svg' } };
     expect(blizzardKinds({ blizzards })).toBe(blizzardKinds({ blizzards }));
   });
 });

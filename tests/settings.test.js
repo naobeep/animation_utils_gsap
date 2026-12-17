@@ -32,14 +32,14 @@ describe('getSettings', () => {
 
   it('blizzards は種類の名前ごとに重ね、同じ名前はページ固有の設定を使う', () => {
     globalThis.uniqueSettings = {
-      blizzards: { chocho: { images: './b.svg' }, hoshi: { images: './c.svg' } },
+      blizzards: { butterfly: { images: './b.svg' }, hoshi: { images: './c.svg' } },
     };
     expect(
       getSettings({
-        blizzards: { chocho: { images: './a.svg' }, sakura: { veil: '#fff' } },
+        blizzards: { butterfly: { images: './a.svg' }, sakura: { veil: '#fff' } },
       }).blizzards
     ).toEqual({
-      chocho: { images: './b.svg' },
+      butterfly: { images: './b.svg' },
       hoshi: { images: './c.svg' },
       sakura: { veil: '#fff' },
     });
