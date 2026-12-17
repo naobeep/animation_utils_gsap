@@ -872,9 +872,19 @@ dl.nav dd {
   margin-top: 0.75rem;
 }
 
+/* 見出し・見本・ボタンの行を左右でそろえる (見出しの行数が違っても見本の位置がずれないように) */
 .preview-pane {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   margin: 0;
   min-width: 0;
+}
+
+/* 短い見出しは見本のすぐ上に置く */
+.preview-pane figcaption {
+  align-self: end;
 }
 
 .preview-pane figcaption {
