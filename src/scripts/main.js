@@ -11,4 +11,17 @@ new AnimationUtils({
   loadingType,
   // ?loading=logo で出す画像
   loadingImage: './assets/images/loading-logo.svg',
+  // wipe.html の au-butterfly で使う、画像で描く吹雪 (羽ばたく蝶)
+  blizzards: {
+    butterfly: {
+      images: [
+        './assets/images/butterfly-blue.svg',
+        './assets/images/butterfly-yellow.svg',
+      ],
+      motion: 'flap',
+      veil: '#e3f1dc',
+      count: 60,
+      size: 0.25,
+    },
+  },
 });

@@ -95,7 +95,7 @@ export const createWipeTimeline = (elements, params, settings) => {
   }
 
   // 吹雪はグラデーションのカバーを使わず、canvas に描く
-  if (isFubukiType(params.type)) {
+  if (isFubukiType(params.type, settings)) {
     addFubukiSequence(timeline, elements, params, settings);
     return timeline;
   }

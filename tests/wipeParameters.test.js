@@ -56,6 +56,8 @@ describe('wipe のパラメータ', () => {
     [['sakura80'], { type: 'sakura', particles: 80 }],
     [['icho'], { type: 'icho', particles: 90 }],
     [['icho12'], { type: 'icho', particles: 12 }],
+    [['momiji'], { type: 'momiji', particles: 90 }],
+    [['momiji30'], { type: 'momiji', particles: 30 }],
     [['chidori'], { type: 'chidori', particles: 60 }],
     [['chidori5'], { type: 'chidori', particles: 5 }],
     [['gyogun'], { type: 'gyogun', particles: 120 }],
@@ -77,6 +79,38 @@ describe('wipe のパラメータ', () => {
     [40, 0, 0, 40], // 大きさが無いときはそのまま
   ])('吹雪の粒の数は縦横比に合わせて増える: %d 個、%d×%d → %d 個', (count, width, height, expected) => {
     expect(particleCountFor(count, width, height)).toBe(expected);
+  });
+
+  describe('blizzards で登録した吹雪', () => {
+    const blizzards = {
+      butterfly: { images: ['./a.svg', './b.svg'], count: 80 },
+      'yuki-hana': { images: './c.svg' },
+      sakura: { count: 30 },
+    };
+
+    it.each([
+      [['butterfly'], { type: 'butterfly', particles: 80 }],
+      [['butterfly25'], { type: 'butterfly', particles: 25 }],
+      [['yuki-hana'], { type: 'yuki-hana', particles: 120 }], // 数の既定値は 120
+      [['yuki-hana500'], { type: 'yuki-hana', particles: 400 }], // 上限は 400
+      [['sakura'], { type: 'sakura', particles: 30 }], // 組み込みの上書き
+      [['icho'], { type: 'icho', particles: 90 }], // 上書きしていないものはそのまま
+      [['butterfly', 'ripple2'], { type: 'ripple', rings: 2 }], // カバーの形が優先
+    ])('%j', (utilities, expected) => {
+      expect(extract(utilities, { blizzards })).toMatchObject(expected);
+    });
+
+    it('sp: / pc: でも使える', () => {
+      const settings = { ...defaultSettings, blizzards };
+      expect(parseWipeParams(['sakura'], settings, ['butterfly40'])).toMatchObject({
+        type: 'butterfly',
+        particles: 40,
+      });
+    });
+
+    it('登録していない名前は読まない', () => {
+      expect(extract(['butterfly'])).toMatchObject({ type: 'stripe', lines: 1 });
+    });
   });
 
   it('吹雪として読めないユーティリティは無視する', () => {

@@ -1,0 +1,147 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  BUILTIN_KINDS,
+  MOTIONS,
+  blizzardKinds,
+} from '../src/scripts/modules/animations/wipe/fubukiKinds';
+
+const kindsOf = blizzards => blizzardKinds({ blizzards });
+
+describe('blizzards (吹雪の種類の登録と上書き)', () => {
+  let warn;
+  beforeEach(() => {
+    warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('指定が無ければ組み込みの 5 種', () => {
+    expect(Object.keys(BUILTIN_KINDS)).toEqual([
+      'sakura',
+      'icho',
+      'momiji',
+      'chidori',
+      'gyogun',
+    ]);
+    expect(blizzardKinds({ blizzards: {} })).toEqual(BUILTIN_KINDS);
+    expect(blizzardKinds({})).toBe(BUILTIN_KINDS);
+  });
+
+  it('新しい種類は画像で描き、指定の無い項目は既定値にする', () => {
+    const { butterfly } = kindsOf({ butterfly: { images: ['./a.svg', './b.svg'] } });
+    expect(butterfly.images.map(entry => entry.image.getAttribute('src'))).toEqual([
+      './a.svg',
+      './b.svg',
+    ]);
+    expect(butterfly).toMatchObject({ count: 120, size: 0.2, motion: MOTIONS.flutter });
+    // 幕の色は描くときに coverColor を使う
+    expect(butterfly.veil).toBeUndefined();
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('画像は 1 つなら文字列でも指定できる', () => {
+    expect(kindsOf({ butterfly: { images: './a.svg' } }).butterfly.images).toHaveLength(1);
+  });
+
+  it('動き・幕の色・数・大きさ・向きを指定できる', () => {
+    const { kamome } = kindsOf({
+      kamome: {
+        images: './a.svg',
+        motion: 'flap',
+        veil: '#cde',
+        count: 50.4,
+        size: 0.3,
+        direction: 'left',
+      },
+    });
+    expect(kamome).toMatchObject({
+      motion: MOTIONS.flap,
+      veil: '#cde',
+      count: 50,
+      size: 0.3,
+      direction: 'left',
+    });
+  });
+
+  it('粒の数は 400 までにする', () => {
+    expect(kindsOf({ butterfly: { images: './a.svg', count: 1000 } }).butterfly.count).toBe(400);
+  });
+
+  it('組み込みの種類は、指定した項目だけを上書きする', () => {
+    const { sakura, icho } = kindsOf({ sakura: { veil: '#fff', count: 30 } });
+    expect(sakura).toEqual({ ...BUILTIN_KINDS.sakura, veil: '#fff', count: 30 });
+    expect(icho).toBe(BUILTIN_KINDS.icho);
+  });
+
+  it('組み込みの種類に画像を指定すると、形の代わりに画像で描く', () => {
+    const { gyogun } = kindsOf({ gyogun: { images: './fish.png' } });
+    expect(gyogun.images).toHaveLength(1);
+    expect(gyogun).not.toHaveProperty('layers');
+    expect(gyogun).not.toHaveProperty('viewBox');
+    // 向きや動きは組み込みのまま
+    expect(gyogun).toMatchObject({ direction: 'left', motion: MOTIONS.swim });
+  });
+
+  it('組み込みと同じ動きを選んだときは、その種類の値の範囲を保つ', () => {
+    expect(kindsOf({ icho: { motion: 'flutter' } }).icho.motion).toBe(
+      BUILTIN_KINDS.icho.motion
+    );
+    expect(kindsOf({ icho: { motion: 'swim' } }).icho.motion).toBe(MOTIONS.swim);
+  });
+
+  it('新しい種類に画像が無ければ警告して登録しない', () => {
+    expect(kindsOf({ butterfly: { count: 10 } })).not.toHaveProperty('butterfly');
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('blizzards.butterfly'));
+  });
+
+  it.each([
+    ['butterfly2'], // 数字は粒の数として読むため使えない
+    ['Momiji'],
+    ['-butterfly'],
+    ['stripe'],
+    ['ripple'],
+    ['delay'],
+    ['duration'],
+    ['root-margin'],
+    ['replay'],
+    ['xdeg'],
+  ])('使えない名前 "%s" は警告して登録しない', name => {
+    expect(kindsOf({ [name]: { images: './a.svg' } })).not.toHaveProperty(name);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(`blizzards.${name}`));
+  });
+
+  it('ハイフンで区切った名前は使える', () => {
+    expect(kindsOf({ 'yuki-hana': { images: './a.svg' } })).toHaveProperty('yuki-hana');
+  });
+
+  it.each([
+    [{ motion: 'spin' }, 'motion'],
+    [{ veil: '' }, 'veil'],
+    [{ count: 0 }, 'count'],
+    [{ count: '10' }, 'count'],
+    [{ size: -1 }, 'size'],
+    [{ direction: 'up' }, 'direction'],
+    [{ images: [] }, 'images'],
+    [{ images: ['./a.svg', 3] }, 'images'],
+  ])('読めない値 %j は警告して無視する', (options, key) => {
+    const { sakura } = kindsOf({ sakura: options });
+    expect(sakura).toEqual(BUILTIN_KINDS.sakura);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(`"${key}"`));
+  });
+
+  it('知らない項目は警告する', () => {
+    kindsOf({ sakura: { colour: 'red' } });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('"colour"'));
+  });
+
+  it('種類の値がオブジェクトでなければ警告して無視する', () => {
+    expect(kindsOf({ sakura: './a.svg' }).sakura).toBe(BUILTIN_KINDS.sakura);
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it('同じ設定では画像を 1 度だけ読み込む', () => {
+    const blizzards = { butterfly: { images: './a.svg' } };
+    expect(blizzardKinds({ blizzards })).toBe(blizzardKinds({ blizzards }));
+  });
+});
