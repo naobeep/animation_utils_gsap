@@ -3,7 +3,7 @@
 
 const ANIMATION_CLASSES = ['text-animation', 'box-animation', 'box-group', 'wipe'];
 // 見た目を整えるためだけのクラス (表示しない)
-const LAYOUT_CLASSES = ['large-text', 'box', 'box-right', 'circle', 'content', 'center', 'wipe-photo', 'group-demo'];
+const LAYOUT_CLASSES = ['large-text', 'box', 'circle', 'center', 'wipe-photo', 'group-demo'];
 
 const selector = ANIMATION_CLASSES.map(name => `.${name}`).join(',');
 
