@@ -19,6 +19,7 @@
  * markers: boolean,
  * textAmountTime: number,
  * textDelayTime: number,
+ * boxDelayTime: number,
  * moveDistance: number,
  * boxMarkers: boolean,
  * coverColor: string,
@@ -51,6 +52,7 @@ export const defaultSettings = {
   markers: false,
   textAmountTime: 2,
   textDelayTime: 0.03,
+  boxDelayTime: 0.15, //  ボックスグループ (.box-group) で、次の子要素が動き出すまでの間隔(秒)
   moveDistance: 100,
   boxMarkers: false,
   coverColor: '#eaeaea', //  カバーの色

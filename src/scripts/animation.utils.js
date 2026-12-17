@@ -8,22 +8,32 @@ import {
   wrapBoxAnimationTargets,
 } from './modules/animations/boxAnimation';
 import { setWipeAnimation } from './modules/animations/wipe/wipeAnimation';
+import {
+  setBoxGroupAnimation,
+  groupChildrenSelector,
+} from './modules/animations/boxGroupAnimation';
 import { getSettings } from './modules/settings';
 import { setStyle, resolveStyleOptions } from './modules/styles/setStyle';
 import { gsap } from './modules/gsap';
 import { createClassNames } from './modules/classNames';
-import { AnimationController } from './modules/animationController';
+import {
+  AnimationController,
+  GroupController,
+} from './modules/animationController';
 import { PageLoading } from './modules/loading';
 
 /**
  * アニメーションの種類と、その種類の要素にアニメーションを設定する処理
  * 各処理は、要素ごとのアニメーション ({ element, animation } の配列) を返す。
- * @type {Array<{ type: 'wipe'|'box'|'text',
- *   apply: (settings: Object) => Array<{ element: HTMLElement, animation: gsap.core.Animation }> }>}
+ * ボックスグループは、子要素ごとのアニメーションの後に、グループ全体 ({ element, members }) を返す。
+ * @type {Array<{ type: 'wipe'|'box'|'boxGroup'|'text',
+ *   apply: (settings: Object) => Array<{ element: HTMLElement,
+ *     animation?: gsap.core.Animation, members?: HTMLElement[] }> }>}
  */
 const ANIMATION_TYPES = [
   { type: 'wipe', apply: setWipeAnimation },
   { type: 'box', apply: setBoxAnimation },
+  { type: 'boxGroup', apply: setBoxGroupAnimation },
   { type: 'text', apply: setTextAnimation },
 ];
 
@@ -33,7 +43,7 @@ const APPLY_DELAY_MS = 10;
 /**
  * 生成した CSS で隠した要素を、強制的に表示する CSS を作る
  * (アニメーションの設定に失敗した要素が、隠れたままにならないようにする)
- * @param {Array<'wipe'|'box'|'text'>} types 表示する種類
+ * @param {Array<'wipe'|'box'|'boxGroup'|'text'>} types 表示する種類
  * @param {ReturnType<typeof createClassNames>} classNames
  * @returns {string}
  */
@@ -42,6 +52,7 @@ const createRevealCss = (types, classNames) => {
   const rules = {
     wipe: `.${classNames.wipeItem}{${visible}}.${classNames.cover}{display:none!important}`,
     box: `.box-animation{${visible}}`,
+    boxGroup: `${groupChildrenSelector(classNames)}{${visible}}`,
     text: `.text-animation,.${classNames.char}{${visible}}`,
   };
   return types.map(type => rules[type]).join('');
@@ -172,8 +183,10 @@ export class AnimationUtils {
       // 1種類が失敗しても他の種類は設定できるよう、種類ごとに処理する
       ANIMATION_TYPES.forEach(({ type, apply }) => {
         try {
-          apply(this.settings).forEach(({ element, animation }) =>
-            this.register(element, animation)
+          apply(this.settings).forEach(({ element, animation, members }) =>
+            members
+              ? this.registerGroup(element, members)
+              : this.register(element, animation)
           );
         } catch (error) {
           console.error(`Failed to apply ${type} animations:`, error);
@@ -218,16 +231,35 @@ export class AnimationUtils {
   }
 
   /**
+   * ボックスグループを、子要素のコントローラーをまとめて操作できるように登録する
+   * (子要素は先に register() で登録しておく)
+   * @param {HTMLElement} element グループの要素
+   * @param {HTMLElement[]} members 子要素
+   * @private
+   */
+  registerGroup(element, members) {
+    this.animations.set(
+      element,
+      new GroupController(
+        element,
+        members.map(member => this.animations.get(member)).filter(Boolean),
+        { onDestroy: () => this.animations.delete(element) }
+      )
+    );
+  }
+
+  /**
    * 要素のアニメーションを操作するコントローラーを取得する
    *
-   * 対象は .text-animation / .box-animation / .wipe の要素。
+   * 対象は .text-animation / .box-animation / .wipe の要素と、.box-group の要素・その子要素。
+   * .box-group を指定すると、子要素をまとめて操作するコントローラー (GroupController) を返す。
    * アニメーションはローディング完了後に設定されるので、ready を待ってから呼ぶ。
    * @example
    * const au = new AnimationUtils();
    * await au.ready;
    * au.get('#hero')?.pause();
    * @param {HTMLElement|string} target 要素、またはそのセレクタ
-   * @returns {AnimationController|undefined} 見つからない場合は undefined
+   * @returns {AnimationController|GroupController|undefined} 見つからない場合は undefined
    * @public
    */
   get(target) {
@@ -238,7 +270,7 @@ export class AnimationUtils {
 
   /**
    * アニメーションの設定に失敗した要素を、生成した CSS で隠れたままにしないよう強制的に表示する
-   * @param {Array<'wipe'|'box'|'text'>} types 表示する種類
+   * @param {Array<'wipe'|'box'|'boxGroup'|'text'>} types 表示する種類
    * @returns {AnimationUtils}
    * @private
    */

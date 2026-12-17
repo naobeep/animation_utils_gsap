@@ -33,6 +33,12 @@
         object-fit: cover;
         border-radius: 8px;
       }
+      .preview-stage .group-demo {
+        grid-template-columns: repeat(4, 56px);
+      }
+      .preview-stage .group-demo > li {
+        min-height: 56px;
+      }
       .preview-stage .large-text {
         text-align: center;
       }
@@ -81,6 +87,12 @@
       <div class="wipe" data-kind="wipe">
         <img src="./images/002.jpg" alt="" width="640" height="400" />
       </div>
+      <ul class="box-group group-demo" data-kind="group">
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+        <li>4</li>
+      </ul>
       <div class="loader-page" data-kind="loader">
         <p class="large-text">ページの内容</p>
         <p>読み込みが終わると表示されます</p>

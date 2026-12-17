@@ -37,6 +37,7 @@
  * @property {Object|UtilityHandler} value 付ける値、または値を作る関数
  * @property {boolean} [preset] 動きをひとまとめにした既定値か。
  *   クラスに書いた順番によらず先に当てはめ、ほかのユーティリティで上書きできるようにする
+ * @property {boolean} [textOnly] テキストアニメーションだけで効かせるか (ボックスでは無視する)
  */
 
 /** 不透明度 1 (最初から表示した状態で始めるユーティリティで使う) */
@@ -49,14 +50,17 @@ export const FULL_ROTATION = 360;
  * 名前が一致するユーティリティを定義する
  * @param {string} name
  * @param {Object|UtilityHandler} value
- * @param {{ preset?: boolean }} [options] preset: ほかのユーティリティで上書きできる既定値にする
+ * @param {{ preset?: boolean, textOnly?: boolean }} [options]
+ *   preset: ほかのユーティリティで上書きできる既定値にする
+ *   textOnly: テキストアニメーションだけで効かせる
  * @returns {UtilityDefinition}
  */
-export const exact = (name, value, { preset = false } = {}) => ({
+export const exact = (name, value, { preset = false, textOnly = false } = {}) => ({
   name,
   prefix: false,
   value,
   preset,
+  textOnly,
 });
 
 /**

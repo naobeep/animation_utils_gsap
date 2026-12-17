@@ -17,7 +17,7 @@ import { createEaseGraph, easeRange } from './easeGraph';
  *   入力欄 1 つ分 (value は変更後の値の初期値)
  *   type: range (既定) はスライダー、color はカラーピッカー、checkbox は true/false、select は options から選ぶ
  *   allowFalse: スライダーの横に「false」のチェックボックスを置き、false も選べるようにする
- * @typedef {{ kind: 'box'|'text'|'wipe'|'loader', cls?: string, params: PreviewParam[],
+ * @typedef {{ kind: 'box'|'group'|'text'|'wipe'|'loader', cls?: string, params: PreviewParam[],
  *   base?: Object, scroll?: boolean,
  *   note?: string, ease?: (value: any) => (t: number) => number }} Preview
  *   見本の定義
@@ -82,6 +82,12 @@ const PREVIEWS = {
     cls: 'au-move-y',
     params: [{ min: 0, max: 0.3, step: 0.01, value: 0.15, unit: '秒' }],
     note: 'text-animation au-move-y の見本です。1 文字ごとの動き出しのずれで、文字数が多いほど全体の時間も長くなります。',
+  },
+  boxDelayTime: {
+    kind: 'group',
+    cls: 'au-move-y',
+    params: [{ min: 0, max: 0.6, step: 0.05, value: 0.4, unit: '秒' }],
+    note: 'box-group au-move-y の見本です。同じときに発火した子要素が、この間隔で 1 つずつ動き出します。',
   },
   backConfig: {
     kind: 'box',

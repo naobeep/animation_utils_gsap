@@ -107,6 +107,8 @@
         <div class="index">
           <h3 class="utils-list">utility</h3>
           <dl class="nav">
+            <dt><a href="#box-group">box-group</a></dt>
+            <dd>子要素を順番に動かす</dd>
             <dt><a href="#screen">sp: / pc:</a></dt>
             <dt><a href="#root-margin">root-margin</a></dt>
             <dd>発火地点</dd>
@@ -134,6 +136,59 @@
             <dd>特殊なエフェクト</dd>
           </dl>
         </div>
+      </section>
+      <section id="box-group">
+        <h2>box-group</h2>
+        <p>子要素を順番に動かす</p>
+        <p>
+          親の要素に box-group を付けると、直下の子要素が 1 つずつ時間差で現れます。ユーティリティは親に書き、すべての子要素に効きます。カードの一覧やギャラリーに向いています。
+        </p>
+        <ul>
+          <li>子要素はそれぞれ自分の位置で発火します。同じときに発火した子要素（横に並んだもの・最初の画面に見えているもの）だけが、順番に動きます</li>
+          <li>縦 1 列に並ぶスマートフォンでは、画面に入った子要素から順に現れます</li>
+          <li>次の子要素が動き出すまでの間隔は、設定の<a href="./settings.html">boxDelayTime</a>（初期値 0.15 秒）か、boxDelayTime1~（ミリ秒）で変えられます</li>
+          <li>box-animation・text-animation・wipe・box-group の付いた子要素は、それぞれのアニメーションで動き、順番には加わりません</li>
+        </ul>
+        <div class="item">
+          <h3>基本</h3>
+          <ul class="box-group group-demo au-move-y">
+            <li>Card 1</li>
+            <li>Card 2</li>
+            <li>Card 3</li>
+            <li>Card 4</li>
+            <li>Card 5</li>
+            <li>Card 6</li>
+          </ul>
+          <ul>
+            <li>広い画面では横に並んだカードが左から順に、狭い画面では画面に入ったカードから現れます。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>順番を変える</h3>
+          <ul class="box-group group-demo au-scale.5 au-back au-center">
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+            <li>5</li>
+          </ul>
+          <ul>
+            <li>center・end・edges・shuffle・amount は、同じときに発火した子要素の並びに効きます（この例は center）。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>間隔を変える</h3>
+          <ul class="box-group group-demo au-flip au-boxDelayTime300">
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+          </ul>
+          <ul>
+            <li>boxDelayTime300 で、0.3 秒ずつ遅れて動き出します。</li>
+          </ul>
+        </div>
+        <a href="#">goto top</a>
       </section>
       <section id="screen">
         <h2>sp: / pc:</h2>
@@ -962,7 +1017,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.3.0 · Built with GSAP</small>
+        <small>version 7.4.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

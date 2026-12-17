@@ -1,9 +1,9 @@
 // リファレンスページ: 各見本 (.item) の下に、その見本に付けているクラスを表示する
 // AnimationUtils が要素を包んだり分割したりする前のクラスを読むため、main.js の最初に読み込む
 
-const ANIMATION_CLASSES = ['text-animation', 'box-animation', 'wipe'];
+const ANIMATION_CLASSES = ['text-animation', 'box-animation', 'box-group', 'wipe'];
 // 見た目を整えるためだけのクラス (表示しない)
-const LAYOUT_CLASSES = ['large-text', 'box', 'box-right', 'circle', 'content', 'center', 'wipe-photo'];
+const LAYOUT_CLASSES = ['large-text', 'box', 'box-right', 'circle', 'content', 'center', 'wipe-photo', 'group-demo'];
 
 const selector = ANIMATION_CLASSES.map(name => `.${name}`).join(',');
 

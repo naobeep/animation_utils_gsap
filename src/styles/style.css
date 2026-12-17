@@ -536,6 +536,31 @@ dl.nav dd {
   border-radius: 10px;
 }
 
+/* box.html の box-group の見本 (カードを並べる。狭い画面では 1 列) */
+.group-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group-demo > li {
+  min-height: 110px;
+  padding: 12px;
+  background-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+@media only screen and (max-width: 599px) {
+  .group-demo {
+    grid-template-columns: 1fr;
+  }
+}
+
 .circle {
   border-radius: 50%;
   overflow: hidden;
