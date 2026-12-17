@@ -102,7 +102,7 @@
             <dd>ウインドミル</dd>
             <dt><a href="#ripple">ripple</a></dt>
             <dd>波紋</dd>
-            <dt><a href="#fubuki">sakura / icho / chidori / gyogun</a></dt>
+            <dt><a href="#fubuki">Blizzard</a></dt>
             <dd>桜吹雪・銀杏吹雪・千鳥吹雪・魚群</dd>
             <dt><a href="#screen">sp: / pc:</a></dt>
             <dt><a href="#root-margin">root-margin</a></dt>
@@ -318,56 +318,59 @@
           </div>
         </div>
         <div class="item" id="fubuki">
-          <h3>sakura / icho / chidori / gyogun</h3>
+          <h3>Blizzard</h3>
           <p>
-            桜の花びら・銀杏の葉・千鳥・魚の群れが吹き抜ける間に、アイテムが現れます。末尾の数値で花びらなどの数を指定できます（上限200）
+            桜の花びら・銀杏の葉・千鳥・魚の群れが吹き抜ける間に、アイテムが現れます（sakura / icho / chidori / gyogun）。末尾の数値で花びらなどの数を指定できます（上限400）
           </p>
-          <div class="row-wrapper grid">
+          <p>
+            数は正方形の枠のときの数です。横長・縦長の枠では、隙間が目立たないよう、長い辺 ÷ 短い辺の倍率で自動で増えます（16:9 なら約1.8倍）
+          </p>
+          <div class="row-wrapper grid grid-wide">
             <div class="item-wrapper">
               <h4>sakura</h4>
-              <div class="wipe au-sakura">
-                <img src="./images/001.jpg" alt="" />
+              <div class="wipe au-sakura wipe-photo">
+                <img src="./images/012.jpg" alt="" width="960" height="540" />
               </div>
               <ul>
-                <li>桜吹雪。数値を指定しない場合は40枚</li>
+                <li>桜吹雪。数値を指定しない場合は120枚</li>
               </ul>
             </div>
             <div class="item-wrapper">
               <h4>icho</h4>
-              <div class="wipe au-icho">
-                <img src="./images/001.jpg" alt="" />
+              <div class="wipe au-icho wipe-photo">
+                <img src="./images/013.jpg" alt="" width="960" height="540" />
               </div>
               <ul>
-                <li>銀杏吹雪。数値を指定しない場合は30枚</li>
+                <li>銀杏吹雪。数値を指定しない場合は90枚</li>
               </ul>
             </div>
             <div class="item-wrapper">
               <h4>chidori</h4>
-              <div class="wipe au-chidori">
-                <img src="./images/001.jpg" alt="" />
+              <div class="wipe au-chidori wipe-photo">
+                <img src="./images/014.jpg" alt="" width="960" height="540" />
               </div>
               <ul>
-                <li>千鳥吹雪。数値を指定しない場合は20羽</li>
+                <li>千鳥吹雪。数値を指定しない場合は60羽</li>
               </ul>
             </div>
             <div class="item-wrapper">
               <h4>gyogun</h4>
-              <div class="wipe au-gyogun">
-                <img src="./images/001.jpg" alt="" />
+              <div class="wipe au-gyogun wipe-photo">
+                <img src="./images/015.jpg" alt="" width="960" height="540" />
               </div>
               <ul>
-                <li>魚群。クマノミの群れが右から左へ泳ぎ抜けます。数値を指定しない場合は60匹</li>
+                <li>魚群。クマノミの群れが右から左へ泳ぎ抜けます。数値を指定しない場合は120匹</li>
               </ul>
             </div>
             <div class="item-wrapper">
-              <h4>sakura80</h4>
-              <div class="wipe au-sakura80">
-                <img src="./images/001.jpg" alt="" />
+              <h4>sakura200</h4>
+              <div class="wipe au-sakura200 wipe-photo">
+                <img src="./images/012.jpg" alt="" width="960" height="540" />
               </div>
               <ul>
                 <li>末尾に数値を入れると数を指定できます</li>
                 <li>
-                  所要時間はdurationの3倍です（gyogunはdurationと同じ）。色は種類ごとに決まっていて、coverColorの影響を受けません
+                  所要時間はdurationの3倍です。色は種類ごとに決まっていて、coverColorの影響を受けません
                 </li>
               </ul>
             </div>
@@ -573,7 +576,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.2.1 · Built with GSAP</small>
+        <small>version 7.3.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

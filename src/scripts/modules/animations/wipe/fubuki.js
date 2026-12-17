@@ -18,7 +18,23 @@
 export const FUBUKI_TIME_SCALE = 3;
 
 /** 粒の数の上限 (重くなりすぎないように) */
-export const MAX_PARTICLES = 200;
+export const MAX_PARTICLES = 400;
+
+/**
+ * 枠の縦横比に合わせた粒の数
+ * 粒の大きさは短い辺に合わせて決まるので、細長い枠ほど粒が覆う割合が下がり、隙間が目立つ。
+ * 長い辺 ÷ 短い辺を掛けて、正方形の枠と同じ密度にする (上限は MAX_PARTICLES)
+ * @param {number} count 指定された粒の数 (正方形の枠のときの数)
+ * @param {number} width
+ * @param {number} height
+ * @returns {number}
+ */
+export const particleCountFor = (count, width, height) => {
+  const short = Math.min(width, height);
+  if (short <= 0) return count;
+  const ratio = Math.max(width, height) / short;
+  return Math.min(Math.round(count * ratio), MAX_PARTICLES);
+};
 
 /** 粒ごとの大きさの倍率の範囲 */
 const MIN_SCALE = 0.6;
@@ -63,8 +79,8 @@ const KINDS = {
     viewBox: [20, 24],
     colors: ['#f9c9d4', '#f5b2c2', '#fbdbe3', '#f2a0b5'],
     veil: '#fbe6ec',
-    count: 40,
-    size: 0.105,
+    count: 120,
+    size: 0.1575,
     motion: {
       style: 'flutter',
       drop: [0.1, 0.45],
@@ -80,8 +96,8 @@ const KINDS = {
     viewBox: [24, 24],
     colors: ['#f6c945', '#f2b51e', '#f9d867', '#e9a90f'],
     veil: '#fbf1cf',
-    count: 30,
-    size: 0.135,
+    count: 90,
+    size: 0.2025,
     motion: {
       style: 'flutter',
       drop: [0.25, 0.6],
@@ -97,8 +113,8 @@ const KINDS = {
     viewBox: [24, 19],
     colors: ['#ffffff', '#f3f8fc', '#e6f0f8'],
     veil: '#93cdef',
-    count: 20,
-    size: 0.165,
+    count: 60,
+    size: 0.2475,
     motion: {
       style: 'flap',
       drop: [-0.15, 0.1],
@@ -120,9 +136,8 @@ const KINDS = {
     viewBox: [32, 18],
     direction: 'left',
     veil: '#dcf0f6',
-    count: 60,
-    size: 0.2,
-    timeScale: 1, // 魚群は duration どおりの時間で泳ぎ抜ける
+    count: 120,
+    size: 0.3,
     // 上下には動かず、一直線に横へ泳ぐ
     motion: {
       style: 'swim',
@@ -246,6 +261,7 @@ const spawn = (cover, kind, count) => {
   const [vbWidth, vbHeight] = kind.viewBox;
   // viewBox を粒の大きさに合わせる倍率
   const unit = Math.max(10, Math.min(width, height) * kind.size) / vbWidth;
+  const total = particleCountFor(count, width, height);
   return {
     canvas,
     ctx,
@@ -256,9 +272,9 @@ const spawn = (cover, kind, count) => {
     vbHeight,
     unit,
     style: kind.motion.style,
-    particles: Array.from({ length: count }, (_, i) => ({
+    particles: Array.from({ length: total }, (_, i) => ({
       color: kind.colors?.[i % kind.colors.length],
-      motion: createParticleMotion(kind.motion, i / count, 1 / count),
+      motion: createParticleMotion(kind.motion, i / total, 1 / total),
     })),
     width,
     height,

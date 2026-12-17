@@ -159,8 +159,8 @@ describe('吹雪のワイプ', () => {
     instance.triggerAnimations();
     const [trigger] = ScrollTrigger.getAll();
 
-    // 魚群は duration (0.6 秒) どおりの時間で泳ぎ抜ける
-    expect(trigger.animation.duration()).toBeCloseTo(0.6);
+    // 魚群もほかの吹雪と同じく duration (0.6 秒) の 3 倍の時間で泳ぎ抜ける
+    expect(trigger.animation.duration()).toBeCloseTo(1.8);
 
     trigger.animation.progress(0.1);
     // クマノミは最初に 1 度だけ画像に描いておく
