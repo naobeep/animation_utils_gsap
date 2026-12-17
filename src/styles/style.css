@@ -1796,6 +1796,51 @@ dl.nav dd {
   }
 }
 
+/* wipe.html の sample (大きな写真 1 枚・小さな写真 2 枚・横長の写真 1 枚を並べる) */
+.wipe-bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 220px 150px 150px;
+  gap: 10px;
+}
+
+.wipe-bento-main,
+.wipe-bento-wide {
+  grid-column: 1 / -1;
+}
+
+.wipe-bento > .wipe,
+.wipe-bento .au-wipe-wrapper,
+.wipe-bento .au-wipe-item {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wipe-bento .au-wipe-wrapper {
+  border-radius: 10px;
+}
+
+.wipe-bento img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media only screen and (min-width: 700px) {
+  .wipe-bento {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 170px 170px 200px;
+    gap: 12px;
+  }
+
+  .wipe-bento-main {
+    grid-column: auto;
+    grid-row: span 2;
+  }
+}
+
 .wipe-photo,
 .wipe-photo .au-wipe-wrapper,
 .wipe-photo .au-wipe-item {

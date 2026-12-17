@@ -59,7 +59,6 @@
         <div class="wipe au-delay1">
           <img src="./images/004.jpg" alt="" />
         </div>
-        <div class="grid"></div>
         <div class="usage">
           <pre>
             <code>
@@ -117,6 +116,45 @@
             <dt><a href="#replay">replay</a></dt>
             <dd>戻ったら再生し直す</dd>
           </dl>
+        </div>
+        <div class="item">
+          <h3>sample：4 枚の写真が、4 通りに開くギャラリー</h3>
+          <div class="wipe-bento">
+            <div class="wipe-bento-main wipe au-stripe au--20deg au-duration2">
+              <img src="./images/009.jpg" alt="本と鉢植えが並ぶ、光の差し込む窓辺の席" width="1200" height="750" />
+            </div>
+            <div class="wipe au-ripple3 au-delay.5">
+              <img src="./images/007.jpg" alt="ラテアートの残るカップ" width="600" height="600" />
+            </div>
+            <div class="wipe au-windmill3 au-delay1">
+              <img src="./images/008.jpg" alt="窓辺のテーブルに置かれたクロワッサンとアイスカフェラテ" width="900" height="600" />
+            </div>
+            <div class="wipe-bento-wide wipe au-sakura au-delay1.5">
+              <img src="./images/006.jpg" alt="通りに面したテラス席と、ガラス越しの店内" width="1600" height="640" />
+            </div>
+          </div>
+          <pre>
+<code>
+&lt;div class="wipe au-stripe au--20deg au-duration2"&gt;&lt;img src="window.jpg" alt="…" /&gt;&lt;/div&gt;
+&lt;div class="wipe au-ripple3 au-delay.5"&gt;&lt;img src="latte.jpg" alt="…" /&gt;&lt;/div&gt;
+&lt;div class="wipe au-windmill3 au-delay1"&gt;&lt;img src="table.jpg" alt="…" /&gt;&lt;/div&gt;
+&lt;div class="wipe au-sakura au-delay1.5"&gt;&lt;img src="terrace.jpg" alt="…" /&gt;&lt;/div&gt;
+</code>
+          </pre>
+          <ol>
+            <li>stripe + -20deg：大きな写真の上を、斜めの帯が順に走り抜ける（duration2 でゆっくり）</li>
+            <li>ripple3：カップの写真が、3 重の波紋の輪から開く（delay.5）</li>
+            <li>windmill3：テーブルの写真が、3 枚羽根の風車のように回って開く（delay1）</li>
+            <li>sakura：横長の写真に桜吹雪が吹き抜け、その間に現れる（delay1.5）</li>
+          </ol>
+          <ul>
+            <li>
+              並んだ写真の開き方をそれぞれ変え、delay で少しずつずらすと、写真が 1 枚ずつ目に入るギャラリーになります。
+            </li>
+            <li>
+              カバーは wipe を付けた要素の大きさになります。この見本では、CSS で写真を枠いっぱいに広げ（object-fit: cover）、枠の形に合わせて切り抜いています。
+            </li>
+          </ul>
         </div>
       </section>
       <section id="cover-action">
