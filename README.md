@@ -304,6 +304,7 @@ new AnimationUtils({ legacyClassNames: true });
 | angle | 通常時、stripeの際にカバーが走る角度 | 0 |
 | division | windmillユーティリティ使用時のデフォルトの羽の数 | 1 |
 | rings | rippleユーティリティ使用時のデフォルトの輪の数 | 1 |
+| blizzards | 画像で描く吹雪を名前で登録する。組み込みの吹雪（sakura など）の名前で書くと、その吹雪を上書きする（[画像で描く吹雪](#画像で描く吹雪) を参照） | {} |
 | **ローディング画面** | ローディング画面の設定 | - |
 | loadingType | ローディング画面の種類。`"default"`（数字の上で図形が伸び縮みする）/ `"bar"`（読み込みの進み具合に合わせて線が伸びる）/ `"dots"`（3つの点が順に跳ねる。数字は出さない）/ `"ring"`（読み込みの進み具合に合わせて円が塗られる）/ `"ripple"`（中心から輪が広がる。数字は出さない）/ `"logo"`（`loadingImage` の画像の上を光沢が走り、その下に線を伸ばす） | "default" |
 | loadingImage | `loadingType: "logo"` のときに中央に出す画像（ロゴなど）の URL。指定しないと `"logo"` は使えず、`"default"` になる | "" |
@@ -344,6 +345,43 @@ new AnimationUtils({
 ```
 
 `styles.pace` と `animations.loading` は、選んだ `loadingType` のスタイルの上に重なります。`styles.pace` のキーは `base` / `progress` / `progressBefore` / `progressAfter` / `progressInner` / `activity` などです（`src/scripts/modules/styles/styleGenerator.js` の `PACE_SELECTORS` を参照）。
+
+### 画像で描く吹雪
+
+設定の `blizzards` に名前と画像を登録すると、その名前のユーティリティで、画像の粒が吹き抜けるワイプを使えます。書き方は `sakura` などと同じで、末尾の数字で粒の数を変えられます。
+
+```JavaScript
+new AnimationUtils({
+  blizzards: {
+    momiji: {
+      images: ['./images/momiji-red.svg', './images/momiji-orange.svg'],
+      veil: '#f6dcc8',
+      count: 90,
+    },
+  },
+});
+```
+
+```HTML
+<div class="wipe au-momiji">...</div>
+<div class="wipe au-momiji40">...</div>
+```
+
+| 項目 | 内容 | 初期値 |
+| --- | --- | --- |
+| images | 粒に使う画像の URL。配列で複数指定すると、粒ごとに順に割り当てる。1 つなら文字列でもよい。新しく登録するときは必須 | - |
+| motion | 動き。`"flutter"`（ひらひら裏返りながら回って落ちる。sakura の動き）/ `"flap"`（羽ばたきながら横に飛ぶ。chidori の動き）/ `"swim"`（傾かずに一直線に横へ進む。gyogun の動き） | "flutter" |
+| veil | 中身の切り替えを隠す幕の色 | coverColor の値 |
+| count | 粒の数（正方形の枠のときの数。上限 400）。sakura などと同じく、横長・縦長の枠では長い辺 ÷ 短い辺の倍率で増える | 120 |
+| size | 粒の大きさ。枠の短い辺に対する割合で、画像の長い辺がこの大きさになる（粒ごとに 0.6〜1.2 倍のばらつきが付く） | 0.2 |
+| direction | 進む向き。`"right"`（左から右へ）/ `"left"`（右から左へ。画像を左右反転して描く）。画像は右向きに描いておく | "right" |
+
+- 名前は英小文字で、ハイフンで区切れます（`yuki-hana` など）。末尾の数字は粒の数として読むので、名前に数字は使えません。`stripe` / `windmill` / `ripple` / `delay` / `duration` / `root-margin` / `replay` と、`deg` で終わる名前は、ほかのユーティリティと重なるので使えません。使えない名前や読めない値はコンソールに警告を出して無視します。
+- `sakura` / `icho` / `chidori` / `gyogun` の名前で書くと、組み込みの吹雪の指定した項目だけを上書きします（`blizzards: { sakura: { veil: '#fff' } }` など）。`images` を指定すると、組み込みの形の代わりにその画像で描きます。
+- 画像は初期化のときに読み込み始めます。ワイプが始まるまでに読み込めなかった画像の粒は描かず、幕だけで中身を切り替えます（`replay` で再生し直すときには描かれます）。SVG などの軽い画像を使い、`<head>` で先に読み込んでおくと確実です（`<link rel="preload" as="image" href="./images/momiji-red.svg" />`）。
+- 画像の縦横比はそのまま保ちます。`width` / `height` 属性の無い SVG は大きさが分からないことがあり、その場合は正方形として描きます。SVG には `width` と `height` を書いておいてください。
+- 画像は始めに 1 度だけ粒の大きさで描き直してから使うので、大きな画像を指定しても、飛んでいる間の重さは変わりません。
+- `uniqueSettings` の `blizzards` は、インスタンス生成時の `blizzards` に名前ごとに重なります（ページ固有の設定で 1 種類だけ足せます）。
 
 ## utils
 
@@ -417,6 +455,7 @@ new AnimationUtils({
 | icho | ワイプ | 銀杏吹雪。銀杏の葉が吹き抜ける間にアイテムが現れる。末尾の数字は葉の数（初期値 90、上限 400）。そのほかは sakura と同じ |
 | chidori | ワイプ | 千鳥吹雪。千鳥の群れが飛び抜ける間にアイテムが現れる。末尾の数字は千鳥の数（初期値 60、上限 400）。そのほかは sakura と同じ |
 | gyogun | ワイプ | 魚群。クマノミの群れが右から左へ泳ぎ抜ける間にアイテムが現れる。末尾の数字は魚の数（初期値 120、上限 400）。そのほかは sakura と同じ |
+| （blizzards の名前） | ワイプ | 設定の `blizzards` で登録した、画像で描く吹雪。末尾の数字は粒の数。[画像で描く吹雪](#画像で描く吹雪) を参照 |
 | repeat | テキスト・ボックス | （**実験的機能**）アニメーションをエンドレスで繰り返す。5 秒以上動き続けるものには止める手段が求められる（WCAG 2.2.2）ので、`get()` で取得したコントローラーの `pause()` を呼ぶボタンなどをページに用意する（「視差効果を減らす」設定の利用者には繰り返さない） |
 | replay | テキスト・ボックス・ワイプ | 発火地点より上にスクロールして戻ると最初の状態に戻り、もう一度入ってくると再生し直す。scrub（leave- を含む）とは併用できない |
 
@@ -427,6 +466,11 @@ new AnimationUtils({
 - 配布している `animation.utils.js` と見本（`sample/`）に GSAP は含まれていません。利用する際は、CDN や npm などから GSAP を別に読み込んでください。
 
 ## change log
+
+- 7.5.0 20261217
+  - 設定 `blizzards` を追加。名前と画像を登録すると、その名前のユーティリティ（`au-momiji` など）で画像の粒が吹き抜けるワイプを使える。動き（`flutter` / `flap` / `swim`）・幕の色・粒の数・大きさ・向きを指定できる
+  - `blizzards` に `sakura` / `icho` / `chidori` / `gyogun` の名前で書くと、組み込みの吹雪の指定した項目（画像を含む）を上書きできる
+  - wipe のデモの Blizzard に、紅葉の画像で描く見本（`au-momiji`）を追加
 
 - 7.4.0 20261217
   - ボックスグループ（`.box-group`）を追加。直下の子要素を順番に動かす。子要素はそれぞれ自分の位置で発火し、同じときに発火したものだけを時間差で動かすので、縦 1 列に並ぶスマートフォンでも画面の外で動き終わらない

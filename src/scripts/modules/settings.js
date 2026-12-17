@@ -28,7 +28,11 @@
  * angle: number,
  * lines: number,
  * division: number,
- * rings: number
+ * rings: number,
+ * blizzards: Object<string, {
+ *   images?: string|string[], motion?: 'flutter'|'flap'|'swim', veil?: string,
+ *   count?: number, size?: number, direction?: 'right'|'left'
+ * }>
  * }}
  */
 export const defaultSettings = {
@@ -62,6 +66,9 @@ export const defaultSettings = {
   lines: 5, //  stripeを指定した際のデフォルトのストライプ本数
   division: 1, //  windmillを指定した際のデフォルトの扇の数
   rings: 1, //  rippleの際のデフォルトのリング数
+  // 吹雪のワイプの種類を名前で登録する (組み込みの sakura などの名前なら上書き)。
+  // 中身は animations/wipe/fubukiKinds.js を参照
+  blizzards: {},
 };
 
 /**
@@ -84,10 +91,14 @@ const omitUndefined = (obj = {}) =>
  * @returns {Object} マージした設定
  */
 export const getSettings = props => {
-  const userSettings =
-    typeof uniqueSettings !== 'undefined'
-      ? { ...omitUndefined(props), ...omitUndefined(uniqueSettings) }
-      : omitUndefined(props);
+  const instance = omitUndefined(props);
+  const page =
+    typeof uniqueSettings !== 'undefined' ? omitUndefined(uniqueSettings) : {};
   // 設定のマージ
-  return { ...defaultSettings, ...userSettings };
+  const settings = { ...defaultSettings, ...instance, ...page };
+  // blizzards は種類の名前ごとに重ねる (ページ固有の設定で 1 種類だけ足せるように)
+  if (instance.blizzards || page.blizzards) {
+    settings.blizzards = { ...instance.blizzards, ...page.blizzards };
+  }
+  return settings;
 };

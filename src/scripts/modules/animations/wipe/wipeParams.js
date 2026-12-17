@@ -6,7 +6,7 @@ import {
   parseDurationMultiplier,
   parseRootMargin,
 } from '../../utilities/parsers';
-import { FUBUKI_WIPE_TYPES } from './fubuki';
+import { fubukiWipeTypes } from './fubuki';
 
 /**
  * 最初に値を読み取れたユーティリティの値を返す
@@ -37,10 +37,10 @@ const parseAngle = (utilities, defaultAngle) => {
 };
 
 /**
- * ワイプの種類。上から順に判定し、最初に該当したものを使う
+ * カバーの形のワイプの種類。上から順に判定し、最初に該当したものを使う
  * count: ユーティリティ末尾の数値 (無ければ設定の既定値)
  */
-const WIPE_TYPES = [
+const COVER_TYPES = [
   {
     pattern: /^stripe(\d+)?$/,
     defaultCount: settings => settings.lines,
@@ -56,9 +56,13 @@ const WIPE_TYPES = [
     defaultCount: settings => settings.rings,
     create: count => ({ type: 'ripple', rings: count }),
   },
-  // 吹雪 (sakura / icho / chidori / gyogun)
-  ...FUBUKI_WIPE_TYPES,
 ];
+
+/**
+ * ワイプの種類 (カバーの形 → 吹雪の順。吹雪は設定 blizzards で登録したものも含む)
+ * @param {Object} settings
+ */
+const wipeTypes = settings => [...COVER_TYPES, ...fubukiWipeTypes(settings)];
 
 /** 種類のユーティリティが無いときは 1 本のストライプにする */
 const DEFAULT_TYPE = { type: 'stripe', lines: 1, step: 100 };
@@ -77,7 +81,7 @@ const atLeastOne = count => (count >= 1 ? count : 1);
  * @returns {Object|null} 種類のユーティリティが無ければ null
  */
 const parseType = (utilities, settings) => {
-  for (const { pattern, defaultCount, create } of WIPE_TYPES) {
+  for (const { pattern, defaultCount, create } of wipeTypes(settings)) {
     for (const name of utilities) {
       const match = name.match(pattern);
       if (match) {
@@ -96,7 +100,7 @@ const parseType = (utilities, settings) => {
  * @param {Object} settings 設定
  * @param {string[]} [screenUtilities] 今の画面幅で効くもの (sp: / pc:)。baseUtilities より優先する
  * @returns {{
- *   type: 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'chidori'|'gyogun',
+ *   type: string, // 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'chidori'|'gyogun' か、blizzards の名前
  *   lines?: number, step?: number, division?: number, rings?: number,
  *   particles?: number,
  *   angle: number, rootMargin: number|'auto', delay: number, duration: number,

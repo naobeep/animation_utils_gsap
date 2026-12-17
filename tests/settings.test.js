@@ -29,6 +29,25 @@ describe('getSettings', () => {
     globalThis.uniqueSettings = { rootMargin: 30 };
     expect(getSettings({ rootMargin: 50 }).rootMargin).toBe(30);
   });
+
+  it('blizzards は種類の名前ごとに重ね、同じ名前はページ固有の設定を使う', () => {
+    globalThis.uniqueSettings = {
+      blizzards: { momiji: { images: './b.svg' }, hoshi: { images: './c.svg' } },
+    };
+    expect(
+      getSettings({
+        blizzards: { momiji: { images: './a.svg' }, sakura: { veil: '#fff' } },
+      }).blizzards
+    ).toEqual({
+      momiji: { images: './b.svg' },
+      hoshi: { images: './c.svg' },
+      sakura: { veil: '#fff' },
+    });
+  });
+
+  it('blizzards の既定値は空', () => {
+    expect(getSettings({}).blizzards).toEqual({});
+  });
 });
 
 const cssOf = userSettings => {

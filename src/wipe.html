@@ -8,6 +8,9 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
+    <!-- blizzards の momiji で使う画像を先に読み込んでおく -->
+    <link rel="preload" as="image" href="./assets/images/momiji-red.svg" />
+    <link rel="preload" as="image" href="./assets/images/momiji-orange.svg" />
     <script src="./scripts/toggle.js" type="module"></script>
     <!-- animation.utils が動くまでページを隠す (5 秒たったら必ず表示する) -->
     <style>
@@ -103,7 +106,7 @@
             <dt><a href="#ripple">ripple</a></dt>
             <dd>波紋</dd>
             <dt><a href="#fubuki">Blizzard</a></dt>
-            <dd>桜吹雪・銀杏吹雪・千鳥吹雪・魚群</dd>
+            <dd>桜吹雪・銀杏吹雪・千鳥吹雪・魚群・画像で描く吹雪</dd>
             <dt><a href="#screen">sp: / pc:</a></dt>
             <dt><a href="#root-margin">root-margin</a></dt>
             <dd>発火地点</dd>
@@ -374,6 +377,20 @@
                 </li>
               </ul>
             </div>
+            <div class="item-wrapper">
+              <h4>momiji（blizzards で登録）</h4>
+              <div class="wipe au-momiji wipe-photo">
+                <img src="./images/013.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>
+                  設定の blizzards に名前と画像を登録すると、その名前のユーティリティで画像の吹雪を使えます（この見本は紅葉の画像 2 枚、90枚）
+                </li>
+                <li>
+                  motion で動き（flutter / flap / swim）、veil で幕の色を選べます。sakura などの名前で登録すると、組み込みの吹雪を上書きできます
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -576,7 +593,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.4.0 · Built with GSAP</small>
+        <small>version 7.5.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

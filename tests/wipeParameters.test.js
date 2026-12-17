@@ -79,6 +79,38 @@ describe('wipe のパラメータ', () => {
     expect(particleCountFor(count, width, height)).toBe(expected);
   });
 
+  describe('blizzards で登録した吹雪', () => {
+    const blizzards = {
+      momiji: { images: ['./a.svg', './b.svg'], count: 80 },
+      'yuki-hana': { images: './c.svg' },
+      sakura: { count: 30 },
+    };
+
+    it.each([
+      [['momiji'], { type: 'momiji', particles: 80 }],
+      [['momiji25'], { type: 'momiji', particles: 25 }],
+      [['yuki-hana'], { type: 'yuki-hana', particles: 120 }], // 数の既定値は 120
+      [['yuki-hana500'], { type: 'yuki-hana', particles: 400 }], // 上限は 400
+      [['sakura'], { type: 'sakura', particles: 30 }], // 組み込みの上書き
+      [['icho'], { type: 'icho', particles: 90 }], // 上書きしていないものはそのまま
+      [['momiji', 'ripple2'], { type: 'ripple', rings: 2 }], // カバーの形が優先
+    ])('%j', (utilities, expected) => {
+      expect(extract(utilities, { blizzards })).toMatchObject(expected);
+    });
+
+    it('sp: / pc: でも使える', () => {
+      const settings = { ...defaultSettings, blizzards };
+      expect(parseWipeParams(['sakura'], settings, ['momiji40'])).toMatchObject({
+        type: 'momiji',
+        particles: 40,
+      });
+    });
+
+    it('登録していない名前は読まない', () => {
+      expect(extract(['momiji'])).toMatchObject({ type: 'stripe', lines: 1 });
+    });
+  });
+
   it('吹雪として読めないユーティリティは無視する', () => {
     expect(extract(['sakuras', 'icho-2', 'chidori1.5'])).toMatchObject({
       type: 'stripe',

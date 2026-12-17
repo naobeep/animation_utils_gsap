@@ -11,4 +11,15 @@ new AnimationUtils({
   loadingType,
   // ?loading=logo で出す画像
   loadingImage: './assets/images/loading-logo.svg',
+  // wipe.html の au-momiji で使う、画像で描く吹雪
+  blizzards: {
+    momiji: {
+      images: [
+        './assets/images/momiji-red.svg',
+        './assets/images/momiji-orange.svg',
+      ],
+      veil: '#f6dcc8',
+      count: 90,
+    },
+  },
 });
