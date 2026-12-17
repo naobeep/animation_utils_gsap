@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex" />
     <title>animation utils|preview</title>
     <!-- settings.html の設定の見本を iframe で表示するためのページ
-         ?kind=box|text|wipe&cls=ユーティリティ&settings=JSON で見本と設定を指定する -->
+         ?kind=box|text|wipe|scene&cls=ユーティリティ&settings=JSON で見本と設定を指定する -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <style>
@@ -60,6 +60,65 @@
         font-size: 12px;
         color: var(--muted);
       }
+      /* scene: settings.html の sample (いくつかの設定をまとめて変えたときの見本) */
+      .scene {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 20px;
+        width: min(100%, 620px);
+      }
+      .scene .wipe,
+      .scene .au-wipe-wrapper,
+      .scene .au-wipe-item {
+        display: block;
+        width: 100%;
+      }
+      .scene .wipe img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 11;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .scene-kicker {
+        color: var(--accent-ink);
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+      }
+      .scene-title {
+        margin: 4px 0 12px;
+        font-size: clamp(20px, 5vw, 30px);
+        font-weight: 800;
+        line-height: 1.3;
+      }
+      .scene-chips {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .scene-chips > li {
+        padding: 4px 12px;
+        background-color: var(--accent);
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 999px;
+      }
+      @media (max-width: 480px) {
+        .scene {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .scene .wipe img {
+          aspect-ratio: 16 / 7;
+        }
+      }
       .loader-page {
         display: grid;
         gap: 8px;
@@ -93,6 +152,20 @@
         <li>3</li>
         <li>4</li>
       </ul>
+      <div class="scene" data-kind="scene">
+        <div class="wipe au-stripe">
+          <img src="./images/009.jpg" alt="" width="1200" height="750" />
+        </div>
+        <div>
+          <p class="scene-kicker text-animation au-move-x-20 au-delay1">SETTINGS</p>
+          <p class="scene-title text-animation au-move-y au-back au-delay1">設定ひとつで、<br />性格が変わる。</p>
+          <ul class="scene-chips box-group au-move-y au-back au-delay3">
+            <li>duration</li>
+            <li>moveDistance</li>
+            <li>backConfig</li>
+          </ul>
+        </div>
+      </div>
       <div class="loader-page" data-kind="loader">
         <p class="large-text">ページの内容</p>
         <p>読み込みが終わると表示されます</p>

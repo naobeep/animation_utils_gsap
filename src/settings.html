@@ -62,6 +62,36 @@
 </code>
         </pre>
       </section>
+      <section class="settings-sample" id="sample">
+        <h2>sample</h2>
+        <p>
+          設定はページ全体の動きにかかります。いくつかをまとめて変えると、同じ見本でもページの性格ががらりと変わります。タブを切り替えて比べてください。
+        </p>
+        <div class="mood">
+          <div class="mood-tabs" role="group" aria-label="設定の組み合わせ">
+            <button type="button" aria-pressed="true" data-mood="default">既定値</button>
+            <button type="button" aria-pressed="false" data-mood="snappy">きびきび</button>
+            <button type="button" aria-pressed="false" data-mood="soft">ふんわり</button>
+            <button type="button" aria-pressed="false" data-mood="bouncy">ぽよん</button>
+          </div>
+          <p class="mood-note" id="mood_note"></p>
+          <iframe class="mood-frame" id="mood_frame" title="設定の組み合わせの見本" loading="lazy"></iframe>
+          <div class="mood-footer">
+            <pre><code id="mood_code"></code></pre>
+            <button type="button" class="mood-replay" id="mood_replay">↺ もう一度再生</button>
+          </div>
+        </div>
+        <div class="mood-notes">
+        <ul>
+          <li>
+            見本の HTML はどれも同じです（写真に wipe au-stripe、文字に text-animation au-move-y au-back au-delay1、タグに box-group au-move-y au-back au-delay3）。
+          </li>
+          <li>
+            delay は duration の倍率なので、duration を変えると、動きの速さと一緒に動き出すまでの間も伸び縮みします。
+          </li>
+        </ul>
+        </div>
+      </section>
       <section class="index settings-index" id="index">
         <h2>index</h2>
         <nav class="settings-index-groups" aria-label="設定項目の目次">
