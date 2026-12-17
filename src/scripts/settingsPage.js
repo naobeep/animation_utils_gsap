@@ -28,10 +28,17 @@ import { createEaseGraph, easeRange } from './easeGraph';
  *   - params: 値を変えるスライダー。2 本以上なら設定値は配列になる
  *   - note: 見本の補足
  *   - ease: 設定値からイージングを作る (あればグラフを表示する)
+ *   - toSetting: 入力欄の値から設定値を作る (設定値がオブジェクトの項目に使う)
  */
 
 /** loadingImage の見本に使う画像 */
 const SAMPLE_LOGO = './assets/images/loading-logo.svg';
+
+/** blizzards の見本に使う画像 */
+const SAMPLE_BUTTERFLIES = [
+  './assets/images/butterfly-blue.svg',
+  './assets/images/butterfly-yellow.svg',
+];
 
 /** @type {Object<string, Preview>} */
 const PREVIEWS = {
@@ -151,6 +158,21 @@ const PREVIEWS = {
     cls: 'au-ripple',
     params: [{ min: 1, max: 10, step: 1, value: 4, unit: '本' }],
     note: 'wipe au-ripple の見本です。数値を付けない ripple の輪の数が変わります。',
+  },
+  blizzards: {
+    kind: 'wipe',
+    cls: 'au-butterfly',
+    params: [
+      {
+        label: 'motion',
+        type: 'select',
+        options: ['flap', 'flutter', 'swim'],
+        value: 'flap',
+      },
+    ],
+    // 選んだ動きで、蝶の画像の吹雪 butterfly を登録する
+    toSetting: motion => ({ butterfly: { images: SAMPLE_BUTTERFLIES, motion } }),
+    note: 'wipe au-butterfly の見本です。既定値では butterfly が登録されていないので、ふつうのワイプになります。右は蝶の画像 2 枚を butterfly として登録し、motion を切り替えています。flutter：ひらひら裏返りながら回って落ちる（sakura の動き）、flap：羽ばたきながら横に飛ぶ（chidori の動き）、swim：傾かずに一直線に横へ進む（gyogun の動き）。',
   },
   rootMargin: {
     kind: 'box',
@@ -281,6 +303,12 @@ const previewUrl = ({ kind, cls = '', base = {}, scroll }, settings) =>
 /** 設定値をコードの書き方で表す */
 const formatValue = value => {
   if (Array.isArray(value)) return `[${value.map(formatValue).join(', ')}]`;
+  if (value !== null && typeof value === 'object') {
+    const entries = Object.entries(value).map(
+      ([name, item]) => `${name}: ${formatValue(item)}`
+    );
+    return entries.length ? `{ ${entries.join(', ')} }` : '{}';
+  }
   return typeof value === 'string' ? `'${value}'` : String(value);
 };
 
@@ -426,8 +454,12 @@ const buildPreview = (key, container) => {
   });
 
   let reloadTimer = null;
+  /** 入力欄の値から設定値を作る */
+  const settingValue = () =>
+    preview.toSetting ? preview.toSetting(inputs.getValue()) : inputs.getValue();
+
   const update = ({ reload }) => {
-    const value = inputs.getValue();
+    const value = settingValue();
     after.label.textContent = `変更後 ${key}: ${formatValue(value)}`;
     code.textContent = codeOf(key, value);
     if (withGraph) {
@@ -487,7 +519,7 @@ const buildPreview = (key, container) => {
     ])
   );
   update({ reload: false });
-  after.frame.src = previewUrl(preview, { [key]: inputs.getValue() });
+  after.frame.src = previewUrl(preview, { [key]: settingValue() });
 
   // グラフの点を、見本のアニメーションの進み具合に合わせて動かす (開いている間だけ)
   if (withGraph) {
