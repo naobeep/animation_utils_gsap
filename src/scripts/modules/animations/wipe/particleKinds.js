@@ -350,20 +350,22 @@ const nameError = name => {
 };
 
 /**
- * 画像を読み込み始める。読み込めたかは loaded で分かる
+ * 種類の画像を読み込み始める (2 度目からは何もしない)。読み込めたかは loaded で分かる
  * (読み込みが終わっていない・失敗した画像の粒は描かない)
- * @param {string} src
- * @returns {{ image: HTMLImageElement, loaded: boolean }|null}
+ * 登録しただけの種類の画像は読み込まないよう、ワイプで使うときに呼ぶ
+ * @param {{ images?: Array<{ src: string, image: HTMLImageElement|null, loaded: boolean }> }} kind
  */
-const loadImage = src => {
-  if (typeof Image === 'undefined') return null;
-  const entry = { image: new Image(), loaded: false };
-  entry.image.addEventListener('load', () => {
-    entry.loaded = true;
-  });
-  entry.image.decoding = 'async';
-  entry.image.src = src;
-  return entry;
+export const loadKindImages = ({ images = [] }) => {
+  if (typeof Image === 'undefined') return;
+  for (const entry of images) {
+    if (entry.image) continue;
+    entry.image = new Image();
+    entry.image.addEventListener('load', () => {
+      entry.loaded = true;
+    });
+    entry.image.decoding = 'async';
+    entry.image.src = entry.src;
+  }
 };
 
 /**
@@ -427,7 +429,7 @@ const createKind = (name, options, base) => {
       delete kind.outline;
       delete kind.extras;
       delete kind.viewBox;
-      kind.images = list.map(loadImage).filter(Boolean);
+      kind.images = list.map(src => ({ src, image: null, loaded: false }));
     } else {
       warn(name, '"images" must be an image URL or an array of image URLs.');
     }
@@ -449,7 +451,7 @@ const createKind = (name, options, base) => {
   return kind;
 };
 
-/** 設定ごとの種類の一覧 (画像の読み込みを 1 度だけにするため) */
+/** 設定ごとの種類の一覧 (確認と警告、画像の読み込みを 1 度だけにするため) */
 const cache = new WeakMap();
 
 /**

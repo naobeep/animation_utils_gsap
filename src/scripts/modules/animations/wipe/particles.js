@@ -14,6 +14,7 @@ import {
   IMAGE_VIEWBOX,
   MAX_PARTICLES,
   PARTICLE_COLOR,
+  loadKindImages,
   particleKinds,
   seasonKind,
 } from './particleKinds';
@@ -408,6 +409,7 @@ export const addParticleSequence = (
   settings
 ) => {
   const kind = particleKinds(settings)[params.type];
+  loadKindImages(kind);
   const total = params.duration * (kind.timeScale ?? PARTICLE_TIME_SCALE);
 
   // 中身の切り替えを隠す幕

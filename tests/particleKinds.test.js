@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   BUILTIN_KINDS,
   MOTIONS,
+  loadKindImages,
   particleKinds,
   seasonKind,
 } from '../src/scripts/modules/animations/wipe/particleKinds';
@@ -37,7 +38,7 @@ describe('particles (パーティクルの種類の登録と上書き)', () => {
 
   it('新しい種類は画像で描き、指定の無い項目は既定値にする', () => {
     const { butterfly } = kindsOf({ butterfly: { images: ['./a.svg', './b.svg'] } });
-    expect(butterfly.images.map(entry => entry.image.getAttribute('src'))).toEqual([
+    expect(butterfly.images.map(entry => entry.src)).toEqual([
       './a.svg',
       './b.svg',
     ]);
@@ -161,7 +162,22 @@ describe('particles (パーティクルの種類の登録と上書き)', () => {
     expect(warn).toHaveBeenCalled();
   });
 
-  it('同じ設定では画像を 1 度だけ読み込む', () => {
+  it('画像は登録しただけでは読み込まず、使うときに 1 度だけ読み込む', () => {
+    const { butterfly } = kindsOf({ butterfly: { images: ['./a.svg', './b.svg'] } });
+    expect(butterfly.images.map(entry => entry.image)).toEqual([null, null]);
+
+    loadKindImages(butterfly);
+    const images = butterfly.images.map(entry => entry.image);
+    expect(images.map(image => image.getAttribute('src'))).toEqual(['./a.svg', './b.svg']);
+    images[0].dispatchEvent(new Event('load'));
+    expect(butterfly.images.map(entry => entry.loaded)).toEqual([true, false]);
+
+    loadKindImages(butterfly); // 同じ種類のワイプが 2 つあるとき
+    expect(butterfly.images.map(entry => entry.image)).toEqual(images);
+    expect(() => loadKindImages(BUILTIN_KINDS.sakura)).not.toThrow(); // 画像の無い種類
+  });
+
+  it('同じ設定では種類の一覧を作り直さない', () => {
     const particles = { butterfly: { images: './a.svg' } };
     expect(particleKinds({ particles })).toBe(particleKinds({ particles }));
   });
