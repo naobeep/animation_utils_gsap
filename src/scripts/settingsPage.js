@@ -166,13 +166,13 @@ const PREVIEWS = {
       {
         label: 'motion',
         type: 'select',
-        options: ['flap', 'flutter', 'swim', 'roll', 'bounce'],
+        options: ['flap', 'flutter', 'swim', 'roll', 'bounce', 'hop'],
         value: 'flap',
       },
     ],
     // 選んだ動きで、蝶の画像のパーティクル butterfly を登録する
     toSetting: motion => ({ butterfly: { images: SAMPLE_BUTTERFLIES, motion } }),
-    note: 'wipe au-butterfly の見本です。既定値では butterfly が登録されていないので、ふつうのワイプになります。右は蝶の画像 2 枚を butterfly として登録し、motion を切り替えています。flutter：ひらひら裏返りながら回って落ちる（sakura の動き）、flap：羽ばたきながら横に飛ぶ（chidori の動き）、swim：傾かずに一直線に横へ進む（gyogun の動き）、roll：進んだ距離のぶんだけ回りながら転がる（donguri の動き）、bounce：地面でつぶれながら弾む（temari の動き）。',
+    note: 'wipe au-butterfly の見本です。既定値では butterfly が登録されていないので、ふつうのワイプになります。右は蝶の画像 2 枚を butterfly として登録し、motion を切り替えています。flutter：ひらひら裏返りながら回って落ちる（sakura の動き）、flap：羽ばたきながら横に飛ぶ（chidori の動き）、swim：傾かずに一直線に横へ進む（gyogun の動き）、roll：進んだ距離のぶんだけ回りながら転がる（donguri の動き）、bounce：回りながら、地面でつぶれて弾む（temari の動き）、hop：頭を上にしたまま、ためてから跳ねる（kaeru の動き）。',
   },
   rootMargin: {
     kind: 'box',

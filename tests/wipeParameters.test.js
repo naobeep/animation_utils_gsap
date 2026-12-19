@@ -67,6 +67,7 @@ describe('wipe のパラメータ', () => {
     [['himawari'], { type: 'himawari', particles: 80 }],
     [['yuki'], { type: 'yuki', particles: 130 }],
     [['donguri'], { type: 'donguri', particles: 90 }],
+    [['kaeru'], { type: 'kaeru', particles: 60 }],
     [['temari12'], { type: 'temari', particles: 12 }],
     [['sakura500'], { type: 'sakura', particles: 400 }], // 上限は 400
     [['sakura0'], { type: 'sakura', particles: 1 }], // 0 以下は 1

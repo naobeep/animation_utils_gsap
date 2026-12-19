@@ -288,21 +288,27 @@ const rollPose = (m, distance, halfWidth, halfHeight) => {
 const SQUASH_RANGE = 0.2;
 const SQUASH = 0.18;
 
+/** 弾む粒の回る量 (滑らずに転がるときに対する割合)。同じだけ回すと速すぎて模様が見えない */
+const BOUNCE_TURN = 0.5;
+
 /**
- * 弾む粒の姿勢。1 回ごとに放物線を描き、地面の近くでは縦につぶれて横に広がる
+ * 弾む粒の姿勢。進む向きに回りながら 1 回ごとに放物線を描き、
+ * 地面の近くでは縦につぶれて横に広がる
  * (つぶれは地面に対する向きなので、粒の回転とは別に stretch で返す)
  * @param {Object} m 粒の動きの値
  * @param {number} t 粒の進み具合 (0〜1)
  * @param {number} height カバーの高さ (px)
+ * @param {number} distance 進んだ距離 (px)
+ * @param {number} halfWidth 粒の幅の半分 (px)
  * @param {number} halfHeight 粒の高さの半分 (px)
  * @returns {{ rotate: number, scaleX: number, scaleY: number, lift: number, stretch: number }}
  */
-const bouncePose = (m, t, height, halfHeight) => {
+const bouncePose = (m, t, height, distance, halfWidth, halfHeight) => {
   const hop = (t * m.hopFreq + m.phase / (Math.PI * 2)) % 1;
   const rise = 4 * hop * (1 - hop);
   const squash = SQUASH * Math.max(0, 1 - rise / SQUASH_RANGE);
   return {
-    rotate: m.phase + m.spin * Math.PI * 2 * t,
+    rotate: m.phase + (BOUNCE_TURN * distance * 2) / (halfWidth + halfHeight),
     scaleX: 1,
     scaleY: 1,
     // 縮んだぶん中心を下げて、下端を地面に付けたままにする。
@@ -311,6 +317,55 @@ const bouncePose = (m, t, height, halfHeight) => {
     stretch: 1 - squash,
   };
 };
+
+/** 跳ねる粒が 1 回のうち地面でためている割合、ためたときの縮み、跳んでいるときの傾き (ラジアン) */
+const HOP_REST = 0.25;
+const HOP_SQUASH = 0.16;
+const HOP_TILT = 0.3;
+
+/**
+ * 跳ねる粒の、今の 1 回の中での進み具合
+ * @param {Object} m 粒の動きの値
+ * @param {number} t 粒の進み具合 (0〜1)
+ * @returns {{ rest: number, air: number, travel: number }}
+ *   rest: 地面でためている間の 0〜1、air: 跳んでいる間の 0〜1、
+ *   travel: 横に進んだ割合 (0〜1)。ためている間は止まり、跳んでいる間だけ進む
+ */
+const hopStep = (m, t) => {
+  const step = progress => {
+    const hops = progress * m.hopFreq + m.phase / (Math.PI * 2);
+    const count = Math.floor(hops);
+    const rest = Math.min((hops - count) / HOP_REST, 1);
+    const air = Math.max((hops - count - HOP_REST) / (1 - HOP_REST), 0);
+    return { rest, air, total: count + air };
+  };
+  const start = step(0).total;
+  const { rest, air, total } = step(t);
+  return { rest, air, travel: (total - start) / (step(1).total - start) };
+};
+
+/**
+ * 跳ねる粒の姿勢。頭を上にしたまま、上がるときは上向き、下りるときは下向きに少し傾ける
+ * @param {Object} m 粒の動きの値
+ * @param {{ rest: number, air: number }} step hopStep の結果
+ * @param {number} height カバーの高さ (px)
+ * @param {number} halfHeight 粒の高さの半分 (px)
+ * @returns {{ rotate: number, scaleX: number, scaleY: number, lift: number, stretch: number }}
+ */
+const hopPose = (m, { rest, air }, height, halfHeight) => {
+  const squash = HOP_SQUASH * Math.sin(Math.PI * rest);
+  const average = (2 / 3) * (1 - HOP_REST);
+  return {
+    rotate: -HOP_TILT * Math.sin(Math.PI * 2 * air),
+    scaleX: 1,
+    scaleY: 1,
+    lift: (4 * air * (1 - air) - average) * m.hopHeight * height - squash * halfHeight,
+    stretch: 1 - squash,
+  };
+};
+
+/** 左へ進むときに、回る向きも左右反転する動き */
+const MIRRORED_TURNS = ['roll', 'bounce', 'hop'];
 
 /**
  * 粒の回転と縦横の伸び縮みを求める
@@ -348,17 +403,20 @@ const render = (state, progress) => {
   for (const { shape, motion: m } of state.particles) {
     const t = (progress - m.start) / m.life;
     if (t <= 0 || t >= 1) continue;
-    const ratioX = m.fromX + (m.toX - m.fromX) * t;
+    const hop = style === 'hop' ? hopStep(m, t) : null;
+    const travel = hop ? hop.travel : t;
+    const ratioX = m.fromX + (m.toX - m.fromX) * travel;
     // 左へ進む種類は、左右を反転した位置に、左向きにして描く
     const x = (mirror ? 1 - ratioX : ratioX) * width;
     const y =
       (m.fromY +
-        m.drop * t +
+        m.drop * travel +
         Math.sin(t * Math.PI * 2 * m.swayFreq + m.phase) * m.swayAmp) *
       height;
     const { sprite, path, color, vbWidth, vbHeight } = shape;
     const halfWidth = (vbWidth / 2) * unit * m.scale;
     const halfHeight = (vbHeight / 2) * unit * m.scale;
+    const distance = (ratioX - m.fromX) * width;
     const {
       rotate,
       scaleX,
@@ -367,15 +425,16 @@ const render = (state, progress) => {
       stretch = 1, // 回した後の縦の伸び縮み (横はその逆数)
     } =
       style === 'roll'
-        ? rollPose(m, (ratioX - m.fromX) * width, halfWidth, halfHeight)
+        ? rollPose(m, distance, halfWidth, halfHeight)
         : style === 'bounce'
-          ? bouncePose(m, t, height, halfHeight)
-          : pose(style, m, t);
+          ? bouncePose(m, t, height, distance, halfWidth, halfHeight)
+          : hop
+            ? hopPose(m, hop, height, halfHeight)
+            : pose(style, m, t);
     const s = dpr * unit * m.scale;
     const cos = Math.cos(rotate);
     const sin = Math.sin(rotate);
-    // 左へ進む転がり・弾みは、回る向きも左右反転する
-    const turn = mirror && (style === 'roll' || style === 'bounce') ? -1 : 1;
+    const turn = mirror && MIRRORED_TURNS.includes(style) ? -1 : 1;
     const sx = s * (mirror ? -scaleX : scaleX);
     ctx.setTransform(
       (sx * cos) / stretch,

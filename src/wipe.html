@@ -105,7 +105,7 @@
             <dt><a href="#ripple">ripple</a></dt>
             <dd>波紋</dd>
             <dt><a href="#particles">Particles</a></dt>
-            <dd>桜・銀杏・紅葉・千鳥・魚群・薔薇・百合・向日葵・雪・どんぐり・手まり・季節で変わる season・画像で描くパーティクル</dd>
+            <dd>桜・銀杏・紅葉・千鳥・魚群・薔薇・百合・向日葵・雪・どんぐり・手まり・カエル・季節で変わる season・画像で描くパーティクル</dd>
             <dt><a href="#screen">sp: / pc:</a></dt>
             <dt><a href="#root-margin">root-margin</a></dt>
             <dd>発火地点</dd>
@@ -165,7 +165,7 @@
           <li>angle</li>
           <li>windmill</li>
           <li>ripple</li>
-          <li>sakura / icho / momiji / chidori / gyogun / bara / yuri / himawari / yuki / donguri / temari</li>
+          <li>sakura / icho / momiji / chidori / gyogun / bara / yuri / himawari / yuki / donguri / temari / kaeru</li>
           <li>season</li>
         </ul>
         <div class="item">
@@ -362,7 +362,7 @@
         <div class="item" id="particles">
           <h3>Particles</h3>
           <p>
-            花びらや葉、鳥や魚、どんぐりなどが吹き抜ける間に、アイテムが現れます（sakura / icho / momiji / chidori / gyogun / bara / yuri / himawari / yuki / donguri / temari）。末尾の数値で花びらなどの数を指定できます（上限400）
+            花びらや葉、鳥や魚、どんぐりなどが吹き抜ける間に、アイテムが現れます（sakura / icho / momiji / chidori / gyogun / bara / yuri / himawari / yuki / donguri / temari / kaeru）。末尾の数値で花びらなどの数を指定できます（上限400）
           </p>
           <p>
             数は正方形の枠のときの数です。横長・縦長の枠では、隙間が目立たないよう、長い辺 ÷ 短い辺の倍率で自動で増えます（16:9 なら約1.8倍）
@@ -464,7 +464,16 @@
                 <img src="./images/015.jpg" alt="" width="960" height="540" />
               </div>
               <ul>
-                <li>手まり。地面でつぶれながら弾みます（bounce の動き）。数値を指定しない場合は60個</li>
+                <li>手まり。回りながら、地面でつぶれて弾みます（bounce の動き）。数値を指定しない場合は60個</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>kaeru</h4>
+              <div class="wipe au-kaeru wipe-photo">
+                <img src="./images/013.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>カエル。頭を上にしたまま、ためてから跳ねます（hop の動き）。数値を指定しない場合は60匹</li>
               </ul>
             </div>
             <div class="item-wrapper">
@@ -501,7 +510,7 @@
                   設定の particles に名前と画像を登録すると、その名前のユーティリティで画像のパーティクルを使えます（この見本は蝶の画像 2 枚、motion: 'flap'、60匹）
                 </li>
                 <li>
-                  motion で動き（flutter / flap / swim / roll / bounce）、veil で幕の色を選べます。sakura などの名前で登録すると、組み込みのパーティクルを上書きできます
+                  motion で動き（flutter / flap / swim / roll / bounce / hop）、veil で幕の色を選べます。sakura などの名前で登録すると、組み込みのパーティクルを上書きできます
                 </li>
               </ul>
             </div>
@@ -707,7 +716,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.6.0 · Built with GSAP</small>
+        <small>version 7.7.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の
