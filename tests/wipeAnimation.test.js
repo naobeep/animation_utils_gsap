@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { BUILTIN_KINDS } from '../src/scripts/modules/animations/wipe/particleKinds';
 
 /**
  * wipe が作る GSAP タイムラインの中身を記録し、書き換えで動きが変わらないことを確かめる
@@ -105,8 +106,8 @@ describe('wipe のタイムライン', () => {
   });
 });
 
-describe('吹雪のワイプ', () => {
-  const fubukiClassLists = [
+describe('パーティクルのワイプ', () => {
+  const particleClassLists = [
     'wipe au-sakura',
     'wipe au-icho au-duration2',
     'wipe au-chidori au-delay1',
@@ -136,6 +137,7 @@ describe('吹雪のワイプ', () => {
           setTransform: (...args) => calls.transforms.push(args),
           clearRect() {},
           translate() {},
+          rotate() {},
           fill: () => fills++,
           stroke: () => calls.stroke++,
           clip: () => calls.clip++,
@@ -159,7 +161,7 @@ describe('吹雪のワイプ', () => {
     instance.triggerAnimations();
     const [trigger] = ScrollTrigger.getAll();
 
-    // 魚群もほかの吹雪と同じく duration (0.6 秒) の 3 倍の時間で泳ぎ抜ける
+    // 魚群もほかのパーティクルと同じく duration (0.6 秒) の 3 倍の時間で泳ぎ抜ける
     expect(trigger.animation.duration()).toBeCloseTo(1.8);
 
     trigger.animation.progress(0.1);
@@ -191,13 +193,91 @@ describe('吹雪のワイプ', () => {
     for (const [, , , , , f] of fish) expect(heightsNow).toContain(f);
     instance.destroy();
   });
+  /** 1 粒だけ飛ばして、進み具合ごとの粒の変換 [a, b, c, d, e, f] を集める */
+  const trackParticle = async (utility, particles) => {
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 300,
+      height: 300,
+    });
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    document.body.innerHTML = `<div class="wipe au-${utility}1"><img src="x.jpg"></div>`;
+    const AnimationUtils = await loadAnimationUtils();
+    const instance = new AnimationUtils({ useLoading: false, particles });
+    instance.triggerAnimations();
+    const [{ animation }] = ScrollTrigger.getAll();
+    const track = [];
+    for (let i = 25; i < 70; i++) {
+      animation.progress(i / 100);
+      track.push(calls.transforms.at(-1));
+    }
+    instance.destroy();
+    // 最後の setTransform が画面を消すための初期化なら、粒は描かれていない
+    return track.filter(([a, b, c, d, e, f]) => !(a === 1 && d === 1 && !b && !c && !e && !f));
+  };
+
+  it('どんぐりは、進んだ距離のぶんだけ回りながら転がる', async () => {
+    const track = await trackParticle('donguri');
+    expect(track.length).toBeGreaterThan(30);
+    const { size, viewBox } = BUILTIN_KINDS.donguri;
+    // 粒の倍率は乱数 0.5 で 0.9。viewBox の幅が枠の短い辺 × size になる
+    const unit = ((300 * size) / viewBox[0]) * 0.9;
+    const radius = ((viewBox[0] + viewBox[1]) / 4) * unit;
+    for (let i = 1; i < track.length; i++) {
+      const [a0, b0, , , x0] = track[i - 1];
+      const [a1, b1, , , x1] = track[i];
+      expect(x1).toBeGreaterThan(x0); // 右へ進む
+      const turned = Math.atan2(b1, a1) - Math.atan2(b0, a0);
+      const expected = (x1 - x0) / radius;
+      // 右へ進むときは時計回り (正の向き)
+      expect(Math.cos(turned - expected)).toBeCloseTo(1);
+    }
+  });
+
+  it('左へ転がるときは、回る向きも逆になる', async () => {
+    const right = await trackParticle('donguri');
+    const left = await trackParticle('donguri', { donguri: { direction: 'left' } });
+    left.forEach(([a, b, c, d, x, y], i) => {
+      const [ra, rb, rc, rd, rx, ry] = right[i];
+      // 画面全体を左右反転したのと同じ
+      [[a, -ra], [b, rb], [c, -rc], [d, rd], [x, 300 - rx], [y, ry]].forEach(
+        ([actual, expected]) => expect(actual).toBeCloseTo(expected)
+      );
+    });
+  });
+
+  it('手まりは、跳ねるたびに地面でつぶれる', async () => {
+    const track = await trackParticle('temari');
+    const { size, viewBox } = BUILTIN_KINDS.temari;
+    const unit = ((300 * size) / viewBox[0]) * 0.9;
+    // 縦の伸び縮み (変換の 2 行目の長さ)。1 なら丸いまま
+    const heights = track.map(([, b, , d]) => Math.hypot(b, d) / unit);
+    const ys = track.map(t => t[5]);
+    const lowest = ys.indexOf(Math.max(...ys));
+    const highest = ys.indexOf(Math.min(...ys));
+    expect(ys[lowest] - ys[highest]).toBeGreaterThan(60); // 高く跳ねる
+    expect(heights[lowest]).toBeLessThan(0.95);
+    expect(heights[highest]).toBeCloseTo(1);
+    // 上がって下りてを繰り返す
+    const peaks = ys.filter((y, i) => i > 0 && i < ys.length - 1 && y < ys[i - 1] && y < ys[i + 1]);
+    expect(peaks.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it.each(['bara', 'yuri', 'himawari', 'yuki'])('%s は、形と色ごとに 1 度だけ画像に描いておく', async name => {
+    const sprites = vi.spyOn(document, 'createElement');
+    await trackParticle(name);
+    const { colors, extras = [] } = BUILTIN_KINDS[name];
+    const designs = colors.length + extras.reduce((sum, { colors: c }) => sum + c.length, 0);
+    // 画面の canvas 1 枚 + 形と色の組み合わせ
+    expect(sprites.mock.calls.filter(([tag]) => tag === 'canvas')).toHaveLength(designs + 1);
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
   it('タイムライン (所要時間は duration の 3 倍)', async () => {
-    expect(await run({}, fubukiClassLists)).toMatchSnapshot();
+    expect(await run({}, particleClassLists)).toMatchSnapshot();
   });
 
   it('動きを減らす設定では、canvas も幕も使わずフェードで表示する', async () => {

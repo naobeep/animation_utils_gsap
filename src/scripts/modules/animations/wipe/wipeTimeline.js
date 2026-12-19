@@ -4,7 +4,7 @@
 import { createTriggerStart } from '../../utilities/triggerStart';
 import { gsap } from '../../gsap';
 import { createGradient } from './gradients';
-import { addFubukiSequence, isFubukiType } from './fubuki';
+import { addParticleSequence, isParticleType } from './particles';
 import { prefersReducedMotion } from '../../reducedMotion';
 import { REPLAY_TOGGLE_ACTIONS } from '../../utilities/parsers';
 
@@ -94,9 +94,9 @@ export const createWipeTimeline = (elements, params, settings) => {
     return timeline;
   }
 
-  // 吹雪はグラデーションのカバーを使わず、canvas に描く
-  if (isFubukiType(params.type, settings)) {
-    addFubukiSequence(timeline, elements, params, settings);
+  // パーティクルはグラデーションのカバーを使わず、canvas に描く
+  if (isParticleType(params.type, settings)) {
+    addParticleSequence(timeline, elements, params, settings);
     return timeline;
   }
 

@@ -1,5 +1,5 @@
 /**
- * 吹雪のワイプ (桜吹雪・銀杏吹雪・紅葉吹雪・千鳥吹雪・魚群と、設定 blizzards で登録したもの)
+ * パーティクルのワイプ (桜吹雪・紅葉吹雪・魚群など組み込みのものと、設定 particles で登録したもの)
  *
  * グラデーションのカバーの代わりに、カバーの中で花びら・葉・千鳥・魚などを吹き抜けさせる。
  * - カバーに canvas を 1 枚置き、毎フレームまとめて描く。1 枚ずつ要素にして動かすより
@@ -13,16 +13,18 @@
 import {
   IMAGE_VIEWBOX,
   MAX_PARTICLES,
-  blizzardKinds,
-} from './fubukiKinds';
+  PARTICLE_COLOR,
+  particleKinds,
+  seasonKind,
+} from './particleKinds';
 
-export { MAX_PARTICLES } from './fubukiKinds';
+export { MAX_PARTICLES } from './particleKinds';
 
 /**
- * duration に対する倍率の既定値。既定の 0.6 秒では吹雪に見えないため長くする
+ * duration に対する倍率の既定値。既定の 0.6 秒では短く、粒の動きが見えないため長くする
  * (種類ごとの timeScale で変えられる)
  */
-export const FUBUKI_TIME_SCALE = 3;
+export const PARTICLE_TIME_SCALE = 3;
 
 /**
  * 枠の縦横比に合わせた粒の数
@@ -45,24 +47,31 @@ const MIN_SCALE = 0.6;
 const MAX_SCALE = 1.2;
 
 /**
- * 吹雪の種類か
+ * パーティクルの種類か
  * @param {string} type
- * @param {Object} [settings] 設定 (blizzards で登録した種類も含める)
+ * @param {Object} [settings] 設定 (particles で登録した種類も含める)
  */
-export const isFubukiType = (type, settings) =>
-  Object.hasOwn(blizzardKinds(settings), type);
+export const isParticleType = (type, settings) =>
+  Object.hasOwn(particleKinds(settings), type);
 
 /**
  * wipeParams の WIPE_TYPES に加える定義 (種類の名前、末尾の数値は粒の数)
+ * season は、今の季節の種類に読み替える
  * @param {Object} [settings]
  * @returns {Array<{ pattern: RegExp, defaultCount: () => number, create: (count: number) => Object }>}
  */
-export const fubukiWipeTypes = settings =>
-  Object.entries(blizzardKinds(settings)).map(([type, kind]) => ({
-    pattern: new RegExp(`^${type}(\\d+)?$`),
-    defaultCount: () => kind.count,
+export const particleWipeTypes = settings => {
+  const kinds = particleKinds(settings);
+  const wipeType = (name, type) => ({
+    pattern: new RegExp(`^${name}(\\d+)?$`),
+    defaultCount: () => kinds[type].count,
     create: count => ({ type, particles: Math.min(count, MAX_PARTICLES) }),
-  }));
+  });
+  return [
+    ...Object.keys(kinds).map(type => wipeType(type, type)),
+    wipeType('season', seasonKind()),
+  ];
+};
 
 /** min 以上 max 未満の乱数 */
 const random = (min, max) => min + Math.random() * (max - min);
@@ -94,6 +103,8 @@ const createParticleMotion = (motion, lane, laneWidth) => {
     spin: motion.spin ? pick(motion.spin) : 0, // 横切る間に回る回数
     flipFreq: motion.flipFreq ? pick(motion.flipFreq) : 0, // 裏返る回数
     flapFreq: motion.flapFreq ? pick(motion.flapFreq) : 0, // 羽ばたく回数
+    hopHeight: motion.hopHeight ? pick(motion.hopHeight) : 0, // 跳ね上がる高さ
+    hopFreq: motion.hopFreq ? pick(motion.hopFreq) : 0, // 跳ねる回数
     scale: random(MIN_SCALE, MAX_SCALE),
   };
 };
@@ -101,24 +112,34 @@ const createParticleMotion = (motion, lane, laneWidth) => {
 /**
  * 複数の色の形を重ねて描く (変換は設定済み)
  * @param {CanvasRenderingContext2D} ctx
- * @param {Object[]} layers
- * @param {string} outline 縁取りの色
+ * @param {{ layers: Object[], outline?: string, viewBox: [number, number] }} design
+ * @param {string} [color] 粒の色 (fill / stroke が PARTICLE_COLOR のところに使う)
  */
-const drawLayers = (ctx, layers, outline) => {
-  ctx.strokeStyle = outline;
-  ctx.lineWidth = 0.6;
+const drawLayers = (ctx, { layers, outline, viewBox }, color) => {
+  const toColor = value => (value === PARTICLE_COLOR ? color : value);
+  const [centerX, centerY] = viewBox.map(length => length / 2);
   ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
   for (const layer of layers) {
+    const repeat = layer.repeat ?? 1;
+    ctx.strokeStyle = layer.stroke === true ? outline : toColor(layer.stroke);
+    ctx.lineWidth = layer.width ?? 0.6;
     const path = new Path2D(layer.path);
     if (layer.clip) {
       ctx.save();
       ctx.clip(new Path2D(layer.clip));
     }
-    if (layer.fill) {
-      ctx.fillStyle = layer.fill;
-      ctx.fill(path);
+    if (layer.fill) ctx.fillStyle = toColor(layer.fill);
+    for (let i = 0; i < repeat; i++) {
+      if (layer.fill) ctx.fill(path);
+      if (layer.stroke) ctx.stroke(path);
+      if (repeat > 1) {
+        // 中心のまわりに回して次を描く (1 周して元の向きに戻る)
+        ctx.translate(centerX, centerY);
+        ctx.rotate((Math.PI * 2) / repeat);
+        ctx.translate(-centerX, -centerY);
+      }
     }
-    if (layer.stroke) ctx.stroke(path);
     if (layer.clip) ctx.restore();
   }
 };
@@ -182,13 +203,19 @@ const createShapes = (kind, spriteScale) => {
       })
       .filter(Boolean);
   }
-  const [vbWidth, vbHeight] = kind.viewBox;
   if (kind.layers) {
-    const sprite = createSprite(vbWidth, vbHeight, spriteScale, ctx =>
-      drawLayers(ctx, kind.layers, kind.outline)
-    );
-    return sprite ? [{ sprite, vbWidth, vbHeight }] : [];
+    // 形 × 色ごとに 1 枚ずつ描いておく
+    return [kind, ...(kind.extras ?? [])].flatMap(design => {
+      const [vbWidth, vbHeight] = design.viewBox;
+      return (design.colors ?? [undefined]).flatMap(color => {
+        const sprite = createSprite(vbWidth, vbHeight, spriteScale, ctx =>
+          drawLayers(ctx, design, color)
+        );
+        return sprite ? [{ sprite, vbWidth, vbHeight }] : [];
+      });
+    });
   }
+  const [vbWidth, vbHeight] = kind.viewBox;
   const path = new Path2D(kind.path);
   return kind.colors.map(color => ({ path, color, vbWidth, vbHeight }));
 };
@@ -230,6 +257,57 @@ const spawn = (cover, kind, count) => {
     width,
     height,
     dpr,
+  };
+};
+
+/**
+ * 転がる粒の姿勢。滑って見えないよう、進んだ距離 ÷ 半径だけ回す。
+ * 細長い形は、立ったときに中心が高くなるぶん持ち上げて、地面に沿わせる
+ * @param {Object} m 粒の動きの値
+ * @param {number} distance 進んだ距離 (px)
+ * @param {number} halfWidth 粒の幅の半分 (px)
+ * @param {number} halfHeight 粒の高さの半分 (px)
+ * @returns {{ rotate: number, scaleX: number, scaleY: number, lift: number }}
+ */
+const rollPose = (m, distance, halfWidth, halfHeight) => {
+  const rotate = m.phase + (distance * 2) / (halfWidth + halfHeight);
+  const extent = Math.hypot(
+    halfWidth * Math.sin(rotate),
+    halfHeight * Math.cos(rotate)
+  );
+  return {
+    rotate,
+    scaleX: 1,
+    scaleY: 1,
+    lift: extent - Math.min(halfWidth, halfHeight),
+  };
+};
+
+/** 弾む粒がつぶれ始める高さ (跳ね上がる高さに対する割合) と、いちばんつぶれたときの縮み */
+const SQUASH_RANGE = 0.2;
+const SQUASH = 0.18;
+
+/**
+ * 弾む粒の姿勢。1 回ごとに放物線を描き、地面の近くでは縦につぶれて横に広がる
+ * (つぶれは地面に対する向きなので、粒の回転とは別に stretch で返す)
+ * @param {Object} m 粒の動きの値
+ * @param {number} t 粒の進み具合 (0〜1)
+ * @param {number} height カバーの高さ (px)
+ * @param {number} halfHeight 粒の高さの半分 (px)
+ * @returns {{ rotate: number, scaleX: number, scaleY: number, lift: number, stretch: number }}
+ */
+const bouncePose = (m, t, height, halfHeight) => {
+  const hop = (t * m.hopFreq + m.phase / (Math.PI * 2)) % 1;
+  const rise = 4 * hop * (1 - hop);
+  const squash = SQUASH * Math.max(0, 1 - rise / SQUASH_RANGE);
+  return {
+    rotate: m.phase + m.spin * Math.PI * 2 * t,
+    scaleX: 1,
+    scaleY: 1,
+    // 縮んだぶん中心を下げて、下端を地面に付けたままにする。
+    // 高さの平均 (2/3) を引いて、粒が上に偏らないようにする
+    lift: (rise - 2 / 3) * m.hopHeight * height - squash * halfHeight,
+    stretch: 1 - squash,
   };
 };
 
@@ -277,20 +355,35 @@ const render = (state, progress) => {
         m.drop * t +
         Math.sin(t * Math.PI * 2 * m.swayFreq + m.phase) * m.swayAmp) *
       height;
-    const { rotate, scaleY, ...rest } = pose(style, m, t);
-    const scaleX = mirror ? -rest.scaleX : rest.scaleX;
+    const { sprite, path, color, vbWidth, vbHeight } = shape;
+    const halfWidth = (vbWidth / 2) * unit * m.scale;
+    const halfHeight = (vbHeight / 2) * unit * m.scale;
+    const {
+      rotate,
+      scaleX,
+      scaleY,
+      lift = 0, // 地面から持ち上げる量 (px)
+      stretch = 1, // 回した後の縦の伸び縮み (横はその逆数)
+    } =
+      style === 'roll'
+        ? rollPose(m, (ratioX - m.fromX) * width, halfWidth, halfHeight)
+        : style === 'bounce'
+          ? bouncePose(m, t, height, halfHeight)
+          : pose(style, m, t);
     const s = dpr * unit * m.scale;
     const cos = Math.cos(rotate);
     const sin = Math.sin(rotate);
+    // 左へ進む転がり・弾みは、回る向きも左右反転する
+    const turn = mirror && (style === 'roll' || style === 'bounce') ? -1 : 1;
+    const sx = s * (mirror ? -scaleX : scaleX);
     ctx.setTransform(
-      s * scaleX * cos,
-      s * scaleX * sin,
-      -s * scaleY * sin,
-      s * scaleY * cos,
+      (sx * cos) / stretch,
+      sx * sin * turn * stretch,
+      (-s * scaleY * sin * turn) / stretch,
+      s * scaleY * cos * stretch,
       dpr * x,
-      dpr * y
+      dpr * (y - lift)
     );
-    const { sprite, path, color, vbWidth, vbHeight } = shape;
     ctx.translate(-vbWidth / 2, -vbHeight / 2);
     if (sprite) {
       ctx.drawImage(sprite, 0, 0, vbWidth, vbHeight);
@@ -302,20 +395,20 @@ const render = (state, progress) => {
 };
 
 /**
- * 吹雪のワイプのタイムラインを組む
+ * パーティクルのワイプのタイムラインを組む
  * @param {gsap.core.Timeline} timeline
  * @param {{ item: HTMLElement, cover: HTMLElement }} elements
  * @param {Object} params parseWipeParams の結果 (type, particles, duration)
  * @param {Object} settings 設定
  */
-export const addFubukiSequence = (
+export const addParticleSequence = (
   timeline,
   { item, cover },
   params,
   settings
 ) => {
-  const kind = blizzardKinds(settings)[params.type];
-  const total = params.duration * (kind.timeScale ?? FUBUKI_TIME_SCALE);
+  const kind = particleKinds(settings)[params.type];
+  const total = params.duration * (kind.timeScale ?? PARTICLE_TIME_SCALE);
 
   // 中身の切り替えを隠す幕
   const veil = document.createElement('span');

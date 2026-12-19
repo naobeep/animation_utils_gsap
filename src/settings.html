@@ -139,7 +139,7 @@
               <li><a href="#lines">lines</a></li>
               <li><a href="#division">division</a></li>
               <li><a href="#rings">rings</a></li>
-              <li><a href="#blizzards">blizzards</a></li>
+              <li><a href="#particles">particles</a></li>
             </ul>
           </div>
           <div class="settings-index-group">
@@ -322,9 +322,9 @@
                 rippleユーティリティを使用した際のデフォルトの輪の数。
               </dd>
               <dd class="default">初期値： 1</dd>
-              <dt id="blizzards" data-setting="blizzards">blizzards:</dt>
+              <dt id="particles" data-setting="particles">particles:</dt>
               <dd class="desc">
-                画像で描く吹雪を名前で登録します。<code>{ butterfly: { images: ['./a.svg', './b.svg'] } }</code> のように書くと、<code>au-butterfly</code>（末尾の数字で粒の数）で使えます。images（必須）のほかに、motion（'flutter'：ひらひら裏返りながら回って落ちる、'flap'：羽ばたきながら横に飛ぶ、'swim'：傾かずに一直線に横へ進む。既定値は 'flutter'）、veil（幕の色）、count（粒の数）、size（粒の大きさ）、direction（'right' / 'left'）を指定できます。sakura / icho / momiji / chidori / gyogun の名前で書くと、組み込みの吹雪の指定した項目だけを上書きします。
+                画像で描くパーティクルを名前で登録します。<code>{ butterfly: { images: ['./a.svg', './b.svg'] } }</code> のように書くと、<code>au-butterfly</code>（末尾の数字で粒の数）で使えます。images（必須）のほかに、motion（'flutter'：ひらひら裏返りながら回って落ちる、'flap'：羽ばたきながら横に飛ぶ、'swim'：傾かずに一直線に横へ進む、'roll'：回りながら転がる、'bounce'：地面でつぶれながら弾む。既定値は 'flutter'）、veil（幕の色）、count（粒の数）、size（粒の大きさ）、direction（'right' / 'left'）を指定できます。sakura / icho / momiji / chidori / gyogun / bara / yuri / himawari / yuki / donguri / temari の名前で書くと、組み込みのパーティクルの指定した項目だけを上書きします。
               </dd>
               <dd class="default">初期値： {}</dd>
             </dl>
@@ -440,7 +440,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.5.0 · Built with GSAP</small>
+        <small>version 7.6.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

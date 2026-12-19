@@ -6,7 +6,7 @@ import {
   parseDurationMultiplier,
   parseRootMargin,
 } from '../../utilities/parsers';
-import { fubukiWipeTypes } from './fubuki';
+import { particleWipeTypes } from './particles';
 
 /**
  * 最初に値を読み取れたユーティリティの値を返す
@@ -59,10 +59,10 @@ const COVER_TYPES = [
 ];
 
 /**
- * ワイプの種類 (カバーの形 → 吹雪の順。吹雪は設定 blizzards で登録したものも含む)
+ * ワイプの種類 (カバーの形 → パーティクルの順。パーティクルは設定 particles で登録したものも含む)
  * @param {Object} settings
  */
-const wipeTypes = settings => [...COVER_TYPES, ...fubukiWipeTypes(settings)];
+const wipeTypes = settings => [...COVER_TYPES, ...particleWipeTypes(settings)];
 
 /** 種類のユーティリティが無いときは 1 本のストライプにする */
 const DEFAULT_TYPE = { type: 'stripe', lines: 1, step: 100 };
@@ -100,7 +100,7 @@ const parseType = (utilities, settings) => {
  * @param {Object} settings 設定
  * @param {string[]} [screenUtilities] 今の画面幅で効くもの (sp: / pc:)。baseUtilities より優先する
  * @returns {{
- *   type: string, // 'stripe'|'windmill'|'ripple'|'sakura'|'icho'|'momiji'|'chidori'|'gyogun' か、blizzards の名前
+ *   type: string, // 'stripe'|'windmill'|'ripple' か、パーティクルの種類の名前 (season は今の季節の種類になる)
  *   lines?: number, step?: number, division?: number, rings?: number,
  *   particles?: number,
  *   angle: number, rootMargin: number|'auto', delay: number, duration: number,

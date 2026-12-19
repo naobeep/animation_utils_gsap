@@ -30,14 +30,14 @@ describe('getSettings', () => {
     expect(getSettings({ rootMargin: 50 }).rootMargin).toBe(30);
   });
 
-  it('blizzards は種類の名前ごとに重ね、同じ名前はページ固有の設定を使う', () => {
+  it('particles は種類の名前ごとに重ね、同じ名前はページ固有の設定を使う', () => {
     globalThis.uniqueSettings = {
-      blizzards: { butterfly: { images: './b.svg' }, hoshi: { images: './c.svg' } },
+      particles: { butterfly: { images: './b.svg' }, hoshi: { images: './c.svg' } },
     };
     expect(
       getSettings({
-        blizzards: { butterfly: { images: './a.svg' }, sakura: { veil: '#fff' } },
-      }).blizzards
+        particles: { butterfly: { images: './a.svg' }, sakura: { veil: '#fff' } },
+      }).particles
     ).toEqual({
       butterfly: { images: './b.svg' },
       hoshi: { images: './c.svg' },
@@ -45,8 +45,22 @@ describe('getSettings', () => {
     });
   });
 
-  it('blizzards の既定値は空', () => {
-    expect(getSettings({}).blizzards).toEqual({});
+  it('7.5.0 での名前 blizzards も particles として受け付ける', () => {
+    globalThis.uniqueSettings = { blizzards: { hoshi: { images: './c.svg' } } };
+    const settings = getSettings({
+      blizzards: { butterfly: { images: './a.svg' }, sakura: { count: 10 } },
+      particles: { sakura: { count: 20 } },
+    });
+    expect(settings.particles).toEqual({
+      butterfly: { images: './a.svg' },
+      sakura: { count: 20 }, // 両方にあれば particles
+      hoshi: { images: './c.svg' },
+    });
+    expect(settings).not.toHaveProperty('blizzards');
+  });
+
+  it('particles の既定値は空', () => {
+    expect(getSettings({}).particles).toEqual({});
   });
 });
 

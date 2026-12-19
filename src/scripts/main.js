@@ -11,8 +11,8 @@ new AnimationUtils({
   loadingType,
   // ?loading=logo で出す画像
   loadingImage: './assets/images/loading-logo.svg',
-  // wipe.html の au-butterfly で使う、画像で描く吹雪 (羽ばたく蝶)
-  blizzards: {
+  // wipe.html の au-butterfly で使う、画像で描くパーティクル (羽ばたく蝶)
+  particles: {
     butterfly: {
       images: [
         './assets/images/butterfly-blue.svg',
