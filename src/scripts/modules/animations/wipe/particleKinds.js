@@ -17,7 +17,8 @@ export const IMAGE_VIEWBOX = 100;
  * - flap: 羽ばたきながら横に飛ぶ (鳥)
  * - swim: 傾かずに一直線に横へ泳ぐ (魚)
  * - roll: 進んだ距離のぶんだけ回りながら、緩い坂を転がる (どんぐり)
- * - bounce: 地面に着くたびにつぶれて跳ね返る (手まり)
+ * - bounce: 回りながら、地面に着くたびにつぶれて跳ね返る (手まり)
+ * - hop: 頭を上にしたまま、着地でためてから跳ぶ (カエル)
  */
 export const MOTIONS = {
   flutter: {
@@ -42,7 +43,7 @@ export const MOTIONS = {
     swayAmp: [0, 0],
     swayFreq: [0, 0],
   },
-  // 回る量は進んだ距離と粒の大きさから決まる (滑らずに転がって見えるように)
+  // roll と bounce の回る量は、進んだ距離と粒の大きさから決まる
   roll: {
     style: 'roll',
     drop: [0.05, 0.15],
@@ -55,9 +56,16 @@ export const MOTIONS = {
     drop: [0, 0.05],
     swayAmp: [0, 0],
     swayFreq: [0, 0],
-    spin: [0.3, 0.9],
     hopHeight: [0.2, 0.4],
     hopFreq: [2, 3.5],
+  },
+  hop: {
+    style: 'hop',
+    drop: [0, 0.05],
+    swayAmp: [0, 0],
+    swayFreq: [0, 0],
+    hopHeight: [0.15, 0.3],
+    hopFreq: [2.5, 4],
   },
 };
 
@@ -291,6 +299,30 @@ export const BUILTIN_KINDS = {
     count: 60,
     size: 0.2,
     motion: MOTIONS.bounce,
+  },
+  // 跳ねるカエル (右向き)。幕は紫陽花の薄紫
+  kaeru: {
+    layers: [
+      // 前足
+      { path: 'M21 15.5L22 22.4H25.6', stroke: '#2f6b2a', width: 2.8 },
+      { path: 'M21 15.5L22 22.4H25.6', stroke: PARTICLE_COLOR, width: 1.8 },
+      // 体と、飛び出した目
+      { path: 'M2.5 18.5C3 12.5 9 8.5 16.5 7.6C18 5.6 19.4 5 20.6 4.6C21 1.6 27 1 27.6 5C30.4 6.6 31.6 9 30.4 11.6C29.2 14.4 26 15 24 16.8C21.5 20.6 13.5 21.8 8 21.6C4.5 21.4 2.4 20.6 2.5 18.5Z', fill: PARTICLE_COLOR, stroke: true },
+      // 腹
+      { path: 'M30.1 11.9C29 14.3 26 15 24 16.8C22.4 19.2 18.6 20.5 14.6 21.1C18.4 18.6 20 12.8 30.1 11.9Z', fill: '#f3f6cf' },
+      { path: 'M30.2 10.6C28.4 11.7 26 11.7 24.2 10.8', stroke: true },
+      // 後ろ足
+      { path: 'M3 19.6C2.6 14.6 9.4 12.2 12.6 14.8C15.4 17.2 13 20.6 9 21.6H15.4C16.6 21.8 16.6 23.2 15.4 23.2H5.4C3.8 23 3.1 21.4 3 19.6Z', fill: PARTICLE_COLOR, stroke: true },
+      { path: 'M26.4 4.6A2.2 2.2 0 1 1 22 4.6A2.2 2.2 0 1 1 26.4 4.6Z', fill: '#ffffff' },
+      { path: 'M26.2 4.7A1.2 1.2 0 1 1 23.8 4.7A1.2 1.2 0 1 1 26.2 4.7Z', fill: '#1d2b18' },
+    ],
+    outline: '#2f6b2a',
+    viewBox: [32, 24],
+    colors: ['#6dbb3c', '#8ccb4a', '#4fa64a'],
+    veil: '#d9d6f0',
+    count: 60,
+    size: 0.22,
+    motion: MOTIONS.hop,
   },
 };
 

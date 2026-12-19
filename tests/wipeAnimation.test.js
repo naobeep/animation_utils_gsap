@@ -233,9 +233,10 @@ describe('パーティクルのワイプ', () => {
     }
   });
 
-  it('左へ転がるときは、回る向きも逆になる', async () => {
-    const right = await trackParticle('donguri');
-    const left = await trackParticle('donguri', { donguri: { direction: 'left' } });
+  it.each(['donguri', 'temari', 'kaeru'])('%s は、左へ進むときは回る向きも逆になる', async name => {
+    const right = await trackParticle(name);
+    const left = await trackParticle(name, { [name]: { direction: 'left' } });
+    expect(left.length).toBeGreaterThan(30);
     left.forEach(([a, b, c, d, x, y], i) => {
       const [ra, rb, rc, rd, rx, ry] = right[i];
       // 画面全体を左右反転したのと同じ
@@ -260,6 +261,34 @@ describe('パーティクルのワイプ', () => {
     // 上がって下りてを繰り返す
     const peaks = ys.filter((y, i) => i > 0 && i < ys.length - 1 && y < ys[i - 1] && y < ys[i + 1]);
     expect(peaks.length).toBeGreaterThanOrEqual(2);
+
+    // 進む向き (時計回り) に、転がるときの半分だけ回る
+    const radius = (viewBox[0] / 2) * unit;
+    // つぶれの伸び縮みを除いた向き
+    const angles = track.map(([a, b], i) => Math.atan2(b / heights[i], a * heights[i]));
+    for (let i = 1; i < track.length; i++) {
+      const expected = (track[i][4] - track[i - 1][4]) / radius / 2;
+      expect(Math.cos(angles[i] - angles[i - 1] - expected)).toBeCloseTo(1);
+    }
+  });
+
+  it('カエルは、頭を上にしたまま、着地で止まってから跳ねる', async () => {
+    const track = await trackParticle('kaeru');
+    expect(track.length).toBeGreaterThan(30);
+    const ys = track.map(t => t[5]);
+    const ground = Math.max(...ys);
+    const steps = track.slice(1).map((t, i) => ({ dx: t[4] - track[i][4], y: t[5] }));
+    for (const [a, b, , d] of track) {
+      expect(a).toBeGreaterThan(0); // 右を向いたまま
+      expect(d).toBeGreaterThan(0); // 逆さまにならない
+      expect(Math.abs(Math.atan2(b, a))).toBeLessThan(0.35); // 傾きは少しだけ
+    }
+    steps.forEach(({ dx }) => expect(dx).toBeGreaterThanOrEqual(-1e-6)); // 戻らない
+    // 地面でためている間は、横にも進まない
+    const resting = steps.filter(({ dx }) => dx < 1e-6);
+    expect(resting.length).toBeGreaterThan(2);
+    resting.forEach(({ y }) => expect(ground - y).toBeLessThan(10));
+    expect(ground - Math.min(...ys)).toBeGreaterThan(45); // 跳ねる
   });
 
   it.each(['bara', 'yuri', 'himawari', 'yuki'])('%s は、形と色ごとに 1 度だけ画像に描いておく', async name => {

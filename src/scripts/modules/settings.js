@@ -30,7 +30,7 @@
  * division: number,
  * rings: number,
  * particles: Object<string, {
- *   images?: string|string[], motion?: 'flutter'|'flap'|'swim'|'roll'|'bounce', veil?: string,
+ *   images?: string|string[], motion?: 'flutter'|'flap'|'swim'|'roll'|'bounce'|'hop', veil?: string,
  *   count?: number, size?: number, direction?: 'right'|'left'
  * }>
  * }}

@@ -31,6 +31,7 @@ describe('particles (パーティクルの種類の登録と上書き)', () => {
       'yuki',
       'donguri',
       'temari',
+      'kaeru',
     ]);
     expect(particleKinds({ particles: {} })).toEqual(BUILTIN_KINDS);
     expect(particleKinds({})).toBe(BUILTIN_KINDS);
@@ -98,7 +99,7 @@ describe('particles (パーティクルの種類の登録と上書き)', () => {
     expect(bara).not.toHaveProperty('extras');
   });
 
-  it.each(['roll', 'bounce'])('動きに %s を選べる', motion => {
+  it.each(['roll', 'bounce', 'hop'])('動きに %s を選べる', motion => {
     const { ball } = kindsOf({ ball: { images: './a.svg', motion } });
     expect(ball.motion).toBe(MOTIONS[motion]);
     expect(warn).not.toHaveBeenCalled();
