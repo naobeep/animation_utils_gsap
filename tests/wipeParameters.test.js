@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parseWipeParams } from '../src/scripts/modules/animations/wipe/wipeParams';
 import { defaultSettings } from '../src/scripts/modules/settings';
-import { particleCountFor } from '../src/scripts/modules/animations/wipe/fubuki';
+import { particleCountFor } from '../src/scripts/modules/animations/wipe/particles';
 
 const extract = (utilities, settings = {}) =>
   parseWipeParams(utilities, { ...defaultSettings, ...settings });
@@ -62,12 +62,18 @@ describe('wipe のパラメータ', () => {
     [['chidori5'], { type: 'chidori', particles: 5 }],
     [['gyogun'], { type: 'gyogun', particles: 120 }],
     [['gyogun100'], { type: 'gyogun', particles: 100 }],
+    [['bara'], { type: 'bara', particles: 100 }],
+    [['yuri'], { type: 'yuri', particles: 70 }],
+    [['himawari'], { type: 'himawari', particles: 80 }],
+    [['yuki'], { type: 'yuki', particles: 130 }],
+    [['donguri'], { type: 'donguri', particles: 90 }],
+    [['temari12'], { type: 'temari', particles: 12 }],
     [['sakura500'], { type: 'sakura', particles: 400 }], // 上限は 400
     [['sakura0'], { type: 'sakura', particles: 1 }], // 0 以下は 1
-    // stripe などと併用した場合は stripe → windmill → ripple → 吹雪 の順で優先する
+    // stripe などと併用した場合は stripe → windmill → ripple → パーティクル の順で優先する
     [['sakura', 'ripple2'], { type: 'ripple', rings: 2 }],
     [['chidori', 'sakura'], { type: 'sakura', particles: 120 }],
-  ])('吹雪: %j', (utilities, expected) => {
+  ])('パーティクル: %j', (utilities, expected) => {
     expect(extract(utilities)).toMatchObject(expected);
   });
 
@@ -77,12 +83,34 @@ describe('wipe のパラメータ', () => {
     [40, 540, 960, 71], // 縦長も同じ
     [300, 960, 540, 400], // 上限は 400
     [40, 0, 0, 40], // 大きさが無いときはそのまま
-  ])('吹雪の粒の数は縦横比に合わせて増える: %d 個、%d×%d → %d 個', (count, width, height, expected) => {
+  ])('パーティクルの粒の数は縦横比に合わせて増える: %d 個、%d×%d → %d 個', (count, width, height, expected) => {
     expect(particleCountFor(count, width, height)).toBe(expected);
   });
 
-  describe('blizzards で登録した吹雪', () => {
-    const blizzards = {
+  describe('season (季節で切り替わるパーティクル)', () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it.each([
+      ['2027-04-10', ['season'], {}, { type: 'sakura', particles: 120 }],
+      ['2027-07-10', ['season'], {}, { type: 'himawari', particles: 80 }],
+      ['2027-10-10', ['season40'], {}, { type: 'momiji', particles: 40 }],
+      ['2027-01-10', ['season500'], {}, { type: 'yuki', particles: 400 }],
+      // particles で上書きした種類は、上書きした値になる
+      ['2027-04-10', ['season'], { sakura: { count: 30 } }, { type: 'sakura', particles: 30 }],
+      ['2027-04-10', ['season', 'ripple2'], {}, { type: 'ripple', rings: 2 }],
+    ])('%s の %j', (date, utilities, particles, expected) => {
+      vi.setSystemTime(new Date(`${date}T12:00:00`));
+      expect(extract(utilities, { particles })).toMatchObject(expected);
+    });
+  });
+
+  describe('particles で登録したパーティクル', () => {
+    const particles = {
       butterfly: { images: ['./a.svg', './b.svg'], count: 80 },
       'yuki-hana': { images: './c.svg' },
       sakura: { count: 30 },
@@ -97,11 +125,11 @@ describe('wipe のパラメータ', () => {
       [['icho'], { type: 'icho', particles: 90 }], // 上書きしていないものはそのまま
       [['butterfly', 'ripple2'], { type: 'ripple', rings: 2 }], // カバーの形が優先
     ])('%j', (utilities, expected) => {
-      expect(extract(utilities, { blizzards })).toMatchObject(expected);
+      expect(extract(utilities, { particles })).toMatchObject(expected);
     });
 
     it('sp: / pc: でも使える', () => {
-      const settings = { ...defaultSettings, blizzards };
+      const settings = { ...defaultSettings, particles };
       expect(parseWipeParams(['sakura'], settings, ['butterfly40'])).toMatchObject({
         type: 'butterfly',
         particles: 40,
@@ -113,7 +141,7 @@ describe('wipe のパラメータ', () => {
     });
   });
 
-  it('吹雪として読めないユーティリティは無視する', () => {
+  it('パーティクルとして読めないユーティリティは無視する', () => {
     expect(extract(['sakuras', 'icho-2', 'chidori1.5'])).toMatchObject({
       type: 'stripe',
       lines: 1,

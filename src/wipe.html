@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/vite.svg" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reseter.css" />
     <link rel="stylesheet" href="./styles/style.css" />
-    <!-- blizzards の butterfly で使う画像を先に読み込んでおく -->
+    <!-- particles の butterfly で使う画像を先に読み込んでおく -->
     <link rel="preload" as="image" href="./assets/images/butterfly-blue.svg" />
     <link rel="preload" as="image" href="./assets/images/butterfly-yellow.svg" />
     <script src="./scripts/toggle.js" type="module"></script>
@@ -104,8 +104,8 @@
             <dd>ウインドミル</dd>
             <dt><a href="#ripple">ripple</a></dt>
             <dd>波紋</dd>
-            <dt><a href="#fubuki">Blizzard</a></dt>
-            <dd>桜吹雪・銀杏吹雪・紅葉吹雪・千鳥吹雪・魚群・画像で描く吹雪</dd>
+            <dt><a href="#particles">Particles</a></dt>
+            <dd>桜・銀杏・紅葉・千鳥・魚群・薔薇・百合・向日葵・雪・どんぐり・手まり・季節で変わる season・画像で描くパーティクル</dd>
             <dt><a href="#screen">sp: / pc:</a></dt>
             <dt><a href="#root-margin">root-margin</a></dt>
             <dd>発火地点</dd>
@@ -165,7 +165,8 @@
           <li>angle</li>
           <li>windmill</li>
           <li>ripple</li>
-          <li>sakura / icho / momiji / chidori / gyogun</li>
+          <li>sakura / icho / momiji / chidori / gyogun / bara / yuri / himawari / yuki / donguri / temari</li>
+          <li>season</li>
         </ul>
         <div class="item">
           <h3>default</h3>
@@ -358,10 +359,10 @@
             </div>
           </div>
         </div>
-        <div class="item" id="fubuki">
-          <h3>Blizzard</h3>
+        <div class="item" id="particles">
+          <h3>Particles</h3>
           <p>
-            桜の花びら・銀杏の葉・紅葉・千鳥・魚の群れが吹き抜ける間に、アイテムが現れます（sakura / icho / momiji / chidori / gyogun）。末尾の数値で花びらなどの数を指定できます（上限400）
+            花びらや葉、鳥や魚、どんぐりなどが吹き抜ける間に、アイテムが現れます（sakura / icho / momiji / chidori / gyogun / bara / yuri / himawari / yuki / donguri / temari）。末尾の数値で花びらなどの数を指定できます（上限400）
           </p>
           <p>
             数は正方形の枠のときの数です。横長・縦長の枠では、隙間が目立たないよう、長い辺 ÷ 短い辺の倍率で自動で増えます（16:9 なら約1.8倍）
@@ -413,6 +414,72 @@
               </ul>
             </div>
             <div class="item-wrapper">
+              <h4>bara</h4>
+              <div class="wipe au-bara wipe-photo">
+                <img src="./images/015.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>薔薇吹雪。薔薇の花びらに、開いた花が混ざって舞います。数値を指定しない場合は100枚</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>yuri</h4>
+              <div class="wipe au-yuri wipe-photo">
+                <img src="./images/014.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>百合吹雪。白と薄桃色の百合の花が舞います。数値を指定しない場合は70輪</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>himawari</h4>
+              <div class="wipe au-himawari wipe-photo">
+                <img src="./images/012.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>向日葵吹雪。夏空の色を背に、向日葵の花が舞います。数値を指定しない場合は80輪</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>yuki</h4>
+              <div class="wipe au-yuki wipe-photo">
+                <img src="./images/013.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>雪。結晶と丸い雪が、揺れながら降ります。数値を指定しない場合は130片</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>donguri</h4>
+              <div class="wipe au-donguri wipe-photo">
+                <img src="./images/014.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>どんぐり。緩い坂をころころと転がります（roll の動き）。数値を指定しない場合は90個</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>temari</h4>
+              <div class="wipe au-temari wipe-photo">
+                <img src="./images/015.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>手まり。地面でつぶれながら弾みます（bounce の動き）。数値を指定しない場合は60個</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
+              <h4>season</h4>
+              <div class="wipe au-season wipe-photo">
+                <img src="./images/012.jpg" alt="" width="960" height="540" />
+              </div>
+              <ul>
+                <li>
+                  見る時期によって、春（3〜5月）は sakura、夏（6〜8月）は himawari、秋（9〜11月）は momiji、冬（12〜2月）は yuki に切り替わります
+                </li>
+                <li>数値を指定しない場合の数は、その季節の種類と同じです</li>
+              </ul>
+            </div>
+            <div class="item-wrapper">
               <h4>sakura200</h4>
               <div class="wipe au-sakura200 wipe-photo">
                 <img src="./images/012.jpg" alt="" width="960" height="540" />
@@ -425,16 +492,16 @@
               </ul>
             </div>
             <div class="item-wrapper">
-              <h4>butterfly（blizzards で登録）</h4>
+              <h4>butterfly（particles で登録）</h4>
               <div class="wipe au-butterfly wipe-photo">
                 <img src="./images/012.jpg" alt="" width="960" height="540" />
               </div>
               <ul>
                 <li>
-                  設定の blizzards に名前と画像を登録すると、その名前のユーティリティで画像の吹雪を使えます（この見本は蝶の画像 2 枚、motion: 'flap'、60匹）
+                  設定の particles に名前と画像を登録すると、その名前のユーティリティで画像のパーティクルを使えます（この見本は蝶の画像 2 枚、motion: 'flap'、60匹）
                 </li>
                 <li>
-                  motion で動き（flutter / flap / swim）、veil で幕の色を選べます。sakura などの名前で登録すると、組み込みの吹雪を上書きできます
+                  motion で動き（flutter / flap / swim / roll / bounce）、veil で幕の色を選べます。sakura などの名前で登録すると、組み込みのパーティクルを上書きできます
                 </li>
               </ul>
             </div>
@@ -640,7 +707,7 @@
           <li><a href="./control.html">Control</a></li>
           <li><a href="./settings.html">Settings</a></li>
         </ul>
-        <small>version 7.5.0 · Built with GSAP</small>
+        <small>version 7.6.0 · Built with GSAP</small>
         <p class="credit">
           GSAP の名称、および著作権・商標権などの知的財産権は
           <a href="https://webflow.com/">Webflow, Inc.</a> に帰属します。GSAP は同社の

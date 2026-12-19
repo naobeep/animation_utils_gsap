@@ -2036,7 +2036,7 @@ dl.nav dd {
   width: 100%;
 }
 
-/* wipe.html の Blizzard: 写真を大きく見せる (広い画面でも 4 列にせず 2 列のまま) */
+/* wipe.html の Particles: 写真を大きく見せる (広い画面でも 4 列にせず 2 列のまま) */
 @media only screen and (min-width: 600px) {
   .grid.grid-wide {
     grid-template-columns: repeat(2, 1fr);

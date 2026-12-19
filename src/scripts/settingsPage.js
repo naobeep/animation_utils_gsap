@@ -34,7 +34,7 @@ import { createEaseGraph, easeRange } from './easeGraph';
 /** loadingImage の見本に使う画像 */
 const SAMPLE_LOGO = './assets/images/loading-logo.svg';
 
-/** blizzards の見本に使う画像 */
+/** particles の見本に使う画像 */
 const SAMPLE_BUTTERFLIES = [
   './assets/images/butterfly-blue.svg',
   './assets/images/butterfly-yellow.svg',
@@ -159,20 +159,20 @@ const PREVIEWS = {
     params: [{ min: 1, max: 10, step: 1, value: 4, unit: '本' }],
     note: 'wipe au-ripple の見本です。数値を付けない ripple の輪の数が変わります。',
   },
-  blizzards: {
+  particles: {
     kind: 'wipe',
     cls: 'au-butterfly',
     params: [
       {
         label: 'motion',
         type: 'select',
-        options: ['flap', 'flutter', 'swim'],
+        options: ['flap', 'flutter', 'swim', 'roll', 'bounce'],
         value: 'flap',
       },
     ],
-    // 選んだ動きで、蝶の画像の吹雪 butterfly を登録する
+    // 選んだ動きで、蝶の画像のパーティクル butterfly を登録する
     toSetting: motion => ({ butterfly: { images: SAMPLE_BUTTERFLIES, motion } }),
-    note: 'wipe au-butterfly の見本です。既定値では butterfly が登録されていないので、ふつうのワイプになります。右は蝶の画像 2 枚を butterfly として登録し、motion を切り替えています。flutter：ひらひら裏返りながら回って落ちる（sakura の動き）、flap：羽ばたきながら横に飛ぶ（chidori の動き）、swim：傾かずに一直線に横へ進む（gyogun の動き）。',
+    note: 'wipe au-butterfly の見本です。既定値では butterfly が登録されていないので、ふつうのワイプになります。右は蝶の画像 2 枚を butterfly として登録し、motion を切り替えています。flutter：ひらひら裏返りながら回って落ちる（sakura の動き）、flap：羽ばたきながら横に飛ぶ（chidori の動き）、swim：傾かずに一直線に横へ進む（gyogun の動き）、roll：進んだ距離のぶんだけ回りながら転がる（donguri の動き）、bounce：地面でつぶれながら弾む（temari の動き）。',
   },
   rootMargin: {
     kind: 'box',
