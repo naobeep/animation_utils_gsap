@@ -390,7 +390,8 @@ nav.global-nav a[aria-current='page'] {
 }
 
 /* 最初のセクションはページの見出しのすぐ下なので区切り線を付けない */
-.container > section:first-child {
+.container > section:first-child,
+.finder-empty + section {
   margin-top: 48px;
   padding-top: 0;
   border-top: 0;
@@ -573,6 +574,190 @@ dl.nav dd {
   color: var(--muted);
   break-before: avoid;
 }
+/* ---------- 付いてくる目次と絞り込み (text / box。scripts/finder.js が差し込む) ---------- */
+.has-finder [hidden] {
+  display: none !important;
+}
+
+.finder-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 16px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.finder-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+
+.finder-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.finder-status {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--accent-ink);
+}
+
+.finder-input {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--ink);
+  /* 16px より小さいと、iOS が入力時に画面を拡大する */
+  font-size: 16px;
+}
+
+.finder-nav {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.finder-list,
+.finder-sub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.finder-list li {
+  margin: 0;
+}
+
+.finder-list a {
+  display: block;
+  padding: 0.2rem 0.6rem;
+  border-left: 3px solid transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.finder-list a:hover {
+  color: var(--accent-ink);
+}
+
+.finder-list a[aria-current] {
+  border-left-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* 見本の見出しは、今見ている項目と、絞り込んでいるときだけ出す */
+.finder-sub {
+  display: none;
+}
+
+.is-current > .finder-sub,
+.is-filtering .finder-sub {
+  display: block;
+}
+
+.finder-sub a {
+  padding-left: 1.4rem;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+}
+
+.finder-empty {
+  margin: 48px 0 0;
+}
+
+/* 絞り込んでいる間は、使い方と目次、セクションごとの goto top を省く */
+.is-filtering .usage,
+.is-filtering .container section > a[href='#'],
+.is-filtering .index {
+  display: none;
+}
+
+@media only screen and (min-width: 1100px) {
+  .has-finder .page-hero .wrap,
+  .has-finder .container {
+    max-width: calc(var(--wrap) + 260px);
+  }
+
+  .has-finder .container {
+    position: relative;
+    padding-left: 280px;
+  }
+
+  .finder {
+    position: absolute;
+    top: 0;
+    bottom: 120px;
+    left: 20px;
+    width: 228px;
+  }
+
+  .finder-toggle {
+    display: none;
+  }
+
+  .finder-panel {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+    max-height: calc(100vh - var(--header-h) - 32px);
+  }
+}
+
+@media only screen and (max-width: 1099px) {
+  .finder-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 800;
+    padding: 0.7rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--ink);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(23, 21, 31, 0.3);
+    cursor: pointer;
+  }
+
+  /* 画面の下に出すと入力中にキーボードで隠れるので、ヘッダーのすぐ下に出す */
+  .finder-panel {
+    position: fixed;
+    top: calc(var(--header-h) + 8px);
+    right: 16px;
+    z-index: 800;
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100vh - var(--header-h) - 96px);
+    max-height: calc(100dvh - var(--header-h) - 96px);
+    box-shadow: 0 8px 32px rgba(23, 21, 31, 0.25);
+  }
+
+  .finder:not(.is-open) .finder-panel {
+    display: none;
+  }
+
+  .finder-list a {
+    padding-block: 0.45rem;
+  }
+}
+
 /* settings.html の設定項目の目次 (グループを段組みで並べる) */
 .settings-index-groups {
   columns: 200px 4;
