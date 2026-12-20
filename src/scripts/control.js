@@ -1,7 +1,9 @@
 // control.html: 要素ごとの操作の見本
 import { AnimationUtils } from './animation.utils';
+import { createFinder } from './finder.js';
 
 const au = new AnimationUtils({ useLoading: true });
+createFinder({ au, placeholder: '例：pause、scrub' });
 
 const panels = [...document.querySelectorAll('.controls')];
 

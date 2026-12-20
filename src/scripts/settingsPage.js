@@ -9,6 +9,7 @@ import { defaultSettings } from './modules/settings';
 import { defaultOptions } from './modules/styles/defaultOptions';
 import { LOADING_PATTERNS } from './modules/styles/loadingPatterns';
 import { createEaseGraph, easeRange } from './easeGraph';
+import { createFinder } from './finder.js';
 
 /**
  * @typedef {{ label?: string, type?: 'range'|'color'|'checkbox'|'select',
@@ -681,3 +682,6 @@ if (moodFrame) {
   document.querySelector('#mood_replay').addEventListener('click', () => show(current));
   show(current);
 }
+
+// 目次と絞り込み (項目ごとの見本を差し込んだ後に作る)
+createFinder({ label: '設定を絞り込む', placeholder: '例：rootMargin、色' });
