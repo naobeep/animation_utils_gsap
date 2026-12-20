@@ -574,8 +574,9 @@ dl.nav dd {
   color: var(--muted);
   break-before: avoid;
 }
-/* ---------- 付いてくる目次と絞り込み (text / box。scripts/finder.js が差し込む) ---------- */
-.has-finder [hidden] {
+/* ---------- 付いてくる目次と絞り込み (scripts/finder.js が差し込む) ---------- */
+.has-finder [hidden],
+.is-filtered-out {
   display: none !important;
 }
 
@@ -679,12 +680,17 @@ dl.nav dd {
   font-size: 0.78rem;
 }
 
+.finder-sub .finder-sub a {
+  padding-left: 2.2rem;
+}
+
 .finder-empty {
   margin: 48px 0 0;
 }
 
 /* 絞り込んでいる間は、使い方と目次、セクションごとの goto top を省く */
-.is-filtering .usage,
+.is-filtering div.usage,
+.is-filtering .back-to-index,
 .is-filtering .container section > a[href='#'],
 .is-filtering .index {
   display: none;
