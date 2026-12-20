@@ -6,7 +6,8 @@ import { AnimationUtils } from './animation.utils';
 const loadingType =
   new URLSearchParams(location.search).get('loading') ?? undefined;
 
-new AnimationUtils({
+// index.html では、scripts/top.js が見本の操作に使う
+export const au = new AnimationUtils({
   useLoading: true,
   loadingType,
   // ?loading=logo で出す画像

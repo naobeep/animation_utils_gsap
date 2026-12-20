@@ -1576,7 +1576,7 @@ dl.nav dd {
 .hero {
   background-color: var(--night);
   color: #fff;
-  padding: 88px 0 96px;
+  padding: 32px 0 56px;
   position: relative;
   overflow: hidden;
 }
@@ -1598,26 +1598,20 @@ dl.nav dd {
 .hero .wrap {
   position: relative;
   display: grid;
-  gap: 48px;
+  gap: 28px;
 }
 
 .hero .eyebrow {
+  text-transform: none;
   color: var(--mint);
 }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 11vw, 6rem);
+  font-size: clamp(2rem, 9.4vw, 3.5rem);
   font-weight: 900;
-  line-height: 1;
+  line-height: 1.25;
   margin: 0;
   letter-spacing: -0.03em;
-}
-
-.hero .tagline {
-  font-size: clamp(1.2rem, 4vw, 1.75rem);
-  font-weight: 700;
-  margin: 1.5rem 0 0;
-  line-height: 1.5;
 }
 
 .hero .sub {
@@ -1629,7 +1623,7 @@ dl.nav dd {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
 
 .version {
@@ -1644,36 +1638,94 @@ dl.nav dd {
   vertical-align: middle;
 }
 
-/* ヒーローの「書くのはこれだけ」 */
-.hero-code {
-  background-color: var(--night-2);
-  border: 1px solid var(--night-line);
+/* 見出しの途中で改行させないまとまり
+   (1 文字ずつ分けると、ブラウザの禁則処理が効かず「。」が行頭に来ることがある) */
+.nobr {
+  display: inline-block;
+}
+
+/* ヒーローの見本: 写真を重ねておき、選んだものを一番上で再生する */
+.hero-demo {
+  min-width: 0;
+}
+
+.top-photos {
+  position: relative;
+  aspect-ratio: 3 / 2;
   border-radius: var(--radius);
-  padding: 20px;
-  align-self: center;
+  background-color: var(--night-2);
+  overflow: hidden;
 }
 
-.hero-code .label {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: #8f8ab0;
-  margin: 0 0 0.5rem;
+.top-photo {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
 }
 
-.hero-code pre {
-  background: none;
+.top-photo.is-under,
+.top-photo.is-current {
+  visibility: visible;
+}
+
+.top-photo.is-current {
+  z-index: 1;
+}
+
+.top-photo .au-wipe-wrapper,
+.top-photo .au-wipe-item,
+.top-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.top-photo img {
+  object-fit: cover;
+}
+
+.hero-code {
+  margin: 0.75rem 0;
+  font-size: 1.05rem;
+}
+
+.hero-code code {
   padding: 0;
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  background: none;
 }
 
-.hero-code .result {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--night-line);
-  font-size: 1.6rem;
-  font-weight: 900;
+.hero-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-tabs button {
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--night-line);
+  border-radius: 999px;
+  background-color: transparent;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero-tabs button:hover {
+  border-color: #fff;
+}
+
+.hero-tabs button[aria-pressed='true'] {
+  border-color: #fff;
+  background-color: #fff;
+  color: var(--ink);
+}
+
+.hero-more {
+  font-size: 0.85rem;
+}
+
+.hero-more a {
+  color: var(--mint);
 }
 
 .t-tag {
@@ -1685,10 +1737,6 @@ dl.nav dd {
 .t-val {
   color: #ffb39f;
 }
-.t-com {
-  color: #77729b;
-}
-
 /* セクション共通 */
 .block {
   padding: 96px 0;
@@ -1734,94 +1782,168 @@ dl.nav dd {
   color: var(--mint);
 }
 
-/* コンセプトの 3 本柱 */
+/* 試す: クラスを選ぶと、見本とコードが変わる */
+.builder {
+  display: grid;
+  gap: 28px;
+}
+
+.builder-form,
+.builder-result {
+  min-width: 0;
+}
+
+.builder fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  border: 0;
+}
+
+.builder fieldset[hidden] {
+  display: none;
+}
+
+.builder legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.builder label {
+  position: relative;
+  cursor: pointer;
+}
+
+/* 丸いボタンに見せる (入力欄は透明にして重ね、キーボードでも選べるようにする) */
+.builder input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.builder label span {
+  display: block;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--card);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.builder label:hover span {
+  border-color: var(--ink);
+}
+
+.builder input:checked + span {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: #fff;
+}
+
+.builder input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.builder iframe {
+  display: block;
+  width: 100%;
+  height: 260px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+}
+
+.builder button {
+  cursor: pointer;
+}
+
+/* 狭い画面では見本を上に固定し、選びながら動きを見られるようにする */
+@media only screen and (max-width: 899px) {
+  .builder {
+    gap: 0;
+  }
+
+  .builder-result {
+    display: contents;
+  }
+
+  .builder iframe {
+    position: sticky;
+    top: calc(var(--header-h) + 8px);
+    z-index: 2;
+    order: -1;
+    height: 244px;
+    margin-bottom: 20px;
+  }
+
+  .builder-result > .button {
+    justify-self: start;
+  }
+}
+
+/* コードとコピーのボタン */
+.code-box {
+  position: relative;
+}
+
+/* ボタンがコードに重ならないよう、上を空ける */
+main .code-box pre {
+  padding-top: 2.75rem;
+  padding-bottom: 1rem;
+}
+
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--night-line);
+  border-radius: 999px;
+  background-color: var(--night-2);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: #fff;
+}
+
+/* 特長 */
 .pillars {
   display: grid;
   gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .pillar {
-  height: 100%;
+  margin: 0;
   padding: 28px;
   border-radius: var(--radius);
   background-color: var(--card);
   border: 1px solid var(--line);
 }
 
-.pillar .num {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  color: var(--accent-ink);
-}
-
 .pillar h3 {
-  font-size: 1.3rem;
-  margin: 0.5rem 0;
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
 }
 
 .pillar p {
   color: var(--ink-2);
-  margin: 0;
-}
-
-/* クラスの組み立て方 */
-.formula {
-  margin-top: 56px;
-  padding: 32px;
-  border-radius: var(--radius);
-  background-color: var(--ink);
-  color: #fff;
-}
-
-.formula h3 {
-  margin: 0 0 1.5rem;
-  font-size: 1.2rem;
-}
-
-.formula-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 12px 10px;
-}
-
-.formula-part {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.formula .chip.type {
-  background-color: #fff;
-  color: var(--ink);
-}
-
-.formula-part .chip {
-  font-size: 0.95rem;
-  padding: 0.35rem 0.85rem;
-}
-
-.formula-part small {
-  font-size: 0.75rem;
-  color: #a7a2c6;
-  padding-left: 0.5rem;
-}
-
-.formula-op {
-  font-family: var(--mono);
-  color: #77729b;
-  padding-top: 0.35rem;
-}
-
-.formula-result {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px dashed var(--night-line);
-}
-
-.formula-result p {
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  font-weight: 900;
   margin: 0;
 }
 
@@ -1927,6 +2049,7 @@ dl.nav dd {
 
 /* 見本を映すブラウザ風の枠 */
 .stage-frame {
+  position: relative;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background-color: var(--card);
@@ -1937,12 +2060,33 @@ dl.nav dd {
 .stage-frame::before {
   content: '';
   display: block;
-  height: 28px;
+  height: 36px;
   background: radial-gradient(circle at 16px 50%, #d6cebf 4px, transparent 5px),
     radial-gradient(circle at 30px 50%, #d6cebf 4px, transparent 5px),
     radial-gradient(circle at 44px 50%, #d6cebf 4px, transparent 5px),
     var(--paper-2);
   border-bottom: 1px solid var(--line);
+}
+
+/* 枠の右上の「もう一度再生」 (scripts/top.js が差し込む) */
+.replay-button {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  height: 28px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.replay-button:hover {
+  background-color: var(--ink);
+  color: #fff;
 }
 
 .stage {
@@ -1957,18 +2101,6 @@ dl.nav dd {
 .stage.dark {
   background-color: var(--night);
   color: #fff;
-}
-
-.s-hero-title {
-  font-size: clamp(2rem, 7vw, 3rem);
-  font-weight: 900;
-  line-height: 1.1;
-  margin: 0;
-}
-
-.s-hero-sub {
-  color: #bdb8da;
-  margin-top: 0.75rem;
 }
 
 .s-eyebrow {
@@ -2117,27 +2249,6 @@ dl.nav dd {
   margin: 0;
 }
 
-.s-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  text-align: center;
-}
-
-.s-stats .value {
-  font-size: clamp(1.8rem, 6vw, 2.6rem);
-  font-weight: 900;
-  line-height: 1;
-  margin: 0;
-  color: var(--accent);
-}
-
-.s-stats .label {
-  font-size: 0.75rem;
-  color: #bdb8da;
-  margin: 0.5rem 0 0;
-}
-
 .s-quote {
   font-size: 1.35rem;
   font-weight: 700;
@@ -2148,20 +2259,6 @@ dl.nav dd {
 .s-quote-by {
   font-size: 0.85rem;
   color: var(--muted);
-}
-
-.s-cta {
-  text-align: center;
-}
-
-.s-cta p {
-  font-weight: 800;
-  font-size: 1.3rem;
-  margin: 0 0 1rem;
-}
-
-.s-cta .button {
-  margin: 0 auto;
 }
 
 /* 404 (steal は文字の高さの約 3 倍まで舞い上がるので、上に余白をとる) */
@@ -2238,71 +2335,6 @@ dl.nav dd {
   display: block;
 }
 
-/* リファレンス一覧 */
-.ref-list {
-  display: grid;
-  gap: 12px;
-}
-
-.ref-card {
-  display: block;
-  padding: 22px 24px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background-color: var(--card);
-  color: var(--ink);
-  text-decoration: none;
-  transition: 0.2s;
-}
-
-.ref-card:hover {
-  border-color: var(--ink);
-  transform: translateY(-2px);
-}
-
-.ref-card h3 {
-  font-family: var(--mono);
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.ref-card p {
-  margin: 0.4rem 0 0;
-  color: var(--ink-2);
-  font-size: 0.9rem;
-}
-
-/* Download / Install */
-.download-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.download-list li {
-  margin: 0;
-  padding: 16px 20px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background-color: var(--card);
-}
-
-.download-list li.primary {
-  border: 2px solid var(--accent);
-}
-
-.download-list a {
-  font-weight: 700;
-}
-
-.download-list .meta {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-left: 0.4rem;
-}
-
 .steps {
   list-style: none;
   padding: 0;
@@ -2337,21 +2369,58 @@ dl.nav dd {
   overflow-wrap: anywhere;
 }
 
-.note {
-  padding: 16px 20px;
+.steps h3 {
+  margin: 0;
+  padding-top: 0.2rem;
+  font-size: 1.15rem;
+}
+
+.steps .meta {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.more-list {
+  display: grid;
+  gap: 10px;
+}
+
+.more-list details {
+  padding: 14px 20px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background-color: var(--accent-soft);
-  color: var(--ink);
+  background-color: var(--card);
+}
+
+.more-list summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ref-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  color: #bdb8da;
+  font-size: 0.95rem;
+  list-style: none;
+}
+
+.ref-links a {
+  margin-right: 0.75rem;
+  color: var(--mint);
+  font-family: var(--mono);
+  font-weight: 700;
 }
 
 @media only screen and (min-width: 600px) {
   .pillars,
   .types {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .ref-list {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -2361,11 +2430,17 @@ dl.nav dd {
   }
 
   .hero {
-    padding: 120px 0 128px;
+    padding: 72px 0 80px;
   }
 
   .hero .wrap {
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .builder {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
   }
 
   .scene {
@@ -2381,18 +2456,11 @@ dl.nav dd {
   .showcase-banner {
     grid-template-columns: 1fr 1fr;
   }
-
-  .ref-list {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 /* 動きを減らす設定の人には装飾の動きを付けない */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .ref-card:hover {
-    transform: none;
   }
 }
